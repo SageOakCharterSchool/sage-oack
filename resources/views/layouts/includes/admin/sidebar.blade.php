@@ -1,0 +1,49 @@
+<!-- partial:partials/_sidebar.html -->
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+    <ul class="nav">
+      <li class="nav-item">
+        <a class="nav-link" href="/admin/dashboard">
+          <i class="mdi mdi-home menu-icon"></i>
+          <span class="menu-title">Dashboard</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/admin/cycle">
+          <i class="mdi mdi-view-headline menu-icon"></i>
+          <span class="menu-title">Cycles</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/admin/user">
+            <i class="mdi mdi-account menu-icon"></i>
+            <span class="menu-title">Users</span>
+        </a>
+      </li>
+
+
+      <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="collapse" href="#auth" aria-expanded="false" aria-controls="auth">
+          <i class="mdi mdi-file-cabinet menu-icon"></i>
+          <span class="menu-title">Process Files</span>
+          <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="auth">
+          <ul class="nav flex-column sub-menu">
+            <li class="nav-item"> <a class="nav-link" href="/admin/upload"> Upload Files </a></li>
+            <li class="nav-item"> <a class="nav-link" href="/admin/process-files"> Process </a></li>
+            <li class="nav-item"> <a class="nav-link" href="/admin/consolidate"> Consolidate </a></li>
+            <li class="nav-item protectMe"> <a class="nav-link" href="/admin/view-consolidated"> View Consolidate </a></li>
+          </ul>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/admin/reports">
+          <i class="mdi mdi-view-headline menu-icon"></i>
+          <span class="menu-title">Reports</span>
+        </a>
+      </li>
+
+    </ul>
+  </nav>

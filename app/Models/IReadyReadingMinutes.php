@@ -1,0 +1,88 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class IReadyReadingMinutes extends Model
+{
+    use HasFactory;
+
+    protected $table = "i_ready_reading_minutes";
+    protected $fillable = [
+        'created_by', //created_by
+        'student_id', //student id
+        'cycle_id', //student id
+        'column_a', //Last Name
+        'column_b', //First Name
+        'column_c', //Student ID
+        'column_d', //Student Grade
+        'column_e', //Academic Year
+        'column_f', //School
+        'column_g', //Subject
+        'column_h', //Enrolled
+        'column_i', //User Name
+        'column_j', //Sex
+        'column_k', //Hispanic or Latino
+        'column_l', //Race
+        'column_m', //English Language Learner
+        'column_n', //Special Education
+        'column_o', //Economically Disadvantaged
+        'column_p', //Migrant
+        'column_q', //Class(es)
+        'column_r', //Class Teacher(s)
+        'column_s', //Report Group(s)
+        'column_t', //First Lesson Completion Date
+        'column_u', //Most Recent Lesson Completion Date
+        'column_v', //Year-to-Date Overall Time on Task (min)
+        'column_w', //Year-to-Date Overall Lessons Passed
+        'column_x', //Year-to-Date Overall Lessons Completed
+        'column_y', //Year-to-Date Overall % Lessons Passed
+        'column_z', //Year-to-Date Phonological Awareness Time on Task (min)
+        'column_aa', //Year-to-Date Phonological Awareness Lessons Passed
+        'column_ab', //Year-to-Date Phonological Awareness Lessons Completed
+        'column_ac', //Year-to-Date Phonological Awareness % Lessons Passed
+        'column_ad', //Year-to-Date Phonics Time on Task (min)
+        'column_ae', //Year-to-Date Phonics Lessons Passed
+        'column_af', //Year-to-Date Phonics Lessons Completed
+        'column_ag', //Year-to-Date Phonics % Lessons Passed
+        'column_ah', //Year-to-Date High-Frequency Words Time on Task (min)
+        'column_ai', //Year-to-Date High-Frequency Words Lessons Passed
+        'column_aj', //Year-to-Date High-Frequency Words Lessons Completed
+        'column_ak', //Year-to-Date High-Frequency Words % Lessons Passed
+        'column_al', //Year-to-Date Vocabulary Time on Task (min)
+        'column_am', //Year-to-Date Vocabulary Lessons Passed
+        'column_an', //Year-to-Date Vocabulary Lessons Completed
+        'column_ao', //Year-to-Date Vocabulary % Lessons Passed
+        'column_ap', //Year-to-Date Comprehension Time on Task (min)
+        'column_aq', //Year-to-Date Comprehension Lessons Passed
+        'column_ar', //Year-to-Date Comprehension Lessons Completed
+        'column_as', //Year-to-Date Comprehension % Lessons Passed
+        'column_at', //Year-to-Date Comprehension: Close Reading Time on Task (min)
+        'column_au', //Year-to-Date Comprehension: Close Reading Lessons Passed
+        'column_av', //Year-to-Date Comprehension: Close Reading Lessons Completed
+        'column_aw', //Year-to-Date Comprehension: Close Reading % Lessons Passed
+    ];
+
+    protected function removeRecordsOnCurrentCycle($cycle) {
+        $this->where('cycle_id',$cycle->id)->delete();
+    }
+
+    protected function getAllRecordsOnCycle($cycle) {
+        $rows = $this->where('cycle_id',$cycle->id)->get();
+        if ($rows->isNotEmpty()) {
+            return $rows;
+        }
+        return false;
+    }
+
+    protected function getAllRecordsByStudentIDOnCycle($cycle,$studentID) {
+        $rows = $this->where('cycle_id',$cycle->id)
+                    ->where('student_id',$studentID)->get();
+        if ($rows->isNotEmpty()) {
+            return $rows;
+        }
+        return false;
+    }
+}

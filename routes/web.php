@@ -1,0 +1,80 @@
+<?php
+
+use App\Http\Controllers\admin\ReportController;
+use App\Models\User;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Livewire\Admin\Consolidated\ShowConsolidated;
+use App\Http\Controllers\MailController;
+use App\Http\Controllers\VerifyController;
+
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+//Auth::routes(['register' => false]);
+Auth::routes();
+$users = User::all();
+if ($users->count() >= (float)getenv('MAX_USERS') ) {
+    Route::match(['get', 'post'], 'register', function(){
+        return redirect('/');
+    });
+}
+
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
+->middleware('auth','isUser')
+->name('home');
+
+Route::get('/verify/{token}', [VerifyController::class,'VerifyEmail'])->name('verify');
+
+Route::prefix('admin')->middleware('auth','isAdmin')->group(function() {
+
+
+
+    Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
+    // Cycle Routes
+    Route::controller(App\Http\Controllers\Admin\CycleController::class)->group(function() {
+        Route::get('/cycle','index');
+        Route::get('/cycle/create','create');
+        Route::post('/cycle','store');
+        Route::get('/cycle/{cycle}/edit','edit');
+        Route::put('/cycle/{cycle}','update');
+    });
+    // Users Routes
+    Route::controller(App\Http\Controllers\Admin\UserController::class)->group(function() {
+        Route::get('/user','index');
+        Route::get('/user/{user}/edit','edit');
+        Route::put('/user/{user}','update');
+    });
+    // ProcessFiles Routes
+    Route::controller(App\Http\Controllers\Admin\ProcessFilesController::class)->group(function() {
+        Route::get('/upload','index');
+        Route::post('/uploadfile','uploadfile');
+        Route::get('/process-files','processFiles');
+        Route::post('/start-process-file','startProcessFile');
+        Route::get('/consolidate','consolidate');
+        Route::post('/consolidate-all-files','consolidateAllFiles');
+    });
+    //
+    Route::get('/view-consolidated',ShowConsolidated::class)->name('view-consolidated');
+    //
+
+    Route::get("/no-reports", [ReportController::class,'showErrors']);
+    Route::get("/generate-individual-report/{id?}", [ReportController::class,'generateIndividualReport']);
+    Route::get("/email-individual-report/{id?}", [ReportController::class,'emailIndividualReport']);
+    Route::get("/send-email", [MailController::class,'sendMail']);
+
+});

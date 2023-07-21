@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Http\Livewire\Admin\Consolidated;
+
+use App\Models\Consolidated;
+use Livewire\Component;
+use Livewire\WithPagination;
+use Illuminate\Support\Facades\DB;
+use App\Models\Cycle;
+
+class ShowConsolidated extends Component
+{
+    use WithPagination;
+    protected $paginationTheme = 'bootstrap';
+    public $cycleId;
+    public $search = "";
+
+
+    public function mount($urlslug = null)
+    {
+        $cycle = Cycle::getCurrentCycle();
+        if (!$cycle) {
+            $fileErrors = "No available cycle to run ";
+            return redirect('admin/cycle')->with('error-message', $fileErrors);
+        }
+        $this->cycleId = $cycle->id;
+    }
+
+    public function render()
+    {
+
+        if (!empty($this->search)) {
+            $rows = Consolidated::where('cycle_id',$this->cycleId)
+                      ->where(function($query)
+                        {
+                            $query->where('student_id','like','%' . $this->search . '%')
+                                ->orWhere('column_b','like','%' . $this->search . '%')
+                                ->orWhere('column_c','like','%' . $this->search . '%');
+                        })
+                        ->orderBy('column_b','DESC')->paginate(50);
+        } else {
+            $rows = Consolidated::where('cycle_id',$this->cycleId)
+                        ->where('student_id','<>','')
+                        ->orderBy('column_b','DESC')->paginate(50);
+        }
+        $tableColumnInfo = DB::select('SHOW FULL COLUMNS FROM consolidateds');
+
+
+        //dd($tableColumnInfo);
+        return view('livewire.admin.consolidated.show-consolidated', ['rows' => $rows, 'headers'=> $tableColumnInfo])
+                ->layout('layouts.admin');
+    }
+}

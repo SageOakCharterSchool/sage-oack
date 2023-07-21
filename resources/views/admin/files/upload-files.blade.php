@@ -1,0 +1,65 @@
+@extends('layouts.admin')
+
+@section('content')
+
+<style>
+    .filepond--credits {
+        display: none;
+    }
+</style>
+
+<div class="container">
+    <div class="row">
+        @foreach (config('constants.tables') as $table)
+            <div class="col-6 ">
+                <div class=" card m-2  border border-success">
+                    <div class="card-header">
+                        Tab: {{$table}}
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center">
+                            <form action="upload/{{$table}}" method="post" enctype="multipart/form-data">
+                                @csrf
+                                <input type="file" class="filepond" name="data_file" id="data_file_{{$table}}">
+                                <input type="hidden" name="my_table_name" id="my_table_name_{{$table}}" value="{{$table}}">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+
+@endsection
+@section('custom_script')
+<script>
+    const inputElements = document.querySelectorAll('input.filepond');
+    // loop over input elements
+    Array.from(inputElements).forEach(inputElement => {
+        // create a FilePond instance at the input element location
+            FilePond.create(inputElement,{
+                server: {
+                    url: '/admin/uploadfile',
+                    headers: {
+                        'X-CSRF-TOKEN':'{{csrf_token()}}',
+                        'tableName': $(inputElement).prop('id'),
+                        'fileName': 'my_table_name_'+ $(inputElement).prop('id')
+                    },
+                    revert: null,
+                    labelTapToUndo: 'tap to close',
+                },
+                allowFileTypeValidation:true,
+                acceptedFileTypes:["text/csv"],
+                maxFileSize:"2MB",
+                labelIdle:'Drag & Drop your Data File or <span class="filepond--label-action">Browse</span>',
+                labelFileProcessingError: (message) => {
+                    console.log(message);
+                    //console.log(error.message);
+                    return "The file had a problem, please check a valid file";
+                }
+            })
+        });
+
+</script>
+@endsection

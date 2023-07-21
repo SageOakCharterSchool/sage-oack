@@ -1,0 +1,131 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Attendance;
+use App\Models\Cycle;
+use App\Models\FileUploads;
+use App\Models\StudentList;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Helpers\LogActivity;
+use Illuminate\Support\Facades\Validator;
+
+
+class ProcessFilesController extends Controller
+{
+    public function index() {
+        LogActivity::addToLog('Show screen to upload Files');
+        $cycle = Cycle::getCurrentCycle();
+        if ($cycle) {
+            $haveRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            return view('admin/files/upload-files');
+        } else {
+            return view('admin/files/no-cycle');
+        }
+        //dd(config('constants.tables'));
+    }
+
+    public function uploadfile(Request $request) {
+        LogActivity::addToLog('Upload Files');
+        $size = $request->file('data_file')->getSize();
+        $fileType = $request->file('data_file')->getClientMimeType();
+
+        //dd($size,$fileType);
+        if ($fileType != 'text/csv') {
+            abort(
+                response()->json(['message' => 'Invalid file type'], 402)
+            );
+        }
+        if ($size > 2000000) { // 2 MB
+            abort(
+                response()->json(['message' => 'Invalid file size'], 402)
+            );
+        }
+
+        if ($request->hasFile('data_file')) {
+            $cycle = Cycle::getCurrentCycle();
+            if ($cycle) {
+                $tableName = $request->header('tablename');
+                $checkIfCreateorUpdate = FileUploads::checkIfCreateOrReplace($tableName);
+                $file = $request->file('data_file');
+                $fileName = $file->getclientOriginalName();
+                $folder = 'uploads/data-files/' . Auth::id() . "/". uniqid() . '-' . now()->timestamp;
+                $file->storeAs( $folder , $fileName);
+
+                $data = [
+                    'cycle_id' => $cycle->id,
+                    'uploaded_on' => date("Y-m-d"),
+                    'created_by' => Auth::id(),
+                    'table_name' => $tableName,
+                    'file_name' => $fileName,
+                    'file_path' => $folder
+                ];
+                if ($checkIfCreateorUpdate) {
+                    FileUploads::where('id',$checkIfCreateorUpdate->id)->update($data);
+                } else {
+                    FileUploads::create($data);
+                }
+                return $folder;
+            } else {
+                abort(
+                    response()->json(['message' => 'Invalid cycle'], 402)
+                );
+            }
+        }
+        return '';
+    }
+
+    public function processFiles() {
+        LogActivity::addToLog('Process Files');
+        $cycle = Cycle::getCurrentCycle();
+        if ($cycle) {
+            $studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            return view('admin/files/process-files',compact('studentListhasRecords'));
+        } else {
+            return view('admin/files/no-cycle');
+        }
+
+
+    }
+    public function startProcessFile(Request $request) {
+        LogActivity::addToLog('Start process Upload Files');
+        $result = FileUploads::processUpload($request);
+        if ($result['hasError'] != 0) {
+            return redirect('admin/process-files')->with('errorMessage_'.$result['table'],$result['fileErrors']);
+        } else {
+            return redirect('admin/process-files')->with('successMessage_'.$result['table'],$result['fileErrors']);
+        }
+
+    }
+
+    public function consolidate() {
+        LogActivity::addToLog('Consolidate Files');
+        $cycle = Cycle::getCurrentCycle();
+        if ($cycle) {
+            $studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            return view('admin/files/consolidate',compact('studentListhasRecords'));
+        } else {
+            return view('admin/files/no-cycle');
+        }
+
+    }
+
+    public function consolidateAllFiles(Request $request) {
+        LogActivity::addToLog('Consolidate Processing ');
+        $validator = Validator::make($request->all(), [
+            'confirmProcess' => 'required',
+        ]);
+        if ($validator->fails()) {
+            \Session::flash('error-message', 'Please confirm you want to run the process');
+            return redirect('/admin/consolidate');
+        }
+        $result = FileUploads::consolidateFiles();
+        \Session::flash('success-message', 'Consolidation process finished successfully, records generated ' . $result);
+        return redirect('/admin/consolidate');
+
+    }
+
+
+}
