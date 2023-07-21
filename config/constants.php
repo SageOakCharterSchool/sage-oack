@@ -5,6 +5,9 @@
             'student_lists',
             'attendances',
             // 'consolidateds',
+            'math_lists',
+            'attendance_elas',
+            'attendance_maths',
             'easy_cbm_falls',
             'easy_cbm_progmons',
             'freckle_minutes',
@@ -27,6 +30,7 @@
             'v_math_minutes',
             'i_ready_reading_minutes',
             'i_ready_math_minutes',
+
         ],
     ];
     return $myValues;

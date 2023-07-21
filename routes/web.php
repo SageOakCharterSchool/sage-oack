@@ -74,6 +74,7 @@ Route::prefix('admin')->middleware('auth','isAdmin')->group(function() {
 
     Route::get("/no-reports", [ReportController::class,'showErrors']);
     Route::get("/generate-individual-report/{id?}", [ReportController::class,'generateIndividualReport']);
+    Route::get("/generate-consolidated-report", [ReportController::class,'generateConsolidatedReport']);
     Route::get("/email-individual-report/{id?}", [ReportController::class,'emailIndividualReport']);
     Route::get("/send-email", [MailController::class,'sendMail']);
 

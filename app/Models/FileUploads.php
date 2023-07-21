@@ -1537,6 +1537,109 @@ class FileUploads extends Model
         return $inserts;
     }
 
+    protected function loadRecords_on_math_lists($rows,Cycle $cycle) {
+        MathList::removeRecordsOnCurrentCycle($cycle);
+        $inserts = 0;
+        foreach ($rows as $row) {
+            if (getenv("APP_ENV") == "PROD") {
+                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            }
+            $i = 0;
+            $data = [
+                'created_by' => Auth::id(), //created_by
+                'student_id' => $row[2], //student_id
+                'cycle_id' => $cycle->id, //student_id
+                'column_a' => $row[$i++], //Student Last Name
+                'column_b' => $row[$i++], //Student First Name
+                'column_c' => $row[$i++], //SSID
+                'column_d' => $row[$i++], //Grade
+                'column_e' => $row[$i++], //SIS
+                'column_f' => $row[$i++], //Qualifying Subject
+                'column_g' => $row[$i++], //Teacher Name
+                'column_h' => $row[$i++], //Diagnostic Placement
+                'column_i' => $row[$i++], //Qualified for Intervention
+                'column_j' => $row[$i++], //Recommended Program
+                'column_k' => $row[$i++], //Student School Email
+                'column_l' => $row[$i++], //SPED Y/N
+                'column_m' => $row[$i++], //SAI Teacher
+                'column_n' => $row[$i++], //Easycbm Fall Assessment Score
+                'column_o' => $row[$i++], //Intervention selection
+                'column_p' => $row[$i++], //6-8th Grade Only                   PAPER REQUEST
+                'column_q' => $row[$i++], //iReady mid year Relative Placement
+                'column_r' => $row[$i++], //Growth iReady
+                'column_s' => $row[$i++], //Easycbm Spring Assessment Score (add as comment)
+                'column_t' => $row[$i++], //iReady Post Test Relative Placement
+                'column_u' => $row[$i++], //Growth iReady
+                'column_v' => $row[$i++], //Easycbm Fall Assessment Point/Percent
+                'column_w' => $row[$i++], //Easycbm Winter Assessment Point/Percent
+                'column_x' => $row[$i++], //Easycbm Spring Assessment Point/Percent
+                'column_y' => $row[$i++], //Growth Easycbm points/percent
+                'column_z' => $row[$i++], //Class info link
+                'column_aa' => $row[$i++], //Notes
+            ];
+            MathList::create($data);
+            $inserts++;
+        }
+
+        return $inserts;
+    }
+
+    protected function loadRecords_on_attendance_elas($rows,Cycle $cycle) {
+        AttendanceEla::removeRecordsOnCurrentCycle($cycle);
+        $inserts = 0;
+        foreach ($rows as $row) {
+            if (getenv("APP_ENV") == "PROD") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+            }
+            $i = 0;
+            $data = [
+                'created_by' => Auth::id(), //created_by
+                'student_id' => $row[0], //student_id
+                'cycle_id' => $cycle->id, //student_id
+                'column_a' => $row[$i++], //SSID
+                'column_b' => $row[$i++], //Student Last Name
+                'column_c' => $row[$i++], //Student First Name
+                'column_d' => $row[$i++], //44993
+                'column_e' => $row[$i++], //44994
+                'column_f' => $row[$i++], //44995
+                'column_g' => $row[$i++], //44996
+                'column_h' => $row[$i++], //Percentage of attendance
+            ];
+            AttendanceEla::create($data);
+            $inserts++;
+        }
+
+        return $inserts;
+    }
+
+    protected function loadRecords_on_attendance_maths($rows,Cycle $cycle) {
+        AttendanceMath::removeRecordsOnCurrentCycle($cycle);
+        $inserts = 0;
+        foreach ($rows as $row) {
+            if (getenv("APP_ENV") == "PROD") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+            }
+            $i = 0;
+            $data = [
+                'created_by' => Auth::id(), //created_by
+                'student_id' => $row[0], //student_id
+                'cycle_id' => $cycle->id, //student_id
+                'column_a' => $row[$i++], //SSID
+                'column_b' => $row[$i++], //Student Last Name
+                'column_c' => $row[$i++], //Student First Name
+                'column_d' => $row[$i++], //44993
+                'column_e' => $row[$i++], //44994
+                'column_f' => $row[$i++], //44995
+                'column_g' => $row[$i++], //44996
+                'column_h' => $row[$i++], //Percentage of attendance
+            ];
+            AttendanceMath::create($data);
+            $inserts++;
+        }
+
+        return $inserts;
+    }
+
     protected function removeFileAndUpdateProcess(FileUploads $fileToUploadInfo,$fileName) {
         $fileToUploadInfo->status = 1;
         $fileToUploadInfo->processed_on = Carbon::now()->toDateTimeString();
@@ -1571,7 +1674,7 @@ class FileUploads extends Model
                 'column_e' => $student->column_e, //SIS
                 'column_f' => $student->column_f, //Qualifying Subject 1
                 'column_g' => $student->column_g, //Teacher Name
-                'column_h' => $student->column_f, //Qualifying Subject 2
+                'column_h' => JMHelper::JMGetValues($math_lists,'column_f'), //Qualifying Subject 2
                 'column_i' => $student->column_j, //INTERVENTION PROGRAM RECOMMENDED
                 'column_j' => $student->column_o, //INTERVENTION PROGRAM SELECTED
                 //
@@ -1662,11 +1765,18 @@ class FileUploads extends Model
         return $inserted;
     }
 
+
+
     protected function getAllRowsFromAllTabsByStudent(Cycle $cycle, StudentList $student) {
+
+
         $attendances = Attendance::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $attendance_elas = AttendanceEla::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $attendance_maths = AttendanceMath::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $easy_cbm_falls = EasyCBMFall::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $easy_cbm_progmons = EasyCBMFall::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $freckle_minutes = FreckleMinutes::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $math_lists = MathList::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $i_ready_math_boys = IReadyMathBOY::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $i_ready_math_eoy_s = IReadyMathEOY::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $i_ready_math_mid_years = IReadyMathMidYear::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
@@ -1687,10 +1797,14 @@ class FileUploads extends Model
         $i_ready_reading_minutes = IReadyReadingMinutes::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $v_math_minutes = VMathMinutes::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $return = compact(
+            'student',
             'attendances',
             'easy_cbm_falls',
             'easy_cbm_progmons',
             'freckle_minutes',
+            'math_lists',
+            'attendance_elas',
+            'attendance_maths',
             'i_ready_math_boys',
             'i_ready_math_eoy_s',
             'i_ready_math_mid_years',
@@ -1712,6 +1826,25 @@ class FileUploads extends Model
             'v_math_minutes',
         );
         return $return;
+    }
+
+    protected function generateReport($id) {
+        $consolidate = Consolidated::find($id);
+
+        $cycle = Cycle::getCurrentCycle();
+
+        if (!$cycle || !$consolidate ) {
+            return false;
+        }
+        $student = StudentList::getAllRecordsByStudentIDOnCycle($cycle,$consolidate->student_id);
+
+        if (!$student ) {
+            return false;
+        }
+        $student = $student[0];
+        $allTables = FileUploads::getAllRowsFromAllTabsByStudent($cycle,$student,$consolidate);
+        return [$allTables,$consolidate];
+
     }
 
 }

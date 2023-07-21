@@ -65,10 +65,10 @@
                 <strong>QUALIFYING SUBJECT</strong>
             </div>
             <div>
-                {{$consolidate->column_f}}
+                {{$math_list[0]->column_f  ?? ''}}
             </div>
             <div>
-                {{$consolidate->column_h}}
+                {{$student_list[0]->column_f  ?? ''}}
             </div>
         </div>
         <div style="margin-top:10px;margin-bottom:10px;">
@@ -78,7 +78,28 @@
                 </span>
             </div>
             <div>
-                {{ $student->column_i}}
+                <table>
+                    <tr>
+                        <td style="width: 20%">
+                            <span style="color: #8FBC8F; padding:2px">
+                                <strong>Math:</strong>
+                            </span>
+                        </td>
+                        <td style="width: 80%">
+                            {{ $math_list[0]->column_j  ?? ''}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width: 20%">
+                            <span style="color: #8FBC8F; padding:2px">
+                                <strong>Reading:</strong>
+                            </span>
+                        </td>
+                        <td style="width: 80%">
+                            {{ $student_list[0]->column_j  ?? ''}}
+                        </td>
+                    </tr>
+                </table>
             </div>
         </div>
 
@@ -89,7 +110,29 @@
                 </span>
             </div>
             <div>
-                {{ $student->column_j}}
+                <table>
+                    <tr>
+                        <td style="width: 20%">
+                            <span style="color: #8FBC8F; padding:2px">
+                                <strong>Math:</strong>
+                            </span>
+                        </td>
+                        <td style="width: 80%">
+                            {{ $math_list[0]->column_o  ?? ''}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width: 20%">
+                            <span style="color: #8FBC8F; padding:2px">
+                                <strong>Reading:</strong>
+                            </span>
+                        </td>
+                        <td style="width: 80%">
+                            {{ $student_list[0]->column_o  ?? ''}}
+                        </td>
+                    </tr>
+                </table>
+
             </div>
         </div>
         <div style="margin-top:10px;margin-bottom:10px;">
@@ -99,7 +142,28 @@
                 </span>
             </div>
             <div>
-                {{--  --}}
+                <table>
+                    <tr>
+                        <td style="width: 20%">
+                            <span style="color: #8FBC8F; padding:2px">
+                                <strong>Math:</strong>
+                            </span>
+                        </td>
+                        <td style="width: 80%">
+                            {{ $math_list[0]->column_z  ?? ''}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width: 20%">
+                            <span style="color: #8FBC8F; padding:2px">
+                                <strong>Reading:</strong>
+                            </span>
+                        </td>
+                        <td style="width: 80%">
+                            {{ $student_list[0]->column_z  ?? ''}}
+                        </td>
+                    </tr>
+                </table>
             </div>
         </div>
         <div style="margin-top:10px;margin-bottom:10px;">
@@ -109,7 +173,28 @@
                 </span>
             </div>
             <div>
-                {{--  --}}
+                <table>
+                    <tr>
+                        <td style="width: 20%">
+                            <span style="color: #8FBC8F; padding:2px">
+                                <strong>Math:</strong>
+                            </span>
+                        </td>
+                        <td style="width: 80%">
+                            {{ $attendance_maths[0]->column_h ?? ''}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="width: 20%">
+                            <span style="color: #8FBC8F; padding:2px">
+                                <strong>Reading:</strong>
+                            </span>
+                        </td>
+                        <td style="width: 80%">
+                            {{ $attendance_ela[0]->column_h ?? ''}}
+                        </td>
+                    </tr>
+                </table>
             </div>
         </div>
         <div style="margin-top:10px;margin-bottom:10px;">
@@ -123,7 +208,7 @@
                     <table>
                         <tr>
                             <td>
-                                <span style="background-color: #ffffff; padding:2px">
+                                <span style="color:  #8FBC8F; padding:2px">
                                     <strong>Iready Math Minutes: </strong>
                                 </span>
                             </td>
@@ -133,7 +218,7 @@
                         </tr>
                         <tr>
                             <td>
-                                <span style="background-color: #ffffff; padding:2px">
+                                <span style="color:  #8FBC8F; padding:2px">
                                     <strong>Iready Reading Minutes: </strong>
                                 </span>
                             </td>
@@ -143,7 +228,7 @@
                         </tr>
                         <tr>
                             <td>
-                                <span style="background-color: #ffffff; padding:2px">
+                                <span style="color:  #8FBC8F; padding:2px">
                                     <strong>Freckle Math Minutes: </strong>
                                 </span>
                             </td>
@@ -153,7 +238,7 @@
                         </tr>
                         <tr>
                             <td>
-                                <span style="background-color: #ffffff; padding:2px">
+                                <span style="color:  #8FBC8F; padding:2px">
                                     <strong>Freckle Reading Minutes: </strong>
                                 </span>
                             </td>
@@ -163,7 +248,7 @@
                         </tr>
                         <tr>
                             <td>
-                                <span style="background-color: #ffffff; padding:2px">
+                                <span style="color:  #8FBC8F; padding:2px">
                                     <strong>Read 180 Minutes: </strong>
                                 </span>
                             </td>
@@ -173,7 +258,7 @@
                         </tr>
                         <tr>
                             <td>
-                                <span style="background-color: #ffffff; padding:2px">
+                                <span style="color:  #8FBC8F; padding:2px">
                                     <strong>Vmath Minutes: </strong>
                                 </span>
                             </td>
@@ -183,7 +268,7 @@
                         </tr>
                         <tr>
                             <td>
-                                <span style="background-color: #ffffff; padding:2px">
+                                <span style="color:  #8FBC8F; padding:2px">
                                     <strong>Math 180 Minutes: </strong>
                                 </span>
                             </td>
@@ -197,6 +282,7 @@
 
             </div>
         </div>
+
         <div style="margin-top:10px;margin-bottom:10px;">
             <div>
                 <span style="background-color: #ffffff; padding:2px">
@@ -364,7 +450,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_ac  ?? '' }}
+                                {{ $consolidated[0]->column_ae  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -374,7 +460,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_ad  ?? '' }}
+                                {{ $consolidated[0]->column_af  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -384,7 +470,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_ae  ?? '' }}
+                                {{ $consolidated[0]->column_ag  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -394,7 +480,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_af  ?? '' }}
+                                {{ $consolidated[0]->column_ah  ?? '' }}
                             </td>
                         </tr>
                     </table>
@@ -489,7 +575,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_ag  ?? '' }}
+                                {{ $consolidated[0]->column_ai  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -499,7 +585,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_ah  ?? '' }}
+                                {{ $consolidated[0]->column_aj  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -509,7 +595,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_ai ?? '' }}
+                                {{ $consolidated[0]->column_ak ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -519,7 +605,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_aj  ?? ''  ?? ''}}
+                                {{ $consolidated[0]->column_al  ?? ''  ?? ''}}
                             </td>
                         </tr>
                     </table>
@@ -600,7 +686,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_z  }}
+                                {{ $easy_cbm_falls[0]->column_z ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -610,7 +696,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_t  }}
+                                {{ $easy_cbm_falls[0]->column_t ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -620,7 +706,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_w  }}
+                                {{ $easy_cbm_falls[0]->column_w ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -630,7 +716,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_am  }}
+                                {{ $easy_cbm_falls[0]->column_am ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -664,33 +750,38 @@
             <div style="margin-top:10px;margin-left:20px;">
                 <div>
                     <table>
-
-                        <tr>
-                            <td>
-                                <span style="background-color: #ffffff; padding:2px">
-                                    <strong>Measure Type: </strong>
-                                </span>
-                            </td>
-                            <td>
-                                {{ $easy_cbm_progmons[0]->column_s  ?? ''}}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span style="background-color: #ffffff; padding:2px">
-                                    <strong>Score Percentile: </strong>
-                                </span>
-                            </td>
-                            <td>
-                                {{ $easy_cbm_progmons[0]->column_w  ?? ''}}
-                            </td>
-                        </tr>
+                        @if (isset($easy_cbm_progmons) && $easy_cbm_progmons)
+                            @foreach ($easy_cbm_progmons as $easy_cbm_progmon)
+                                <tr>
+                                    <td>
+                                        <span style="background-color: #ffffff; padding:2px">
+                                            <strong>Measure Type: </strong>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {{ $easy_cbm_progmon->column_s  ?? ''}}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span style="background-color: #ffffff; padding:2px">
+                                            <strong>Score Percentile: </strong>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {{ $easy_cbm_progmon->column_w  ?? ''}}
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @endif
                     </table>
                 </div>
 
             </div>
 
         </div>
+
+
         {{-- Star scores section --}}
         <div style="margin-top:10px;margin-bottom:10px;">
             <div>
@@ -751,7 +842,7 @@
                         <tr>
                             <td>
                                 <span style="background-color: #ffffff; padding:2px">
-                                    <strong>REading: </strong>
+                                    <strong>Reading: </strong>
                                 </span>
                             </td>
                             <td>
@@ -778,7 +869,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_bc  ?? ''}}
+                                {{ $consolidated[0]->column_be  ?? ''}}
                             </td>
                         </tr>
                         <tr>
@@ -788,7 +879,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_bd  ?? ''}}
+                                {{ $consolidated[0]->column_bf  ?? ''}}
                             </td>
                         </tr>
                     </table>
@@ -846,7 +937,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_be ?? '' }}
+                                {{ $consolidated[0]->column_bg ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -856,7 +947,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_bf ?? '' }}
+                                {{ $consolidated[0]->column_bh ?? '' }}
                             </td>
                         </tr>
                     </table>
@@ -872,9 +963,11 @@
             </span>
         </div>
         <div>
-            {{ $student->column_bp }}
+            {{ $math_lists[0]->column_aa ?? '' }}
+        </div>
+        <div>
+            {{ $student_lists[0]->column_aa ?? '' }}
         </div>
     </div>
-    {{-- Intervention program recommended section --}}
 
 </div>

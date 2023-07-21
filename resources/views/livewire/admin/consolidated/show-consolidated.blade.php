@@ -9,7 +9,7 @@
             <div class="card">
                 <div class="card-header">
                     <h4>Consolidated
-                        <a  class="btn btn-warning btn-sm float-end"  href="{{ url('admin/consolidate/generate-pdf') }}">Generate Report</a>
+                        <a  class="btn btn-warning btn-sm float-end" target="_blank"  href="{{ url('admin/generate-consolidated-report') }}">Generate Report</a>
                     </h4>
                 </div>
 
@@ -63,11 +63,10 @@
                                             @if ($header->Field == 'id')
                                                 <div class="btn-group" role="group">
                                                 <button type="button" class="btn btn-warning btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Email
+                                                    Report
                                                 </button>
                                                 <ul class="dropdown-menu">
-                                                    <li><a class="dropdown-item protectMeShort" target="_blank" href="{{ url('/admin/generate-individual-report/' . $row->id ) }}">Email Student</a></li>
-                                                    <li><a class="dropdown-item ProtectMeShort" target="_blank" href="{{ url('/admin/email-to-me/' . $row->id ) }}">Email Me</a></li>
+                                                    <li><a class="dropdown-item protectMeShort" target="_blank" href="{{ url('/admin/generate-individual-report/' . $row->id ) }}">Report</a></li>
                                                 </ul>
                                                 </div>
                                             @endif
@@ -80,11 +79,10 @@
 
                                         <div class="btn-group" role="group">
                                           <button type="button" class="btn btn-warning btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                            Email
+                                            Report
                                           </button>
                                           <ul class="dropdown-menu">
-                                            <li><a class="dropdown-item protectMeShort" target="_blank" href="{{ url('/admin/generate-individual-report/' . $row->id ) }}">Email Student</a></li>
-                                            <li><a class="dropdown-item ProtectMeShort" target="_blank" href="{{ url('/admin/email-to-me/' . $row->id ) }}">Email Me</a></li>
+                                            <li><a class="dropdown-item protectMeShort" target="_blank" href="{{ url('/admin/generate-individual-report/' . $row->id ) }}">Report </a></li>
                                           </ul>
                                         </div>
                                       </div>
