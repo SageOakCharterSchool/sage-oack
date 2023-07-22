@@ -26,6 +26,7 @@
                                     @if (
                                         $header->Field == 'created_at' ||
                                         $header->Field == 'updated_at' ||
+                                        $header->Field == 'student_id' ||
                                         $header->Field == 'created_by'
                                     )
                                         @php
@@ -51,6 +52,7 @@
                                 @if (
                                             $header->Field == 'created_at' ||
                                             $header->Field == 'updated_at' ||
+                                            $header->Field == 'student_id' ||
                                             $header->Field == 'created_by'
                                         )
                                         @php

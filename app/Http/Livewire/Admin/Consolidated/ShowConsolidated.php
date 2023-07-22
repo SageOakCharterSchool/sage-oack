@@ -14,6 +14,7 @@ class ShowConsolidated extends Component
     use WithPagination;
     protected $paginationTheme = 'bootstrap';
     public $cycleId;
+    public $encId;
     public $search = "";
 
 
@@ -29,12 +30,17 @@ class ShowConsolidated extends Component
 
     public function render()
     {
-
+        $this->encId = "";
         if (!empty($this->search)) {
+            if (getenv("APP_ENV") == "PROD") {
+                $this->encId = encrypt(trim($this->search));
+            } else {
+                $this->encId = trim($this->search);
+            }
             $rows = Consolidated::where('cycle_id',$this->cycleId)
                       ->where(function($query)
                         {
-                            $query->where('student_id','like','%' . $this->search . '%')
+                            $query->where('student_id','like','%' . $this->encId . '%')
                                 ->orWhere('column_b','like','%' . $this->search . '%')
                                 ->orWhere('column_c','like','%' . $this->search . '%');
                         })
