@@ -22,7 +22,11 @@
     <div id="app">
         <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
             <div class="container">
+                @if (Auth::user()->role_as == 1)
+                <a class="navbar-brand" href="{{ url('/admin/dashboard') }}">
+                @else
                 <a class="navbar-brand" href="{{ url('/') }}">
+                @endif
                     <img src="{{ url('/assets/images/sageoak_logo_brown.png')}}" alt="logo" height="60px"/>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
