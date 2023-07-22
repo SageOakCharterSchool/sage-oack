@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\admin\ReportController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
