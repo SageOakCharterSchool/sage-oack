@@ -72,7 +72,7 @@ Route::prefix('admin')->middleware('auth','isAdmin')->group(function() {
         Route::post('/consolidate-all-files','consolidateAllFiles');
     });
     //
-    Route::get('/view-consolidated',ShowConsolidated::class)->name('view-consolidated');
+
     //
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
     // Route::get("/no-reports", [ReportController::class,'showErrors']);
@@ -89,7 +89,7 @@ Route::get('/send-email', [TestController::class, 'sendEmail'])->middleware('aut
 
 Route::prefix('admin')->middleware('auth')->group(function() {
 
-
+    Route::get('/view-consolidated',ShowConsolidated::class)->name('view-consolidated');
     Route::get("/no-reports", [ReportController::class,'showErrors']);
     Route::get("/generate-individual-report/{id?}", [ReportController::class,'generateIndividualReport']);
     Route::get("/generate-consolidated-report", [ReportController::class,'generateConsolidatedReport']);

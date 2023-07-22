@@ -29,7 +29,11 @@
     <div class="container-scroller">
         @include('layouts.includes.user.navbar')
         <div class="container-fluid page-body-wrapper">
-            @include('layouts.includes.user.sidebar')
+            @if (Auth::user()->role_as == 1)
+                @include('layouts.includes.admin.sidebar')
+            @else
+                @include('layouts.includes.user.sidebar')
+            @endif
 
             <div class="main-panel">
                 <div class="content-wrapper">

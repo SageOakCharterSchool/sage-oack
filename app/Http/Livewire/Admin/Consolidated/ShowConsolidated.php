@@ -7,6 +7,7 @@ use Livewire\Component;
 use Livewire\WithPagination;
 use Illuminate\Support\Facades\DB;
 use App\Models\Cycle;
+use Illuminate\Support\Facades\Auth;
 
 class ShowConsolidated extends Component
 {
@@ -47,7 +48,13 @@ class ShowConsolidated extends Component
 
 
         //dd($tableColumnInfo);
-        return view('livewire.admin.consolidated.show-consolidated', ['rows' => $rows, 'headers'=> $tableColumnInfo])
-                ->layout('layouts.admin');
+
+        if (Auth::user()->role_as == 0) {
+            return view('livewire.admin.consolidated.show-consolidated', ['rows' => $rows, 'headers'=> $tableColumnInfo])
+                    ->layout('layouts.user');
+        } else {
+            return view('livewire.admin.consolidated.show-consolidated', ['rows' => $rows, 'headers'=> $tableColumnInfo])
+                    ->layout('layouts.admin');
+        }
     }
 }

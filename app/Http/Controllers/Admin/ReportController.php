@@ -84,12 +84,11 @@ class ReportController extends Controller
             }
 
             if ($isPDF == 'Y') {
-                view()->share('reports/consolidated-report');
-                $pdf = PDF::loadView('reports/consolidated-report',compact('html'));
-                return $pdf->download('pdf_file_' . time() . '.pdf');
+                // view()->share('reports/consolidated-report');
+                // $pdf = PDF::loadView('reports/consolidated-report',compact('html'));
+                // return $pdf->download('pdf_file_' . time() . '.pdf');
             }
             return view('reports/individual-report',compact('allTablesPerStudent','isConsolidated','url','isPDF','html'));
-
 
         }
     }
@@ -146,6 +145,7 @@ class ReportController extends Controller
         }
         $isPDF = 'N';
         $isConsolidated = "N";
+
         return view('reports/individual-report',compact(
             'isPDF',
             'url',
