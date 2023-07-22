@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        if($this->app->environment('production')) {
+        if(env('FORCE_HTTPS')) {
             $this->app['request']->server->set('HTTPS','on');
             \URL::forceScheme('https');
         }
