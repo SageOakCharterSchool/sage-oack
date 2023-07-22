@@ -1,5 +1,8 @@
-@extends('layouts.admin')
-
+@if (Auth::user()->role_as == 1)
+    @extends('layouts.admin')
+@else
+    @extends('layouts.user')
+@endif
 @section('content')
 
     <h4>Reports Repository</h4>

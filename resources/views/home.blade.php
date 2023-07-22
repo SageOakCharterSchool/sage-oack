@@ -1,23 +1,42 @@
-@extends('layouts.app')
+@extends('layouts.user')
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Dashboard') }}</div>
+<style>
+    .border-success, .border-primary, .border-warning, .border-danger {
+        border-width: medium !important;
+    }
 
-                <div class="card-body">
-                    @if (session('status'))
-                        <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
-                        </div>
-                    @endif
+</style>
+<div class="row">
+    <div class="col-md-10 offset-md-1 grid-margin">
+        @if (session('message'))
+            <h2 class="alert alert-success"  >{{ session('message') }},</h2>
+        @endif
 
-                    {{ __('You are logged in!') }}
+        <div class="row row-cols-1 row-cols-md-2 g-4" >
+
+
+
+            <div class="col">
+              <div class="card">
+
+                <div class="card-body border border-danger" style="height:230px">
+                  <h5 class="card-title">Reports</h5>
+                  <p class="card-text">
+                    Will hold a reports repository that will show all the information uploaded based on predefined templates.
+                  </p>
+                  <div class="text-center mt-5">
+                    <a href="/admin/reports"  class="btn btn-danger text " >
+                        Reports
+                    </a>
                 </div>
+                </div>
+              </div>
             </div>
-        </div>
+          </div>
+
+
     </div>
 </div>
+
 @endsection

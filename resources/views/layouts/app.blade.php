@@ -22,7 +22,7 @@
     <div id="app">
         <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
             <div class="container">
-                @if (Auth::user()->role_as == 1)
+                @if (Auth::user() && Auth::user()->role_as == 1)
                 <a class="navbar-brand" href="{{ url('/admin/dashboard') }}">
                 @else
                 <a class="navbar-brand" href="{{ url('/') }}">

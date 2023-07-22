@@ -47,7 +47,6 @@ Route::get('/verify/{token}', [VerifyController::class,'VerifyEmail'])->name('ve
 Route::prefix('admin')->middleware('auth','isAdmin')->group(function() {
 
 
-
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
     // Cycle Routes
     Route::controller(App\Http\Controllers\Admin\CycleController::class)->group(function() {
@@ -75,15 +74,31 @@ Route::prefix('admin')->middleware('auth','isAdmin')->group(function() {
     //
     Route::get('/view-consolidated',ShowConsolidated::class)->name('view-consolidated');
     //
-
-    Route::get("/no-reports", [ReportController::class,'showErrors']);
-    Route::get("/generate-individual-report/{id?}", [ReportController::class,'generateIndividualReport']);
-    Route::get("/generate-consolidated-report", [ReportController::class,'generateConsolidatedReport']);
-    Route::get("/email-individual-report/{id?}", [ReportController::class,'emailIndividualReport']);
-    Route::get("/send-email", [MailController::class,'sendMail']);
-    Route::get("/reports", [ReportController::class,'index']);
+    Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
+    // Route::get("/no-reports", [ReportController::class,'showErrors']);
+    // Route::get("/generate-individual-report/{id?}", [ReportController::class,'generateIndividualReport']);
+    // Route::get("/generate-consolidated-report", [ReportController::class,'generateConsolidatedReport']);
+    // Route::get("/email-individual-report/{id?}", [ReportController::class,'emailIndividualReport']);
+    // Route::get("/send-email", [MailController::class,'sendMail']);
+    // Route::get("/reports", [ReportController::class,'index']);
 
 
 });
 
 Route::get('/send-email', [TestController::class, 'sendEmail'])->middleware('auth','isAdmin');
+
+Route::prefix('admin')->middleware('auth')->group(function() {
+
+
+    Route::get("/no-reports", [ReportController::class,'showErrors']);
+    Route::get("/generate-individual-report/{id?}", [ReportController::class,'generateIndividualReport']);
+    Route::get("/generate-consolidated-report", [ReportController::class,'generateConsolidatedReport']);
+    Route::get("/email-individual-report/{id?}", [ReportController::class,'emailIndividualReport']);
+    Route::get("/reports", [ReportController::class,'index']);
+
+});
+Route::prefix('user')->middleware('auth','isUser')->group(function() {
+
+    Route::get('dashboard', [App\Http\Controllers\HomeController::class, 'index']);
+
+});
