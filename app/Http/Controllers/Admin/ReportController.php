@@ -13,6 +13,12 @@ use PDF;
 
 class ReportController extends Controller
 {
+
+    public function index() {
+        return view('reports.reports-list');
+    }
+
+
     public function showErrors() {
 
         return view('reports.no-report-generated');
@@ -35,8 +41,9 @@ class ReportController extends Controller
                 $result = FileUploads::generateReport($row->id);
                 extract($result[0]);
                 $consolidate = $result[1];
-
+                $isConsolidated = "Y";
                 $html .= view('reports/_individual-report',compact(
+                    'isConsolidated',
                     'isPDF',
                     'url',
                     'student',
@@ -98,11 +105,12 @@ class ReportController extends Controller
         $consolidate = $result[1];
         $url = url()->full() . '?to-pdf=Y';
         $isPDF = 'N';
-
+        $isConsolidated = "N";
         if (request()->has('to-pdf')) {
             $isPDF = 'Y';
             view()->share('reports/_individual-report');
             $pdf = PDF::loadView('reports/_individual-report', compact(
+                'isConsolidated',
                 'isPDF',
                 'url',
                 'student',

@@ -6,7 +6,10 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Livewire\Admin\Consolidated\ShowConsolidated;
 use App\Http\Controllers\MailController;
+use App\Http\Controllers\TestController;
 use App\Http\Controllers\VerifyController;
+use App\Http\Controllers\LogoutController;
+
 
 
 /*
@@ -33,6 +36,7 @@ if ($users->count() >= (float)getenv('MAX_USERS') ) {
     });
 }
 
+Route::get('/logout', [LogoutController::class,'logout'])->name('logout');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
 ->middleware('auth','isUser')
@@ -77,5 +81,9 @@ Route::prefix('admin')->middleware('auth','isAdmin')->group(function() {
     Route::get("/generate-consolidated-report", [ReportController::class,'generateConsolidatedReport']);
     Route::get("/email-individual-report/{id?}", [ReportController::class,'emailIndividualReport']);
     Route::get("/send-email", [MailController::class,'sendMail']);
+    Route::get("/reports", [ReportController::class,'index']);
+
 
 });
+
+Route::get('/send-email', [TestController::class, 'sendEmail'])->middleware('auth','isAdmin');

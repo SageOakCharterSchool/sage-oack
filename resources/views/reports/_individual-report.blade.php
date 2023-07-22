@@ -1,4 +1,11 @@
-<div class="container" style="margin-left:10px;margin-top:20px;">
+@if ($isConsolidated=="Y")
+<style>
+    .page-break {
+        page-break-after: always;
+    }
+</style>
+@endif
+<div class="container page-break" style="margin-left:10px;margin-top:20px;">
     <div class="row">
         @if ($isPDF == "Y")
         <img src="{{getenv('APP_URL')}}/assets/images/report-header.png" alt="" width="90%">
