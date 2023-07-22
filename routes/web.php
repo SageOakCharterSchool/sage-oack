@@ -36,7 +36,7 @@ if ($users->count() >= (float)getenv('MAX_USERS') ) {
     });
 }
 
-Route::get('/logout', [LogoutController::class,'logout'])->name('logout');
+Route::get('/logmeout', [LogoutController::class,'logout'])->name('logmeout');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
 ->middleware('auth','isUser')
