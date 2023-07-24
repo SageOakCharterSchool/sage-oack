@@ -42,7 +42,7 @@ class ShowConsolidated extends Component
                 $this->plainId = (trim($this->search));
                 $this->encryptedSearch = (trim($this->search));
             }
-            dd($this->plainId,$this->encryptedSearch);
+            //dd($this->plainId,$this->encryptedSearch);
             $rows = Consolidated::where('cycle_id',$this->cycleId)
                       ->where(function($query)
                         {
