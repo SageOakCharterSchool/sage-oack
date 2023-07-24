@@ -1,6 +1,8 @@
 @extends('layouts.admin')
 
 @section('content')
-    <a class="btn btn-primary" href="{{ $url }}">Export to PDF</a>
+    @if ($isConsolidated == "N")
+        <a class="btn btn-primary" href="{{ $url }}">Export to PDF</a>
+    @endif
     {!! $html !!}
 @endsection

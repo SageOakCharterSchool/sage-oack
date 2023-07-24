@@ -123,7 +123,7 @@ class ReportController extends Controller
                     //dd($result,$consolidate);
                 }
 
-                $isConsolidated = "Y";
+                $isConsolidated = "N";
                 $html .= view('reports/_individual-report',compact(
                     'isConsolidated',
                     'isPDF',
@@ -162,7 +162,7 @@ class ReportController extends Controller
 
             $url = url()->full() . '?to-pdf=Y';
             $isPDF = 'N';
-            $isConsolidated = "Y";
+            $isConsolidated = "N";
             if (request()->has('to-pdf')) {
                 $isPDF = 'Y';
             }
