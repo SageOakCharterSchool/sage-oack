@@ -1,8 +1,4 @@
-@if (Auth::user()->role_as == 1)
-    @extends('layouts.admin')
-@else
-    @extends('layouts.user')
-@endif
+@include('layouts.user')
 @section('content')
 
     @if ($isConsolidated == "Y")
@@ -11,4 +7,7 @@
         <a class="btn btn-primary" href="{{ $url }}">Export to PDF</a>
         @include('reports/_individual-report')
     @endif
+
+
 @endsection
+

@@ -1,6 +1,6 @@
 @if ($isConsolidated=="Y")
 <style>
-    .page-break {
+     .page-break {
         page-break-after: always;
     }
 </style>
@@ -743,7 +743,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_a  ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_as  ?? ''  }}
                             </td>
                         </tr>
                     </table>
