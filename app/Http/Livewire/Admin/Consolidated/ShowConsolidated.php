@@ -16,6 +16,8 @@ class ShowConsolidated extends Component
     public $cycleId;
     public $encId;
     public $search = "";
+    public $plainId = "";
+    public $encryptedSearch = "";
 
 
     public function mount($urlslug = null)
@@ -30,19 +32,22 @@ class ShowConsolidated extends Component
 
     public function render()
     {
-        $this->encId = "";
+        $this->plainId = "";
+        $this->encryptedSearch = "";
         if (!empty($this->search)) {
-            if (getenv("APP_ENV") == "PROD") {
-                $this->encId = encrypt(trim($this->search));
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $this->plainId = (trim($this->search));
+                $this->encryptedSearch = encrypt(trim($this->search));
             } else {
-                $this->encId = trim($this->search);
+                $this->plainId = (trim($this->search));
+                $this->encryptedSearch = (trim($this->search));
             }
             $rows = Consolidated::where('cycle_id',$this->cycleId)
                       ->where(function($query)
                         {
-                            $query->where('student_id','like','%' . $this->encId . '%')
-                                ->orWhere('column_b','like','%' . $this->search . '%')
-                                ->orWhere('column_c','like','%' . $this->search . '%');
+                            $query->where('student_id','like','%' . $this->plainId . '%')
+                                ->orWhere('column_b','like','%' . $this->encryptedSearch . '%')
+                                ->orWhere('column_c','like','%' . $this->encryptedSearch . '%');
                         })
                         ->orderBy('column_b','DESC')->paginate(50);
         } else {
