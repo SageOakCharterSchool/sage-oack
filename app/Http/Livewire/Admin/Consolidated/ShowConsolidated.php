@@ -42,12 +42,13 @@ class ShowConsolidated extends Component
                 $this->plainId = (trim($this->search));
                 $this->encryptedSearch = (trim($this->search));
             }
+            dd($this->plainId,$this->encryptedSearch);
             $rows = Consolidated::where('cycle_id',$this->cycleId)
                       ->where(function($query)
                         {
-                            $query->where('student_id','like','%' . $this->plainId . '%')
-                                ->orWhere('column_b','like','%' . $this->encryptedSearch . '%')
-                                ->orWhere('column_c','like','%' . $this->encryptedSearch . '%');
+                            $query->where('student_id','like','%' . $this->plainId . '%');
+                                // ->orWhere('column_b','like','%' . $this->encryptedSearch . '%')
+                                // ->orWhere('column_c','like','%' . $this->encryptedSearch . '%');
                         })
                         ->orderBy('column_b','DESC')->paginate(50);
         } else {
