@@ -44,7 +44,7 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
 
 Route::get('/verify/{token}', [VerifyController::class,'VerifyEmail'])->name('verify');
 
-Route::prefix('admin')->middleware('auth','isAdmin')->group(function() {
+Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function() {
 
 
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
@@ -87,7 +87,7 @@ Route::prefix('admin')->middleware('auth','isAdmin')->group(function() {
 
 Route::get('/send-email', [TestController::class, 'sendEmail'])->middleware('auth','isAdmin');
 
-Route::prefix('admin')->middleware('auth')->group(function() {
+Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
 
     Route::get('/view-consolidated',ShowConsolidated::class)->name('view-consolidated');
     Route::get("/no-reports", [ReportController::class,'showErrors']);
@@ -97,7 +97,7 @@ Route::prefix('admin')->middleware('auth')->group(function() {
     Route::get("/reports", [ReportController::class,'index']);
 
 });
-Route::prefix('user')->middleware('auth','isUser')->group(function() {
+Route::prefix('user')->middleware(['auth','isUser','blockIP'])->group(function() {
 
     Route::get('dashboard', [App\Http\Controllers\HomeController::class, 'index']);
 

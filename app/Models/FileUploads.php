@@ -126,8 +126,10 @@ class FileUploads extends Model
         Attendance::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                //$row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                $row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -154,8 +156,10 @@ class FileUploads extends Model
         EasyCBMFall::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -224,8 +228,10 @@ class FileUploads extends Model
         EasyCBMProgMon::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -269,14 +275,13 @@ class FileUploads extends Model
         FreckleMinutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
                 'student_id' => 0, //student_id
-                //'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //student_id
                 'column_a' => $row[$i++], //STUDENT_NAME
                 'column_b' => $row[$i++], //SIS_ID
@@ -304,8 +309,10 @@ class FileUploads extends Model
         IReadyMathBOY::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -408,8 +415,10 @@ class FileUploads extends Model
         IReadyMathEOY::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -512,8 +521,10 @@ class FileUploads extends Model
         IReadyMathMidYear::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -616,8 +627,10 @@ class FileUploads extends Model
         IReadyReadingBOY::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -721,8 +734,10 @@ class FileUploads extends Model
         IReadyReadingEOY::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -826,8 +841,10 @@ class FileUploads extends Model
         IReadyReadingMidYear::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -931,8 +948,10 @@ class FileUploads extends Model
         Math180Minutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -959,8 +978,10 @@ class FileUploads extends Model
         Read180Minutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -986,14 +1007,15 @@ class FileUploads extends Model
         Sheet15::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
                 //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
                 'student_id' => 0, //student_id
-                //'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Student Last Name
                 'column_b' => $row[$i++], //Student First Name
@@ -1010,14 +1032,13 @@ class FileUploads extends Model
         StarEOYMath::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
                 'student_id' => 0, //student_id
-                //'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Grade
                 'column_b' => $row[$i++], //Student
@@ -1059,14 +1080,13 @@ class FileUploads extends Model
         StarEOYReading::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
                 'student_id' => 0, //student_id
-                //'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Grade
                 'column_b' => $row[$i++], //Student
@@ -1109,14 +1129,13 @@ class FileUploads extends Model
         StarFallMath::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
                 'student_id' => 0, //student_id
-                //'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Grade
                 'column_b' => $row[$i++], //Student
@@ -1156,14 +1175,13 @@ class FileUploads extends Model
         StarFallReading::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
                 'student_id' => 0, //student_id
-                //'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Grade
                 'column_b' => $row[$i++], //Student
@@ -1206,14 +1224,13 @@ class FileUploads extends Model
         StarMidYearMath::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
                 'student_id' => 0, //student_id
-                //'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Grade
                 'column_b' => $row[$i++], //Student
@@ -1255,14 +1272,13 @@ class FileUploads extends Model
         StarMidYearReading::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
                 'student_id' => 0, //student_id
-                //'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Grade
                 'column_b' => $row[$i++], //Student
@@ -1305,13 +1321,14 @@ class FileUploads extends Model
         StudentList::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
-                //'student_id' => 0, //student_id
                 'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Student Last Name
@@ -1352,13 +1369,14 @@ class FileUploads extends Model
         TransMathMinutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
-                //'student_id' => 0, //student_id
                 'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Student Last Name
@@ -1381,8 +1399,10 @@ class FileUploads extends Model
         VMathMinutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -1409,8 +1429,10 @@ class FileUploads extends Model
         IReadyReadingMinutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -1479,8 +1501,10 @@ class FileUploads extends Model
         IReadyMathMinutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -1541,8 +1565,10 @@ class FileUploads extends Model
         MathList::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -1588,8 +1614,10 @@ class FileUploads extends Model
         AttendanceEla::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                //$row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                $row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -1616,8 +1644,10 @@ class FileUploads extends Model
         AttendanceMath::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
         foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD") {
-                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                //$row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                $row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
@@ -1667,7 +1697,7 @@ class FileUploads extends Model
                 'created_by' => Auth::id(), //created_by
                 'student_id' => $student->student_id, //student id
                 'cycle_id' => $cycle->id,
-                'column_a' => JMHelper::JMEncrypt($student->student_id), //Student ID
+                'column_a' => $student->student_id, //Student ID
                 'column_b' => JMHelper::JMEncrypt($student->column_a), //Student Last Name
                 'column_c' => JMHelper::JMEncrypt($student->column_b), //Student First Name
                 'column_d' => $student->column_d, //Grade

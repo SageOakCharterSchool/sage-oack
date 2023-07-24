@@ -45,13 +45,13 @@
             </thead>
             <tbody>
                 <td style="border: 1px solid black;">
-                    {{$consolidate->column_b  ?? ''}}
+                    {{decrypt($consolidate->column_b)  ?? ''}}
                 </td>
                 <td style="border: 1px solid black;">
-                    {{$consolidate->column_c  ?? ''}}
+                    {{decrypt($consolidate->column_c)  ?? ''}}
                 </td>
                 <td style="border: 1px solid black;">
-                    {{$consolidate->column_a  ?? ''  ?? ''}}
+                    {{($consolidate->column_a)  ?? ''  ?? ''}}
                 </td>
                 <td style="border: 1px solid black;">
                     {{$consolidate->column_d  ?? ''}}

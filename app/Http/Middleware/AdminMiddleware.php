@@ -17,6 +17,7 @@ class AdminMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
+
         if (Auth::user()->role_as == 0) {
             return redirect('/home')->with('status', 'Access Denied. You are not allowed');
         }

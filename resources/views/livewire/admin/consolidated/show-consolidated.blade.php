@@ -60,7 +60,11 @@
                                         @endphp
                                         @endif
                                     <th>
+                                        @if ($header->Field == 'column_b' || $header->Field == 'column_c')
+                                        {!! trim(decrypt($row->{$header->Field})) !!}
+                                        @else
                                         {!! trim($row->{$header->Field}) !!}
+                                        @endif
                                         <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
                                             @if ($header->Field == 'id')
                                                 <div class="btn-group" role="group">
@@ -72,6 +76,7 @@
                                                 </ul>
                                                 </div>
                                             @endif
+
                                           </div>
 
                                     </th>
