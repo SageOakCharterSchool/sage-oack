@@ -3,7 +3,7 @@
     $myValues = [
         'tables' => [
             'student_lists',
-            'attendances',
+            //'attendances',
             // 'consolidateds',
             'math_lists',
             'attendance_elas',
