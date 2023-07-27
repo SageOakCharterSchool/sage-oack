@@ -88,9 +88,18 @@ class FileUploads extends Model
             $hasError = 0;
             $colsToCheck = 0;
             $rowsToLoad = [];
+
             if (($handle = fopen($fileName, "r")) !== FALSE) {
                 while (($data = fgetcsv($handle, 10000, ",")) !== FALSE) {
-                    if ($row == 1) {
+
+                    $data = array_map(function($e) { return rtrim($e, "\n\r"); }, $data);
+                    foreach ($data as $k => $field) {
+                        $field = preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $field);
+                        $field = preg_replace('/\s+/S', " ", $field);
+                        $field = str_replace(array("\r\n", "\r", "\n", "\t"), ' ', $field);
+                        $data[$k] = $field;
+                    }
+                    if ($row >= 1) {
                         foreach ($data as $tmp) {
                             if (!empty($tmp)) {
                                 $colsToCheck++;
@@ -111,7 +120,6 @@ class FileUploads extends Model
                     $row++;
                 }
             }
-
             if ($hasError == 0) {
                 $loadMethod = 'loadRecords_on_'.$table;
                 $inserts = $this->$loadMethod($rowsToLoad,$cycle);
@@ -124,6 +132,24 @@ class FileUploads extends Model
                 'table' => $table
             ];
         }
+    }
+
+    protected function csvToArray($file, $delimiter) {
+        if (($handle = fopen($file, 'r')) !== FALSE) {
+
+            $i = 0;
+            while (($lineArray = fgetcsv($handle, 4000, $delimiter, '"')) !== FALSE) {
+                if (count($lineArray) == 1 && is_null($lineArray[0])) {
+                    continue;
+                }
+                for ($j = 0; $j < count($lineArray); $j++) {
+                    $arr[$i][$j] = trim($lineArray[$j]);
+                }
+                $i++;
+            }
+            fclose($handle);
+        }
+        return $arr;
     }
 
     protected function loadRecords_on_attendances($rows,Cycle $cycle) {
