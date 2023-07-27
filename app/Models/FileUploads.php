@@ -75,7 +75,7 @@ class FileUploads extends Model
             $fileErrors[] = "No available cycle to run ";
             return redirect('admin/consolidate')->with('errorMessage_'. $table, $fileErrors);
         }
-
+        $criticalError = 0;
         $fileToUploadInfo = FileUploads::returnFileToUploadInfo($table);
         if ($fileToUploadInfo) {
             $tableColumnInfo = DB::select('SHOW FULL COLUMNS FROM '. $table);
@@ -97,7 +97,11 @@ class FileUploads extends Model
                             }
                         }
                     }
-                    if ($numOfColumns != count($data)) {
+                    if ($numOfColumns > count($data)) {
+                        $fileErrors[] = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
+                        $hasError = 1;
+                    }
+                    if ($numOfColumns < count($data)) {
                         $fileErrors[] = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
                         //$hasError = 1;
                     }

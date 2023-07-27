@@ -13,7 +13,7 @@
                             </div>
                             <div class="card-body">
                                 @if(Session::has('errorMessage_' . $table))
-                                    <div class="alert alert-danger" style="max-height: 80px; overflow-y: scroll;">
+                                    <div class="alert alert-danger" style="max-height: 50px; overflow-y: scroll;">
                                         <p>The following errors were found processing Tab <u><b>{{$table}}</b></u></p>
                                         @foreach (Session::get('errorMessage_' . $table) as $error)
                                             <p>
@@ -23,7 +23,7 @@
                                     </div>
                                 @endif
                                 @if(Session::has('successMessage_' . $table))
-                                    <div class="alert alert-success" style="max-height: 80px; overflow-y: scroll;">
+                                    <div class="alert alert-success" style="max-height: 50px; overflow-y: scroll;">
                                         <p>The following was the result processing Tab <u><b>{{$table}}</b></u></p>
                                         @foreach (Session::get('successMessage_' . $table) as $error)
                                             <p>
