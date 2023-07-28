@@ -47,7 +47,9 @@ class ProcessFilesController extends Controller
         if ($request->hasFile('data_file')) {
             $cycle = Cycle::getCurrentCycle();
             if ($cycle) {
+
                 $tableName = $request->header('tablename');
+                FileUploads::removeAnyUnusedgUpload($tableName);
                 $checkIfCreateorUpdate = FileUploads::checkIfCreateOrReplace($tableName);
                 $file = $request->file('data_file');
                 $fileName = $file->getclientOriginalName();

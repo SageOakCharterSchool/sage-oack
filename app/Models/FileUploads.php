@@ -34,6 +34,14 @@ class FileUploads extends Model
         ini_set('memory_limit','-1');
     }
 
+    protected function removeAnyUnusedgUpload($table) {
+        $this->where("created_by",Auth::id())
+                ->where("table_name",$table)
+                ->where('status',0)
+                ->delete();
+
+    }
+
     protected function checkIfCreateOrReplace($table) {
         $row = $this->where("created_by",Auth::id())
                     ->where("table_name",$table)
