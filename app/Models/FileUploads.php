@@ -42,6 +42,14 @@ class FileUploads extends Model
 
     }
 
+    protected function markAnyUnusedUpload($table) {
+        $this->where("created_by",Auth::id())
+                ->where("table_name",$table)
+                ->where('status',0)
+                ->update(['status'=>2]);
+
+    }
+
     protected function checkIfCreateOrReplace($table) {
         $row = $this->where("created_by",Auth::id())
                     ->where("table_name",$table)
