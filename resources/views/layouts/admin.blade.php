@@ -67,7 +67,7 @@
     {{-- filepond --}}
     <link href="https://unpkg.com/filepond@^4/dist/filepond.css" rel="stylesheet" />
     <!-- End custom js for this page-->
-    <script src="js/jquery.cookie.js"></script>
+    {{-- <script src="js/jquery.cookie.js"></script> --}}
     <script src="{{ asset('assets/js/custom.js') }}"></script>
 
     @livewireScripts

@@ -102,3 +102,5 @@ Route::prefix('user')->middleware(['auth','isUser','blockIP'])->group(function()
     Route::get('dashboard', [App\Http\Controllers\HomeController::class, 'index']);
 
 });
+
+Route::get('/my-info', [App\Http\Controllers\MyInfoController::class, 'index'])->middleware('auth');
