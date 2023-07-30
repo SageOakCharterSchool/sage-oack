@@ -1923,4 +1923,15 @@ class FileUploads extends Model
 
     }
 
+    protected function purgeUploadedFiles() {
+        // this purge happend all Sundays
+        if(date('D') == 'Sun') {
+            $data = [
+                'status' => 2  // inactived, uploaded but never used
+            ];
+            $this->where('status',0)
+                ->update($data);
+        }
+    }
+
 }
