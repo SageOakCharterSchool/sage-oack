@@ -118,10 +118,7 @@ class ReportController extends Controller
                 //dd($result);
                 extract($result[0]);
                 $consolidate = $result[1];
-                if ($row->id == 1913) {
 
-                    //dd($result,$consolidate);
-                }
 
                 $isConsolidated = "N";
                 $html .= view('reports/_individual-report',compact(

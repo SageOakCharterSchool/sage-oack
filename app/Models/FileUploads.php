@@ -1918,7 +1918,10 @@ class FileUploads extends Model
             return false;
         }
         $student = $student[0];
+        $student_list = $student[0];
+
         $allTables = FileUploads::getAllRowsFromAllTabsByStudent($cycle,$student,$consolidate);
+
         return [$allTables,$consolidate];
 
     }
