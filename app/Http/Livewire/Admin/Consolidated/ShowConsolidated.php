@@ -8,17 +8,51 @@ use Livewire\WithPagination;
 use Illuminate\Support\Facades\DB;
 use App\Models\Cycle;
 use Illuminate\Support\Facades\Auth;
+use App\Helpers\LogActivity;
+use App\Models\FileUploads;
 
 class ShowConsolidated extends Component
 {
     use WithPagination;
     protected $paginationTheme = 'bootstrap';
     public $cycleId;
+    public $studentId;
     public $encId;
     public $search = "";
     public $plainId = "";
     public $encryptedSearch = "";
+    public $counts = [];
+    public $modal_open = false;
 
+
+    public function showStudentCounts($consolidatedId) {
+
+
+        LogActivity::addToLog('View Student Counts');
+        $allTablesPerStudent = [];
+        $cycle = Cycle::getCurrentCycle();
+        if ($cycle) {
+            $consolidated = Consolidated::where('cycle_id',$cycle->id)
+                        ->where('id',$consolidatedId)
+                        ->first();
+            if ($consolidated) {
+                $this->studentId = $consolidated->student_id;
+                $result = FileUploads::generateReport($consolidated->id);
+
+                foreach ($result[0] as $k => $table) {
+                    $this->counts[$k] = (!$table) ? "ok" : "no records";
+                }
+
+
+            }
+        }
+
+    }
+
+    public function closeShowCountsModal() {
+        $this->counts = null;
+        $this->studentId = null;
+    }
 
     public function mount($urlslug = null)
     {

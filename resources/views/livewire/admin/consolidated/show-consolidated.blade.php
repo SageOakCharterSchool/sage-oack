@@ -68,12 +68,13 @@
                                         <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
                                             @if ($header->Field == 'id')
                                                 <div class="btn-group" role="group">
-                                                <button type="button" class="btn btn-warning btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                                    Report
-                                                </button>
-                                                <ul class="dropdown-menu">
-                                                    <li><a class="dropdown-item protectMeShort" target="_blank" href="{{ url('/admin/generate-individual-report/' . $row->id ) }}">Report</a></li>
-                                                </ul>
+                                                    <button type="button" class="btn btn-warning btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        Report
+                                                    </button>
+                                                    <ul class="dropdown-menu">
+                                                        <li><a class="dropdown-item protectMeShort" target="_blank" href="{{ url('/admin/generate-individual-report/' . $row->id ) }}">Report</a></li>
+                                                        <li><a class="dropdown-item " wire:click.prevent="showStudentCounts({{$row->id}})" data-bs-toggle="modal" data-bs-target="#showStudentCounts">Show Counts</a></li>
+                                                    </ul>
                                                 </div>
                                             @endif
 
@@ -107,4 +108,44 @@
         </div>
     </div>
 
+    <!-- Modal -->
+    <div wire:ignore.self class="modal fade" id="showStudentCounts" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    @if ($counts)
+                    <h5 class="modal-title" id="exampleModalLabel">Student {{$studentId}} count</h5>
+                    @else
+                    <h5 class="modal-title" id="exampleModalLabel">Loading Student counts</h5>
+                    @endif
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" wire:click="closeShowCountsModal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    @if ($counts)
+                        @foreach ($counts as $k => $count)
+                        <h6>
+                            <div>
+                                {{$k}}:
+                                @if ($count == "ok")
+                                <span class="text-success">
+                                    {{$count}}
+                                </span>
+                                @else
+                                <span class="text-danger">
+                                    {{$count}}
+                                </span>
+                                @endif
+                            </div>
+                        </h6>
+                        @endforeach
+                    @else
+                        <h6>Loading....</h6>
+                    @endif
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" wire:click="closeShowCountsModal"  data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
