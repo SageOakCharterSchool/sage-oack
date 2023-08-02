@@ -11,6 +11,7 @@ class AttendanceMath extends Model
     protected $table = "attendance_maths";
     protected $fillable = [
         'created_by', //created_by
+        'teacher_id', //student_id
         'student_id', //student_id
         'cycle_id', //cycle_id
         'column_a', //SSID
@@ -42,5 +43,13 @@ class AttendanceMath extends Model
             return $rows;
         }
         return false;
+    }
+    protected function UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle) {
+        $this->where('cycle_id',$cycle->id)
+                ->where('student_id',$studentID)
+                ->whereNull('teacher_id')
+                ->update([
+                    'teacher_id' => $teacherId
+                ]);
     }
 }

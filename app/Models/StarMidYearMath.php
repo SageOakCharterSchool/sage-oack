@@ -13,6 +13,7 @@ class StarMidYearMath extends Model
     protected $fillable = [
         'created_by', //created_by
         'student_id', //student_id
+        'teacher_id', //teacher_id
         'cycle_id', //student_id
         'column_a', //Grade
         'column_b', //Student
@@ -43,6 +44,7 @@ class StarMidYearMath extends Model
         'column_aa', //Latest Change in Score
         'column_ab', //Latest Change in PR
         'column_ac', //Latest Change in NCE
+        'column_ad', //Student Id
     ];
 
     protected function removeRecordsOnCurrentCycle($cycle) {
@@ -64,5 +66,13 @@ class StarMidYearMath extends Model
             return $rows;
         }
         return false;
+    }
+    protected function UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle) {
+        $this->where('cycle_id',$cycle->id)
+                ->where('student_id',$studentID)
+                ->whereNull('teacher_id')
+                ->update([
+                    'teacher_id' => $teacherId
+                ]);
     }
 }

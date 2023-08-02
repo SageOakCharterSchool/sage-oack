@@ -46,7 +46,7 @@ Route::get('/verify/{token}', [VerifyController::class,'VerifyEmail'])->name('ve
 
 Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function() {
 
-
+    Route::get('test-Me', [TestController::class, 'testMe'])->middleware('auth','isAdmin');
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
     // Cycle Routes
     Route::controller(App\Http\Controllers\Admin\CycleController::class)->group(function() {
@@ -84,6 +84,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
 
 
 });
+
 
 Route::get('/send-email', [TestController::class, 'sendEmail'])->middleware('auth','isAdmin');
 

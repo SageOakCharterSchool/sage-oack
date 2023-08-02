@@ -12,6 +12,7 @@ class StarFallReading extends Model
     protected $fillable = [
         'created_by', //created_by
         'student_id', //student_id
+        'teacher_id', //teacher_id
         'cycle_id', //student_id
         'column_a', //Grade
         'column_b', //Student
@@ -43,6 +44,7 @@ class StarFallReading extends Model
         'column_ab', //Latest Change in NCE
         'column_ac', //Latest Change in IRL
         'column_ad', //Latest Change in Est. ORF
+        'column_ae', //Student Id
     ];
 
 
@@ -65,5 +67,13 @@ class StarFallReading extends Model
             return $rows;
         }
         return false;
+    }
+    protected function UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle) {
+        $this->where('cycle_id',$cycle->id)
+                ->where('student_id',$studentID)
+                ->whereNull('teacher_id')
+                ->update([
+                    'teacher_id' => $teacherId
+                ]);
     }
 }

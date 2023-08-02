@@ -1115,6 +1115,8 @@ class FileUploads extends Model
                 'column_aa' => $row[$i++], //Latest Change in Score
                 'column_ab' => $row[$i++], //Latest Change in PR
                 'column_ac' => $row[$i++], //Latest Change in NCE
+                'column_ad' => $row[$i], //student id
+                'student_id' => $row[$i], //student_id
             ];
             StarEOYMath::create($data);
             $inserts++;
@@ -1164,6 +1166,8 @@ class FileUploads extends Model
                 'column_ab' => $row[$i++], //Latest Change in NCE
                 'column_ac' => $row[$i++], //Latest Change in IRL
                 'column_ad' => $row[$i++], //Latest Change in Est. ORF
+                'column_ae' => $row[$i], //student id
+                'student_id' => $row[$i], //student_id
             ];
             StarEOYReading::create($data);
             $inserts++;
@@ -1177,11 +1181,11 @@ class FileUploads extends Model
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                //$row[29] = encrypt($row[29]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
-                'student_id' => 0, //student_id
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Grade
                 'column_b' => $row[$i++], //Student
@@ -1212,6 +1216,8 @@ class FileUploads extends Model
                 'column_aa' => $row[$i++], //Latest Change in Score
                 'column_ab' => $row[$i++], //Latest Change in PR
                 'column_ac' => $row[$i++], //Latest Change in NCE
+                'column_ad' => $row[$i], //Student Id
+                'student_id' => $row[$i], //student_id
             ];
             StarFallMath::create($data);
             $inserts++;
@@ -1227,7 +1233,7 @@ class FileUploads extends Model
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
-                'student_id' => 0, //student_id
+
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Grade
                 'column_b' => $row[$i++], //Student
@@ -1259,6 +1265,8 @@ class FileUploads extends Model
                 'column_ab' => $row[$i++], //Latest Change in NCE
                 'column_ac' => $row[$i++], //Latest Change in IRL
                 'column_ad' => $row[$i++], //Latest Change in Est. ORF
+                'column_ae' => $row[$i], //Student ID
+                'student_id' => $row[$i], //student_id
             ];
             StarFallReading::create($data);
             $inserts++;
@@ -1276,7 +1284,7 @@ class FileUploads extends Model
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
-                'student_id' => 0, //student_id
+
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Grade
                 'column_b' => $row[$i++], //Student
@@ -1307,6 +1315,8 @@ class FileUploads extends Model
                 'column_aa' => $row[$i++], //Latest Change in Score
                 'column_ab' => $row[$i++], //Latest Change in PR
                 'column_ac' => $row[$i++], //Latest Change in NCE
+                'column_ad' => $row[$i], //student id
+                'student_id' => $row[$i], //student_id
             ];
             StarMidYearMath::create($data);
             $inserts++;
@@ -1356,6 +1366,8 @@ class FileUploads extends Model
                 'column_ab' => $row[$i++], //Latest Change in NCE
                 'column_ac' => $row[$i++], //Latest Change in IRL
                 'column_ad' => $row[$i++], //Latest Change in Est. ORF
+                'column_ae' => $row[$i], //Student id
+                'student_id' => $row[$i], //student_id
             ];
             StarMidYearReading::create($data);
             $inserts++;

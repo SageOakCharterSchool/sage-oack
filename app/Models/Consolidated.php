@@ -11,6 +11,7 @@ class Consolidated extends Model
     protected $table = 'consolidateds';
         protected $fillable = [
             'created_by', //created_by
+            'teacher_id', //student id
             'student_id', //student id
             'cycle_id',
             'column_a', //Student ID
@@ -102,5 +103,14 @@ class Consolidated extends Model
                 return $rows;
             }
             return false;
+        }
+
+        protected function UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle) {
+            $this->where('cycle_id',$cycle->id)
+                    ->where('student_id',$studentID)
+                    ->whereNull('teacher_id')
+                    ->update([
+                        'teacher_id' => $teacherId
+                    ]);
         }
 }

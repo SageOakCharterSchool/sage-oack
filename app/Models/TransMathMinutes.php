@@ -13,6 +13,7 @@ class TransMathMinutes extends Model
     protected $fillable = [
         'created_by', //created_by
         'student_id', //student_id
+        'teacher_id', //teacher_id
         'cycle_id', //student_id
         'column_a', //Student Last Name
         'column_b', //Student First Name
@@ -43,5 +44,14 @@ class TransMathMinutes extends Model
             return $rows;
         }
         return false;
+    }
+
+    protected function UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle) {
+        $this->where('cycle_id',$cycle->id)
+                ->where('student_id',$studentID)
+                ->whereNull('teacher_id')
+                ->update([
+                    'teacher_id' => $teacherId
+                ]);
     }
 }

@@ -56,4 +56,9 @@ class User extends Authenticatable
     {
         return $this->hasOne(User::class,'created_by','id');
     }
+
+    public function getTeacherId() {
+        $getTeacherId =  TeacherStudent::getIdFromEmail();
+        return $getTeacherId;
+    }
 }

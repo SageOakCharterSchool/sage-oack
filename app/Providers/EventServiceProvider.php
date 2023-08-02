@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Listeners\LastLogin;
+use App\Models\TeacherStudent;
+use App\Observers\TeacherStudentObserver;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
@@ -32,7 +34,7 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        TeacherStudent::observe(TeacherStudentObserver::class);
     }
 
     /**

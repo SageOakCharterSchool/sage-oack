@@ -11,6 +11,7 @@ class StudentList extends Model
     protected $table = "student_lists";
     protected $fillable = [
         'student_id',
+        'teacher_id',
         'created_by',
         'cycle_id', //student_id
         'column_a', //Student Last Name
@@ -73,7 +74,23 @@ class StudentList extends Model
         }
         return false;
     }
-
+    protected function getAllTeacherStudentsByStudentIDOnCycle($cycle,$studentID) {
+        $rows = $this->where('cycle_id',$cycle->id)
+                    ->where('teacher_id',\Auth::user()->getTeacherId)
+                    ->where('student_id',$studentID)->get();
+        if ($rows->isNotEmpty()) {
+            return $rows;
+        }
+        return false;
+    }
+    protected function UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle) {
+        $this->where('cycle_id',$cycle->id)
+                ->where('student_id',$studentID)
+                ->whereNull('teacher_id')
+                ->update([
+                    'teacher_id' => $teacherId
+                ]);
+    }
 
 
 }

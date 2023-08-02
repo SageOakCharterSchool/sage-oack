@@ -13,6 +13,7 @@ class IReadyMathMinutes extends Model
     protected $fillable = [
         'created_by', //created_by
         'student_id', //student id
+        'teacher_id', //student id
         'cycle_id', //student id
         'column_a', //Last Name
         'column_b', //First Name
@@ -75,5 +76,13 @@ class IReadyMathMinutes extends Model
             return $rows;
         }
         return false;
+    }
+    protected function UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle) {
+        $this->where('cycle_id',$cycle->id)
+                ->where('student_id',$studentID)
+                ->whereNull('teacher_id')
+                ->update([
+                    'teacher_id' => $teacherId
+                ]);
     }
 }
