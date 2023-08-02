@@ -13,18 +13,6 @@ return new class extends Migration
      */
     public function up()
     {
-
-    }
-
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
-    {
-
-
         Schema::table('star_eoy_maths', function (Blueprint $table) {
             $table->string('column_ae')->nullable();
         });
@@ -43,6 +31,19 @@ return new class extends Migration
         Schema::table('star_fall_readings', function (Blueprint $table) {
             $table->string('column_ae')->nullable();
         });
+
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+
+
+
 
     }
 };
