@@ -1911,7 +1911,7 @@ class FileUploads extends Model
     protected function getAllRowsFromAllTabsByStudent(Cycle $cycle, StudentList $student) {
 
 
-        $attendances = Attendance::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        //$attendances = Attendance::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $attendance_elas = AttendanceEla::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $attendance_maths = AttendanceMath::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $easy_cbm_falls = EasyCBMFall::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
@@ -1939,7 +1939,7 @@ class FileUploads extends Model
         $v_math_minutes = VMathMinutes::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $return = compact(
             'student',
-            'attendances',
+            //'attendances',
             'easy_cbm_falls',
             'easy_cbm_progmons',
             'freckle_minutes',
