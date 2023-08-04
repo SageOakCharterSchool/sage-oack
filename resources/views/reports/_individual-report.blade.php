@@ -45,10 +45,19 @@
             </thead>
             <tbody>
                 <td style="border: 1px solid black;">
-                    {{decrypt($consolidate->column_b)  ?? ''}}
+                    @if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y")
+                        {{decrypt($consolidate->column_b)  ?? ''}}
+                    @else
+                        {{($consolidate->column_b)  ?? ''}}
+                    @endif
+
                 </td>
                 <td style="border: 1px solid black;">
-                    {{decrypt($consolidate->column_c)  ?? ''}}
+                    @if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y")
+                        {{decrypt($consolidate->column_c)  ?? ''}}
+                    @else
+                        {{($consolidate->column_c)  ?? ''}}
+                    @endif
                 </td>
                 <td style="border: 1px solid black;">
                     {{($consolidate->column_a)  ?? ''  ?? ''}}
