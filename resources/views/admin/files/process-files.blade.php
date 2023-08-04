@@ -4,10 +4,10 @@
 
 <div class="container">
     @if (session('no_error_message'))
-            <h2 class="alert alert-success"  >{!! session('no_error_message') !!},</h2>
+            <h2 class="alert alert-success"  >{!! session('no_error_message') !!}</h2>
     @endif
     @if (session('error_message'))
-            <h2 class="alert alert-danger"  >{!! session('error_message') !!},</h2>
+            <h2 class="alert alert-danger"  >{!! session('error_message') !!}</h2>
     @endif
     <div class="row">
         @if ($studentListhasRecords)

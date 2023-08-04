@@ -61,7 +61,11 @@
                                         @endif
                                     <th>
                                         @if ($header->Field == 'column_b' || $header->Field == 'column_c')
-                                        {!! trim(decrypt($row->{$header->Field})) !!}
+                                            @if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y")
+                                                {!! trim(decrypt($row->{$header->Field})) !!}
+                                            @else
+                                                {!! trim(($row->{$header->Field})) !!}
+                                            @endif
                                         @else
                                         {!! trim($row->{$header->Field}) !!}
                                         @endif
