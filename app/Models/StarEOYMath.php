@@ -44,8 +44,7 @@ class StarEOYMath extends Model
         'column_aa', //Latest Change in Score
         'column_ab', //Latest Change in PR
         'column_ac', //Latest Change in NCE
-        'column_ad', //Latest Change in Est. ORF
-        'column_ae', //Student id
+        'column_ad', //Student id
     ];
 
     protected function removeRecordsOnCurrentCycle($cycle) {
@@ -75,6 +74,17 @@ class StarEOYMath extends Model
                 ->update([
                     'teacher_id' => $teacherId
                 ]);
+    }
+    public function teacherStudent(Cycle $cycle) {
+
+        $tmp = $this->belongsTo(TeacherStudent::class,'teacher_id','teacher_id');
+        return $tmp->where("cycle_id",$cycle->id)->first();
+    }
+
+    public function studentList(Cycle $cycle) {
+
+        $tmp = $this->belongsTo(StudentList::class,'student_id','student_id');
+        return $tmp->where("cycle_id",$cycle->id)->first();
     }
 
 }

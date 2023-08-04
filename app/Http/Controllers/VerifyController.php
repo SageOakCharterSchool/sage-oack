@@ -32,6 +32,8 @@ class VerifyController extends Controller
        ]);
 
        session()->flash('message', 'Your account is activated, you can log in now');
-       return redirect()->route('login');
+       \Auth::logout();
+       return redirect("/login");
+
     }
 }

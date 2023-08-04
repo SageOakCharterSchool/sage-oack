@@ -5,7 +5,8 @@ namespace App\Observers;
 use App\Models\Attendance;
 use App\Models\TeacherStudent;
 use App\Models\Cycle;
-use Illuminate\Support\Arr;
+use App\Models\GlobalActions;
+
 
 class TeacherStudentObserver
 {
@@ -22,7 +23,7 @@ class TeacherStudentObserver
         if (!$cycle ) {
             return false;
         }
-        $models = $this::getModelNames();
+        $models = GlobalActions::getModelNames();
         $students = explode(",",$teacherStudent->students_list);
 
         foreach ($students as $studentID) {
@@ -77,21 +78,5 @@ class TeacherStudentObserver
         //
     }
 
-    private function getModelNames(): array
-    {
-        $path = app_path('Models') . '/*.php';
-        $models = collect(glob($path))->map(fn ($file) => basename($file, '.php'))->toArray();
-        $modelsToExclude = [
-            'User','LogActivity','FileUploads','Cycle','ActivityLogs','TeacherStudent'
-        ];
 
-        $models = Arr::where($models, function ($value, $key) use($modelsToExclude) {
-            if (!in_array($value, $modelsToExclude)){
-                return $value;
-            }
-        });
-
-        return $models;
-
-    }
 }

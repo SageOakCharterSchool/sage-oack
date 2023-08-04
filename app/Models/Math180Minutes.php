@@ -53,5 +53,16 @@ class Math180Minutes extends Model
                     'teacher_id' => $teacherId
                 ]);
     }
+    public function teacherStudent(Cycle $cycle) {
+
+        $tmp = $this->belongsTo(TeacherStudent::class,'teacher_id','teacher_id');
+        return $tmp->where("cycle_id",$cycle->id)->first();
+    }
+
+    public function studentList(Cycle $cycle) {
+
+        $tmp = $this->belongsTo(StudentList::class,'student_id','student_id');
+        return $tmp->where("cycle_id",$cycle->id)->first();
+    }
 
 }

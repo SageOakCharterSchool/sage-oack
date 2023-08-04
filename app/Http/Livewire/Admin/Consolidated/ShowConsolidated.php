@@ -32,15 +32,22 @@ class ShowConsolidated extends Component
         $allTablesPerStudent = [];
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
-            $consolidated = Consolidated::where('cycle_id',$cycle->id)
+            if (\Auth::user()->role_as == 1) {
+                $consolidated = Consolidated::where('cycle_id',$cycle->id)
                         ->where('id',$consolidatedId)
                         ->first();
+            } else {
+                $consolidated = Consolidated::where('cycle_id',$cycle->id)
+                        ->where('id',$consolidatedId)
+                        ->where('teacher_id',\Auth::user()->getTeacherId())
+                        ->first();
+            }
             if ($consolidated) {
                 $this->studentId = $consolidated->student_id;
                 $result = FileUploads::generateReport($consolidated->id);
 
                 foreach ($result[0] as $k => $table) {
-                    $this->counts[$k] = (!$table) ? "ok" : "no records";
+                    $this->counts[$k] = ($table) ? "ok" : "no records";
                 }
 
 
@@ -77,7 +84,8 @@ class ShowConsolidated extends Component
                 $this->encryptedSearch = (trim($this->search));
             }
             //dd($this->plainId,$this->encryptedSearch);
-            $rows = Consolidated::where('cycle_id',$this->cycleId)
+            if (\Auth::user()->role_as == 1) {
+                $rows = Consolidated::where('cycle_id',$this->cycleId)
                       ->where(function($query)
                         {
                             $query->where('student_id','like','%' . $this->plainId . '%');
@@ -85,10 +93,28 @@ class ShowConsolidated extends Component
                                 // ->orWhere('column_c','like','%' . $this->encryptedSearch . '%');
                         })
                         ->orderBy('column_b','DESC')->paginate(50);
+            } else {
+                $rows = Consolidated::where('cycle_id',$this->cycleId)
+                            ->where('teacher_id',\Auth::user()->getTeacherId())
+                            ->where(function($query)
+                            {
+                                $query->where('student_id','like','%' . $this->plainId . '%');
+                                    // ->orWhere('column_b','like','%' . $this->encryptedSearch . '%')
+                                    // ->orWhere('column_c','like','%' . $this->encryptedSearch . '%');
+                            })
+                            ->orderBy('column_b','DESC')->paginate(50);
+            }
         } else {
-            $rows = Consolidated::where('cycle_id',$this->cycleId)
+            if (\Auth::user()->role_as == 1) {
+                $rows = Consolidated::where('cycle_id',$this->cycleId)
                         ->where('student_id','<>','')
                         ->orderBy('column_b','DESC')->paginate(50);
+            } else {
+                $rows = Consolidated::where('cycle_id',$this->cycleId)
+                        ->where('student_id','<>','')
+                        ->where('teacher_id',\Auth::user()->getTeacherId())
+                        ->orderBy('column_b','DESC')->paginate(50);
+            }
         }
         $tableColumnInfo = DB::select('SHOW FULL COLUMNS FROM consolidateds');
 

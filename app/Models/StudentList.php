@@ -67,8 +67,14 @@ class StudentList extends Model
     }
 
     protected function getAllRecordsByStudentIDOnCycle($cycle,$studentID) {
-        $rows = $this->where('cycle_id',$cycle->id)
-                    ->where('student_id',$studentID)->get();
+        if (\Auth::user()->role_as == 1) {
+            $rows = $this->where('cycle_id',$cycle->id)
+                        ->where('student_id',$studentID)->get();
+        } else {
+            $rows = $this->where('cycle_id',$cycle->id)
+                        ->where('teacher_id',\Auth::user()->getTeacherId())
+                        ->where('student_id',$studentID)->get();
+        }
         if ($rows->isNotEmpty()) {
             return $rows;
         }
@@ -76,7 +82,7 @@ class StudentList extends Model
     }
     protected function getAllTeacherStudentsByStudentIDOnCycle($cycle,$studentID) {
         $rows = $this->where('cycle_id',$cycle->id)
-                    ->where('teacher_id',\Auth::user()->getTeacherId)
+                    ->where('teacher_id',\Auth::user()->getTeacherId())
                     ->where('student_id',$studentID)->get();
         if ($rows->isNotEmpty()) {
             return $rows;
@@ -91,6 +97,247 @@ class StudentList extends Model
                     'teacher_id' => $teacherId
                 ]);
     }
+    public function teacherStudent(Cycle $cycle=null) {
+
+        $tmp = $this->belongsTo(TeacherStudent::class,'teacher_id','teacher_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->first();
+    }
+
+    ////////////////////////////////// Student /////////////////////////////////
+    public function attendance(Cycle $cycle=null) {
+        $tmp = $this->hasMany(Attendance::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function attendanceEla(Cycle $cycle=null) {
+        $tmp = $this->hasMany(AttendanceEla::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function attendanceMath(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(AttendanceMath::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function consolidated(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(Consolidated::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function easyCBMFall(Cycle $cycle=null) {
+        $tmp = $this->hasMany(EasyCBMFall::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function easyCBMProgMon(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(EasyCBMProgMon::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function freckleMinutes(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(FreckleMinutes::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function iReadyMathBOY(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(IReadyMathBOY::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function iReadyMathEOY(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(IReadyMathEOY::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function iReadyMathMidYear(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(IReadyMathMidYear::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function iReadyMathMinutes(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(IReadyMathMinutes::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function iReadyReadingBOY(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(IReadyReadingBOY::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function iReadyReadingEOY(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(IReadyReadingEOY::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function iReadyReadingMidYear(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(IReadyReadingMidYear::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function iReadyReadingMinutes(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(IReadyReadingMinutes::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function math180Minutes(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(Math180Minutes::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function mathList(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(MathList::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function read180Minutes(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(Read180Minutes::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function starEOYMath(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(StarEOYMath::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function starEOYReading(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(StarEOYReading::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function starFallMath(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(StarFallMath::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function starFallReading(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(StarFallReading::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function starMidYearMath(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(StarMidYearMath::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function starMidYearReading(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(StarMidYearReading::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+    public function transMathMinutes(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(TransMathMinutes::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+    public function vMathMinutes(Cycle $cycle=null) {
+
+        $tmp = $this->hasMany(VMathMinutes::class,'student_id','student_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->get();
+    }
+
+
 
 
 }

@@ -85,6 +85,7 @@ class FileUploads extends Model
     }
 
     protected function processUpload($request) {
+
         $cycle = Cycle::getCurrentCycle();
         $table = $request->my_table_name;
         if (!$cycle) {
@@ -95,7 +96,11 @@ class FileUploads extends Model
         $fileToUploadInfo = FileUploads::returnFileToUploadInfo($table);
         if ($fileToUploadInfo) {
             $tableColumnInfo = DB::select('SHOW FULL COLUMNS FROM '. $table);
-            $numOfColumns = count($tableColumnInfo) - 6; // remove ids
+            if ($table == "teacher_students") {
+                $numOfColumns = count($tableColumnInfo) - 9; // remove ids
+            } else {
+                $numOfColumns = count($tableColumnInfo) - 7; // remove ids
+            }
             //dd($numOfColumns);
             $row = 1;
             $path = storage_path('app/');
@@ -145,6 +150,12 @@ class FileUploads extends Model
             return [
                 'hasError' => $hasError,
                 'fileErrors' => $fileErrors,
+                'table' => $table
+            ];
+        } else {
+            return [
+                'hasError' => "",
+                'fileErrors' => "",
                 'table' => $table
             ];
         }
@@ -327,7 +338,7 @@ class FileUploads extends Model
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
-                'student_id' => 0, //student_id
+                'student_id' => $row[1], //student_id
                 'cycle_id' => $cycle->id, //student_id
                 'column_a' => $row[$i++], //STUDENT_NAME
                 'column_b' => $row[$i++], //SIS_ID
@@ -1728,6 +1739,48 @@ class FileUploads extends Model
         return $inserts;
     }
 
+
+    protected function loadRecords_on_teacher_students($rows,Cycle $cycle) {
+        TeacherStudent::removeRecordsOnCurrentCycle($cycle);
+        TeacherStudent::clearTeacherIdFromAllTables();
+        $inserts = 0;
+        foreach ($rows as $row) {
+            $name = "";
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[5] = encrypt($row[5]); //HIPPA & ERPA
+                $row[6] = encrypt($row[6]); //HIPPA & ERPA
+                $name = encrypt($row[1] . ' ' . $row[0]); //HIPPA & ERPA
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+            }
+            $i = 0;
+            // All the other tables will be updates via
+            // TeacheStudentObserver
+            $data = [
+                'cycle_id' => $cycle->id, //cicly id
+                'created_by' => Auth::id(), //created_by
+                'teacher_id' => $row[3],
+                'email' => $row[2],
+                'name' => $name,
+                'student_list' => "",
+                'student_id' => $row[8],
+                'first_name' => $row[0],
+                'last_name' => $row[1],
+                'column_d' => $row[3],
+                'column_e' => $row[4],
+                'column_f' => $row[5],
+                'column_g' => $row[6],
+                'column_h' => $row[7],
+                'column_i' => $row[8],
+                'column_j' => $row[9],
+            ];
+            TeacherStudent::create($data);
+            $inserts++;
+        }
+
+        return $inserts;
+    }
+
     protected function removeFileAndUpdateProcess(FileUploads $fileToUploadInfo,$fileName) {
         $fileToUploadInfo->status = 1;
         $fileToUploadInfo->processed_on = Carbon::now()->toDateTimeString();
@@ -1744,7 +1797,7 @@ class FileUploads extends Model
         // step 1 find student Id for all students on missing files
         //FreckleMinutes::updateStudentIDFromStudentList($cycle);
         Consolidated::removeRecordsOnCurrentCycle($cycle); // remove all the records for that cycle
-
+        TeacherStudent::reprocessTeacherStudentForAllTables();
         $students = StudentList::getAllRecordsOnCycle($cycle);
         $inserted = 0;
         foreach ($students as $student) {
@@ -1873,7 +1926,7 @@ class FileUploads extends Model
         $i_ready_reading_mid_years = IReadyReadingMidYear::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $math180_minutes = Math180Minutes::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $read180_minutes = Read180Minutes::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
-        $sheet15s = Sheet15::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        //$sheet15s = Sheet15::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $star_eoy_maths = StarEOYMath::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $star_eoy_readings = StarEOYReading::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $star_fall_maths = StarFallMath::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
@@ -1901,7 +1954,6 @@ class FileUploads extends Model
             'i_ready_reading_mid_years',
             'math180_minutes',
             'read180_minutes',
-            'sheet15s',
             'star_eoy_maths',
             'star_eoy_readings',
             'star_fall_maths',

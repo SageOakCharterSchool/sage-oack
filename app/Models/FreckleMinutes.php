@@ -55,11 +55,24 @@ class FreckleMinutes extends Model
         return false;
     }
     protected function UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle) {
+        //dd($teacherId,$studentID,$cycle);
         $this->where('cycle_id',$cycle->id)
                 ->where('student_id',$studentID)
                 ->whereNull('teacher_id')
                 ->update([
                     'teacher_id' => $teacherId
                 ]);
+                //dd(\DB::getQueryLog());
+    }
+    public function teacherStudent(Cycle $cycle) {
+
+        $tmp = $this->belongsTo(TeacherStudent::class,'teacher_id','teacher_id');
+        return $tmp->where("cycle_id",$cycle->id)->first();
+    }
+
+    public function studentList(Cycle $cycle) {
+
+        $tmp = $this->belongsTo(StudentList::class,'student_id','student_id');
+        return $tmp->where("cycle_id",$cycle->id)->first();
     }
 }

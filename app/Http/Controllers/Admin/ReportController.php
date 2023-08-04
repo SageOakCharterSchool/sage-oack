@@ -29,9 +29,16 @@ class ReportController extends Controller
         $allTablesPerStudent = [];
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
-            $rows = Consolidated::where('cycle_id',$cycle->id)
-                        ->where('student_id','<>','')
-                        ->orderBy('column_b','DESC')->get();
+            if (\Auth::user()->role_as == 1) {
+                $rows = Consolidated::where('cycle_id',$cycle->id)
+                            ->where('student_id','<>','')
+                            ->orderBy('column_b','DESC')->get();
+            } else {
+                $rows = Consolidated::where('cycle_id',$cycle->id)
+                            ->where('student_id','<>','')
+                            ->where('teacher_id',\Auth::user()->getTeacherId())
+                            ->orderBy('column_b','DESC')->get();
+            }
 
             $url = url()->full() . '?to-pdf=Y';
             $isPDF = 'N';
@@ -39,6 +46,9 @@ class ReportController extends Controller
             $html = "";
             foreach ($rows as $row) {
                 $result = FileUploads::generateReport($row->id);
+                if (!$result) {
+                    continue;
+                }
                 extract($result[0]);
                 $consolidate = $result[1];
                 $isConsolidated = "Y";
@@ -63,7 +73,6 @@ class ReportController extends Controller
                     'i_ready_reading_mid_years',
                     'math180_minutes',
                     'read180_minutes',
-                    'sheet15s',
                     'star_eoy_maths',
                     'star_eoy_readings',
                     'star_fall_maths',
@@ -98,15 +107,29 @@ class ReportController extends Controller
         $cycle = Cycle::getCurrentCycle();
 
         if ($cycle) {
-            $consolidated = Consolidated::where('cycle_id',$cycle->id)
+            if (\Auth::user()->role_as == 1) {
+                $consolidated = Consolidated::where('cycle_id',$cycle->id)
                         ->where('id',$id)
                         ->first();
+            } else {
+                $consolidated = Consolidated::where('cycle_id',$cycle->id)
+                        ->where('id',$id)
+                        ->where('teacher_id',\Auth::user()->getTeacherId())
+                        ->first();
+            }
             if (!$consolidated) {
                 return view('reports.reports-list');
             }
-            $rows = Consolidated::where('cycle_id',$cycle->id)
-                        ->where('student_id',$consolidated->student_id)
-                        ->orderBy('column_b','DESC')->get();
+            if (\Auth::user()->role_as == 1) {
+                $rows = Consolidated::where('cycle_id',$cycle->id)
+                            ->where('student_id',$consolidated->student_id)
+                            ->orderBy('column_b','DESC')->get();
+            } else {
+                $rows = Consolidated::where('cycle_id',$cycle->id)
+                            ->where('student_id',$consolidated->student_id)
+                            ->where('teacher_id',\Auth::user()->getTeacherId())
+                            ->orderBy('column_b','DESC')->get();
+            }
 
             $url = url()->full() . '?to-pdf=Y';
             $isPDF = 'N';
@@ -116,6 +139,9 @@ class ReportController extends Controller
             foreach ($rows as $row) {
                 $result = FileUploads::generateReport($row->id);
                 //dd($result);
+                if (!$result) {
+                    continue;
+                }
                 extract($result[0]);
                 $consolidate = $result[1];
 
@@ -142,7 +168,6 @@ class ReportController extends Controller
                     'i_ready_reading_mid_years',
                     'math180_minutes',
                     'read180_minutes',
-                    'sheet15s',
                     'star_eoy_maths',
                     'star_eoy_readings',
                     'star_fall_maths',

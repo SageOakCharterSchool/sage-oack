@@ -68,6 +68,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::post('/uploadfile','uploadfile');
         Route::get('/process-files','processFiles');
         Route::post('/start-process-file','startProcessFile');
+        Route::post('/start-process-all-file','startProcessAllFile');
         Route::get('/consolidate','consolidate');
         Route::post('/consolidate-all-files','consolidateAllFiles');
     });

@@ -19,7 +19,6 @@
             'i_ready_reading_mid_years',
             'math180_minutes',
             'read180_minutes',
-            'sheet15s',
             'star_eoy_maths',
             'star_eoy_readings',
             'star_fall_maths',
@@ -30,16 +29,10 @@
             'v_math_minutes',
             'i_ready_reading_minutes',
             'i_ready_math_minutes',
+            'teacher_students',
         ],
         'noSID' => [
-            'freckle_minutes',
-            'sheet15s',
-            'star_eoy_maths',
-            'star_eoy_readings',
-            'star_fall_maths',
-            'star_fall_readings',
-            'star_mid_year_maths',
-            'star_mid_year_readings'
+
         ]
 
     ];

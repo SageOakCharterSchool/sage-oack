@@ -91,6 +91,48 @@ class ProcessFilesController extends Controller
 
 
     }
+    public function startProcessAllFile(Request $request) {
+        if ($request->confirmProcessAllFiles != 1) {
+            return redirect('admin/process-files')->with('error_message','Please confirm to process all the files');
+        }
+        $cycle = Cycle::getCurrentCycle();
+        if ($cycle) {
+            $studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+        }
+        $uploadingErrorResults = [];
+        $uploadingSuccessResults = [];
+        $hasError = 0;
+        $uploaded = 0;
+        $errorMessage = "";
+        $successMessage = "";
+        foreach (config('constants.tables') as $table) {
+            if (($table == 'student_lists' && !$studentListhasRecords) || ($studentListhasRecords)) {
+                LogActivity::addToLog('Start process Upload Files Batch -> ' . $table);
+                $request->request->add(['my_table_name' => $table]); //add request
+                $result = FileUploads::processUpload($request);
+                $uploaded++;
+                if ($result['hasError'] == 1) {
+                    $hasError = 1;
+                    $uploadingErrorResults[$table] = $result['fileErrors'];
+                    $errorMessage .= "Error processing table -> " . $table . "<br>";
+                } else if ($result['hasError'] == '') {
+                    // nothing to do here
+                } else {
+                    $uploadingSuccessResults[$table] = $result['fileErrors'];
+                    $successMessage .= "Success processing table -> " . $table . "<br>";
+                }
+            }
+        }
+        if ($uploaded > 0) {
+            if ($hasError == 1) {
+                return redirect('admin/process-files')->with('error_message',$errorMessage);
+            } else {
+                return redirect('admin/process-files')->with('no_error_message',$successMessage);
+            }
+        }
+
+
+    }
     public function startProcessFile(Request $request) {
         LogActivity::addToLog('Start process Upload Files');
         $result = FileUploads::processUpload($request);

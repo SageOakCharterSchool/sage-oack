@@ -59,6 +59,9 @@ class User extends Authenticatable
 
     public function getTeacherId() {
         $getTeacherId =  TeacherStudent::getIdFromEmail();
+        if (!$getTeacherId) {
+            return -2; // to make sure no records will be retrieved
+        }
         return $getTeacherId;
     }
 }
