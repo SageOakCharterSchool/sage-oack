@@ -10,6 +10,7 @@ use App\Models\Cycle;
 use Illuminate\Support\Facades\Auth;
 use App\Helpers\LogActivity;
 use App\Models\FileUploads;
+use App\Models\GlobalActions;
 
 class ShowConsolidated extends Component
 {
@@ -110,6 +111,7 @@ class ShowConsolidated extends Component
                         ->where('student_id','<>','')
                         ->orderBy('column_b','DESC')->paginate(50);
             } else {
+                //dd(\Auth::user()->getTeacherId());
                 $rows = Consolidated::where('cycle_id',$this->cycleId)
                         ->where('student_id','<>','')
                         ->where('teacher_id',\Auth::user()->getTeacherId())

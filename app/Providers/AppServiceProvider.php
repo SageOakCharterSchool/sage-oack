@@ -27,7 +27,8 @@ class AppServiceProvider extends ServiceProvider
             $this->app['request']->server->set('HTTPS','on');
             \URL::forceScheme('https');
         }
-        if (getenv("APP_ENV") != "local") {
+
+        if (env("APP_ENV") != "local") {
             \Debugbar::disable();
         }
     }

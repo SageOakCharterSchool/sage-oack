@@ -17,6 +17,7 @@ class TestController extends Controller
 {
 
     public function testMe() {
+        dd(GlobalActions::getModelNames());
         set_time_limit(0);
         $cycle = Cycle::getCurrentCycle();
         if (!$cycle) {

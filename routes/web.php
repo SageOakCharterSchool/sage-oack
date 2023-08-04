@@ -87,7 +87,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
 });
 
 
-Route::get('/send-email', [TestController::class, 'sendEmail'])->middleware('auth','isAdmin');
+Route::get('/send-email', [TestController::class, 'sendEmail'])->middleware('auth');
 
 Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
 

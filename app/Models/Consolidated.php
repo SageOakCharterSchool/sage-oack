@@ -106,12 +106,14 @@ class Consolidated extends Model
         }
 
         protected function UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle) {
+
             $this->where('cycle_id',$cycle->id)
                     ->where('student_id',$studentID)
                     ->whereNull('teacher_id')
                     ->update([
                         'teacher_id' => $teacherId
                     ]);
+            //dd("here",$teacherId,$studentID,$cycle);
         }
 
         public function teacherStudent(Cycle $cycle) {
