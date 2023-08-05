@@ -15,6 +15,12 @@ use App\Models\FileUploads;
 
 class TestController extends Controller
 {
+    public function __construct()
+    {
+        if (getenv("APP_ENV") != "local") {
+            die("No soup for you...");
+        }
+    }
 
     public function testMe() {
         $table = "student_lists";
