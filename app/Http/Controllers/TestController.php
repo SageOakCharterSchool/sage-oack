@@ -17,6 +17,15 @@ class TestController extends Controller
 {
 
     public function testMe() {
+        $table = "student_lists";
+        $fileToUploadInfo = FileUploads::returnLastUploadedFileInfo($table);
+        dd($fileToUploadInfo);
+
+
+
+        ///////////
+        $modelInfo = (GlobalActions::getModelsExpectedFields());
+        dd($modelInfo);
         dd(GlobalActions::getModelNames());
         set_time_limit(0);
         $cycle = Cycle::getCurrentCycle();

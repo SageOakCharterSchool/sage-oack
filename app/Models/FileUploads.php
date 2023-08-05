@@ -26,6 +26,10 @@ class FileUploads extends Model
         'table_name',
         'file_name',
         'file_path',
+        "cols_expected",
+        "num_of_rows",
+        "num_of_cols",
+        "error_reported"
     ];
 
     public function __construct()
@@ -79,6 +83,17 @@ class FileUploads extends Model
         }
         return false;
     }
+    protected function returnLastUploadedFileInfo($table) {
+        $row = $this->where("created_by",Auth::id())
+                    ->where("table_name",'data_file_' . $table)
+                    ->where('status',1)
+                    ->latest()
+                    ->first();
+        if ($row) {
+            return $row;
+        }
+        return false;
+    }
 
     protected function uploadFile() {
 
@@ -109,42 +124,66 @@ class FileUploads extends Model
             $hasError = 0;
             $colsToCheck = 0;
             $rowsToLoad = [];
+            $fileToUploadInfo->cols_expected  = $numOfColumns;
+            if (file_exists($fileName)) {
+                if (($handle = fopen($fileName, "r")) !== FALSE) {
+                    while (($data = fgetcsv($handle, 10000, ",")) !== FALSE) {
 
-            if (($handle = fopen($fileName, "r")) !== FALSE) {
-                while (($data = fgetcsv($handle, 10000, ",")) !== FALSE) {
-
-                    $data = array_map(function($e) { return rtrim($e, "\n\r"); }, $data);
-                    foreach ($data as $k => $field) {
-                        $field = preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $field);
-                        $field = preg_replace('/\s+/S', " ", $field);
-                        $field = str_replace(array("\r\n", "\r", "\n", "\t"), ' ', $field);
-                        $data[$k] = $field;
-                    }
-                    if ($row >= 1) {
-                        foreach ($data as $tmp) {
-                            if (!empty($tmp)) {
-                                $colsToCheck++;
+                        $data = array_map(function($e) { return rtrim($e, "\n\r"); }, $data);
+                        foreach ($data as $k => $field) {
+                            $field = preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $field);
+                            $field = preg_replace('/\s+/S', " ", $field);
+                            $field = str_replace(array("\r\n", "\r", "\n", "\t"), ' ', $field);
+                            $field = trim(preg_replace("/(\s*[\r\n]+\s*|\s+)/", ' ', $field));
+                            $data[$k] = $field;
+                        }
+                        if ($row >= 1) {
+                            foreach ($data as $tmp) {
+                                if (!empty($tmp)) {
+                                    $colsToCheck++;
+                                }
                             }
                         }
+                        if ($numOfColumns > count($data)) {
+                            $tmpMsg = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
+                            $fileErrors[] = $tmpMsg;
+                            if ($hasError==0) {
+                                $fileToUploadInfo->num_of_cols  = count($data);
+                                $fileToUploadInfo->error_reported  = $tmpMsg;
+                            }
+                            $hasError = 1;
+                        }
+                        if ($numOfColumns < count($data)) {
+                            $fileErrors[] = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
+                            //$hasError = 1;
+                        }
+
+                        if ($row > 1) {
+                            $rowsToLoad[] = $data; // to prepare to load into tables after validation
+                            if ($hasError==0) {
+                                $fileToUploadInfo->num_of_cols  = count($data);
+                            }
+                        }
+                        $row++;
                     }
-                    if ($numOfColumns > count($data)) {
-                        $fileErrors[] = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
-                        $hasError = 1;
-                    }
-                    if ($numOfColumns < count($data)) {
-                        $fileErrors[] = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
-                        //$hasError = 1;
-                    }
-                    if ($row > 1) {
-                        $rowsToLoad[] = $data; // to prepare to load into tables after validation
-                    }
-                    $row++;
                 }
-            }
-            if ($hasError == 0) {
-                $loadMethod = 'loadRecords_on_'.$table;
-                $inserts = $this->$loadMethod($rowsToLoad,$cycle);
-                $fileErrors[] = "Table consolidated successfully " . $inserts . " records inserted ";
+                $fileToUploadInfo->num_of_rows  = $row;
+                if ($hasError == 0) {
+                    $loadMethod = 'loadRecords_on_'.$table;
+                    $inserts = $this->$loadMethod($rowsToLoad,$cycle);
+                    $tmpMsg = "Table ". $table . " successfully " . $inserts . " records inserted ";
+                    $fileErrors[] = $tmpMsg;
+                    $fileToUploadInfo->error_reported  = $tmpMsg;
+                    $this->removeFileAndUpdateProcess($fileToUploadInfo,$fileName);
+                } else {
+                    $fileToUploadInfo->error_reported  = $tmpMsg;
+                }
+                $fileToUploadInfo->save();
+            } else {
+                $tmpMsg  = "File seems was deleted or dont Exists";
+                $fileToUploadInfo->error_reported  = $tmpMsg;
+                $fileErrors[] = $tmpMsg;
+                $hasError == 1;
                 $this->removeFileAndUpdateProcess($fileToUploadInfo,$fileName);
             }
             return [

@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Helpers\LogActivity;
 use Illuminate\Support\Facades\Validator;
+use App\Models\GlobalActions;
 
 
 class ProcessFilesController extends Controller
@@ -20,6 +21,7 @@ class ProcessFilesController extends Controller
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
             $haveRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            $modelInfo = GlobalActions::getModelsExpectedFields();
             return view('admin/files/upload-files');
         } else {
             return view('admin/files/no-cycle');

@@ -25,11 +25,16 @@
                             </form>
                         </div>
                     </div>
+                    <div class="card-footer">
+                        <div class="btn-group float-end" role="group" aria-label="File-info">
+                            <button type="button" class="btn btn-outline-warning btn-sm protectMeShort" onclick="window.livewire.emit('showFileUploadInfo','{{$table}}')">File Info</button>
+                            <button type="button" class="btn btn-outline-warning btn-sm protectMeShort"  onclick="window.livewire.emit('showLastUploadInfo','{{$table}}')">Last Upload Info</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         @endforeach
     </div>
-
 
 @endsection
 @section('custom_script')
@@ -60,6 +65,26 @@
                 }
             })
         });
-
+        window.addEventListener('launch-show-info-modal', event => {
+            $('#fileUploadInfo1').modal({
+                backdrop: 'static',
+                keyboard: false
+            })
+            $('#fileUploadInfo1').modal("show");
+        })
+        window.addEventListener('closeThisModal1', event => {
+            $('#fileUploadInfo1').modal("hide");
+        })
+        window.addEventListener('launch-show-last_upload-info-modal', event => {
+            $('#fileUploadInfo2').modal({
+                backdrop: 'static',
+                keyboard: false
+            })
+            $('#fileUploadInfo2').modal("show");
+        })
+        window.addEventListener('closeThisModal2', event => {
+            $('#fileUploadInfo2').modal("hide");
+        })
 </script>
 @endsection
+@livewire('admin.show-uploads-info')
