@@ -9,6 +9,20 @@
 </style>
 
 <div class="container">
+    <ul class="nav nav-tabs mb-3">
+        <li class="nav-item protectMe">
+          <a class="nav-link active" aria-current="page" href="{{ url('/admin/upload') }}">Step 1 - Upload Files</a>
+        </li>
+        <li class="nav-item protectMe">
+          <a class="nav-link" href="{{ url('/admin/process-files') }}">Step 2 - Process Files</a>
+        </li>
+        <li class="nav-item protectMe">
+          <a class="nav-link" href="{{ url('/admin/consolidate') }}">Step 3 - Consolidate</a>
+        </li>
+        <li class="nav-item protectMe">
+          <a class="nav-link  protectMe" href="{{ url('/admin/view-consolidated') }}">Step 4 - Consolidated Report</a>
+        </li>
+    </ul>
     <div class="row">
         @foreach (config('constants.tables') as $table)
             <div class="col-6 ">
