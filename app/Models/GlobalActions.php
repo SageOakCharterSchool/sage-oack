@@ -11,13 +11,19 @@ class GlobalActions extends Model
 {
     use HasFactory;
 
-    protected function getModelNames(): array
+    protected function getModelNames($type=null): array
     {
         $path = app_path('Models') . '/*.php';
         $models = collect(glob($path))->map(fn ($file) => basename($file, '.php'))->toArray();
-        $modelsToExclude = [
-            'User','LogActivity','FileUploads','Cycle','ActivityLogs','GlobalActions'
-        ];
+        if ($type == "fileInfo") {
+            $modelsToExclude = [
+                'User','LogActivity','FileUploads','Cycle','ActivityLogs','GlobalActions'
+            ];
+        } else {
+            $modelsToExclude = [
+                'User','LogActivity','FileUploads','Cycle','ActivityLogs','TeacherStudent','GlobalActions'
+            ];
+        }
 
         $models = Arr::where($models, function ($value, $key) use($modelsToExclude) {
             if (!in_array($value, $modelsToExclude)){
@@ -40,7 +46,7 @@ class GlobalActions extends Model
     }
 
     protected function getModelsExpectedFields() {
-        $models = $this->getModelNames();
+        $models = $this->getModelNames("fileInfo");
         $modelDetails = [];
         $fieldsToRemove = ["created_by","student_id","teacher_id","cycle_id","students_list"];
         foreach ($models as $model) {
