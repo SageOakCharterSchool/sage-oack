@@ -75,12 +75,13 @@
                                     <th>
                                         @if ($header->Field == 'column_b' || $header->Field == 'column_c')
                                             @if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y")
-                                                {!! trim(decrypt($row->{$header->Field})) !!}
+                                                {{ trim(decrypt($row->{$header->Field})) }}
                                             @else
-                                                {!! trim(($row->{$header->Field})) !!}
+                                                {{ trim(($row->{$header->Field})) }}
                                             @endif
+
                                         @else
-                                        {!! trim($row->{$header->Field}) !!}
+                                            {{ trim($row->{$header->Field}) }}
                                         @endif
                                         <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
                                             @if ($header->Field == 'id')

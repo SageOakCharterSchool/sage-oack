@@ -23,6 +23,15 @@ use App\Http\Controllers\LogoutController;
 |
 */
 
+\DB::listen(function($sql) {
+
+    //        $fp = fopen('C:\wamp64\www\GoodLifeProd\GoodLife\public\debug_logs\sql_' . time() . '.txt', 'a+');
+    //        fwrite($fp, $sql->sql.PHP_EOL);
+    //        fwrite($fp, json_encode($sql->bindings).PHP_EOL);
+    //        fclose($fp);
+    //        echo "==========<br>".($sql->sql);$x = print_r($sql->bindings, true);echo "<pre>$x</pre>";
+});
+\DB::connection()->enableQueryLog();
 Route::get('/', function () {
     return view('welcome');
 });

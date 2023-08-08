@@ -94,8 +94,8 @@
                             </div>
                             <div class="card-footer">
                                 <div class="btn-group float-end" role="group" aria-label="File-info">
-                                    <button type="button" class="btn btn-outline-warning btn-sm protectMeShort" onclick="window.livewire.emit('showFileUploadInfo','{{$table}}')">File Info</button>
-                                    <button type="button" class="btn btn-outline-warning btn-sm protectMeShort"  onclick="window.livewire.emit('showLastUploadInfo','{{$table}}')">Last Upload Info</button>
+                                    <button type="button" class="btn btn-outline-warning btn-sm " onclick="window.livewire.emit('showFileUploadInfo','{{$table}}')">File Info</button>
+                                    <button type="button" class="btn btn-outline-warning btn-sm "  onclick="window.livewire.emit('showLastUploadInfo','{{$table}}')">Last Upload Info</button>
                                 </div>
                             </div>
                         </div>
@@ -104,6 +104,7 @@
             @endif
         @endforeach
     </div>
+    @livewire('admin.show-uploads-info')
 </div>
 @endsection
 @section('custom_script')
@@ -131,4 +132,4 @@
         })
 </script>
 @endsection
-@livewire('admin.show-uploads-info')
+

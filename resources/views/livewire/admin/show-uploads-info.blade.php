@@ -5,7 +5,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">File <b>{{$table}}</b> requirements</h5>
-                    <button type="button" wire:click="closeThisModal1"  class="close protectMeShort" data-dismiss="modal" aria-label="Close">
+                    <button type="button" wire:click="closeThisModal1"  class="close " data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
@@ -32,7 +32,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">File <b>{{$table}}</b> requirements</h5>
-                    <button type="button" wire:click="closeThisModal2"  class="close protectMeShort" data-dismiss="modal" aria-label="Close">
+                    <button type="button" wire:click="closeThisModal2"  class="close " data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>

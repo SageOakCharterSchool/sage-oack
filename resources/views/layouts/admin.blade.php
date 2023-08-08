@@ -69,7 +69,7 @@
     <!-- End custom js for this page-->
     {{-- <script src="js/jquery.cookie.js"></script> --}}
     <script src="{{ asset('assets/js/custom.js') }}"></script>
-
+    @include('layouts.includes._google_analytics')
     @livewireScripts
     @stack('script')
     @yield('custom_script')
