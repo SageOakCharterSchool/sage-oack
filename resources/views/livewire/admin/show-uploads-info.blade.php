@@ -22,7 +22,7 @@
                     </table>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" wire:click="closeThisModal1" class="btn btn-secondary protectMeShort" data-dismiss="modal">Close</button>
+                    <button type="button" wire:click="closeThisModal1" class="btn btn-secondary " data-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>
@@ -65,7 +65,7 @@
                     </table>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" wire:click="closeThisModal2" class="btn btn-secondary protectMeShort" data-dismiss="modal">Close</button>
+                    <button type="button" wire:click="closeThisModal2" class="btn btn-secondary " data-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>
