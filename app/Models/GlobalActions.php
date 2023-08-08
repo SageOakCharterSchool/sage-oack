@@ -16,7 +16,7 @@ class GlobalActions extends Model
         $path = app_path('Models') . '/*.php';
         $models = collect(glob($path))->map(fn ($file) => basename($file, '.php'))->toArray();
         $modelsToExclude = [
-            'User','LogActivity','FileUploads','Cycle','ActivityLogs','TeacherStudent','GlobalActions'
+            'User','LogActivity','FileUploads','Cycle','ActivityLogs','GlobalActions'
         ];
 
         $models = Arr::where($models, function ($value, $key) use($modelsToExclude) {
@@ -42,7 +42,7 @@ class GlobalActions extends Model
     protected function getModelsExpectedFields() {
         $models = $this->getModelNames();
         $modelDetails = [];
-        $fieldsToRemove = ["created_by","student_id","teacher_id","cycle_id"];
+        $fieldsToRemove = ["created_by","student_id","teacher_id","cycle_id","students_list"];
         foreach ($models as $model) {
             $myModel = "\App\Models\\$model";
             $tmp = new $myModel;

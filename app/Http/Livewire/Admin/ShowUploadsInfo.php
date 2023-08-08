@@ -21,6 +21,7 @@ class ShowUploadsInfo extends Component
 
     public function boot() {
         $this->modelInfoGlobal = (GlobalActions::getModelsExpectedFields());
+        //dd($this->modelInfoGlobal );
     }
     public function showFileUploadInfo($table) {
         $this->openModal1 = true;
