@@ -18,11 +18,14 @@ class BlockIpMiddleware
 
     public function handle(Request $request, Closure $next)
     {
+        //dd(getenv('BLOCK_BY_IP_ACTIVE'));
         if (getenv('BLOCK_BY_IP_ACTIVE')=="Y") {
-            $blockIps = explode(",",getenv('IPS_ALLOWED'));
-            //dd($request->ip(),$blockIps);
-            if (!in_array($request->ip(), $blockIps)) {
-                abort(403, "You are restricted to access the site.");
+            if (\Auth::user()->role_as == 1) {
+                $blockIps = explode(",",getenv('IPS_ALLOWED'));
+                //dd($request->ip(),$blockIps);
+                if (!in_array($request->ip(), $blockIps)) {
+                    abort(403, "You are restricted to access the site.");
+                }
             }
         }
         return $next($request);

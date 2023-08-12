@@ -10,7 +10,7 @@
         @if ($isPDF == "Y")
         <img src="{{getenv('APP_URL')}}/assets/images/report-header.png" alt="" width="90%">
         @else
-        <img src="{{getenv('APP_URL')}}/assets/images/report-header.png" alt="" >
+        <img src="{{getenv('APP_URL')}}/assets/images/report-header.png" alt="" width="90%">
         @endif
     </div>
     <div class="row">
@@ -81,7 +81,7 @@
                 <strong>QUALIFYING SUBJECT</strong>
             </div>
             <div>
-                {{$math_list[0]->column_f  ?? ''}}
+                {{$math_lists[0]->column_f  ?? ''}}
             </div>
             <div>
                 {{$student->column_f  ?? ''}}
@@ -102,7 +102,7 @@
                             </span>
                         </td>
                         <td style="width: 80%">
-                            {{ $math_list[0]->column_j  ?? ''}}
+                            {{ $math_lists[0]->column_j  ?? ''}}
                         </td>
                     </tr>
                     <tr>
@@ -134,7 +134,7 @@
                             </span>
                         </td>
                         <td style="width: 80%">
-                            {{ $math_list[0]->column_o  ?? ''}}
+                            {{ $math_lists[0]->column_o  ?? ''}}
                         </td>
                     </tr>
                     <tr>
@@ -166,7 +166,7 @@
                             </span>
                         </td>
                         <td style="width: 80%">
-                            {{ $math_list[0]->column_z  ?? ''}}
+                            {{ $math_lists[0]->column_z  ?? ''}}
                         </td>
                     </tr>
                     <tr>
