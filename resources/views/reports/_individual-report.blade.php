@@ -391,7 +391,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_math_moys[0]->column_ab  ?? '' }}
+                                {{ $i_ready_math_mid_years[0]->column_ab  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -401,7 +401,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_math_moys[0]->column_ae  ?? '' }}
+                                {{ $i_ready_math_mid_years[0]->column_ae  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -411,7 +411,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_math_moys[0]->column_ac  ?? '' }}
+                                {{ $i_ready_math_mid_years[0]->column_ac  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -421,7 +421,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_reading_moy_s[0]->column_ab  ?? '' }}
+                                {{ $i_ready_reading_mid_years[0]->column_ab  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -431,7 +431,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_reading_moy_s[0]->column_ae  ?? '' }}
+                                {{ $i_ready_reading_mid_years[0]->column_ae  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -441,7 +441,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_reading_moy_s[0]->column_ac  ?? '' }}
+                                {{ $i_ready_reading_mid_years[0]->column_ac  ?? '' }}
                             </td>
                         </tr>
                     </table>
@@ -466,7 +466,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_ae  ?? '' }}
+                                {{ $consolidate->column_ae  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -476,7 +476,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_af  ?? '' }}
+                                {{ $consolidate->column_af  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -486,7 +486,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_ag  ?? '' }}
+                                {{ $consolidate->column_ag  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -496,7 +496,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_ah  ?? '' }}
+                                {{ $consolidate->column_ah  ?? '' }}
                             </td>
                         </tr>
                     </table>
@@ -591,7 +591,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_ai  ?? '' }}
+                                {{ $consolidate->column_ai  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -601,7 +601,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_aj  ?? '' }}
+                                {{ $consolidate->column_aj  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -611,7 +611,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_ak ?? '' }}
+                                {{ $consolidate->column_ak ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -621,7 +621,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_al  ?? ''  ?? ''}}
+                                {{ $consolidate->column_al  ?? ''  ?? ''}}
                             </td>
                         </tr>
                     </table>
@@ -885,7 +885,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_be  ?? ''}}
+                                {{ $consolidate->column_be  ?? ''}}
                             </td>
                         </tr>
                         <tr>
@@ -895,7 +895,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_bf  ?? ''}}
+                                {{ $consolidate->column_bf  ?? ''}}
                             </td>
                         </tr>
                     </table>
@@ -953,7 +953,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_bg ?? '' }}
+                                {{ $consolidate->column_bg ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -963,7 +963,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidated[0]->column_bh ?? '' }}
+                                {{ $consolidate->column_bh ?? '' }}
                             </td>
                         </tr>
                     </table>

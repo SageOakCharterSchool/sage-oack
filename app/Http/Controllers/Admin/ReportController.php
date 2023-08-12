@@ -143,8 +143,9 @@ class ReportController extends Controller
                 }
                 extract($result[0]);
                 $consolidate = $result[1];
-
-
+                //dd($easy_cbm_falls[0]);
+                //dd($consolidate);
+                //dd($i_ready_math_boys[0],$i_ready_math_mid_years[0],$i_ready_math_eoy_s[0]);
                 $isConsolidated = "N";
                 $html .= view('reports/_individual-report',compact(
                     'isConsolidated',
