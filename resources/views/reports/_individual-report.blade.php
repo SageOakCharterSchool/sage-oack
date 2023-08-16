@@ -207,7 +207,7 @@
                             </span>
                         </td>
                         <td style="width: 80%">
-                            {{ $attendance_ela[0]->column_h ?? ''}}
+                            {{ $attendance_elas[0]->column_h ?? ''}}
                         </td>
                     </tr>
                 </table>

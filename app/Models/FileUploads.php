@@ -1857,88 +1857,99 @@ class FileUploads extends Model
                 'column_g' => $student->column_g, //Teacher Name
                 'column_h' => JMHelper::JMGetValues($math_lists,'column_f'), //Qualifying Subject 2
                 'column_i' => $student->column_j, //INTERVENTION PROGRAM RECOMMENDED
-                'column_j' => $student->column_o, //INTERVENTION PROGRAM SELECTED
+                'column_j' => JMHelper::JMGetValues($math_lists,'column_j'), //INTERVENTION PROGRAM RECOMMENDED
+                'column_k' => $student->column_o, //INTERVENTION PROGRAM SELECTED
+                'column_l' => JMHelper::JMGetValues($math_lists,'column_o'), //IREADY RELATIVE PLACEMENT MATH FALL
                 //
-                'column_k' => JMHelper::JMGetValues($i_ready_math_boys,'column_ab'),//IREADY POINTS MATH FALL
-                'column_l' => JMHelper::JMGetValues($i_ready_math_boys,'column_ae'), //IREADY RELATIVE PLACEMENT MATH FALL
-                'column_m' => JMHelper::JMGetValues($i_ready_math_boys,'column_ac'), //IREADY LEVEL MATH FALL
+                'column_m' => JMHelper::JMGetValues($i_ready_math_boys,'column_ab'), //IREADY LEVEL MATH FALL
+                'column_n' => JMHelper::JMGetValues($i_ready_math_boys,'column_ae'), //IREADY POINTS READING FALL
+                'column_o' => JMHelper::JMGetValues($i_ready_math_boys,'column_ac'), //IREADY POINTS READING FALL
                 //
-                'column_n' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ab'), //IREADY POINTS READING FALL
-                'column_o' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ae'), //IREADY RELATIVE PLACEMENT READING FALL
-                'column_p' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ac'), //IREADY LEVEL READING FALL
+                'column_p' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ab'), //IREADY POINTS READING FALL
+                'column_q' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ae'), //IREADY POINTS READING FALL
+                'column_r' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ac'), //IREADY POINTS READING FALL
                 //
-                'column_q' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ab'), //IREADY POINTS MATH MID YEAR
-                'column_r' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ae'), //IREADY RELATIVE PLACEMENT MATH MID YEAR
-                'column_s' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ac'), //IREADY LEVEL MATH MID YEAR
+                'column_s' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ab'), //IREADY POINTS MATH MID YEAR
+                'column_t' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ae'), //IREADY RELATIVE PLACEMENT MATH MID YEAR
+                'column_u' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ac'), //IREADY LEVEL MATH MID YEAR
                 //
-                'column_t' => JMHelper::JMGetValues($i_ready_reading_mid_years,'column_ab'), //IREADY POINTS READING MID YEAR
-                'column_u' => JMHelper::JMGetValues($i_ready_reading_mid_years,'column_ae'), //IREADY RELATIVE PLACEMENT READING MID YEAR
-                'column_v' => JMHelper::JMGetValues($i_ready_reading_mid_years,'column_ac'), //IREADY LEVEL READING MID YEAR
+                'column_v' => JMHelper::JMGetValues($i_ready_reading_mid_years,'column_ab'), //IREADY POINTS READING MID YEAR
+                'column_w' => JMHelper::JMGetValues($i_ready_reading_mid_years,'column_ae'), //IREADY RELATIVE PLACEMENT READING MID YEAR
+                'column_x' => JMHelper::JMGetValues($i_ready_reading_mid_years,'column_ac'), //IREADY LEVEL READING MID YEAR
                 //
-                'column_w' => JMHelper::JMGetValues($i_ready_math_eoy_s,'column_ab'), //IREADY POINTS MATH END OF YEAR
-                'column_x' => JMHelper::JMGetValues($i_ready_math_eoy_s,'column_ae'), //IREADY RELATIVE PLACEMENT MATH END OF YEAR
-                'column_y' => JMHelper::JMGetValues($i_ready_math_eoy_s,'column_ac'), //IREADY LEVEL MATH END OF YEAR
+                'column_y'  => JMHelper::JMGetValues($i_ready_math_eoy_s,'column_ab'), //IREADY POINTS MATH END OF YEAR
+                'column_z'  => JMHelper::JMGetValues($i_ready_math_eoy_s,'column_ae'), //IREADY RELATIVE PLACEMENT MATH END OF YEAR
+                'column_aa' => JMHelper::JMGetValues($i_ready_math_eoy_s,'column_ac'), //IREADY LEVEL MATH END OF YEAR
                 //
-                'column_z'  => JMHelper::JMGetValues($i_ready_reading_eoy_s,'column_ab'), //IREADY POINTS READING END OF YEAR
-                'column_aa' => JMHelper::JMGetValues($i_ready_reading_eoy_s,'column_ae'), //IREADY RELATIVE PLACEMENT READING END OF YAER
-                'column_ab' => JMHelper::JMGetValues($i_ready_reading_eoy_s,'column_ac'), //IREADY LEVEL READING END OF YEAR
+                'column_ab' => JMHelper::JMGetValues($i_ready_reading_eoy_s,'column_ab'), //IREADY POINTS READING END OF YEAR
+                'column_ac' => JMHelper::JMGetValues($i_ready_reading_eoy_s,'column_ae'), //IREADY RELATIVE PLACEMENT READING END OF YAER
+                'column_ad' => JMHelper::JMGetValues($i_ready_reading_eoy_s,'column_ac'), //IREADY LEVEL READING END OF YEAR
                 //
-                'column_ac' => '', //IREADY GROWTH POINTS MATH MID YEAR
-                'column_ad' => '', //IREADY LEVELS MATH GROWTH MID YEAR
-                'column_ae' => '', //IREADY GROWTH POINTS READING MID YEAR
-                'column_af' => '', //IREADY LEVELS READING GROWTH MID YEAR
-                'column_ag' => '', //IREADY GROWTH POINTS MATH END OF YEAR
-                'column_ah' => '', //IREADY LEVELS MATH GROWTH END OF YEAR
-                'column_ai' => '', //IREADY GROWTH POINTS READING END OF YEAR
-                'column_aj' => '', //IREADY LEVELS READING GROWTH END OF YEAR
-                'column_ak' => JMHelper::JMGetValues($easy_cbm_falls,'column_ad'), //FLUENCY Percentile
-                'column_al' => JMHelper::JMGetValues($easy_cbm_falls,'column_aj'), //VOCAB Percentile
-                'column_am' => JMHelper::JMGetValues($easy_cbm_falls,'column_az'), //PROF Passage Reading
-                'column_an' => JMHelper::JMGetValues($easy_cbm_falls,'column_t'), //letter name accuracy
-                'column_ao' => JMHelper::JMGetValues($easy_cbm_falls,'column_w'), //letter sound accuracy
-                'column_ap' => JMHelper::JMGetValues($easy_cbm_falls,'column_am'), //word accuracy
-                'column_aq' => JMHelper::JMGetValues($easy_cbm_falls,'column_ag'), //phoneme accuracy
-                'column_ar' => JMHelper::JMGetValues($easy_cbm_falls,'column_as'), //READING RISK
-                'column_as' => JMHelper::JMGetValues($easy_cbm_falls,'column_ap'), //PROF MATH PERCENTILE
-                'column_at' => JMHelper::JMGetValues($easy_cbm_falls,'column_at'), //MATH RISK
+                'column_ae' => '', //IREADY GROWTH POINTS MATH MID YEAR
+                'column_af' => '', //IREADY LEVELS MATH GROWTH MID YEAR
+                'column_ag' => '', //IREADY GROWTH POINTS READING MID YEAR
+                'column_ah' => '', //IREADY LEVELS READING GROWTH MID YEAR
+                'column_ai' => '', //IREADY GROWTH POINTS MATH END OF YEAR
+                'column_aj' => '', //IREADY LEVELS MATH GROWTH END OF YEAR
+                'column_ak' => '', //IREADY GROWTH POINTS READING END OF YEAR
+                'column_al' => '', //IREADY LEVELS READING GROWTH END OF YEAR
                 //
-                'column_au' => JMHelper::JMGetValues($easy_cbm_progmons,'column_s'), //Progress Monitoring Test Given
-                'column_av' => JMHelper::JMGetValues($easy_cbm_progmons,'column_w'), //Progress Monitoring Accuracy Percentile
-                'column_aw' => JMHelper::JMGetValues($star_fall_maths,'column_j'), //STAR Assessment Math Fall
-                'column_ax' => JMHelper::JMGetValues($star_fall_readings,'column_j'), //STAR Assessment Reading Fall
-                'column_ay' => JMHelper::JMGetValues($star_mid_year_maths,'column_q'), //STAR Assessment Math Mid Year
-                'column_az' => JMHelper::JMGetValues($star_mid_year_readings,'column_t'), //STAR Assessment Reading Mid Year
-                'column_ba' => JMHelper::JMGetValues($star_eoy_maths,'column_q'), //STAR Assessment Math End of Year
-                'column_bb' => JMHelper::JMGetValues($star_eoy_readings,'column_t'), //STAR Assessment Reading End of Year
+                'column_am' => JMHelper::JMGetValues($easy_cbm_falls,'column_ad'), //FLUENCY Percentile
+                'column_an' => JMHelper::JMGetValues($easy_cbm_falls,'column_aj'), //VOCAB Percentile
+                'column_ao' => JMHelper::JMGetValues($easy_cbm_falls,'column_z'), //PROF Passage Reading
+                'column_ap' => JMHelper::JMGetValues($easy_cbm_falls,'column_t'), //letter name accuracy
+                'column_aq' => JMHelper::JMGetValues($easy_cbm_falls,'column_w'), //letter sound accuracy
+                'column_ar' => JMHelper::JMGetValues($easy_cbm_falls,'column_am'), //word accuracy
+                'column_as' => JMHelper::JMGetValues($easy_cbm_falls,'column_ag'), //phoneme accuracy
+                'column_at' => JMHelper::JMGetValues($easy_cbm_falls,'column_as'), //READING RISK
+                'column_au' => JMHelper::JMGetValues($easy_cbm_falls,'column_ap'), //PROF MATH PERCENTILE
+                'column_av' => JMHelper::JMGetValues($easy_cbm_falls,'column_at'), //MATH RISK
+                //
+                'column_aw' => JMHelper::JMGetValues($easy_cbm_progmons,'column_s'), //Progress Monitoring Test Given
+                'column_ax' => JMHelper::JMGetValues($easy_cbm_progmons,'column_w'), //Progress Monitoring Accuracy Percentile
+                'column_ay' => JMHelper::JMGetValues($star_fall_maths,'column_j'), //STAR Assessment Math Fall
+                'column_az' => JMHelper::JMGetValues($star_fall_readings,'column_j'), //STAR Assessment Reading Fall
+                'column_ba' => JMHelper::JMGetValues($star_mid_year_maths,'column_q'), //STAR Assessment Math Mid Year
+                'column_bb' => JMHelper::JMGetValues($star_mid_year_readings,'column_t'), //STAR Assessment Reading Mid Year
+                'column_bc' => JMHelper::JMGetValues($star_eoy_maths,'column_q'), //STAR Assessment Math End of Year
+                'column_bd' => JMHelper::JMGetValues($star_eoy_readings,'column_t'), //STAR Assessment Reading End of Year
+                //
+                'column_be' => '', //STAR Assessment GROWTH Math Mid Year
+                'column_bf' => '', //STAR Assessment GROWTH Reading Mid Year
+                'column_bg' => '', //STAR Assessment GROWTH Math End of Year
+                'column_bh' => '', //STAR Assessment GROWTH Reading End of Year
+                //
+                'column_bi' => '',
+                //
+                'column_bj' => JMHelper::JMGetValues($i_ready_math_minutes,'column_v'),
+                'column_bk' => JMHelper::JMGetValues($i_ready_reading_minutes,'column_v'),
+                'column_bl' => JMHelper::JMGetValues($freckle_minutes,'column_i'),
+                'column_bm' => JMHelper::JMGetValues($freckle_minutes,'column_j'),
+                'column_bn' => JMHelper::JMGetValues($read180_minutes,'column_h'),
+                'column_bn' => JMHelper::JMGetValues($v_math_minutes,'column_h'),
+                'column_bp' => JMHelper::JMGetValues($math180_minutes,'column_h'),
+                //
+                'column_bq' => $student->column_z,
+                'column_br' => $student->column_w, //Notes
 
-                'column_bc' => '', //STAR Assessment GROWTH Math Mid Year
-                'column_bd' => '', //STAR Assessment GROWTH Reading Mid Year
-                'column_be' => '', //STAR Assessment GROWTH Math End of Year
-                'column_bf' => '', //STAR Assessment GROWTH Reading End of Year
-                'column_bg' => '', //Intervention class attendance
-                'column_bh' => JMHelper::JMGetValues($i_ready_math_minutes,'column_bz'), //IREADY MINUTES MATH
-                'column_bi' => JMHelper::JMGetValues($i_ready_reading_minutes,'column_bz'), //IREADY MINUTES READING
-                'column_bj' => JMHelper::JMGetValues($freckle_minutes,'column_i'), //FRECKLE MINUTES MATH
-                'column_bk' => JMHelper::JMGetValues($freckle_minutes,'column_j'), //FRECKLE MINUTES READING
-                'column_bl' => JMHelper::JMGetValues($read180_minutes,'column_h'), //Read 180 Minutes
-                'column_bm' => JMHelper::JMGetValues($v_math_minutes,'column_h'), //Vmath Minutes
-                'column_bn' => JMHelper::JMGetValues($math180_minutes,'column_h'), //Math 180 Minutes
-                'column_bo' => $student->column_z, //CLASS INFO
-                'column_bp' => $student->column_w, //Notes
             ];
-            $data['column_ac'] = JMHelper::JMCalculate($data,'column_o','column_k','-');
-            $data['column_ad'] = JMHelper::JMCalculate($data,'column_s','column_m','-');
-            $data['column_ae'] = JMHelper::JMCalculate($data,'column_q','column_m','-');
-            $data['column_af'] = JMHelper::JMCalculate($data,'column_v','column_p','-');
-            $data['column_ag'] = JMHelper::JMCalculate($data,'column_s','column_k','-');
-            $data['column_ah'] = JMHelper::JMCalculate($data,'column_t','column_m','-');
+
+            $data['column_ae'] = JMHelper::JMCalculate($data,'column_s','column_m','-');
+            $data['column_af'] = JMHelper::JMCalculate($data,'column_u','column_o','-');
+            $data['column_ag'] = JMHelper::JMCalculate($data,'column_v','column_p','-');
+            $data['column_ah'] = JMHelper::JMCalculate($data,'column_x','column_r','-');
             $data['column_ai'] = JMHelper::JMCalculate($data,'column_y','column_m','-');
-            $data['column_aj'] = JMHelper::JMCalculate($data,'column_ab','column_p','-');
-            $data['column_bc'] = JMHelper::JMCalculate($data,'column_an','column_al','-');
-            $data['column_bd'] = JMHelper::JMCalculate($data,'column_ao','column_am','-');
-            $data['column_be'] = JMHelper::JMCalculate($data,'column_ap','column_al','-');
-            $data['column_bf'] = JMHelper::JMCalculate($data,'column_aa','column_am','-');
-            $data['column_bg'] = 0; // ??????????;
+            $data['column_aj'] = JMHelper::JMCalculate($data,'column_aa','column_o','-');
+            $data['column_ak'] = JMHelper::JMCalculate($data,'column_ab','column_p','-');
+            $data['column_al'] = JMHelper::JMCalculate($data,'column_ad','column_r','-');
+            //
+            $data['column_be'] = JMHelper::JMCalculate($data,'column_ba','column_ay','-');
+            $data['column_bf'] = JMHelper::JMCalculate($data,'column_bb','column_az','-');
+            $data['column_bg'] = JMHelper::JMCalculate($data,'column_bc','column_ay','-');
+            $data['column_bh'] = JMHelper::JMCalculate($data,'column_bd','column_az','-');
+
+
+
             Consolidated::create($data);
             $inserted++;
             //dd($data);
@@ -1956,7 +1967,7 @@ class FileUploads extends Model
         $attendance_elas = AttendanceEla::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $attendance_maths = AttendanceMath::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $easy_cbm_falls = EasyCBMFall::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
-        $easy_cbm_progmons = EasyCBMFall::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $easy_cbm_progmons = EasyCBMProgMon::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $freckle_minutes = FreckleMinutes::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $math_lists = MathList::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $i_ready_math_boys = IReadyMathBOY::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
