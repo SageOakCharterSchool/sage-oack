@@ -214,7 +214,7 @@ return [
     'aliases' => Facade::defaultAliases()->merge([
         // 'ExampleClass' => App\Example\ExampleClass::class,
         'LogActivity' => App\Helpers\LogActivity::class,
-        'JMHelpler' => App\Helpers\JMHelper::class,
+        'JMHelper' => App\Helpers\JMHelper::class,
         'PDF' => Barryvdh\DomPDF\Facade::class,
         'Debugbar' => Barryvdh\Debugbar\Facade::class,
     ])->toArray(),

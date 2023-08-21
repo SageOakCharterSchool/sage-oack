@@ -92,6 +92,7 @@
                                                     <ul class="dropdown-menu">
                                                         <li><a class="dropdown-item protectMeShort" target="_blank" href="{{ url('/admin/generate-individual-report/' . $row->id ) }}">Report</a></li>
                                                         <li><a class="dropdown-item " wire:click.prevent="showStudentCounts({{$row->id}})" data-bs-toggle="modal" data-bs-target="#showStudentCounts">Show Counts</a></li>
+                                                        <li><a class="dropdown-item " target="_blank" href="{{ url('/admin/generate-analysis-report/' . $row->id ) }}">Show Analysis</a></li>
                                                     </ul>
                                                 </div>
                                             @endif

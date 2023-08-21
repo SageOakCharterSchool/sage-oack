@@ -24,6 +24,27 @@ class ReportController extends Controller
         return view('reports.no-report-generated');
     }
 
+    public function generateAnalysisReport($id) {
+        $allTablesPerStudent = [];
+        $cycle = Cycle::getCurrentCycle();
+        $tableColumnInfo = \DB::select('SHOW FULL COLUMNS FROM consolidateds');
+        if ($cycle) {
+            $row = Consolidated::where('cycle_id',$cycle->id)
+                            ->where('student_id','<>','')
+                            ->first();
+            if ($row) {
+                $result = FileUploads::generateReport($row->id);
+                if ($result) {
+                    extract($result[0]);
+                    $tableValues = $result[0];
+                    $consolidate = $result[1];
+                    //dd($tableColumnInfo);
+                    return view('reports/analysis-report',compact('allTablesPerStudent','tableColumnInfo','tableValues','consolidate'));
+                }
+            }
+        }
+    }
+
     public function generateConsolidatedReport() {
         LogActivity::addToLog('Generate Consolidated Report');
         $allTablesPerStudent = [];
