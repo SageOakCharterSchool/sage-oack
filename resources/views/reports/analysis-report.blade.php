@@ -10,6 +10,7 @@
         <tr>
             @if ($colInfo->Comment != "")
                 <td style="width: 15%">{{$colInfo->Comment}}</td>
+                <td style="width: 15%">{{$colInfo->Field}}</td>
                 <td style="widows: 15%">{{ ($analysis[0] ?? "") }}</td>
                 <td style="widows: 15%">{{ ($analysis[1] ?? "") }}</td>
                 <td style="widows: 15%">{{ ($analysis[2] ?? "") }}</td>
