@@ -66,16 +66,26 @@ class JMHelper
                 break;
             case "column_b":
                 //var_dump($field);
+                if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                    $tmp = decrypt($tableValues['student']->column_a);
+                } else {
+                    $tmp = ($tableValues['student']->column_a);
+                }
                 $return = [
                     'student_list',
-                    decrypt($tableValues['student']->column_a)
+                    $tmp
                 ];
                 return $return;
                 break;
             case "column_c":
+                if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                    $tmp = decrypt($tableValues['student']->column_b);
+                } else {
+                    $tmp = ($tableValues['student']->column_b);
+                }
                 $return = [
                     'student_list',
-                    decrypt($tableValues['student']->column_b)
+                    $tmp
                 ];
                 return $return;
                 break;
