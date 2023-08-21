@@ -31,6 +31,7 @@ class ReportController extends Controller
         if ($cycle) {
             $row = Consolidated::where('cycle_id',$cycle->id)
                             ->where('student_id','<>','')
+                            ->where('id',$id)
                             ->first();
             if ($row) {
                 $result = FileUploads::generateReport($row->id);
