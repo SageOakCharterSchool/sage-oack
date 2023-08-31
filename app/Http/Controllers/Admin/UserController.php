@@ -23,6 +23,7 @@ class UserController extends Controller
         LogActivity::addToLog('update user');
         $user = User::findOrFail($userId);
         $user->status = ($request->status);
+        $user->role_as = ($request->role_as);
         $user->update();
 
         return redirect('admin/user')->with('message','User Updated Succesfully');

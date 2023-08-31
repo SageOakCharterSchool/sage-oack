@@ -3,6 +3,11 @@
 namespace App\Http;
 
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
+use App\Http\Middleware\IsAdmin;
+use App\Http\Middleware\IsTeacher;
+use App\Http\Middleware\IsTeacherAdmin;
+use App\Http\Middleware\IsUser;
+
 
 class Kernel extends HttpKernel
 {
@@ -66,5 +71,9 @@ class Kernel extends HttpKernel
         'isAdmin' => \App\Http\Middleware\AdminMiddleware::class,
         'isUser' => \App\Http\Middleware\UserMiddleware::class,
         'blockIP' => \App\Http\Middleware\BlockIpMiddleware::class,
+        'IsUser' => IsUser::class,
+        'IsTeacher' => IsTeacher::class,
+        'IsTeacherAdmin' => IsTeacherAdmin::class,
+        'IsAdmin' => IsAdmin::class
     ];
 }

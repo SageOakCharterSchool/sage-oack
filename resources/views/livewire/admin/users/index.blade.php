@@ -20,6 +20,7 @@
                                 <th>ID</th>
                                 <th>Name</th>
                                 <th>Email</th>
+                                <th>Type</th>
                                 <th>Status</th>
                                 <th>Verified</th>
                                 <th>Created</th>
@@ -33,6 +34,7 @@
                                 <th>{{ $user->id}}</th>
                                 <th>{{ $user->name}}</th>
                                 <th>{{ $user->email}}</th>
+                                <th>{{ (($user->role_as == 0) ? 'Student' : (($user->role_as == 2) ? 'Teacher' : 'Admin'))}}</th>
                                 <th>{{ ($user->status == 0) ? 'Inactive' : 'Active'}}</th>
                                 <th>{{ ($user->email_verified == 0) ? 'No' : 'Yes'}}</th>
                                 <th>{{ $user->created_at}}</th>

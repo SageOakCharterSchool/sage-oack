@@ -47,6 +47,30 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    public function isAdmin()
+    {
+        if ($this->role_as == 1 && $this->status == 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public function isTeacher()
+    {
+        if ($this->role_as == 2 && $this->status == 1) {
+            return true;
+        }
+        return false;
+    }
+
+    public function isUser()
+    {
+        if ($this->role_as == 0 && $this->status == 1) {
+            return true;
+        }
+        return false;
+    }
+
     /**
      * Get the user associated with the User
      *
