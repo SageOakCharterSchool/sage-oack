@@ -2,7 +2,6 @@
 
 namespace App\Observers;
 
-use App\Models\Attendance;
 use App\Models\TeacherStudent;
 use App\Models\Cycle;
 use App\Models\GlobalActions;

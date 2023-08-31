@@ -218,35 +218,7 @@ class FileUploads extends Model
         return $arr;
     }
 
-    protected function loadRecords_on_attendances($rows,Cycle $cycle) {
-        Attendance::removeRecordsOnCurrentCycle($cycle);
-        $inserts = 0;
-        foreach ($rows as $row) {
-            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
-                //$row[0] = encrypt($row[0]); //HIPPA & ERPA
-                $row[1] = encrypt($row[1]); //HIPPA & ERPA
-                $row[2] = encrypt($row[2]); //HIPPA & ERPA
-            }
-            $i = 0;
-            $data = [
-                'created_by' => Auth::id(), //created_by
-                'student_id' => $row[0], //student_id
-                'cycle_id' => $cycle->id, //student_id
-                'column_a' => $row[$i++], //SSID
-                'column_b' => $row[$i++], //Student Last Name
-                'column_c' => $row[$i++], //Student First Name
-                'column_d' => $row[$i++], //44993
-                'column_e' => $row[$i++], //44994
-                'column_f' => $row[$i++], //44995
-                'column_g' => $row[$i++], //44996
-                'column_h' => $row[$i++], //Percentage of attendance
-            ];
-            Attendance::create($data);
-            $inserts++;
-        }
 
-        return $inserts;
-    }
 
     protected function loadRecords_on_easy_cbm_falls($rows,Cycle $cycle) {
         EasyCBMFall::removeRecordsOnCurrentCycle($cycle);
@@ -417,89 +389,65 @@ class FileUploads extends Model
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Last Name
                 'column_b' => $row[$i++], //First Name
-                'column_c' => $row[$i++], //student_id
-                'column_d' => $row[$i++], //Enrolled
-                'column_e' => $row[$i++], //Student Grade
-                'column_f' => $row[$i++], //Academic Year
-                'column_g' => $row[$i++], //School
-                'column_h' => $row[$i++], //Subject
-                'column_i' => $row[$i++], //User Name
-                'column_j' => $row[$i++], //Sex
-                'column_k' => $row[$i++], //Hispanic or Latino
-                'column_l' => $row[$i++], //Race
-                'column_m' => $row[$i++], //English Language Learner
-                'column_n' => $row[$i++], //Special Education
-                'column_o' => $row[$i++], //Economically Disadvantaged
-                'column_p' => $row[$i++], //Migrant
-                'column_q' => $row[$i++], //Class(es)
-                'column_r' => $row[$i++], //Class Teacher(s)
-                'column_s' => $row[$i++], //Report Group(s)
-                'column_t' => $row[$i++], //Number of Completed Diagnostics during the time frame
-                'column_u' => $row[$i++], //Annual Typical Growth Measure
-                'column_v' => $row[$i++], //Annual Stretch Growth Measure
-                'column_w' => $row[$i++], //Diagnostic Gain (Note: negative gains=zero)
-                'column_x' => $row[$i++], //Diagnostic: Start Date (Most Recent)
-                'column_y' => $row[$i++], //Diagnostic: Completion Date (Most Recent)
-                'column_z' => $row[$i++], //Diagnostic: Time on Task (min) (Most Recent)
-                'column_aa' => $row[$i++], //Diagnostic: Rush Flag (Most Recent)
-                'column_ab' => $row[$i++], //Diagnostic: Overall Scale Score (Most Recent)
-                'column_ac' => $row[$i++], //Diagnostic: Overall Placement (Most Recent)
-                'column_ad' => $row[$i++], //Diagnostic: Percentile (Most Recent)
-                'column_ae' => $row[$i++], //Diagnostic: Overall Relative Placement (Most Recent)
-                'column_af' => $row[$i++], //Diagnostic: Tier (Most Recent)
-                'column_ag' => $row[$i++], //Diagnostic: Quantile Measure (Most Recent)
-                'column_ah' => $row[$i++], //Diagnostic: Quantile Range (Most Recent)
-                'column_ai' => $row[$i++], //Diagnostic: Grouping (Most Recent)
-                'column_aj' => $row[$i++], //Diagnostic: Start Date (1)
-                'column_ak' => $row[$i++], //Diagnostic: Completion Date (1)
-                'column_al' => $row[$i++], //Diagnostic: Time on Task (min) (1)
-                'column_am' => $row[$i++], //Diagnostic: Rush Flag (1)
-                'column_an' => $row[$i++], //Diagnostic: Overall Scale Score (1)
-                'column_ao' => $row[$i++], //Diagnostic: Overall Placement (1)
-                'column_ap' => $row[$i++], //Diagnostic: Percentile (1)
-                'column_aq' => $row[$i++], //Diagnostic: Overall Relative Placement (1)
-                'column_ar' => $row[$i++], //Diagnostic: Tier (1)
-                'column_as' => $row[$i++], //Diagnostic: Start Date (2)
-                'column_at' => $row[$i++], //Diagnostic: Completion Date (2)
-                'column_au' => $row[$i++], //Diagnostic: Time on Task (min) (2)
-                'column_av' => $row[$i++], //Diagnostic: Rush Flag (2)
-                'column_aw' => $row[$i++], //Diagnostic: Overall Scale Score (2)
-                'column_ax' => $row[$i++], //Diagnostic: Overall Placement (2)
-                'column_ay' => $row[$i++], //Diagnostic: Percentile (2)
-                'column_az' => $row[$i++], //Diagnostic: Overall Relative Placement (2)
-                'column_ba' => $row[$i++], //Diagnostic: Tier (2)
-                'column_bb' => $row[$i++], //Diagnostic: Start Date (3)
-                'column_bc' => $row[$i++], //Diagnostic: Completion Date (3)
-                'column_bd' => $row[$i++], //Diagnostic: Time on Task (min) (3)
-                'column_be' => $row[$i++], //Diagnostic: Rush Flag (3)
-                'column_bf' => $row[$i++], //Diagnostic: Overall Scale Score (3)
-                'column_bg' => $row[$i++], //Diagnostic: Overall Placement (3)
-                'column_bh' => $row[$i++], //Diagnostic: Percentile (3)
-                'column_bi' => $row[$i++], //Diagnostic: Overall Relative Placement (3)
-                'column_bj' => $row[$i++], //Diagnostic: Tier (3)
-                'column_bk' => $row[$i++], //Diagnostic: Start Date (4)
-                'column_bl' => $row[$i++], //Diagnostic: Completion Date (4)
-                'column_bm' => $row[$i++], //Diagnostic: Time on Task (min) (4)
-                'column_bn' => $row[$i++], //Diagnostic: Rush Flag (4)
-                'column_bo' => $row[$i++], //Diagnostic: Overall Scale Score (4)
-                'column_bp' => $row[$i++], //Diagnostic: Overall Placement (4)
-                'column_bq' => $row[$i++], //Diagnostic: Percentile (4)
-                'column_br' => $row[$i++], //Diagnostic: Overall Relative Placement (4)
-                'column_bs' => $row[$i++], //Diagnostic: Tier (4)
-                'column_bt' => $row[$i++], //Diagnostic: Start Date (5)
-                'column_bu' => $row[$i++], //Diagnostic: Completion Date (5)
-                'column_bv' => $row[$i++], //Diagnostic: Time on Task (min) (5)
-                'column_bw' => $row[$i++], //Diagnostic: Rush Flag (5)
-                'column_bx' => $row[$i++], //Diagnostic: Overall Scale Score (5)
-                'column_by' => $row[$i++], //Diagnostic: Overall Placement (5)
-                'column_bz' => $row[$i++], //Diagnostic: Percentile (5)
-                'column_ca' => $row[$i++], //Diagnostic: Overall Relative Placement (5)
-                'column_cb' => $row[$i++], //Diagnostic: Tier (5)
-                'column_cc' => $row[$i++], //Instruction: Overall Lessons Passed
-                'column_cd' => $row[$i++], //Instruction: Overall Lessons Not Passed
-                'column_ce' => $row[$i++], //Instruction: Overall Lessons Completed
-                'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
-                'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
+                'column_c' => $row[$i++], //Student ID
+                'column_d' => $row[$i++], //Student Grade
+                'column_e' => $row[$i++], //Academic Year
+                'column_f' => $row[$i++], //School
+                'column_g' => $row[$i++], //Enrolled
+                'column_h' => $row[$i++], //District State ID
+                'column_i' => $row[$i++], //Account State ID
+                'column_j' => $row[$i++], //School State ID
+                'column_k' => $row[$i++], //Student State ID
+                'column_l' => $row[$i++], //User Name
+                'column_m' => $row[$i++], //Sex
+                'column_n' => $row[$i++], //Hispanic or Latino
+                'column_o' => $row[$i++], //Race
+                'column_p' => $row[$i++], //English Language Learner
+                'column_q' => $row[$i++], //Special Education
+                'column_r' => $row[$i++], //Economically Disadvantaged
+                'column_s' => $row[$i++], //Migrant
+                'column_t' => $row[$i++], //Class(es)
+                'column_u' => $row[$i++], //Class Teacher(s)
+                'column_v' => $row[$i++], //Report Group(s)
+                'column_w' => $row[$i++], //Start Date
+                'column_x' => $row[$i++], //Completion Date
+                'column_y' => $row[$i++], //Baseline Diagnostic (Y/N)
+                'column_z' => $row[$i++], //Most Recent Diagnostic YTD (Y/N)
+                'column_aa' => $row[$i++], //Duration (min)
+                'column_ab' => $row[$i++], //Rush Flag
+                'column_ac' => $row[$i++], //Overall Scale Score
+                'column_ad' => $row[$i++], //Overall Placement
+                'column_ae' => $row[$i++], //Overall Relative Placement
+                'column_af' => $row[$i++], //Percentile
+                'column_ag' => $row[$i++], //Grouping
+                'column_ah' => $row[$i++], //Quantile Measure
+                'column_ai' => $row[$i++], //Quantile Range
+                'column_aj' => $row[$i++], //Number and Operations Scale Score
+                'column_ak' => $row[$i++], //Number and Operations Placement
+                'column_al' => $row[$i++], //Number and Operations Relative Placement
+                'column_am' => $row[$i++], //Algebra and Algebraic Thinking Scale Score
+                'column_an' => $row[$i++], //Algebra and Algebraic Thinking Placement
+                'column_ao' => $row[$i++], //Algebra and Algebraic Thinking Relative Placement
+                'column_ap' => $row[$i++], //Measurement and Data Scale Score
+                'column_aq' => $row[$i++], //Measurement and Data Placement
+                'column_ar' => $row[$i++], //Measurement and Data Relative Placement
+                'column_as' => $row[$i++], //Geometry Scale Score
+                'column_at' => $row[$i++], //Geometry Placement
+                'column_au' => $row[$i++], //Geometry Relative Placement
+                'column_av' => $row[$i++], //Diagnostic Gain
+                'column_aw' => $row[$i++], //Annual Typical Growth Measure
+                'column_ax' => $row[$i++], //Annual Stretch Growth Measure
+                'column_ay' => $row[$i++], //Percent Progress to Annual Typical Growth (%)
+                'column_az' => $row[$i++], //Percent Progress to Annual Stretch Growth (%)
+                'column_ba' => $row[$i++], //Mid On Grade Level Scale Score
+                'column_bb' => $row[$i++], //504 Plan
+                'column_bc' => $row[$i++], //English Language Acquisition
+                'column_bd' => $row[$i++], //Foster Youth
+                'column_be' => $row[$i++], //Gifted and Talented (GATE)
+                'column_bf' => $row[$i++], //Homeless Youth
+                'column_bg' => $row[$i++], //Student with Disabilities
+                'column_bh' => $row[$i++], //Transitional Kindergarten
+
             ];
             IReadyMathBOY::create($data);
             $inserts++;
@@ -735,89 +683,74 @@ class FileUploads extends Model
                 'cycle_id' => $cycle->id, //
                 'column_a' => $row[$i++], //Last Name
                 'column_b' => $row[$i++], //First Name
-                'column_c' => $row[$i++], //student_id
-                'column_d' => $row[$i++], //Enrolled
-                'column_e' => $row[$i++], //Student Grade
-                'column_f' => $row[$i++], //Academic Year
-                'column_g' => $row[$i++], //School
-                'column_h' => $row[$i++], //Subject
-                'column_i' => $row[$i++], //User Name
-                'column_j' => $row[$i++], //Sex
-                'column_k' => $row[$i++], //Hispanic or Latino
-                'column_l' => $row[$i++], //Race
-                'column_m' => $row[$i++], //English Language Learner
-                'column_n' => $row[$i++], //Special Education
-                'column_o' => $row[$i++], //Economically Disadvantaged
-                'column_p' => $row[$i++], //Migrant
-                'column_q' => $row[$i++], //Class(es)
-                'column_r' => $row[$i++], //Class Teacher(s)
-                'column_s' => $row[$i++], //Report Group(s)
-                'column_t' => $row[$i++], //Number of Completed Diagnostics during the time frame
-                'column_u' => $row[$i++], //Annual Typical Growth Measure
-                'column_v' => $row[$i++], //Annual Stretch Growth Measure
-                'column_w' => $row[$i++], //Diagnostic Gain (Note: negative gains=zero)
-                'column_x' => $row[$i++], //Diagnostic: Start Date (Most Recent)
-                'column_y' => $row[$i++], //Diagnostic: Completion Date (Most Recent)
-                'column_z' => $row[$i++], //Diagnostic: Time on Task (min) (Most Recent)
-                'column_aa' => $row[$i++], //Diagnostic: Rush Flag (Most Recent)
-                'column_ab' => $row[$i++], //Diagnostic: Overall Scale Score (Most Recent)
-                'column_ac' => $row[$i++], //Diagnostic: Overall Placement (Most Recent)
-                'column_ad' => $row[$i++], //Diagnostic: Percentile (Most Recent)
-                'column_ae' => $row[$i++], //Diagnostic: Overall Relative Placement (Most Recent)
-                'column_af' => $row[$i++], //Diagnostic: Tier (Most Recent)
-                'column_ag' => $row[$i++], //Diagnostic: Lexile Measure (Most Recent)
-                'column_ah' => $row[$i++], //Diagnostic: Lexile Range (Most Recent)
-                'column_ai' => $row[$i++], //Diagnostic: Grouping (Most Recent)
-                'column_aj' => $row[$i++], //Diagnostic: Start Date (1)
-                'column_ak' => $row[$i++], //Diagnostic: Completion Date (1)
-                'column_al' => $row[$i++], //Diagnostic: Time on Task (min) (1)
-                'column_am' => $row[$i++], //Diagnostic: Rush Flag (1)
-                'column_an' => $row[$i++], //Diagnostic: Overall Scale Score (1)
-                'column_ao' => $row[$i++], //Diagnostic: Overall Placement (1)
-                'column_ap' => $row[$i++], //Diagnostic: Percentile (1)
-                'column_aq' => $row[$i++], //Diagnostic: Overall Relative Placement (1)
-                'column_ar' => $row[$i++], //Diagnostic: Tier (1)
-                'column_as' => $row[$i++], //Diagnostic: Start Date (2)
-                'column_at' => $row[$i++], //Diagnostic: Completion Date (2)
-                'column_au' => $row[$i++], //Diagnostic: Time on Task (min) (2)
-                'column_av' => $row[$i++], //Diagnostic: Rush Flag (2)
-                'column_aw' => $row[$i++], //Diagnostic: Overall Scale Score (2)
-                'column_ax' => $row[$i++], //Diagnostic: Overall Placement (2)
-                'column_ay' => $row[$i++], //Diagnostic: Percentile (2)
-                'column_az' => $row[$i++], //Diagnostic: Overall Relative Placement (2)
-                'column_ba' => $row[$i++], //Diagnostic: Tier (2)
-                'column_bb' => $row[$i++], //Diagnostic: Start Date (3)
-                'column_bc' => $row[$i++], //Diagnostic: Completion Date (3)
-                'column_bd' => $row[$i++], //Diagnostic: Time on Task (min) (3)
-                'column_be' => $row[$i++], //Diagnostic: Rush Flag (3)
-                'column_bf' => $row[$i++], //Diagnostic: Overall Scale Score (3)
-                'column_bg' => $row[$i++], //Diagnostic: Overall Placement (3)
-                'column_bh' => $row[$i++], //Diagnostic: Percentile (3)
-                'column_bi' => $row[$i++], //Diagnostic: Overall Relative Placement (3)
-                'column_bj' => $row[$i++], //Diagnostic: Tier (3)
-                'column_bk' => $row[$i++], //Diagnostic: Start Date (4)
-                'column_bl' => $row[$i++], //Diagnostic: Completion Date (4)
-                'column_bm' => $row[$i++], //Diagnostic: Time on Task (min) (4)
-                'column_bn' => $row[$i++], //Diagnostic: Rush Flag (4)
-                'column_bo' => $row[$i++], //Diagnostic: Overall Scale Score (4)
-                'column_bp' => $row[$i++], //Diagnostic: Overall Placement (4)
-                'column_bq' => $row[$i++], //Diagnostic: Percentile (4)
-                'column_br' => $row[$i++], //Diagnostic: Overall Relative Placement (4)
-                'column_bs' => $row[$i++], //Diagnostic: Tier (4)
-                'column_bt' => $row[$i++], //Diagnostic: Start Date (5)
-                'column_bu' => $row[$i++], //Diagnostic: Completion Date (5)
-                'column_bv' => $row[$i++], //Diagnostic: Time on Task (min) (5)
-                'column_bw' => $row[$i++], //Diagnostic: Rush Flag (5)
-                'column_bx' => $row[$i++], //Diagnostic: Overall Scale Score (5)
-                'column_by' => $row[$i++], //Diagnostic: Overall Placement (5)
-                'column_bz' => $row[$i++], //Diagnostic: Percentile (5)
-                'column_ca' => $row[$i++], //Diagnostic: Overall Relative Placement (5)
-                'column_cb' => $row[$i++], //Diagnostic: Tier (5)
-                'column_cc' => $row[$i++], //Instruction: Overall Lessons Passed
-                'column_cd' => $row[$i++], //Instruction: Overall Lessons Not Passed
-                'column_ce' => $row[$i++], //Instruction: Overall Lessons Completed
-                'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
-                'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
+                'column_c' => $row[$i++], //Student ID
+                'column_d' => $row[$i++], //Student Grade
+                'column_e' => $row[$i++], //Academic Year
+                'column_f' => $row[$i++], //School
+                'column_g' => $row[$i++], //Enrolled
+                'column_h' => $row[$i++], //District State ID
+                'column_i' => $row[$i++], //Account State ID
+                'column_j' => $row[$i++], //School State ID
+                'column_k' => $row[$i++], //Student State ID
+                'column_l' => $row[$i++], //User Name
+                'column_m' => $row[$i++], //Sex
+                'column_n' => $row[$i++], //Hispanic or Latino
+                'column_o' => $row[$i++], //Race
+                'column_p' => $row[$i++], //English Language Learner
+                'column_q' => $row[$i++], //Special Education
+                'column_r' => $row[$i++], //Economically Disadvantaged
+                'column_s' => $row[$i++], //Migrant
+                'column_t' => $row[$i++], //Class(es)
+                'column_u' => $row[$i++], //Class Teacher(s)
+                'column_v' => $row[$i++], //Report Group(s)
+                'column_w' => $row[$i++], //Start Date
+                'column_x' => $row[$i++], //Completion Date
+                'column_y' => $row[$i++], //Baseline Diagnostic (Y/N)
+                'column_z' => $row[$i++], //Most Recent Diagnostic YTD (Y/N)
+                'column_aa' => $row[$i++], //Duration (min)
+                'column_ab' => $row[$i++], //Rush Flag
+                'column_ac' => $row[$i++], //Overall Scale Score
+                'column_ad' => $row[$i++], //Overall Placement
+                'column_ae' => $row[$i++], //Overall Relative Placement
+                'column_af' => $row[$i++], //Percentile
+                'column_ag' => $row[$i++], //Grouping
+                'column_ah' => $row[$i++], //Lexile Measure
+                'column_ai' => $row[$i++], //Lexile Range
+                'column_aj' => $row[$i++], //Phonological Awareness Scale Score
+                'column_ak' => $row[$i++], //Phonological Awareness Placement
+                'column_al' => $row[$i++], //Phonological Awareness Relative Placement
+                'column_am' => $row[$i++], //Phonics Scale Score
+                'column_an' => $row[$i++], //Phonics Placement
+                'column_ao' => $row[$i++], //Phonics Relative Placement
+                'column_ap' => $row[$i++], //High-Frequency Words Scale Score
+                'column_aq' => $row[$i++], //High-Frequency Words Placement
+                'column_ar' => $row[$i++], //High-Frequency Words Relative Placement
+                'column_as' => $row[$i++], //Vocabulary Scale Score
+                'column_at' => $row[$i++], //Vocabulary Placement
+                'column_au' => $row[$i++], //Vocabulary Relative Placement
+                'column_av' => $row[$i++], //Comprehension: Overall Scale Score
+                'column_aw' => $row[$i++], //Comprehension: Overall Placement
+                'column_ax' => $row[$i++], //Comprehension: Overall Relative Placement
+                'column_ay' => $row[$i++], //Comprehension: Literature Scale Score
+                'column_az' => $row[$i++], //Comprehension: Literature Placement
+                'column_ba' => $row[$i++], //Comprehension: Literature Relative Placement
+                'column_bb' => $row[$i++], //Comprehension: Informational Text Scale Score
+                'column_bc' => $row[$i++], //Comprehension: Informational Text Placement
+                'column_bd' => $row[$i++], //Comprehension: Informational Text Relative Placement
+                'column_be' => $row[$i++], //Diagnostic Gain
+                'column_bf' => $row[$i++], //Annual Typical Growth Measure
+                'column_bg' => $row[$i++], //Annual Stretch Growth Measure
+                'column_bh' => $row[$i++], //Percent Progress to Annual Typical Growth (%)
+                'column_bi' => $row[$i++], //Percent Progress to Annual Stretch Growth (%)
+                'column_bj' => $row[$i++], //Mid On Grade Level Scale Score
+                'column_bk' => $row[$i++], //Reading Difficulty Indicator (Y/N)
+                'column_bl' => $row[$i++], //504 Plan
+                'column_bm' => $row[$i++], //English Language Acquisition
+                'column_bn' => $row[$i++], //Foster Youth
+                'column_bo' => $row[$i++], //Gifted and Talented (GATE)
+                'column_bp' => $row[$i++], //Homeless Youth
+                'column_bq' => $row[$i++], //Student with Disabilities
+                'column_br' => $row[$i++], //Transitional Kindergarten
 
             ];
             IReadyReadingBOY::create($data);
@@ -1837,9 +1770,11 @@ class FileUploads extends Model
         //FreckleMinutes::updateStudentIDFromStudentList($cycle);
         Consolidated::removeRecordsOnCurrentCycle($cycle); // remove all the records for that cycle
 
-
         $students = StudentList::getAllRecordsOnCycle($cycle);
         $inserted = 0;
+        if (!$students) {
+            return false;
+        }
         foreach ($students as $student) {
             $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
             extract($allTables);

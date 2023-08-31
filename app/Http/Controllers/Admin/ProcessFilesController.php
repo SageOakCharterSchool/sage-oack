@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Attendance;
 use App\Models\Cycle;
 use App\Models\FileUploads;
 use App\Models\StudentList;
@@ -168,7 +167,11 @@ class ProcessFilesController extends Controller
             return redirect('/admin/consolidate');
         }
         $result = FileUploads::consolidateFiles();
-        \Session::flash('success-message', 'Consolidation process finished successfully, records generated ' . $result);
+        if ($result) {
+            \Session::flash('success-message', 'Consolidation process finished successfully, records generated ' . $result);
+        } else {
+            \Session::flash('error-message', 'Consolidation process FAILED due wrong Cycle, records generated ' . $result);
+        }
         return redirect('/admin/consolidate');
 
     }

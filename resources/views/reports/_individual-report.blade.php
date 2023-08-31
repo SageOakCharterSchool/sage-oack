@@ -320,7 +320,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_math_boys[0]->column_ab  ?? '' }}
+                                {{ $i_ready_math_boys[0]->column_ac  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -340,7 +340,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_math_boys[0]->column_ac  ?? '' }}
+                                {{ $i_ready_math_boys[0]->column_ad  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -350,7 +350,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_reading_boy_s[0]->column_ab  ?? '' }}
+                                {{ $i_ready_reading_boy_s[0]->column_ac  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -370,7 +370,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_reading_boy_s[0]->column_ac  ?? '' }}
+                                {{ $i_ready_reading_boy_s[0]->column_ad  ?? '' }}
                             </td>
                         </tr>
                     </table>

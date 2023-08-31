@@ -13,93 +13,69 @@ class IReadyMathBOY extends Model
     protected $fillable = [
         'created_by', //created_by
         'student_id', //student_id
+        'cycle_id', //cycle_id
         'teacher_id', //teacher_id
-        'cycle_id', //student_id
         'column_a', //Last Name
         'column_b', //First Name
-        'column_c', //student_id
-        'column_d', //Enrolled
-        'column_e', //Student Grade
-        'column_f', //Academic Year
-        'column_g', //School
-        'column_h', //Subject
-        'column_i', //User Name
-        'column_j', //Sex
-        'column_k', //Hispanic or Latino
-        'column_l', //Race
-        'column_m', //English Language Learner
-        'column_n', //Special Education
-        'column_o', //Economically Disadvantaged
-        'column_p', //Migrant
-        'column_q', //Class(es)
-        'column_r', //Class Teacher(s)
-        'column_s', //Report Group(s)
-        'column_t', //Number of Completed Diagnostics during the time frame
-        'column_u', //Annual Typical Growth Measure
-        'column_v', //Annual Stretch Growth Measure
-        'column_w', //Diagnostic Gain (Note: negative gains=zero)
-        'column_x', //Diagnostic: Start Date (Most Recent)
-        'column_y', //Diagnostic: Completion Date (Most Recent)
-        'column_z', //Diagnostic: Time on Task (min) (Most Recent)
-        'column_aa', //Diagnostic: Rush Flag (Most Recent)
-        'column_ab', //Diagnostic: Overall Scale Score (Most Recent)
-        'column_ac', //Diagnostic: Overall Placement (Most Recent)
-        'column_ad', //Diagnostic: Percentile (Most Recent)
-        'column_ae', //Diagnostic: Overall Relative Placement (Most Recent)
-        'column_af', //Diagnostic: Tier (Most Recent)
-        'column_ag', //Diagnostic: Quantile Measure (Most Recent)
-        'column_ah', //Diagnostic: Quantile Range (Most Recent)
-        'column_ai', //Diagnostic: Grouping (Most Recent)
-        'column_aj', //Diagnostic: Start Date (1)
-        'column_ak', //Diagnostic: Completion Date (1)
-        'column_al', //Diagnostic: Time on Task (min) (1)
-        'column_am', //Diagnostic: Rush Flag (1)
-        'column_an', //Diagnostic: Overall Scale Score (1)
-        'column_ao', //Diagnostic: Overall Placement (1)
-        'column_ap', //Diagnostic: Percentile (1)
-        'column_aq', //Diagnostic: Overall Relative Placement (1)
-        'column_ar', //Diagnostic: Tier (1)
-        'column_as', //Diagnostic: Start Date (2)
-        'column_at', //Diagnostic: Completion Date (2)
-        'column_au', //Diagnostic: Time on Task (min) (2)
-        'column_av', //Diagnostic: Rush Flag (2)
-        'column_aw', //Diagnostic: Overall Scale Score (2)
-        'column_ax', //Diagnostic: Overall Placement (2)
-        'column_ay', //Diagnostic: Percentile (2)
-        'column_az', //Diagnostic: Overall Relative Placement (2)
-        'column_ba', //Diagnostic: Tier (2)
-        'column_bb', //Diagnostic: Start Date (3)
-        'column_bc', //Diagnostic: Completion Date (3)
-        'column_bd', //Diagnostic: Time on Task (min) (3)
-        'column_be', //Diagnostic: Rush Flag (3)
-        'column_bf', //Diagnostic: Overall Scale Score (3)
-        'column_bg', //Diagnostic: Overall Placement (3)
-        'column_bh', //Diagnostic: Percentile (3)
-        'column_bi', //Diagnostic: Overall Relative Placement (3)
-        'column_bj', //Diagnostic: Tier (3)
-        'column_bk', //Diagnostic: Start Date (4)
-        'column_bl', //Diagnostic: Completion Date (4)
-        'column_bm', //Diagnostic: Time on Task (min) (4)
-        'column_bn', //Diagnostic: Rush Flag (4)
-        'column_bo', //Diagnostic: Overall Scale Score (4)
-        'column_bp', //Diagnostic: Overall Placement (4)
-        'column_bq', //Diagnostic: Percentile (4)
-        'column_br', //Diagnostic: Overall Relative Placement (4)
-        'column_bs', //Diagnostic: Tier (4)
-        'column_bt', //Diagnostic: Start Date (5)
-        'column_bu', //Diagnostic: Completion Date (5)
-        'column_bv', //Diagnostic: Time on Task (min) (5)
-        'column_bw', //Diagnostic: Rush Flag (5)
-        'column_bx', //Diagnostic: Overall Scale Score (5)
-        'column_by', //Diagnostic: Overall Placement (5)
-        'column_bz', //Diagnostic: Percentile (5)
-        'column_ca', //Diagnostic: Overall Relative Placement (5)
-        'column_cb', //Diagnostic: Tier (5)
-        'column_cc', //Instruction: Overall Lessons Passed
-        'column_cd', //Instruction: Overall Lessons Not Passed
-        'column_ce', //Instruction: Overall Lessons Completed
-        'column_cf', //Instruction: Overall Pass Rate (%)
-        'column_cg', //Instruction: Overall Time on Task (min)
+        'column_c', //Student ID
+        'column_d', //Student Grade
+        'column_e', //Academic Year
+        'column_f', //School
+        'column_g', //Enrolled
+        'column_h', //District State ID
+        'column_i', //Account State ID
+        'column_j', //School State ID
+        'column_k', //Student State ID
+        'column_l', //User Name
+        'column_m', //Sex
+        'column_n', //Hispanic or Latino
+        'column_o', //Race
+        'column_p', //English Language Learner
+        'column_q', //Special Education
+        'column_r', //Economically Disadvantaged
+        'column_s', //Migrant
+        'column_t', //Class(es)
+        'column_u', //Class Teacher(s)
+        'column_v', //Report Group(s)
+        'column_w', //Start Date
+        'column_x', //Completion Date
+        'column_y', //Baseline Diagnostic (Y/N)
+        'column_z', //Most Recent Diagnostic YTD (Y/N)
+        'column_aa', //Duration (min)
+        'column_ab', //Rush Flag
+        'column_ac', //Overall Scale Score
+        'column_ad', //Overall Placement
+        'column_ae', //Overall Relative Placement
+        'column_af', //Percentile
+        'column_ag', //Grouping
+        'column_ah', //Quantile Measure
+        'column_ai', //Quantile Range
+        'column_aj', //Number and Operations Scale Score
+        'column_ak', //Number and Operations Placement
+        'column_al', //Number and Operations Relative Placement
+        'column_am', //Algebra and Algebraic Thinking Scale Score
+        'column_an', //Algebra and Algebraic Thinking Placement
+        'column_ao', //Algebra and Algebraic Thinking Relative Placement
+        'column_ap', //Measurement and Data Scale Score
+        'column_aq', //Measurement and Data Placement
+        'column_ar', //Measurement and Data Relative Placement
+        'column_as', //Geometry Scale Score
+        'column_at', //Geometry Placement
+        'column_au', //Geometry Relative Placement
+        'column_av', //Diagnostic Gain
+        'column_aw', //Annual Typical Growth Measure
+        'column_ax', //Annual Stretch Growth Measure
+        'column_ay', //Percent Progress to Annual Typical Growth (%)
+        'column_az', //Percent Progress to Annual Stretch Growth (%)
+        'column_ba', //Mid On Grade Level Scale Score
+        'column_bb', //504 Plan
+        'column_bc', //English Language Acquisition
+        'column_bd', //Foster Youth
+        'column_be', //Gifted and Talented (GATE)
+        'column_bf', //Homeless Youth
+        'column_bg', //Student with Disabilities
+        'column_bh', //Transitional Kindergarten
+
     ];
 
     protected function removeRecordsOnCurrentCycle($cycle) {
