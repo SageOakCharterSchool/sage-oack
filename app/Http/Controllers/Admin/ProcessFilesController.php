@@ -16,6 +16,9 @@ use App\Models\GlobalActions;
 class ProcessFilesController extends Controller
 {
     public function index() {
+        if (!Auth::user()->isAdmin()) {
+            return redirect('admin/dashboard');
+        }
         LogActivity::addToLog('Show screen to upload Files');
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
@@ -29,6 +32,9 @@ class ProcessFilesController extends Controller
     }
 
     public function uploadfile(Request $request) {
+        if (!Auth::user()->isAdmin()) {
+            return redirect('admin/dashboard');
+        }
         LogActivity::addToLog('Upload Files');
         $size = $request->file('data_file')->getSize();
         $fileType = $request->file('data_file')->getClientMimeType();
@@ -81,6 +87,9 @@ class ProcessFilesController extends Controller
     }
 
     public function processFiles() {
+        if (!Auth::user()->isAdmin()) {
+            return redirect('admin/dashboard');
+        }
         LogActivity::addToLog('Process Files');
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {

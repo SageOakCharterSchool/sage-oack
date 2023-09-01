@@ -1,5 +1,6 @@
 <div>
     <ul class="nav nav-tabs mb-3">
+        @if (Auth::user()->isAdmin())
         <li class="nav-item protectMe">
           <a class="nav-link " aria-current="page" href="{{ url('/admin/upload') }}">Step 1 - Upload Files</a>
         </li>
@@ -9,6 +10,7 @@
         <li class="nav-item protectMe">
           <a class="nav-link " href="{{ url('/admin/consolidate') }}">Step 3 - Consolidate</a>
         </li>
+        @endif
         <li class="nav-item protectMe">
           <a class="nav-link  active" href="{{ url('/admin/view-consolidated') }}">Step 4 - Consolidated Report</a>
         </li>
