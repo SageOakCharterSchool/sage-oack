@@ -71,7 +71,7 @@ return [
     */
 
     //'timezone' => 'UTC',
-    'timezone' => 'Americas/New_York',
+    'timezone' => 'America/New_York',
 
     /*
     |--------------------------------------------------------------------------
