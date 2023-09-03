@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Mail\AdminNofiticationNewRegistrationEmail;
 use App\Providers\RouteServiceProvider;
 use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
@@ -78,6 +79,11 @@ class RegisterController extends Controller
         ]);
 
         Mail::to($user->email)->send(new VerificationEmail($user));
+
+        $allAdmins = User::where("role_as",1)->get(); // all admins
+        foreach ($allAdmins as $admin) {
+            Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user));
+        }
 
         session()->flash('message', 'Please check your email to activate your account');
         Auth::logout();
