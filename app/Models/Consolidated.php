@@ -90,7 +90,7 @@ class Consolidated extends Model
 
         protected function checkIfStudentAlreadyExistsOnCycle($cycle,$student) {
             $rows = $this->where('cycle_id',$cycle->id)
-                        ->where('studend_id',$student->student_id)
+                        ->where('student_id',$student->student_id)
                         ->get();
             if ($rows->isNotEmpty()) {
                 return $rows;
