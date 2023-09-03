@@ -87,7 +87,9 @@ class TeacherStudent extends Model
         foreach ($rows as $row) {
             $teachersStudents[$row->teacher_id][] = $row->student_id;
         }
-        foreach (config('constants.tables') as $table) {
+        $tables = config('constants.tables');
+        $tables[] = 'consolidateds';
+        foreach ($tables as $table) {
         //foreach (['i_ready_reading_eoy_s'] as $table) {
 
         //foreach ($models as $model) {
