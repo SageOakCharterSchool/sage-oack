@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\GlobalActions;
 use App\Models\AttendanceEla;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
 
 class TeacherStudent extends Model
 {
@@ -30,6 +33,12 @@ class TeacherStudent extends Model
         'column_j',
         'created_by',
     ];
+
+    public function __construct()
+    {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
+    }
 
     protected function getIdFromEmail() {
         $email = \Auth::user()->email;
@@ -61,23 +70,78 @@ class TeacherStudent extends Model
         }
     }
     protected function reprocessTeacherStudentForAllTables() {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
+
         $cycle = Cycle::getCurrentCycle();
         if (!$cycle) {
             return;
         }
         $this->clearTeacherIdFromAllTables();
         $models = GlobalActions::getModelNames();
-        $teachersStudents = $this->get();
-
-        foreach ($teachersStudents as $teacherStudent) {
-
-            $studentID = $teacherStudent->student_id;
-
-            foreach ($models as $model) {
-                $myModel = "\App\Models\\$model";
-                $myModel::UpdateTeacherIdToItsStudents($teacherStudent->teacher_id,$studentID,$cycle);
-            }
+        $teachersStudents = [];
+        //$teachersStudents = TeacherStudent::select('student_id')->get()->keyBy('teacher_id')->toArray();
+        $rows = TeacherStudent::orderBy('teacher_id')
+                    ->orderBy('student_id')
+                    ->get(['student_id','teacher_id']);
+        foreach ($rows as $row) {
+            $teachersStudents[$row->teacher_id][] = $row->student_id;
         }
+        foreach (config('constants.tables') as $table) {
+        //foreach (['i_ready_reading_eoy_s'] as $table) {
+            if ($table == 'teacher_students') {
+                continue;
+            }
+        //foreach ($models as $model) {
+            //$myModel = "\App\Models\\$model";
+            Log::info($table);
+            DB::disableQueryLog();
+            foreach ($teachersStudents as $teacherId => $teachersStudent) {
+                foreach ($teachersStudent as $studentID) {
+                    //echo ($teacherId . " -> " . $studentID) . "<br>";
+                    $myTable = $table;
+                    DB::table($myTable)->select(['id'])
+                        ->where('cycle_id',$cycle->id)
+                        ->where('student_id',$studentID)
+                        ->whereNull('teacher_id')
+                        ->chunkById(100, function ($rows) use($teacherId,$myTable) {
+                            //dd($rows);
+                            foreach($rows as $row) {
+                                DB::table($myTable)
+                                    ->where('id',$row->id)
+                                    ->update([
+                                        'teacher_id' => $teacherId
+                                    ]);
+                            }
+                            unset($rows);
+                        });
+
+                    //$myModel::UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle);
+                }
+            }
+            Log::info("Completed -> " . $table);
+            Log::info('MEMORY USAGE: '.memory_get_usage(true) );
+        }
+        dd("done");
+        exit;
+        dd($teachersStudents);
+
+        DB::table('teacher_students')->orderBy('id')->chunk(100, function ($teachersStudents) use($models,$cycle) {
+            foreach ($teachersStudents as $teacherStudent) {
+
+                $studentID = $teacherStudent->student_id;
+
+                foreach ($models as $model) {
+                    $myModel = "\App\Models\\$model";
+                    echo $myModel . "<br>";
+                    //$myModel::UpdateTeacherIdToItsStudents($teacherStudent->teacher_id,$studentID,$cycle);
+                }
+            }
+        });
+exit;
+        //$teachersStudents = $this->get();
+
+
 
     }
 
