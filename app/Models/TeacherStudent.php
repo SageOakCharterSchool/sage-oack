@@ -122,26 +122,6 @@ class TeacherStudent extends Model
             Log::info("Completed -> " . $table);
             Log::info('MEMORY USAGE: '.memory_get_usage(true) );
         }
-        dd("done");
-        exit;
-        dd($teachersStudents);
-
-        DB::table('teacher_students')->orderBy('id')->chunk(100, function ($teachersStudents) use($models,$cycle) {
-            foreach ($teachersStudents as $teacherStudent) {
-
-                $studentID = $teacherStudent->student_id;
-
-                foreach ($models as $model) {
-                    $myModel = "\App\Models\\$model";
-                    echo $myModel . "<br>";
-                    //$myModel::UpdateTeacherIdToItsStudents($teacherStudent->teacher_id,$studentID,$cycle);
-                }
-            }
-        });
-exit;
-        //$teachersStudents = $this->get();
-
-
 
     }
 

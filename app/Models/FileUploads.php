@@ -1770,9 +1770,9 @@ class FileUploads extends Model
         $cycle = Cycle::getCurrentCycle();
         // step 1 find student Id for all students on missing files
         //FreckleMinutes::updateStudentIDFromStudentList($cycle);
-        $inserted = 943;
-        TeacherStudent::reprocessTeacherStudentForAllTables();
-        return $inserted;
+        // $inserted = 943;
+        // TeacherStudent::reprocessTeacherStudentForAllTables();
+        // return $inserted;
 
         Consolidated::removeRecordsOnCurrentCycle($cycle); // remove all the records for that cycle
 
