@@ -88,6 +88,15 @@ class Consolidated extends Model
             $this->where('cycle_id',$cycle->id)->delete();
         }
 
+        protected function checkIfStudentAlreadyExistsOnCycle($cycle,$student) {
+            $rows = $this->where('cycle_id',$cycle->id)
+                        ->where('studend_id',$student->student_id)
+                        ->get();
+            if ($rows->isNotEmpty()) {
+                return $rows;
+            }
+            return false;
+        }
         protected function getAllRecordsOnCycle($cycle) {
             $rows = $this->where('cycle_id',$cycle->id)->get();
             if ($rows->isNotEmpty()) {

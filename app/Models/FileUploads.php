@@ -1795,10 +1795,12 @@ class FileUploads extends Model
             return false;
         }
         foreach ($students as $student) {
-            $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
-            $this->createConsolidatedRecord($student,$cycle,$allTables);
+            if (!Consolidated::checkIfStudentAlreadyExistsOnCycle($cycle,$student)) {
+                $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
+                $this->createConsolidatedRecord($student,$cycle,$allTables);
+                $inserted++;
+            }
 
-            $inserted++;
             //dd($data);
         }
         TeacherStudent::reprocessTeacherStudentForAllTables();
