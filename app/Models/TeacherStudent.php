@@ -89,9 +89,7 @@ class TeacherStudent extends Model
         }
         foreach (config('constants.tables') as $table) {
         //foreach (['i_ready_reading_eoy_s'] as $table) {
-            if ($table == 'teacher_students') {
-                continue;
-            }
+
         //foreach ($models as $model) {
             //$myModel = "\App\Models\\$model";
             Log::info($table);
