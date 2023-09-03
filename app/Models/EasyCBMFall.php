@@ -33,38 +33,31 @@ class EasyCBMFall extends Model
         'column_p', //district_data_3
         'column_q', //district_data_4
         'column_r', //district_data_5
-        'column_s', //letter_names_score
-        'column_t', //letter_names_percentile
-        'column_u', //letter_names_accuracy
-        'column_v', //letter_sounds_score
-        'column_w', //letter_sounds_percentile
-        'column_x', //letter_sounds_accuracy
-        'column_y', //proficient_reading_score
-        'column_z', //proficient_reading_percentile
-        'column_aa', //proficient_reading_accuracy
-        'column_ab', //Lexile Suggestion
-        'column_ac', //passage_reading_fluency_score
-        'column_ad', //passage_reading_fluency_percentile
-        'column_ae', //passage_reading_fluency_accuracy
-        'column_af', //phoneme_segmenting_score
-        'column_ag', //phoneme_segmenting_percentile
-        'column_ah', //phoneme_segmenting_accuracy
-        'column_ai', //vocabulary_score
-        'column_aj', //vocabulary_percentile
-        'column_ak', //vocabulary_accuracy
-        'column_al', //word_reading_fluency_score
-        'column_am', //word_reading_fluency_percentile
-        'column_an', //word_reading_fluency_accuracy
-        'column_ao', //proficient_math_benchmark_score
-        'column_ap', //proficient_math_benchmark_percentile
-        'column_aq', //proficient_math_benchmark_accuracy
-        'column_ar', //proficient_math_benchmark_sp_count
-        'column_as', //reading_risk
-        'column_at', //math_risk
-        'column_au', //date_of_assessment
-        'column_av', //academic_year
-        'column_aw', //season
-        'column_ax', //rows_for_this_student
+        'column_s', //proficient_reading_score
+        'column_t', //proficient_reading_percentile
+        'column_u', //proficient_reading_accuracy
+        'column_v', //Lexile Suggestion
+        'column_w', //passage_reading_fluency_score
+        'column_x', //passage_reading_fluency_percentile
+        'column_y', //passage_reading_fluency_accuracy
+        'column_z', //vocabulary_score
+        'column_aa', //vocabulary_percentile
+        'column_ab', //vocabulary_accuracy
+        'column_ac', //basic_math_score
+        'column_ad', //basic_math_percentile
+        'column_ae', //basic_math_accuracy
+        'column_af', //basic_math_sp_count
+        'column_ag', //proficient_math_benchmark_score
+        'column_ah', //proficient_math_benchmark_percentile
+        'column_ai', //proficient_math_benchmark_accuracy
+        'column_aj', //proficient_math_benchmark_sp_count
+        'column_ak', //reading_risk
+        'column_al', //math_risk
+        'column_am', //date_of_assessment
+        'column_an', //academic_year
+        'column_ao', //season
+        'column_ap', //rows_for_this_student
+
     ];
 
     protected function removeRecordsOnCurrentCycle($cycle) {
