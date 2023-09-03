@@ -31,7 +31,7 @@
 
                 <div class="card-body" style="overflow: scroll">
                     <div class="input-group mb-3 mt-3">
-                        <input type="text" class="form-control" wire:model="search" placeholder="Type Student Id">
+                        <input type="text" class="form-control" wire:model="search" placeholder="Type Student Id/Teacher Id">
                         <button class="btn btn-outline-secondary protectMeShort" type="button" id="button-addon2">Search</button>
                     </div>
                     <table class="table table-bordered table-striped">

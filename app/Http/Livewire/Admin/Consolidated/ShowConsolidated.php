@@ -89,7 +89,11 @@ class ShowConsolidated extends Component
                 $rows = Consolidated::where('cycle_id',$this->cycleId)
                       ->where(function($query)
                         {
-                            $query->where('student_id','like','%' . $this->plainId . '%');
+                            $query->where('student_id','like','%' . $this->plainId . '%')
+                                ->orWhere('teacher_id','like','%' . $this->plainId . '%')
+                                ->orWhere('column_b','like','%' . $this->plainId . '%')
+                                ->orWhere('column_c','like','%' . $this->plainId . '%');
+                            //$query->orWhere('teacher_id','like','%' . $this->plainId . '%');
                                 // ->orWhere('column_b','like','%' . $this->encryptedSearch . '%')
                                 // ->orWhere('column_c','like','%' . $this->encryptedSearch . '%');
                         })
@@ -99,7 +103,9 @@ class ShowConsolidated extends Component
                             ->where('teacher_id',\Auth::user()->getTeacherId())
                             ->where(function($query)
                             {
-                                $query->where('student_id','like','%' . $this->plainId . '%');
+                                $query->where('student_id','like','%' . $this->plainId . '%')
+                                    ->orWhere('column_b','like','%' . $this->plainId . '%')
+                                    ->orWhere('column_c','like','%' . $this->plainId . '%');
                                     // ->orWhere('column_b','like','%' . $this->encryptedSearch . '%')
                                     // ->orWhere('column_c','like','%' . $this->encryptedSearch . '%');
                             })
