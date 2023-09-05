@@ -1979,8 +1979,18 @@ class FileUploads extends Model
             return false;
         }
         $student = StudentList::getAllRecordsByStudentIDOnCycle($cycle,$consolidate->student_id);
-
+        $isValid = 0;
         if (!$student ) {
+            $student = MathList::getAllRecordsByStudentIDOnCycle($cycle,$consolidate->student_id);
+            if (!$student ) {
+                $isValid = 0;
+            } else {
+                $isValid = 1;
+            }
+        } else {
+            $isValid = 1;
+        }
+        if ($isValid == 0 ) {
             return false;
         }
         $student = $student[0];

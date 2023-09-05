@@ -177,21 +177,21 @@ class JMHelper
             case "column_p":
                 $return = [
                     'i_ready_reading_boy_s',
-                    ($tableValues['i_ready_reading_boy_s'][0]->column_ab)
+                    ($tableValues['i_ready_reading_boy_s'][0]->column_ab ?? '')
                 ];
                 return $return;
                 break;
             case "column_q":
                 $return = [
                     'i_ready_reading_boy_s',
-                    ($tableValues['i_ready_reading_boy_s'][0]->column_ae)
+                    ($tableValues['i_ready_reading_boy_s'][0]->column_ae ?? '')
                 ];
                 return $return;
                 break;
             case "column_r":
                 $return = [
                     'i_ready_reading_boy_s',
-                    ($tableValues['i_ready_reading_boy_s'][0]->column_ac)
+                    ($tableValues['i_ready_reading_boy_s'][0]->column_ac ?? '')
                 ];
                 return $return;
                 break;
@@ -199,21 +199,21 @@ class JMHelper
             case "column_s":
                 $return = [
                     'i_ready_math_mid_years',
-                    ($tableValues['i_ready_math_mid_years'][0]->column_ab)
+                    ($tableValues['i_ready_math_mid_years'][0]->column_ab ?? '')
                 ];
                 return $return;
                 break;
             case "column_t":
                 $return = [
                     'i_ready_math_mid_years',
-                    ($tableValues['i_ready_math_mid_years'][0]->column_ae)
+                    ($tableValues['i_ready_math_mid_years'][0]->column_ae ?? '')
                 ];
                 return $return;
                 break;
             case "column_u":
                 $return = [
                     'i_ready_math_mid_years',
-                    ($tableValues['i_ready_math_mid_years'][0]->column_ac)
+                    ($tableValues['i_ready_math_mid_years'][0]->column_ac ?? '')
                 ];
                 return $return;
                 break;
@@ -221,21 +221,21 @@ class JMHelper
             case "column_v":
                 $return = [
                     'i_ready_reading_mid_years',
-                    ($tableValues['i_ready_reading_mid_years'][0]->column_ab)
+                    ($tableValues['i_ready_reading_mid_years'][0]->column_ab ?? '')
                 ];
                 return $return;
                 break;
             case "column_w":
                 $return = [
                     'i_ready_reading_mid_years',
-                    ($tableValues['i_ready_reading_mid_years'][0]->column_ae)
+                    ($tableValues['i_ready_reading_mid_years'][0]->column_ae ?? '')
                 ];
                 return $return;
                 break;
             case "column_x":
                 $return = [
                     'i_ready_reading_mid_years',
-                    ($tableValues['i_ready_reading_mid_years'][0]->column_ac)
+                    ($tableValues['i_ready_reading_mid_years'][0]->column_ac ?? '')
                 ];
                 return $return;
                 break;
@@ -243,21 +243,21 @@ class JMHelper
             case "column_y":
                 $return = [
                     'i_ready_math_eoy_s',
-                    ($tableValues['i_ready_math_eoy_s'][0]->column_ab)
+                    ($tableValues['i_ready_math_eoy_s'][0]->column_ab ?? '')
                 ];
                 return $return;
                 break;
             case "column_z":
                 $return = [
                     'i_ready_math_eoy_s',
-                    ($tableValues['i_ready_math_eoy_s'][0]->column_ae)
+                    ($tableValues['i_ready_math_eoy_s'][0]->column_ae ?? '')
                 ];
                 return $return;
                 break;
             case "column_aa":
                 $return = [
                     'i_ready_math_eoy_s',
-                    ($tableValues['i_ready_math_eoy_s'][0]->column_ac)
+                    ($tableValues['i_ready_math_eoy_s'][0]->column_ac ?? '')
                 ];
                 return $return;
                 break;
@@ -265,21 +265,21 @@ class JMHelper
             case "column_ab":
                 $return = [
                     'i_ready_reading_eoy_s',
-                    ($tableValues['i_ready_reading_eoy_s'][0]->column_ab)
+                    ($tableValues['i_ready_reading_eoy_s'][0]->column_ab ?? '')
                 ];
                 return $return;
                 break;
             case "column_ac":
                 $return = [
                     'i_ready_reading_eoy_s',
-                    ($tableValues['i_ready_reading_eoy_s'][0]->column_ae)
+                    ($tableValues['i_ready_reading_eoy_s'][0]->column_ae ?? '')
                 ];
                 return $return;
                 break;
             case "column_ad":
                 $return = [
                     'i_ready_reading_eoy_s',
-                    ($tableValues['i_ready_reading_eoy_s'][0]->column_ac)
+                    ($tableValues['i_ready_reading_eoy_s'][0]->column_ac ?? '')
                 ];
                 return $return;
                 break;
@@ -360,126 +360,126 @@ class JMHelper
                 // dd($tableValues);
                 $return = [
                     'easy_cbm_falls',
-                    ($tableValues['easy_cbm_falls'][0]->column_ad)
+                    ($tableValues['easy_cbm_falls'][0]->column_ad ?? '')
                 ];
                 return $return;
                 break;
             case "column_an":
                 $return = [
                     'easy_cbm_falls',
-                    ($tableValues['easy_cbm_falls'][0]->column_aj)
+                    ($tableValues['easy_cbm_falls'][0]->column_aj ?? '')
                 ];
                 return $return;
                 break;
             case "column_ao":
                 $return = [
                     'easy_cbm_falls',
-                    ($tableValues['easy_cbm_falls'][0]->column_z)
+                    ($tableValues['easy_cbm_falls'][0]->column_z ?? '')
                 ];
                 return $return;
                 break;
             case "column_ap":
                 $return = [
                     'easy_cbm_falls',
-                    ($tableValues['easy_cbm_falls'][0]->column_t)
+                    ($tableValues['easy_cbm_falls'][0]->column_t ?? '')
                 ];
                 return $return;
                 break;
             case "column_aq":
                 $return = [
                     'easy_cbm_falls',
-                    ($tableValues['easy_cbm_falls'][0]->column_w)
+                    ($tableValues['easy_cbm_falls'][0]->column_w ?? '')
                 ];
                 return $return;
                 break;
             case "column_ar":
                 $return = [
                     'easy_cbm_falls',
-                    ($tableValues['easy_cbm_falls'][0]->column_am)
+                    ($tableValues['easy_cbm_falls'][0]->column_am ?? '')
                 ];
                 return $return;
                 break;
             case "column_as":
                 $return = [
                     'easy_cbm_falls',
-                    ($tableValues['easy_cbm_falls'][0]->column_ag)
+                    ($tableValues['easy_cbm_falls'][0]->column_ag ?? '')
                 ];
                 return $return;
                 break;
             case "column_at":
                 $return = [
                     'easy_cbm_falls',
-                    ($tableValues['easy_cbm_falls'][0]->column_as)
+                    ($tableValues['easy_cbm_falls'][0]->column_as ?? '')
                 ];
                 return $return;
                 break;
             case "column_au":
                 $return = [
                     'easy_cbm_falls',
-                    ($tableValues['easy_cbm_falls'][0]->column_ap)
+                    ($tableValues['easy_cbm_falls'][0]->column_ap ?? '')
                 ];
                 return $return;
                 break;
             case "column_av":
                 $return = [
                     'easy_cbm_falls',
-                    ($tableValues['easy_cbm_falls'][0]->column_at)
+                    ($tableValues['easy_cbm_falls'][0]->column_at ?? '')
                 ];
                 return $return;
                 break;
             case "column_aw":
                 $return = [
                     'easy_cbm_progmons',
-                    ($tableValues['easy_cbm_progmons'][0]->column_s)
+                    ($tableValues['easy_cbm_progmons'][0]->column_s ?? '')
                 ];
                 return $return;
                 break;
             case "column_ax":
                 $return = [
                     'easy_cbm_progmons',
-                    ($tableValues['easy_cbm_progmons'][0]->column_w)
+                    ($tableValues['easy_cbm_progmons'][0]->column_w ?? '')
                 ];
                 return $return;
                 break;
             case "column_ay":
                 $return = [
                     'star_fall_maths',
-                    ($tableValues['star_fall_maths'][0]->column_j)
+                    ($tableValues['star_fall_maths'][0]->column_j ?? '')
                 ];
                 return $return;
                 break;
             case "column_az":
                 $return = [
                     'star_fall_readings',
-                    ($tableValues['star_fall_readings'][0]->column_j)
+                    ($tableValues['star_fall_readings'][0]->column_j ?? '')
                 ];
                 return $return;
                 break;
             case "column_ba":
                 $return = [
                     'star_mid_year_maths',
-                    ($tableValues['star_mid_year_maths'][0]->column_q)
+                    ($tableValues['star_mid_year_maths'][0]->column_q ?? '')
                 ];
                 return $return;
                 break;
             case "column_bb":
                 $return = [
                     'star_mid_year_readings',
-                    ($tableValues['star_mid_year_readings'][0]->column_t)
+                    ($tableValues['star_mid_year_readings'][0]->column_t ?? '')
                 ];
                 return $return;
                 break;
             case "column_bc":
                 $return = [
                     'star_eoy_maths',
-                    ($tableValues['star_eoy_maths'][0]->column_q)
+                    ($tableValues['star_eoy_maths'][0]->column_q ?? '')
                 ];
                 return $return;
                 break;
             case "column_bd":
                 $return = [
                     'star_eoy_readings',
-                    ($tableValues['star_eoy_readings'][0]->column_t)
+                    ($tableValues['star_eoy_readings'][0]->column_t ?? '')
                 ];
                 return $return;
                 break;
@@ -527,49 +527,49 @@ class JMHelper
             case "column_bj":
                 $return = [
                     'i_ready_math_minutes',
-                    ($tableValues['i_ready_math_minutes'][0]->column_v)
+                    ($tableValues['i_ready_math_minutes'][0]->column_v ?? '')
                 ];
                 return $return;
                 break;
             case "column_bk":
                 $return = [
                     'i_ready_reading_minutes',
-                    ($tableValues['i_ready_reading_minutes'][0]->column_v)
+                    ($tableValues['i_ready_reading_minutes'][0]->column_v ?? '')
                 ];
                 return $return;
                 break;
             case "column_bl":
                 $return = [
                     'freckle_minutes',
-                    ($tableValues['freckle_minutes'][0]->column_i)
+                    ($tableValues['freckle_minutes'][0]->column_i ?? '')
                 ];
                 return $return;
                 break;
             case "column_bm":
                 $return = [
                     'freckle_minutes',
-                    ($tableValues['freckle_minutes'][0]->column_j)
+                    ($tableValues['freckle_minutes'][0]->column_j ?? '')
                 ];
                 return $return;
                 break;
             case "column_bn":
                 $return = [
                     'read180_minutes',
-                    ($tableValues['read180_minutes'][0]->column_h)
+                    ($tableValues['read180_minutes'][0]->column_h ?? '')
                 ];
                 return $return;
                 break;
             case "column_bo":
                 $return = [
                     'v_math_minutes',
-                    ($tableValues['v_math_minutes'][0]->column_h)
+                    ($tableValues['v_math_minutes'][0]->column_h ?? '')
                 ];
                 return $return;
                 break;
             case "column_bp":
                 $return = [
                     'math180_minutes',
-                    ($tableValues['math180_minutes'][0]->column_h)
+                    ($tableValues['math180_minutes'][0]->column_h ?? '')
                 ];
                 return $return;
                 break;
@@ -577,7 +577,7 @@ class JMHelper
                 //dd($tableValues['student']);
                 $return = [
                     'student',
-                    ($tableValues['student']->column_z)
+                    ($tableValues['student']->column_z ?? '')
                 ];
                 return $return;
                 break;
@@ -585,7 +585,7 @@ class JMHelper
                 //dd($tableValues['student']);
                 $return = [
                     'student',
-                    ($tableValues['student']->column_w)
+                    ($tableValues['student']->column_w ?? '')
                 ];
                 return $return;
                 break;
