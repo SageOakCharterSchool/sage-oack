@@ -17,4 +17,11 @@ class LogActivity extends Model
         'agent',
         'user_id'
     ];
+
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
 }

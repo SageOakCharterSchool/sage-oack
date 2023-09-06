@@ -57,6 +57,13 @@ class IReadyMathMinutes extends Model
         'column_an', //Year-to-Date Geometry Lessons Completed
         'column_ao', //Year-to-Date Geometry % Lessons Passed
     ];
+
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }

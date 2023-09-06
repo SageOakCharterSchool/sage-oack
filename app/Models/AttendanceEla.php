@@ -25,6 +25,11 @@ class AttendanceEla extends Model
         'column_h', //Percentage of attendance
     ];
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }

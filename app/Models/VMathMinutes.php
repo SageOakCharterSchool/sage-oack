@@ -25,6 +25,12 @@ class VMathMinutes extends Model
         'column_h', //VMATH Minutes
     ];
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }

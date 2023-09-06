@@ -24,6 +24,12 @@ class Math180Minutes extends Model
         'column_h', //Read 180 Minutes
     ];
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }

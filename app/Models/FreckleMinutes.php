@@ -30,6 +30,12 @@ class FreckleMinutes extends Model
         'column_n', //SCHOOLS
     ];
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }

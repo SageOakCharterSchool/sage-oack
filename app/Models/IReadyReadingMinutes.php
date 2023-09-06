@@ -66,6 +66,13 @@ class IReadyReadingMinutes extends Model
         'column_aw', //Year-to-Date Comprehension: Close Reading % Lessons Passed
     ];
 
+
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }

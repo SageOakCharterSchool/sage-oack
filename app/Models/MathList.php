@@ -43,6 +43,12 @@ class MathList extends Model
         'column_aa', //Notes
     ];
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }

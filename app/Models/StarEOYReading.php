@@ -48,6 +48,12 @@ class StarEOYReading extends Model
         'column_ae', //Student Id
     ];
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }

@@ -42,6 +42,12 @@ class EasyCBMProgMon extends Model
         'column_y', //academic_year
     ];
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }

@@ -47,6 +47,12 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     public function isAdmin()
     {
         if ($this->role_as == 1 && $this->status == 1) {

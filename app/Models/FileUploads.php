@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
 use Illuminate\Filesystem\Filesystem;
 
@@ -222,6 +223,7 @@ class FileUploads extends Model
 
     protected function loadRecords_on_easy_cbm_falls($rows,Cycle $cycle) {
         EasyCBMFall::removeRecordsOnCurrentCycle($cycle);
+
         $inserts = 0;
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
@@ -234,53 +236,62 @@ class FileUploads extends Model
                 'created_by' => Auth::id(), //created_by
                 'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //student_id
-                'column_a' => $row[$i++], //last
-                'column_b' => $row[$i++], //first
-                'column_c' => $row[$i++], //student_id
-                'column_d' => $row[$i++], //student_dob
-                'column_e' => $row[$i++], //student_easycbmid
-                'column_f' => $row[$i++], //student_gender
-                'column_g' => $row[$i++], //student_grade
-                'column_h' => $row[$i++], //student_sped
-                'column_i' => $row[$i++], //student_ethnicity
-                'column_j' => $row[$i++], //student_race
-                'column_k' => $row[$i++], //student_ell
-                'column_l' => $row[$i++], //student_active
-                'column_m' => $row[$i++], //building_name
-                'column_n' => $row[$i++], //district_data_1
-                'column_o' => $row[$i++], //district_data_2
-                'column_p' => $row[$i++], //district_data_3
-                'column_q' => $row[$i++], //district_data_4
-                'column_r' => $row[$i++], //district_data_5
-                'column_s' => $row[$i++], //proficient_reading_score
-                'column_t' => $row[$i++], //proficient_reading_percentile
-                'column_u' => $row[$i++], //proficient_reading_accuracy
-                'column_v' => $row[$i++], //Lexile Suggestion
-                'column_w' => $row[$i++], //passage_reading_fluency_score
-                'column_x' => $row[$i++], //passage_reading_fluency_percentile
-                'column_y' => $row[$i++], //passage_reading_fluency_accuracy
-                'column_z' => $row[$i++], //vocabulary_score
-                'column_aa' => $row[$i++], //vocabulary_percentile
-                'column_ab' => $row[$i++], //vocabulary_accuracy
-                'column_ac' => $row[$i++], //basic_math_score
-                'column_ad' => $row[$i++], //basic_math_percentile
-                'column_ae' => $row[$i++], //basic_math_accuracy
-                'column_af' => $row[$i++], //basic_math_sp_count
-                'column_ag' => $row[$i++], //proficient_math_benchmark_score
-                'column_ah' => $row[$i++], //proficient_math_benchmark_percentile
-                'column_ai' => $row[$i++], //proficient_math_benchmark_accuracy
-                'column_aj' => $row[$i++], //proficient_math_benchmark_sp_count
-                'column_ak' => $row[$i++], //reading_risk
-                'column_al' => $row[$i++], //math_risk
-                'column_am' => $row[$i++], //date_of_assessment
-                'column_an' => $row[$i++], //academic_year
-                'column_ao' => $row[$i++], //season
-                'column_ap' => $row[$i++], //rows_for_this_student
+                'column_a'  => $row[$i++], //last
+                'column_b'  => $row[$i++], //first
+                'column_c'  => $row[$i++], //student_id
+                'column_d'  => $row[$i++], //student_dob
+                'column_e'  => $row[$i++], //student_easycbmid
+                'column_f'  => $row[$i++], //student_gender
+                'column_g'  => $row[$i++], //student_grade
+                'column_h'  => $row[$i++], //student_sped
+                'column_i'  => $row[$i++], //student_ethnicity
+                'column_j'  => $row[$i++], //student_race
+                'column_k'  => $row[$i++], //student_ell
+                'column_l'  => $row[$i++], //student_active
+                'column_m'  => $row[$i++], //building_name
+                'column_n'  => $row[$i++], //district_data_1
+                'column_o'  => $row[$i++], //district_data_2
+                'column_p'  => $row[$i++], //district_data_3
+                'column_q'  => $row[$i++], //district_data_4
+                'column_r'  => $row[$i++], //district_data_5
+                'column_s'  => $row[$i++], //letter_names_score
+                'column_t'  => $row[$i++], //letter_names_percentile
+                'column_u'  => $row[$i++], //letter_names_accuracy
+                'column_v'  => $row[$i++], //letter_sounds_score
+                'column_w'  => $row[$i++], //letter_sounds_percentile
+                'column_x'  => $row[$i++], //letter_sounds_accuracy
+                'column_y'  => $row[$i++], //proficient_reading_score
+                'column_z'  => $row[$i++], //proficient_reading_percentile
+                'column_aa'  => $row[$i++], //proficient_reading_accuracy
+                'column_ab'  => $row[$i++], //Lexile Suggestion
+                'column_ac'  => $row[$i++], //passage_reading_fluency_score
+                'column_ad'  => $row[$i++], //passage_reading_fluency_percentile
+                'column_ae'  => $row[$i++], //passage_reading_fluency_accuracy
+                'column_af'  => $row[$i++], //phoneme_segmenting_score
+                'column_ag'  => $row[$i++], //phoneme_segmenting_percentile
+                'column_ah'  => $row[$i++], //phoneme_segmenting_accuracy
+                'column_ai'  => $row[$i++], //vocabulary_score
+                'column_aj'  => $row[$i++], //vocabulary_percentile
+                'column_ak'  => $row[$i++], //vocabulary_accuracy
+                'column_al'  => $row[$i++], //word_reading_fluency_score
+                'column_am'  => $row[$i++], //word_reading_fluency_percentile
+                'column_an'  => $row[$i++], //word_reading_fluency_accuracy
+                'column_ao'  => $row[$i++], //proficient_math_benchmark_score
+                'column_ap'  => $row[$i++], //proficient_math_benchmark_percentile
+                'column_aq'  => $row[$i++], //proficient_math_benchmark_accuracy
+                'column_ar'  => $row[$i++], //proficient_math_benchmark_sp_count
+                'column_as'  => $row[$i++], //reading_risk
+                'column_at'  => $row[$i++], //math_risk
+                'column_au'  => $row[$i++], //date_of_assessment
+                'column_av'  => $row[$i++], //academic_year
+                'column_aw'  => $row[$i++], //season
+                'column_ax'  => $row[$i++], //rows_for_this_student
             ];
             EasyCBMFall::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -327,7 +338,8 @@ class FileUploads extends Model
             EasyCBMProgMon::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -361,7 +373,8 @@ class FileUploads extends Model
             FreckleMinutes::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -444,7 +457,8 @@ class FileUploads extends Model
             IReadyMathBOY::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_math_eoy_s($rows,Cycle $cycle) {
@@ -550,7 +564,8 @@ class FileUploads extends Model
             IReadyMathEOY::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_math_mid_years($rows,Cycle $cycle) {
@@ -656,7 +671,8 @@ class FileUploads extends Model
             IReadyMathMidYear::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_reading_boy_s($rows,Cycle $cycle) {
@@ -748,7 +764,8 @@ class FileUploads extends Model
             IReadyReadingBOY::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_reading_eoy_s($rows,Cycle $cycle) {
@@ -855,7 +872,8 @@ class FileUploads extends Model
             IReadyReadingEOY::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_reading_mid_years($rows,Cycle $cycle) {
@@ -962,7 +980,8 @@ class FileUploads extends Model
             IReadyReadingMidYear::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_math180_minutes($rows,Cycle $cycle) {
@@ -992,7 +1011,8 @@ class FileUploads extends Model
             Math180Minutes::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_read180_minutes($rows,Cycle $cycle) {
@@ -1021,7 +1041,8 @@ class FileUploads extends Model
             Read180Minutes::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_sheet15s($rows,Cycle $cycle) {
@@ -1046,7 +1067,8 @@ class FileUploads extends Model
             Sheet15::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_star_eoy_maths($rows,Cycle $cycle) {
@@ -1096,7 +1118,8 @@ class FileUploads extends Model
             StarEOYMath::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_star_eoy_readings($rows,Cycle $cycle) {
@@ -1147,7 +1170,8 @@ class FileUploads extends Model
             StarEOYReading::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_star_fall_maths($rows,Cycle $cycle) {
@@ -1197,7 +1221,10 @@ class FileUploads extends Model
             StarFallMath::create($data);
             $inserts++;
         }
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
     }
+
     protected function loadRecords_on_star_fall_readings($rows,Cycle $cycle) {
         StarFallReading::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
@@ -1246,7 +1273,8 @@ class FileUploads extends Model
             StarFallReading::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_star_mid_year_maths($rows,Cycle $cycle) {
@@ -1296,7 +1324,8 @@ class FileUploads extends Model
             StarMidYearMath::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_star_mid_year_readings($rows,Cycle $cycle) {
@@ -1347,7 +1376,8 @@ class FileUploads extends Model
             StarMidYearReading::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_student_lists($rows,Cycle $cycle) {
@@ -1395,7 +1425,8 @@ class FileUploads extends Model
             StudentList::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_trans_math_minutes($rows,Cycle $cycle) {
@@ -1424,7 +1455,8 @@ class FileUploads extends Model
             TransMathMinutes::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -1454,7 +1486,8 @@ class FileUploads extends Model
             VMathMinutes::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -1527,7 +1560,8 @@ class FileUploads extends Model
             IReadyReadingMinutes::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_math_minutes($rows,Cycle $cycle) {
@@ -1590,7 +1624,8 @@ class FileUploads extends Model
             IReadyMathMinutes::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -1639,7 +1674,8 @@ class FileUploads extends Model
             MathList::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -1669,7 +1705,8 @@ class FileUploads extends Model
             AttendanceEla::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -1699,7 +1736,8 @@ class FileUploads extends Model
             AttendanceMath::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -1741,7 +1779,8 @@ class FileUploads extends Model
             TeacherStudent::create($data);
             $inserts++;
         }
-
+        $table = EasyCBMFall::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -2013,4 +2052,41 @@ class FileUploads extends Model
         }
     }
 
+    protected function reprocessTeacherStudentForATable($table,$cycle) {
+        $teachersStudents = [];
+        //$teachersStudents = TeacherStudent::select('student_id')->get()->keyBy('teacher_id')->toArray();
+        $rows = TeacherStudent::orderBy('teacher_id')
+                    ->orderBy('student_id')
+                    ->get(['student_id','teacher_id']);
+        foreach ($rows as $row) {
+            $teachersStudents[$row->teacher_id][] = $row->student_id;
+        }
+        Log::info($table);
+        DB::disableQueryLog();
+        foreach ($teachersStudents as $teacherId => $teachersStudent) {
+            foreach ($teachersStudent as $studentID) {
+                //echo ($teacherId . " -> " . $studentID) . "<br>";
+                $myTable = $table;
+                DB::table($myTable)->select(['id'])
+                    ->where('cycle_id',$cycle->id)
+                    ->where('student_id',$studentID)
+                    ->whereNull('teacher_id')
+                    ->chunkById(100, function ($rows) use($teacherId,$myTable) {
+                        //dd($rows);
+                        foreach($rows as $row) {
+                            DB::table($myTable)
+                                ->where('id',$row->id)
+                                ->update([
+                                    'teacher_id' => $teacherId
+                                ]);
+                        }
+                        unset($rows);
+                    });
+
+                //$myModel::UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle);
+            }
+        }
+        Log::info("Completed -> " . $table);
+        Log::info('MEMORY USAGE: '.memory_get_usage(true) );
+    }
 }

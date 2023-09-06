@@ -19,6 +19,11 @@ class Cycle extends Model
         'cycle_name',
     ];
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+    
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id', 'created_by');

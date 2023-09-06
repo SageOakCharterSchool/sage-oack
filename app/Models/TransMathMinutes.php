@@ -60,6 +60,12 @@ class TransMathMinutes extends Model
         return $tmp->where("cycle_id",$cycle->id)->first();
     }
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     public function studentList(Cycle $cycle) {
 
         $tmp = $this->belongsTo(StudentList::class,'student_id','student_id');

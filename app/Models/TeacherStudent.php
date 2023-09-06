@@ -34,6 +34,12 @@ class TeacherStudent extends Model
         'created_by',
     ];
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     public function __construct()
     {
         set_time_limit(0);

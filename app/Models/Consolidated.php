@@ -84,6 +84,10 @@ class Consolidated extends Model
             'column_bp', //Notes
         ];
 
+        public static function getTableName()
+        {
+            return (new self())->getTable();
+        }
         protected function removeRecordsOnCurrentCycle($cycle) {
             $this->where('cycle_id',$cycle->id)->delete();
         }

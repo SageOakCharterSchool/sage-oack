@@ -87,6 +87,12 @@ class IReadyReadingBOY extends Model
         'column_br', //Transitional Kindergarten
     ];
 
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }
