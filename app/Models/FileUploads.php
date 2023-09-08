@@ -1953,6 +1953,7 @@ class FileUploads extends Model
 
 
         //$attendances = Attendance::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $student_list = StudentList::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $attendance_elas = AttendanceEla::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $attendance_maths = AttendanceMath::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $easy_cbm_falls = EasyCBMFall::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
@@ -1980,6 +1981,7 @@ class FileUploads extends Model
         $v_math_minutes = VMathMinutes::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $return = compact(
             'student',
+            'student_list',
             //'attendances',
             'easy_cbm_falls',
             'easy_cbm_progmons',
