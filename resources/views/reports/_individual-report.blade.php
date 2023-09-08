@@ -650,7 +650,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_ap  ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_at  ?? ''  }}
                             </td>
                         </tr>
                         <tr>
