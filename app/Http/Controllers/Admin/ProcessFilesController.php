@@ -45,7 +45,7 @@ class ProcessFilesController extends Controller
                 response()->json(['message' => 'Invalid file type'], 402)
             );
         }
-        if ($size > 2000000) { // 2 MB
+        if ($size > 4000000) { // 2 MB
             abort(
                 response()->json(['message' => 'Invalid file size'], 402)
             );
