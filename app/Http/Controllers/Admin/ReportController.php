@@ -79,6 +79,7 @@ class ReportController extends Controller
                     'isPDF',
                     'url',
                     'student',
+                    'student_list',
                     'consolidate',
                     'math_lists',
                     'attendance_elas',
@@ -165,6 +166,7 @@ class ReportController extends Controller
                 }
                 extract($result[0]);
                 $consolidate = $result[1];
+                //dd($student_list[0]);
                 //dd($easy_cbm_falls[0]);
                 //dd($consolidate,$star_mid_year_maths[0],$star_fall_maths[0]);
                 //dd($math_lists);
@@ -177,6 +179,7 @@ class ReportController extends Controller
                     'isPDF',
                     'url',
                     'student',
+                    'student_list',
                     'consolidate',
                     'math_lists',
                     'attendance_elas',

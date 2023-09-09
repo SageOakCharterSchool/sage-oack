@@ -84,7 +84,7 @@
                 {{$math_lists[0]->column_f  ?? ''}}
             </div>
             <div>
-                {{$student_list->column_f  ?? ''}}
+                {{$student_list[0]->column_f  ?? ''}}
             </div>
         </div>
         <div style="margin-top:10px;margin-bottom:10px;">
@@ -112,7 +112,7 @@
                             </span>
                         </td>
                         <td style="width: 80%">
-                            {{ $student_list->column_j  ?? ''}}
+                            {{ $student_list[0]->column_j  ?? ''}}
                         </td>
                     </tr>
                 </table>
@@ -144,7 +144,7 @@
                             </span>
                         </td>
                         <td style="width: 80%">
-                            {{ $student_list->column_o  ?? ''}}
+                            {{ $student_list[0]->column_o  ?? ''}}
                         </td>
                     </tr>
                 </table>
@@ -176,7 +176,7 @@
                             </span>
                         </td>
                         <td style="width: 80%">
-                            {{ $student_list->column_z  ?? ''}}
+                            {{ $student_list[0]->column_z  ?? ''}}
                         </td>
                     </tr>
                 </table>
