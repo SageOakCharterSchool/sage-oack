@@ -69,20 +69,21 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-
+        $password = $data['password'];
         $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
             'email_verification_token' => Str::random(32),
-            'email_verified' => 0
+            'email_verified' => 0,
+            'role_as' => 2
         ]);
 
-        Mail::to($user->email)->send(new VerificationEmail($user));
+        Mail::to($user->email)->send(new VerificationEmail($user,$password));
 
         $allAdmins = User::where("role_as",1)->get(); // all admins
         foreach ($allAdmins as $admin) {
-            Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user));
+            Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user,$password));
         }
 
         session()->flash('message', 'Please check your email to activate your account');

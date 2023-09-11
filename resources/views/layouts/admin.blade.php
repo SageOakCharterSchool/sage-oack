@@ -66,6 +66,7 @@
     <script src="{{ asset('admin/js/jquery.blockUI.js') }}"></script>
     {{-- filepond --}}
     <link href="https://unpkg.com/filepond@^4/dist/filepond.css" rel="stylesheet" />
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
     <!-- End custom js for this page-->
     {{-- <script src="js/jquery.cookie.js"></script> --}}
     <script src="{{ asset('assets/js/custom.js') }}"></script>

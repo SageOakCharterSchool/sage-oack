@@ -87,6 +87,7 @@
     <!-- Scripts -->
     <script src="{{ asset('assets/js/jquery-3.7.0.min.js') }}"></script>
     <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
     @include('layouts.includes._google_analytics')
     @livewireScripts
 </body>

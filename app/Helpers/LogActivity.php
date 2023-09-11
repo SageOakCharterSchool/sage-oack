@@ -11,7 +11,7 @@ class LogActivity
 
     public static function addToLog($subject)
     {
-        if (getenv("APP_ENV") == "PROD") {
+        //if (getenv("APP_ENV") == "PROD") {
             $log = [];
             $log['subject'] = $subject;
             $log['url'] = \Request::fullUrl();
@@ -20,7 +20,7 @@ class LogActivity
             $log['agent'] = \Request::header('user-agent');
             $log['user_id'] = auth()->check() ? auth()->user()->id : 1;
             LogActivityModel::create($log);
-        }
+        //}
     }
 
 

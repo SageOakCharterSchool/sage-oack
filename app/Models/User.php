@@ -26,6 +26,7 @@ class User extends Authenticatable
         'status',
         'email_verification_token',
         'email_verified',
+        'role_as'
     ];
 
     /**

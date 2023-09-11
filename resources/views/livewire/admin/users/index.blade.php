@@ -1,19 +1,30 @@
 <div>
 
-
+    @include('livewire._user-add-modal')
 
     <div class="row">
         <div class="col-md-12">
             @if (session('message'))
-                <h2 class="alert alert-success"  >{{ session('message') }},</h2>
+                <h2 class="alert alert-success">{{ session('message') }},</h2>
             @endif
             <div class="card">
                 <div class="card-header">
                     <h4>
-                        Users
+                        Users Management
+                        <button type="button" class="btn btn-primary float-end" data-bs-toggle="modal"
+                            data-bs-target="#user-add-modal">
+                            Add New User
+                        </button>
                     </h4>
                 </div>
                 <div class="card-body">
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="Name/Email/Id"
+                            wire:model.defer="keyWord">
+                        <div class="input-group-append">
+                            <button wire:click="render" class="btn btn-outline-secondary" type="button">Search</button>
+                        </div>
+                    </div>
                     <table class="table table-bordered table-striped">
                         <thead>
                             <tr>
@@ -29,27 +40,56 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($users as $user)
-                            <tr>
-                                <th>{{ $user->id}}</th>
-                                <th>{{ $user->name}}</th>
-                                <th>{{ $user->email}}</th>
-                                <th>{{ (($user->role_as == 0) ? 'Student' : (($user->role_as == 2) ? 'Teacher' : 'Admin'))}}</th>
-                                <th>{{ ($user->status == 0) ? 'Inactive' : 'Active'}}</th>
-                                <th>{{ ($user->email_verified == 0) ? 'No' : 'Yes'}}</th>
-                                <th>{{ $user->created_at}}</th>
-                                <th>{{ $user->last_login}}</th>
-                                <th>
-                                    @if ($user->email_verified != 0)
-                                        <a class="btn btn-primary btn-sm" href="{{ url('/admin/user/' . $user->id . '/edit') }}">Edit</a>
-                                    @endif
-                                </th>
-                            </tr>
-                            @endforeach
+                            @forelse ($this->users as $user)
+                                <tr>
+                                    <th>{{ $user->id }}</th>
+                                    <th>{{ $user->name }}</th>
+                                    <th>{{ $user->email }}</th>
+                                    <th>{{ $user->role_as == 0 ? 'Student' : ($user->role_as == 2 ? 'Teacher' : 'Admin') }}
+                                    </th>
+                                    <th>{{ $user->status == 0 ? 'Inactive' : 'Active' }}</th>
+                                    <th>{{ $user->email_verified == 0 ? 'No' : 'Yes' }}</th>
+                                    <th>{{ $user->created_at }}</th>
+                                    <th>{{ $user->last_login }}</th>
+                                    <th>
+                                        <div class="btn-group" role="group"
+                                            aria-label="Button group with nested dropdown">
+
+                                            <div class="btn-group" role="group">
+                                                <button id="btnGroupDrop1" type="button"
+                                                    class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown"
+                                                    aria-expanded="false">
+                                                    Options
+                                                </button>
+                                                <ul class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+                                                    <li><a class="dropdown-item" wire:click="alertResendEmail({{ $user->id }})">Resend Email</a></li>
+                                                    <li>
+                                                        @if ($user->email_verified != 0)
+                                                            <a class="dropdown-item"
+                                                                href="{{ url('/admin/user/' . $user->id . '/edit') }}">Edit
+                                                                User</a>
+                                                        @endif
+                                                    </li>
+                                                    <li><a class="dropdown-item"
+                                                            wire:click="alertConfirm({{ $user->id }})">Delete
+                                                            User</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                    </th>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="3">
+                                        No Record Found
+                                    </td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                     <div class="mt-2 d-flex align-items-center justify-content-center">
-                        {{ $users->links() }}
+                        {{ $this->users->links() }}
                     </div>
                 </div>
             </div>
@@ -58,9 +98,55 @@
 </div>
 
 @push('script')
-<script>
-    window.addEventListener('close-modal', event => {
-        $("#deleteRecordModal").modal('hide');
-    });
-</script>
+    <script>
+        window.addEventListener('close-add-modal', event => {
+            $("#user-add-modal").modal('hide');
+        })
+        window.addEventListener('close-modal', event => {
+            $("#deleteRecordModal").modal('hide');
+        });
+        window.addEventListener('swal:modal', event => {
+            swal({
+                title: event.detail.message,
+                text: event.detail.text,
+                icon: event.detail.type,
+            });
+        });
+        window.addEventListener('swal:resend-email-modal', event => {
+            swal({
+                title: event.detail.message,
+                text: event.detail.text,
+                icon: event.detail.type,
+            });
+        });
+
+        window.addEventListener('swal:confirm', event => {
+            swal({
+                    title: event.detail.message,
+                    text: event.detail.text,
+                    icon: event.detail.type,
+                    buttons: true,
+                    dangerMode: true,
+                })
+                .then((willDelete) => {
+                    if (willDelete) {
+                        window.livewire.emit('remove', event.detail.id);
+                    }
+                });
+        });
+        window.addEventListener('swal:confirmResendEmail', event => {
+            swal({
+                    title: event.detail.message,
+                    text: event.detail.text,
+                    icon: event.detail.type,
+                    buttons: true,
+                    dangerMode: true,
+                })
+                .then((willDelete) => {
+                    if (willDelete) {
+                        window.livewire.emit('resendRegistrationEmail', event.detail.id);
+                    }
+                });
+        });
+    </script>
 @endpush

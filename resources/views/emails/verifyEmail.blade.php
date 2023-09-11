@@ -6,6 +6,14 @@
                 {{ route('verify',$user->email_verification_token) }}
                 </a>
             </p>
+            <p>
+                <strong>Your Login Credentials</strong>
+            </p>
+            <p>
+                Username: {{$user->email}}<br>
+                Password: {{$password}}
+            </p>
         <p>Thanks</p>
+
 
 @endcomponent
