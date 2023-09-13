@@ -45,6 +45,12 @@
                                     Teacher
                                 </label>
                             </div>
+                            <div class="mt-1">
+                                <input class="form-check-input" type="radio" value='3' name="role_as" id="role_as2" {{ ($user->role_as == 3) ? 'checked' : '' }}>
+                                <label class="form-check-label" for="role_as2">
+                                    Manager
+                                </label>
+                            </div>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label for="" class="form-label">Status</label>
