@@ -17,7 +17,7 @@ class Index extends Component
 {
     use WithPagination;
     protected $paginationTheme = 'bootstrap';
-    public $userId, $user_id, $keyWord, $name, $email, $status, $created_by, $user_type;
+    public $userId, $user_id, $keyWord, $name, $email, $status, $created_by, $user_type, $role_as;
     private $users;
     protected $listeners = ['remove','resendRegistrationEmail'];
 
@@ -26,6 +26,7 @@ class Index extends Component
         return [
             'email' => 'required|email|unique:users,email',
             'name' => 'required|string|min:8',
+            'role_as' => 'required',
         ];
     }
 
@@ -46,7 +47,6 @@ class Index extends Component
     {
         $validatedData = $this->validate();
         $validatedData['status'] = 1;
-        $validatedData['role_as'] = 2;
         $password = Str::random(10);
         $validatedData['email_verification_token'] = Str::random(32);
         $validatedData['email_verified'] = 0;

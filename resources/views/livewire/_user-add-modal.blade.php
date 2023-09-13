@@ -31,6 +31,26 @@
                         </div>
 
                     </div>
+                    <div class="col-md-12 mb-3">
+                        <label for="" class="form-label">User Type</label>
+                        <div class="">
+                            <input class="form-check-input" wire:model.defer="role_as" type="radio" value='3'
+                                name="role_as" id="role_as0">
+                            <label class="form-check-label" for="role_as0">
+                                Managers
+                            </label>
+                        </div>
+                        <div class="mt-1">
+                            <input class="form-check-input" wire:model.defer="role_as" type="radio" value='2'
+                                name="role_as" id="role_as2" checked>
+                            <label class="form-check-label" for="role_as2">
+                                Teacher
+                            </label>
+                        </div>
+                        @error('role_as')
+                            <span class="error text-danger">{{ $message }}</span>
+                        @enderror
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" wire:click="closeModal"

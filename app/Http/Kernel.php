@@ -4,9 +4,11 @@ namespace App\Http;
 
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 use App\Http\Middleware\IsAdmin;
+use App\Http\Middleware\IsManager;
 use App\Http\Middleware\IsTeacher;
 use App\Http\Middleware\IsTeacherAdmin;
 use App\Http\Middleware\IsUser;
+
 
 
 class Kernel extends HttpKernel
@@ -74,6 +76,7 @@ class Kernel extends HttpKernel
         'IsUser' => IsUser::class,
         'IsTeacher' => IsTeacher::class,
         'IsTeacherAdmin' => IsTeacherAdmin::class,
-        'IsAdmin' => IsAdmin::class
+        'IsAdmin' => IsAdmin::class,
+        'IsManager' => IsManager::class,
     ];
 }

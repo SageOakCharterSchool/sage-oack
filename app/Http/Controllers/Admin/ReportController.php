@@ -51,7 +51,7 @@ class ReportController extends Controller
         $allTablesPerStudent = [];
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
-            if (\Auth::user()->role_as == 1) {
+            if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
                 $rows = Consolidated::where('cycle_id',$cycle->id)
                             ->where('student_id','<>','')
                             ->orderBy('column_b','DESC')->get();
@@ -129,7 +129,7 @@ class ReportController extends Controller
         $cycle = Cycle::getCurrentCycle();
 
         if ($cycle) {
-            if (\Auth::user()->role_as == 1) {
+            if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
                 $consolidated = Consolidated::where('cycle_id',$cycle->id)
                         ->where('id',$id)
                         ->first();
@@ -142,7 +142,7 @@ class ReportController extends Controller
             if (!$consolidated) {
                 return view('reports.reports-list');
             }
-            if (\Auth::user()->role_as == 1) {
+            if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
                 $rows = Consolidated::where('cycle_id',$cycle->id)
                             ->where('student_id',$consolidated->student_id)
                             ->orderBy('column_b','DESC')->get();

@@ -62,6 +62,14 @@ class User extends Authenticatable
         return false;
     }
 
+    public function isManager()
+    {
+        if ($this->role_as == 3 && $this->status == 1) {
+            return true;
+        }
+        return false;
+    }
+
     public function isTeacher()
     {
         if ($this->role_as == 2 && $this->status == 1) {
