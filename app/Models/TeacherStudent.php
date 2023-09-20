@@ -15,6 +15,19 @@ class TeacherStudent extends Model
     use HasFactory;
 
     protected $table = "teacher_students";
+    /*
+    0 => (Staff1) Last Name
+    1 => (Staff1) First Name
+    2 => (Staff1) Work Email
+    3 => (Staff1) Teacher Number
+    4 => (Staff1) Staff ID
+    5 => (Students1) Last Name
+    6 => (Students1) First Name
+    7 => (Students1) District ID
+    8 => (Students1) SSID (State Student ID Number)
+    9 => (Students1) Local Student ID
+
+    */
     protected $fillable = [
         'cycle_id',
         'teacher_id',
