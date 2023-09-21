@@ -824,7 +824,8 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $star_fall_maths[0]->column_h  ?? ''}}
+                                {{-- {{ $star_fall_maths[0]->column_h  ?? ''}} --}}
+                                {{ $star_fall_maths[0]->column_j  ?? ''}}
                             </td>
                         </tr>
                         <tr>
@@ -834,7 +835,8 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $star_fall_readings[0]->column_h  ?? ''}}
+                                {{-- {{ $star_fall_readings[0]->column_h  ?? ''}} --}}
+                                {{ $star_fall_readings[0]->column_j  ?? ''}}
                             </td>
                         </tr>
                     </table>
