@@ -1179,43 +1179,44 @@ class FileUploads extends Model
         $inserts = 0;
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
-                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
                 //$row[29] = encrypt($row[29]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
                 'cycle_id' => $cycle->id, //
-                'column_a' => $row[$i++], //Grade
-                'column_b' => $row[$i++], //Student
-                'column_c' => $row[$i++], //Assignment Type
-                'column_d' => $row[$i++], //Growth Proficiency Category
-                'column_e' => $row[$i++], //SGP (Expectation=50)
-                'column_f' => $row[$i++], //Test 1 Test Type
-                'column_g' => $row[$i++], //Test 1 Test Date
-                'column_h' => $row[$i++], //Test 1 Test Duration
-                'column_i' => $row[$i++], //Test 1 SS
-                'column_j' => $row[$i++], //Test 1 Benchmark Category
-                'column_k' => $row[$i++], //Test 1 PR
-                'column_l' => $row[$i++], //Test 1 NCE
-                'column_m' => $row[$i++], //Test 2 Test Type
-                'column_n' => $row[$i++], //Test 2 Test Date
-                'column_o' => $row[$i++], //Test 2 Test Duration
-                'column_p' => $row[$i++], //Test 2 SS
-                'column_q' => $row[$i++], //Test 2 Benchmark Category
-                'column_r' => $row[$i++], //Test 2 PR
-                'column_s' => $row[$i++], //Test 2 NCE
-                'column_t' => $row[$i++], //Test 3 Test Type
-                'column_u' => $row[$i++], //Test 3 Test Date
-                'column_v' => $row[$i++], //Test 3 Test Duration
-                'column_w' => $row[$i++], //Test 3 SS
-                'column_x' => $row[$i++], //Test 3 Benchmark Category
-                'column_y' => $row[$i++], //Test 3 PR
-                'column_z' => $row[$i++], //Test 3 NCE
-                'column_aa' => $row[$i++], //Latest Change in Score
-                'column_ab' => $row[$i++], //Latest Change in PR
-                'column_ac' => $row[$i++], //Latest Change in NCE
-                'column_ad' => $row[$i], //Student Id
+                'column_a' => $row[$i++], //Student
+                'column_b' => $row[$i++], //COLUMN_B
+                'column_c' => $row[$i++], //COLUMN_C
+                'column_d' => $row[$i++], //COLUMN_D
+                'column_e' => $row[$i++], //COLUMN_E
+                'column_f' => $row[$i++], //COLUMN_F
+                'column_g' => $row[$i++], //COLUMN_G
+                'column_h' => $row[$i++], //COLUMN_H
+                'column_i' => $row[$i++], //COLUMN_I
+                'column_j' => $row[$i++], //Benchmark Category
+                'column_k' => $row[$i++], //COLUMN_K
+                'column_l' => $row[$i++], //COLUMN_L
+                'column_m' => $row[$i++], //COLUMN_M
+                'column_n' => $row[$i++], //COLUMN_N
+                'column_o' => $row[$i++], //COLUMN_O
+                'column_p' => $row[$i++], //COLUMN_P
+                'column_q' => $row[$i++], //COLUMN_Q
+                'column_r' => $row[$i++], //COLUMN_R
+                'column_s' => $row[$i++], //COLUMN_S
+                'column_t' => $row[$i++], //COLUMN_T
+                'column_u' => $row[$i++], //COLUMN_U
+                'column_v' => $row[$i++], //COLUMN_V
+                'column_w' => $row[$i++], //COLUMN_W
+                'column_x' => $row[$i++], //COLUMN_X
+                'column_y' => $row[$i++], //COLUMN_Y
+                'column_z' => $row[$i++], //COLUMN_Z
+                'column_aa' => $row[$i++], //COLUMN_AA
+                'column_ab' => $row[$i++], //COLUMN_AB
+                'column_ac' => $row[$i++], //COLUMN_AC
+                'column_ad' => $row[$i++], //COLUMN_AD
+                'column_ae' => $row[$i], //Student ID
                 'student_id' => $row[$i], //student_id
             ];
             StarFallMath::create($data);
@@ -1230,43 +1231,42 @@ class FileUploads extends Model
         $inserts = 0;
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
-                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
             }
             $i = 0;
             $data = [
                 'created_by' => Auth::id(), //created_by
-
                 'cycle_id' => $cycle->id, //
-                'column_a' => $row[$i++], //Grade
-                'column_b' => $row[$i++], //Student
-                'column_c' => $row[$i++], //Assignment Type
-                'column_d' => $row[$i++], //Growth Proficiency Category
-                'column_e' => $row[$i++], //SGP (Expectation=50)
-                'column_f' => $row[$i++], //Test 1 Test Type
-                'column_g' => $row[$i++], //Test 1 Test Date
-                'column_h' => $row[$i++], //Test 1 Test Duration
-                'column_i' => $row[$i++], //Test 1 SS
-                'column_j' => $row[$i++], //Test 1 Benchmark Category
-                'column_k' => $row[$i++], //Test 1 PR
-                'column_l' => $row[$i++], //Test 1 NCE
-                'column_m' => $row[$i++], //Test 1 IRL
-                'column_n' => $row[$i++], //Test 1 ZPD
-                'column_o' => $row[$i++], //Test 1 Est. ORF
-                'column_p' => $row[$i++], //Test 2 Test Type
-                'column_q' => $row[$i++], //Test 2 Test Date
-                'column_r' => $row[$i++], //Test 2 Test Duration
-                'column_s' => $row[$i++], //Test 2 SS
-                'column_t' => $row[$i++], //Test 2 Benchmark Category
-                'column_u' => $row[$i++], //Test 2 PR
-                'column_v' => $row[$i++], //Test 2 NCE
-                'column_w' => $row[$i++], //Test 2 IRL
-                'column_x' => $row[$i++], //Test 2 ZPD
-                'column_y' => $row[$i++], //Test 2 Est. ORF
-                'column_z' => $row[$i++], //Latest Change in Score
-                'column_aa' => $row[$i++], //Latest Change in PR
-                'column_ab' => $row[$i++], //Latest Change in NCE
-                'column_ac' => $row[$i++], //Latest Change in IRL
-                'column_ad' => $row[$i++], //Latest Change in Est. ORF
+                'column_a' => $row[$i++], //Student
+                'column_b' => $row[$i++], //COLUMN_B
+                'column_c' => $row[$i++], //COLUMN_C
+                'column_d' => $row[$i++], //COLUMN_D
+                'column_e' => $row[$i++], //COLUMN_E
+                'column_f' => $row[$i++], //COLUMN_F
+                'column_g' => $row[$i++], //COLUMN_G
+                'column_h' => $row[$i++], //COLUMN_H
+                'column_i' => $row[$i++], //COLUMN_I
+                'column_j' => $row[$i++], //Benchmark Category
+                'column_k' => $row[$i++], //COLUMN_K
+                'column_l' => $row[$i++], //COLUMN_L
+                'column_m' => $row[$i++], //COLUMN_M
+                'column_n' => $row[$i++], //COLUMN_N
+                'column_o' => $row[$i++], //COLUMN_O
+                'column_p' => $row[$i++], //COLUMN_P
+                'column_q' => $row[$i++], //COLUMN_Q
+                'column_r' => $row[$i++], //COLUMN_R
+                'column_s' => $row[$i++], //COLUMN_S
+                'column_t' => $row[$i++], //COLUMN_T
+                'column_u' => $row[$i++], //COLUMN_U
+                'column_v' => $row[$i++], //COLUMN_V
+                'column_w' => $row[$i++], //COLUMN_W
+                'column_x' => $row[$i++], //COLUMN_X
+                'column_y' => $row[$i++], //COLUMN_Y
+                'column_z' => $row[$i++], //COLUMN_Z
+                'column_aa' => $row[$i++], //COLUMN_AA
+                'column_ab' => $row[$i++], //COLUMN_AB
+                'column_ac' => $row[$i++], //COLUMN_AC
+                'column_ad' => $row[$i++], //COLUMN_AD
                 'column_ae' => $row[$i], //Student ID
                 'student_id' => $row[$i], //student_id
             ];
@@ -1901,8 +1901,10 @@ class FileUploads extends Model
             'column_au' => JMHelper::JMGetValues($easy_cbm_falls,'column_ap'), //PROF MATH PERCENTILE
             'column_av' => JMHelper::JMGetValues($easy_cbm_falls,'column_at'), //MATH RISK
             //
-            'column_aw' => JMHelper::JMGetValues($easy_cbm_progmons,'column_s'), //Progress Monitoring Test Given
-            'column_ax' => JMHelper::JMGetValues($easy_cbm_progmons,'column_w'), //Progress Monitoring Accuracy Percentile
+            //'column_aw' => JMHelper::JMGetValues($easy_cbm_progmons,'column_s'), //Progress Monitoring Test Given
+            //'column_ax' => JMHelper::JMGetValues($easy_cbm_progmons,'column_w'), //Progress Monitoring Accuracy Percentile
+            'column_aw' => JMHelper::JMGetValues($star_fall_maths,'column_j'), //STAR Assessment Math Fall
+            'column_ax' => JMHelper::JMGetValues($star_fall_readings,'column_j'), //STAR Assessment Reading Fall
             'column_ay' => JMHelper::JMGetValues($star_fall_maths,'column_j'), //STAR Assessment Math Fall
             'column_az' => JMHelper::JMGetValues($star_fall_readings,'column_j'), //STAR Assessment Reading Fall
             'column_ba' => JMHelper::JMGetValues($star_mid_year_maths,'column_q'), //STAR Assessment Math Mid Year

@@ -14,36 +14,37 @@ class StarFallMath extends Model
         'student_id', //student_id
         'teacher_id', //teacher_id
         'cycle_id', //student_id
-        'column_a', //Grade
-        'column_b', //Student
-        'column_c', //Assignment Type
-        'column_d', //Growth Proficiency Category
-        'column_e', //SGP (Expectation=50)
-        'column_f', //Test 1 Test Type
-        'column_g', //Test 1 Test Date
-        'column_h', //Test 1 Test Duration
-        'column_i', //Test 1 SS
-        'column_j', //Test 1 Benchmark Category
-        'column_k', //Test 1 PR
-        'column_l', //Test 1 NCE
-        'column_m', //Test 2 Test Type
-        'column_n', //Test 2 Test Date
-        'column_o', //Test 2 Test Duration
-        'column_p', //Test 2 SS
-        'column_q', //Test 2 Benchmark Category
-        'column_r', //Test 2 PR
-        'column_s', //Test 2 NCE
-        'column_t', //Test 3 Test Type
-        'column_u', //Test 3 Test Date
-        'column_v', //Test 3 Test Duration
-        'column_w', //Test 3 SS
-        'column_x', //Test 3 Benchmark Category
-        'column_y', //Test 3 PR
-        'column_z', //Test 3 NCE
-        'column_aa', //Latest Change in Score
-        'column_ab', //Latest Change in PR
-        'column_ac', //Latest Change in NCE
-        'column_ad', //Student Id
+        'column_a', //Student
+        'column_b', //COLUMN_B
+        'column_c', //COLUMN_C
+        'column_d', //COLUMN_D
+        'column_e', //COLUMN_E
+        'column_f', //COLUMN_F
+        'column_g', //COLUMN_G
+        'column_h', //COLUMN_H
+        'column_i', //COLUMN_I
+        'column_j', //Benchmark Category
+        'column_k', //COLUMN_K
+        'column_l', //COLUMN_L
+        'column_m', //COLUMN_M
+        'column_n', //COLUMN_N
+        'column_o', //COLUMN_O
+        'column_p', //COLUMN_P
+        'column_q', //COLUMN_Q
+        'column_r', //COLUMN_R
+        'column_s', //COLUMN_S
+        'column_t', //COLUMN_T
+        'column_u', //COLUMN_U
+        'column_v', //COLUMN_V
+        'column_w', //COLUMN_W
+        'column_x', //COLUMN_X
+        'column_y', //COLUMN_Y
+        'column_z', //COLUMN_Z
+        'column_aa', //COLUMN_AA
+        'column_ab', //COLUMN_AB
+        'column_ac', //COLUMN_AC
+        'column_ad', //COLUMN_AD
+        'column_ae', //Student ID
     ];
 
     public static function getTableName()
