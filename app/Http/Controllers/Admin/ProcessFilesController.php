@@ -40,14 +40,14 @@ class ProcessFilesController extends Controller
         $fileType = $request->file('data_file')->getClientMimeType();
 
         //dd($size,$fileType);
-        if ($fileType != 'text/csv') {
+        if (!($fileType == 'text/csv' || $fileType == 'application/octet-stream')) {
             abort(
-                response()->json(['message' => 'Invalid file type'], 402)
+                response()->json(['message' => 'Invalid file type'], 405)
             );
         }
         if ($size > 4000000) { // 2 MB
             abort(
-                response()->json(['message' => 'Invalid file size'], 402)
+                response()->json(['message' => 'Invalid file size'], 403)
             );
         }
 
