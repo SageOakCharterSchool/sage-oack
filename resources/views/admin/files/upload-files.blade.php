@@ -70,7 +70,7 @@
                 },
                 allowFileTypeValidation:true,
                 acceptedFileTypes:["text/csv"],
-                maxFileSize:"2MB",
+                maxFileSize:"4MB",
                 labelIdle:'Drag & Drop your Data File or <span class="filepond--label-action">Browse</span>',
                 labelFileProcessingError: (message) => {
                     console.log(message);
