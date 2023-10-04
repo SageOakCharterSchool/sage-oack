@@ -6,11 +6,16 @@
 </style>
 @endif
 <div class="container page-break" style="margin-left:10px;margin-top:20px;">
-    <div class="row">
+    @php
+        //var_dump(request()->all,$isPDF)
+    @endphp
+    <div class="row" style="height:120px;     background-repeat: no-repeat; background-size: 100% 100%;background-image: url('{{getenv('APP_URL')}}/assets/images/report-header.png') ">
         @if ($isPDF == "Y")
-        <img src="{{getenv('APP_URL')}}/assets/images/report-header.png" alt="" width="90%">
+        {{-- <img src="{{getenv('APP_URL')}}/assets/images/report-header.png" alt="" width="90%"> --}}
+        <br><br><span style="margin-top:95px; margin-left:120px;font-size:35px; font-weight:bolder;  color:#151B54">Student Information Report 23/24</span>
         @else
-        <img src="{{getenv('APP_URL')}}/assets/images/report-header.png" alt="" width="90%">
+        {{-- <img src="{{getenv('APP_URL')}}/assets/images/report-header.png" alt="" width="90%"> --}}
+        <span style="margin-top:15px; margin-left:120px;font-size:65px; font-weight:bolder;  color:#151B54">Student Information Report 23/24</span>
         @endif
     </div>
     <div class="row">
@@ -36,7 +41,7 @@
                         SIS
                     </th>
                     <th style="border: 1px solid black;">
-                        Qualifying Subject
+                        Program
                     </th>
                     <th style="border: 1px solid black;">
                         Teacher Name
@@ -69,7 +74,7 @@
                     {{$consolidate->column_e  ?? ''}}
                 </td>
                 <td style="border: 1px solid black;">
-                    {{$consolidate->column_f  ?? ''}}
+                    {{$student_list[0]->column_e  ?? ''}}
                 </td>
                 <td style="border: 1px solid black;">
                     {{$consolidate->column_g  ?? ''}}
@@ -78,7 +83,7 @@
         </table>
         <div style="margin-top:10px;margin-bottom:10px;">
             <div>
-                <strong>QUALIFYING SUBJECT</strong>
+                <strong>QUALIFYING QUALIFYING SUBJECT</strong>
             </div>
             <div>
                 {{$math_lists[0]->column_f  ?? ''}}
@@ -632,6 +637,43 @@
                 </div>
             </div>
         </div>
+        {{-- CAASPP --}}
+        <div style="margin-top:10px;">
+            <span style="background-color: #ffffff; padding:2px">
+                <strong>CAASPP SCORES </strong>
+            </span>
+        </div>
+        <div style="margin-top:10px;margin-left:20px;">
+            <div>
+                <table>
+
+                    <tr>
+                        <td>
+                            <span style="background-color: #ffffff; padding:2px">
+                                <strong>Math: </strong>
+                            </span>
+                        </td>
+                        <td>
+                            @if ($caasppsMath && isset($caasppsMath[0]) && $caasppsMath[0]->column_a == "02")
+                                {{ $caasppsMath[0]->column_ev  ?? ''  ?? ''}}
+                            @endif
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span style="background-color: #ffffff; padding:2px">
+                                <strong>Reading: </strong>
+                            </span>
+                        </td>
+                        <td>
+                            @if ($caasppsReading && isset($caasppsReading[0]) && $caasppsReading[0]->column_a == "01")
+                                {{ $caasppsReading[0]->column_ev  ?? ''  ?? ''}}
+                            @endif
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
         {{-- Easycbm section --}}
         <div style="margin-top:10px;margin-bottom:10px;">
             <div>
@@ -732,7 +774,7 @@
                         <tr>
                             <td>
                                 <span style="background-color: #ffffff; padding:2px">
-                                    <strong>Work Accuracy: </strong>
+                                    <strong>Word Accuracy: </strong>
                                 </span>
                             </td>
                             <td>
@@ -970,6 +1012,39 @@
                             </td>
                             <td>
                                 {{ $consolidate->column_bh ?? '' }}
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            {{--  --}}
+            <div style="margin-top:20px;">
+                <span style="color: #8FBC8F; padding:2px">
+                    <strong>ENGLISH LANGUAGE LEARNER STATUS:</strong>
+                </span>
+            </div>
+            <div style="margin-top:10px;margin-left:20px;">
+                <div>
+                    <table>
+
+                        <tr>
+                            <td>
+                                <span style="background-color: #ffffff; padding:2px">
+                                    <strong>ELL: </strong>
+                                </span>
+                            </td>
+                            <td>
+                                {{ (isset($elstudents[0])) ? 'Y' : '' }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span style="background-color: #ffffff; padding:2px">
+                                    <strong>ELPAC Level: </strong>
+                                </span>
+                            </td>
+                            <td>
+                                {{ $elstudents[0]->column_ad ?? '' }}
                             </td>
                         </tr>
                     </table>

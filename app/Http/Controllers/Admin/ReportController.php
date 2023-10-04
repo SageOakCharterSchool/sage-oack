@@ -104,7 +104,12 @@ class ReportController extends Controller
                     'trans_math_minutes',
                     'i_ready_math_minutes',
                     'i_ready_reading_minutes',
-                    'v_math_minutes')
+                    'v_math_minutes',
+                    'caaspps',
+                    'caasppsMath',
+                    'caasppsReading',
+                    'elstudents',
+                    )
                 )->render();
             }
             $url = url()->full() . '?to-pdf=Y';
@@ -124,6 +129,8 @@ class ReportController extends Controller
         }
     }
     public function generateIndividualReport($id) {
+
+
         LogActivity::addToLog('Generate Individual Report');
         $allTablesPerStudent = [];
         $cycle = Cycle::getCurrentCycle();
@@ -157,6 +164,9 @@ class ReportController extends Controller
             $isPDF = 'N';
 
             $html = "";
+            if (request()->has('to-pdf')) {
+                $isPDF = 'Y';
+            }
             //dd($rows);
             foreach ($rows as $row) {
                 $result = FileUploads::generateReport($row->id);
@@ -174,6 +184,7 @@ class ReportController extends Controller
                 //dd($easy_cbm_progmons);
                 //dd($i_ready_math_boys[0],$i_ready_math_mid_years[0],$i_ready_math_eoy_s[0]);
                 $isConsolidated = "N";
+                //dd($caaspps,$caasppsMath,$caasppsReading);
                 $html .= view('reports/_individual-report',compact(
                     'isConsolidated',
                     'isPDF',
@@ -204,7 +215,12 @@ class ReportController extends Controller
                     'trans_math_minutes',
                     'i_ready_math_minutes',
                     'i_ready_reading_minutes',
-                    'v_math_minutes')
+                    'v_math_minutes',
+                    'caaspps',
+                    'caasppsMath',
+                    'caasppsReading',
+                    'elstudents',
+                    )
                 )->render();
                 //dd($consolidate);
             }
@@ -215,7 +231,6 @@ class ReportController extends Controller
             if (request()->has('to-pdf')) {
                 $isPDF = 'Y';
             }
-
             if ($isPDF == 'Y') {
                 view()->share('reports/consolidated-report');
                 $pdf = PDF::loadView('reports/consolidated-report',compact('html'));

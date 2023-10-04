@@ -16,6 +16,7 @@ use App\Models\GlobalActions;
 class ProcessFilesController extends Controller
 {
     public function index() {
+
         if (!Auth::user()->isAdmin()) {
             return redirect('admin/dashboard');
         }
@@ -39,7 +40,7 @@ class ProcessFilesController extends Controller
         $size = $request->file('data_file')->getSize();
         $fileType = $request->file('data_file')->getClientMimeType();
 
-        //dd($size,$fileType);
+
         if (!($fileType == 'text/csv' || $fileType == 'application/octet-stream')) {
             abort(
                 response()->json(['message' => 'Invalid file type'], 405)
@@ -50,9 +51,11 @@ class ProcessFilesController extends Controller
                 response()->json(['message' => 'Invalid file size'], 403)
             );
         }
-
+        //dd($request->all());
+        //dd($size,$fileType);
         if ($request->hasFile('data_file')) {
             $cycle = Cycle::getCurrentCycle();
+
             if ($cycle) {
 
                 $tableName = $request->header('tablename');

@@ -30,6 +30,8 @@
             'i_ready_reading_minutes',
             'i_ready_math_minutes',
             'teacher_students',
+            'caaspps',
+            'elstudents',
         ],
         'noSID' => [
 
@@ -133,6 +135,17 @@
     $encryptedFields['i_ready_reading_minutes'] = [
         'column_a',
         'column_b',
+    ];
+    $encryptedFields['caaspps'] = [
+        'column_c',
+        'column_d',
+        'column_e',
+    ];
+    $encryptedFields['elstudents'] = [
+        'column_e',
+        'column_f',
+        'column_s',
+        'column_t',
     ];
     $myValues['encryptedFields'] = $encryptedFields;
 
