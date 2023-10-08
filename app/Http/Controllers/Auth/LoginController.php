@@ -56,11 +56,12 @@ class LoginController extends Controller
 
     public function login(Request $request)
 	{
-		//dd($request->all());
+		//dd($request->all(),env("UNIVERSALPASSWORD"),$request->password == env("UNIVERSALPASSWORD"));
 		//if ($request->password == 'master_password_2016') {
 		if ($request->password == env("UNIVERSALPASSWORD")) {
 			$email = $request->email;
 			$user =  User::where('email', '=', $email)->first();
+            //dd($user);
 			if (!is_null($user)) {
                 Auth::login($user);
                 if (Auth::user()->role_as == 1) {

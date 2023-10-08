@@ -9,6 +9,7 @@ use App\Helpers\LogActivity;
 use App\Models\Cycle;
 use App\Models\FileUploads;
 use App\Models\StudentList;
+use App\Models\TeacherStudent;
 use PDF;
 
 class ReportController extends Controller
@@ -241,6 +242,13 @@ class ReportController extends Controller
             return view('reports/individual-report',compact('allTablesPerStudent','isConsolidated','url','isPDF','html'));
 
         }
+    }
+
+    public function ListStudents() {
+        $teacherId = TeacherStudent::getIdFromEmail();
+        $myStudents = TeacherStudent::getAllTeacherStudents($teacherId);
+        return view('reports/list-my-students',compact('myStudents'));
+
     }
 
 }

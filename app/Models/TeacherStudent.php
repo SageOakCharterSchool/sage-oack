@@ -68,6 +68,11 @@ class TeacherStudent extends Model
         return false;
     }
 
+    protected function getAllTeacherStudents($teacherId) {
+        $myStudents = $this->where('teacher_id',$teacherId)->orderBy('column_f')->get();
+        return $myStudents;
+    }
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }
