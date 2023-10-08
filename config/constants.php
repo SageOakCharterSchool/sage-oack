@@ -32,6 +32,7 @@
             'teacher_students',
             'caaspps',
             'elstudents',
+            'sst_reports',
         ],
         'noSID' => [
 
@@ -146,6 +147,9 @@
         'column_f',
         'column_s',
         'column_t',
+    ];
+    $encryptedFields['sst_reports'] = [
+        'column_a',
     ];
     $myValues['encryptedFields'] = $encryptedFields;
 

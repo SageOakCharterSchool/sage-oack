@@ -109,6 +109,7 @@ class ReportController extends Controller
                     'caasppsMath',
                     'caasppsReading',
                     'elstudents',
+                    'sst_reports',
                     )
                 )->render();
             }
@@ -220,6 +221,7 @@ class ReportController extends Controller
                     'caasppsMath',
                     'caasppsReading',
                     'elstudents',
+                    'sst_reports',
                     )
                 )->render();
                 //dd($consolidate);

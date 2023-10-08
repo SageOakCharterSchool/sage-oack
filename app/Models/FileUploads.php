@@ -2256,6 +2256,31 @@ class FileUploads extends Model
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
+    protected function loadRecords_on_sst_reports($rows,Cycle $cycle) {
+        Sstreports::removeRecordsOnCurrentCycle($cycle);
+
+        $inserts = 0;
+        foreach ($rows as $row) {
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+            }
+            $i = 0;
+            $data = [
+                'created_by' => Auth::id(), //created_by
+                'student_id' => $row[1], //student_id
+                'cycle_id' => $cycle->id, //student_id
+                'column_a' => $row[$i++], //Student Name
+                'column_b' => $row[$i++], //SSID
+                'column_c' => $row[$i++], //Type of SST
+                'column_d' => $row[$i++], //Date of
+            ];
+            Sstreports::create($data);
+            $inserts++;
+        }
+        $table = Sstreports::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
+        return $inserts;
+    }
 
     protected function removeFileAndUpdateProcess(FileUploads $fileToUploadInfo,$fileName) {
         $fileToUploadInfo->status = 1;
@@ -2458,6 +2483,7 @@ class FileUploads extends Model
         $caasppsMath = Caaspp::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id,"02");
         $caasppsReading = Caaspp::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id,"01");
         $elstudents = Elstudent::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $sst_reports = Sstreports::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $return = compact(
             'student',
             'student_list',
@@ -2490,6 +2516,7 @@ class FileUploads extends Model
             'caasppsMath',
             'caasppsReading',
             'elstudents',
+            'sst_reports',
         );
         return $return;
     }
