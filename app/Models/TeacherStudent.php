@@ -69,7 +69,12 @@ class TeacherStudent extends Model
     }
 
     protected function getAllTeacherStudents($teacherId) {
-        $myStudents = $this->where('teacher_id',$teacherId)->orderBy('column_f')->get();
+
+        if (\Auth::user()->role_as == 1) {
+            $myStudents = $this->orderBy('column_f')->get();
+        } else {
+            $myStudents = $this->where('teacher_id',$teacherId)->orderBy('column_f')->get();
+        }
         return $myStudents;
     }
 
