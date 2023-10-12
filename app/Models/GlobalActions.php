@@ -73,4 +73,30 @@ class GlobalActions extends Model
         }
         return $modelDetails;
     }
+    protected function getModelExpectedFields($model) {
+        $models = $this->getModelNames("fileInfo");
+        $modelDetails = [];
+        $fieldsToRemove = ["created_by","student_id","teacher_id","cycle_id","students_list"];
+            $myModel = "\App\Models\\$model";
+            $tmp = new $myModel;
+            $table = $tmp->getTable();
+            $modelDetails[$table]['model'] = $myModel;
+            $attributes = $tmp->getFillable();
+            $fields = array_flip($attributes);
+            foreach ($fieldsToRemove as $fieldToRemove) {
+                unset($fields[$fieldToRemove]);
+            }
+            $fullColumns = DB::select('SHOW FULL COLUMNS FROM '. $table);
+            $fieldsInfo = [];
+            foreach ($fields as $field => $val) {
+                foreach ($fullColumns as $fullColumn) {
+                    if ($fullColumn->Field == $field) {
+                        $fieldsInfo[$field] = $fullColumn->Comment;
+                        $modelDetails[$table]['fields'][$field] = $fullColumn->Comment;
+                    }
+                }
+            }
+
+        return $modelDetails;
+    }
 }

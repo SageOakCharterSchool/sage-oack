@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Helpers\LogActivity;
 use App\Models\Cycle;
 use App\Models\FileUploads;
+use App\Models\GlobalActions;
 use App\Models\StudentList;
 use App\Models\TeacherStudent;
 use PDF;
@@ -15,25 +16,28 @@ use PDF;
 class ReportController extends Controller
 {
 
-    public function index() {
+    public function index()
+    {
         return view('reports.reports-list');
     }
 
 
-    public function showErrors() {
+    public function showErrors()
+    {
 
         return view('reports.no-report-generated');
     }
 
-    public function generateAnalysisReport($id) {
+    public function generateAnalysisReport($id)
+    {
         $allTablesPerStudent = [];
         $cycle = Cycle::getCurrentCycle();
         $tableColumnInfo = \DB::select('SHOW FULL COLUMNS FROM consolidateds');
         if ($cycle) {
-            $row = Consolidated::where('cycle_id',$cycle->id)
-                            ->where('student_id','<>','')
-                            ->where('id',$id)
-                            ->first();
+            $row = Consolidated::where('cycle_id', $cycle->id)
+                ->where('student_id', '<>', '')
+                ->where('id', $id)
+                ->first();
             if ($row) {
                 $result = FileUploads::generateReport($row->id);
                 if ($result) {
@@ -41,26 +45,27 @@ class ReportController extends Controller
                     $tableValues = $result[0];
                     $consolidate = $result[1];
                     //dd($tableColumnInfo);
-                    return view('reports/analysis-report',compact('allTablesPerStudent','tableColumnInfo','tableValues','consolidate'));
+                    return view('reports/analysis-report', compact('allTablesPerStudent', 'tableColumnInfo', 'tableValues', 'consolidate'));
                 }
             }
         }
     }
 
-    public function generateConsolidatedReport() {
+    public function generateConsolidatedReport()
+    {
         LogActivity::addToLog('Generate Consolidated Report');
         $allTablesPerStudent = [];
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
             if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
-                $rows = Consolidated::where('cycle_id',$cycle->id)
-                            ->where('student_id','<>','')
-                            ->orderBy('column_b','DESC')->get();
+                $rows = Consolidated::where('cycle_id', $cycle->id)
+                    ->where('student_id', '<>', '')
+                    ->orderBy('column_b', 'DESC')->get();
             } else {
-                $rows = Consolidated::where('cycle_id',$cycle->id)
-                            ->where('student_id','<>','')
-                            ->where('teacher_id',\Auth::user()->getTeacherId())
-                            ->orderBy('column_b','DESC')->get();
+                $rows = Consolidated::where('cycle_id', $cycle->id)
+                    ->where('student_id', '<>', '')
+                    ->where('teacher_id', \Auth::user()->getTeacherId())
+                    ->orderBy('column_b', 'DESC')->get();
             }
 
             $url = url()->full() . '?to-pdf=Y';
@@ -75,42 +80,44 @@ class ReportController extends Controller
                 extract($result[0]);
                 $consolidate = $result[1];
                 $isConsolidated = "Y";
-                $html .= view('reports/_individual-report',compact(
-                    'isConsolidated',
-                    'isPDF',
-                    'url',
-                    'student',
-                    'student_list',
-                    'consolidate',
-                    'math_lists',
-                    'attendance_elas',
-                    'attendance_maths',
-                    'easy_cbm_falls',
-                    'easy_cbm_progmons',
-                    'freckle_minutes',
-                    'i_ready_math_boys',
-                    'i_ready_math_eoy_s',
-                    'i_ready_math_mid_years',
-                    'i_ready_reading_boy_s',
-                    'i_ready_reading_eoy_s',
-                    'i_ready_reading_mid_years',
-                    'math180_minutes',
-                    'read180_minutes',
-                    'star_eoy_maths',
-                    'star_eoy_readings',
-                    'star_fall_maths',
-                    'star_fall_readings',
-                    'star_mid_year_maths',
-                    'star_mid_year_readings',
-                    'trans_math_minutes',
-                    'i_ready_math_minutes',
-                    'i_ready_reading_minutes',
-                    'v_math_minutes',
-                    'caaspps',
-                    'caasppsMath',
-                    'caasppsReading',
-                    'elstudents',
-                    'sst_reports',
+                $html .= view(
+                    'reports/_individual-report',
+                    compact(
+                        'isConsolidated',
+                        'isPDF',
+                        'url',
+                        'student',
+                        'student_list',
+                        'consolidate',
+                        'math_lists',
+                        'attendance_elas',
+                        'attendance_maths',
+                        'easy_cbm_falls',
+                        'easy_cbm_progmons',
+                        'freckle_minutes',
+                        'i_ready_math_boys',
+                        'i_ready_math_eoy_s',
+                        'i_ready_math_mid_years',
+                        'i_ready_reading_boy_s',
+                        'i_ready_reading_eoy_s',
+                        'i_ready_reading_mid_years',
+                        'math180_minutes',
+                        'read180_minutes',
+                        'star_eoy_maths',
+                        'star_eoy_readings',
+                        'star_fall_maths',
+                        'star_fall_readings',
+                        'star_mid_year_maths',
+                        'star_mid_year_readings',
+                        'trans_math_minutes',
+                        'i_ready_math_minutes',
+                        'i_ready_reading_minutes',
+                        'v_math_minutes',
+                        'caaspps',
+                        'caasppsMath',
+                        'caasppsReading',
+                        'elstudents',
+                        'sst_reports',
                     )
                 )->render();
             }
@@ -126,11 +133,60 @@ class ReportController extends Controller
                 // $pdf = PDF::loadView('reports/consolidated-report',compact('html'));
                 // return $pdf->download('pdf_file_' . time() . '.pdf');
             }
-            return view('reports/individual-report',compact('allTablesPerStudent','isConsolidated','url','isPDF','html'));
-
+            return view('reports/individual-report', compact('allTablesPerStudent', 'isConsolidated', 'url', 'isPDF', 'html'));
         }
     }
-    public function generateIndividualReport($id) {
+    public function generateConsolidatedReportCSV()
+    {
+        LogActivity::addToLog('Generate Consolidated Report CSV');
+        $allTablesPerStudent = [];
+        $cycle = Cycle::getCurrentCycle();
+        if ($cycle) {
+            if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
+                $rows = Consolidated::where('cycle_id', $cycle->id)
+                    ->where('student_id', '<>', '')
+                    ->orderBy('column_b', 'DESC')->get();
+            } else {
+                $rows = Consolidated::where('cycle_id', $cycle->id)
+                    ->where('student_id', '<>', '')
+                    ->where('teacher_id', \Auth::user()->getTeacherId())
+                    ->orderBy('column_b', 'DESC')->get();
+            }
+            $table = "Consolidated";
+            $fields = GlobalActions::getModelExpectedFields($table);
+            //dd($fields);
+            // generate header
+            $header = [];
+            $fieldsToPrint = [];
+            $csvLine = [];
+            $i = 1;
+            foreach ($fields['consolidateds']['fields'] as $key => $row) {
+                $csvLine[$i][] = $row;
+                $fieldsToPrint[] = $key;
+            }
+            $i++;
+
+            foreach ($rows as $row) {
+
+                foreach ($fieldsToPrint as $field) {
+                    $csvLine[$i][] = $row[$field];
+                }
+                $i++;
+                //dd($row,$csvLine);
+            }
+            // Set PHP headers for CSV output.
+            header('Content-Type: text/csv; charset=utf-8');
+            header('Content-Disposition: attachment; filename=consolidated_report_' . date("Y_m_d") . '.csv');
+            $output = fopen('php://output', 'w');
+            // Write headers to CSV file.
+            foreach( $csvLine as $data_item ){
+                fputcsv( $output, $data_item );
+            }
+            fclose( $output );
+        }
+    }
+    public function generateIndividualReport($id)
+    {
 
 
         LogActivity::addToLog('Generate Individual Report');
@@ -139,27 +195,27 @@ class ReportController extends Controller
 
         if ($cycle) {
             if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
-                $consolidated = Consolidated::where('cycle_id',$cycle->id)
-                        ->where('id',$id)
-                        ->first();
+                $consolidated = Consolidated::where('cycle_id', $cycle->id)
+                    ->where('id', $id)
+                    ->first();
             } else {
-                $consolidated = Consolidated::where('cycle_id',$cycle->id)
-                        ->where('id',$id)
-                        ->where('teacher_id',\Auth::user()->getTeacherId())
-                        ->first();
+                $consolidated = Consolidated::where('cycle_id', $cycle->id)
+                    ->where('id', $id)
+                    ->where('teacher_id', \Auth::user()->getTeacherId())
+                    ->first();
             }
             if (!$consolidated) {
                 return view('reports.reports-list');
             }
             if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
-                $rows = Consolidated::where('cycle_id',$cycle->id)
-                            ->where('student_id',$consolidated->student_id)
-                            ->orderBy('column_b','DESC')->get();
+                $rows = Consolidated::where('cycle_id', $cycle->id)
+                    ->where('student_id', $consolidated->student_id)
+                    ->orderBy('column_b', 'DESC')->get();
             } else {
-                $rows = Consolidated::where('cycle_id',$cycle->id)
-                            ->where('student_id',$consolidated->student_id)
-                            ->where('teacher_id',\Auth::user()->getTeacherId())
-                            ->orderBy('column_b','DESC')->get();
+                $rows = Consolidated::where('cycle_id', $cycle->id)
+                    ->where('student_id', $consolidated->student_id)
+                    ->where('teacher_id', \Auth::user()->getTeacherId())
+                    ->orderBy('column_b', 'DESC')->get();
             }
 
             $url = url()->full() . '?to-pdf=Y';
@@ -187,42 +243,44 @@ class ReportController extends Controller
                 //dd($i_ready_math_boys[0],$i_ready_math_mid_years[0],$i_ready_math_eoy_s[0]);
                 $isConsolidated = "N";
                 //dd($caaspps,$caasppsMath,$caasppsReading);
-                $html .= view('reports/_individual-report',compact(
-                    'isConsolidated',
-                    'isPDF',
-                    'url',
-                    'student',
-                    'student_list',
-                    'consolidate',
-                    'math_lists',
-                    'attendance_elas',
-                    'attendance_maths',
-                    'easy_cbm_falls',
-                    'easy_cbm_progmons',
-                    'freckle_minutes',
-                    'i_ready_math_boys',
-                    'i_ready_math_eoy_s',
-                    'i_ready_math_mid_years',
-                    'i_ready_reading_boy_s',
-                    'i_ready_reading_eoy_s',
-                    'i_ready_reading_mid_years',
-                    'math180_minutes',
-                    'read180_minutes',
-                    'star_eoy_maths',
-                    'star_eoy_readings',
-                    'star_fall_maths',
-                    'star_fall_readings',
-                    'star_mid_year_maths',
-                    'star_mid_year_readings',
-                    'trans_math_minutes',
-                    'i_ready_math_minutes',
-                    'i_ready_reading_minutes',
-                    'v_math_minutes',
-                    'caaspps',
-                    'caasppsMath',
-                    'caasppsReading',
-                    'elstudents',
-                    'sst_reports',
+                $html .= view(
+                    'reports/_individual-report',
+                    compact(
+                        'isConsolidated',
+                        'isPDF',
+                        'url',
+                        'student',
+                        'student_list',
+                        'consolidate',
+                        'math_lists',
+                        'attendance_elas',
+                        'attendance_maths',
+                        'easy_cbm_falls',
+                        'easy_cbm_progmons',
+                        'freckle_minutes',
+                        'i_ready_math_boys',
+                        'i_ready_math_eoy_s',
+                        'i_ready_math_mid_years',
+                        'i_ready_reading_boy_s',
+                        'i_ready_reading_eoy_s',
+                        'i_ready_reading_mid_years',
+                        'math180_minutes',
+                        'read180_minutes',
+                        'star_eoy_maths',
+                        'star_eoy_readings',
+                        'star_fall_maths',
+                        'star_fall_readings',
+                        'star_mid_year_maths',
+                        'star_mid_year_readings',
+                        'trans_math_minutes',
+                        'i_ready_math_minutes',
+                        'i_ready_reading_minutes',
+                        'v_math_minutes',
+                        'caaspps',
+                        'caasppsMath',
+                        'caasppsReading',
+                        'elstudents',
+                        'sst_reports',
                     )
                 )->render();
                 //dd($consolidate);
@@ -236,19 +294,17 @@ class ReportController extends Controller
             }
             if ($isPDF == 'Y') {
                 view()->share('reports/consolidated-report');
-                $pdf = PDF::loadView('reports/consolidated-report',compact('html'));
+                $pdf = PDF::loadView('reports/consolidated-report', compact('html'));
                 return $pdf->download('pdf_file_' . time() . '.pdf');
             }
-            return view('reports/individual-report',compact('allTablesPerStudent','isConsolidated','url','isPDF','html'));
-
+            return view('reports/individual-report', compact('allTablesPerStudent', 'isConsolidated', 'url', 'isPDF', 'html'));
         }
     }
 
-    public function ListStudents() {
+    public function ListStudents()
+    {
         $teacherId = TeacherStudent::getIdFromEmail();
         $myStudents = TeacherStudent::getAllTeacherStudents($teacherId);
-        return view('reports/list-my-students',compact('myStudents'));
-
+        return view('reports/list-my-students', compact('myStudents'));
     }
-
 }

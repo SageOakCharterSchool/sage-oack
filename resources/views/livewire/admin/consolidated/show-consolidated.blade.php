@@ -24,7 +24,8 @@
             <div class="card">
                 <div class="card-header">
                     <h4>Consolidated
-                        <a  class="btn btn-warning btn-sm float-end" target="_blank"  href="{{ url('admin/generate-consolidated-report') }}">Generate Report</a>
+                        <a  class="btn btn-warning btn-sm float-end mr-2 ml-2" target="_blank"  href="{{ url('admin/generate-consolidated-report') }}">Generate Report</a>
+                        <a  class="btn btn-primary btn-sm float-end ml-2 mr-2" style="margin-right: 5px;" href="{{ url('admin/generate-consolidated-report-csv') }}">Export to CSV</a>
                     </h4>
                 </div>
 
