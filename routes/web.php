@@ -108,6 +108,7 @@ Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
     Route::get("/generate-analysis-report/{id}", [ReportController::class,'generateAnalysisReport']);
     Route::get("/email-individual-report/{id?}", [ReportController::class,'emailIndividualReport']);
     Route::get("/reports", [ReportController::class,'index']);
+    Route::match(['GET','POST'],"/view-students", [ReportController::class,'ListStudents']);
     Route::get("/view-students", [ReportController::class,'ListStudents']);
 
 });

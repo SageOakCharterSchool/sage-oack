@@ -1,0 +1,106 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class StudentAccounts extends Model
+{
+    use HasFactory;
+    protected $table = "student_accounts";
+
+    protected $fillable = [
+        'cycle_id',
+        'teacher_id',
+        'email',
+        'name',
+        'students_list',
+        'student_id',
+        'column_a',
+        'column_b',
+        'column_c',
+        'column_d',
+        'column_e',
+        'column_f',
+        'column_g',
+        'column_h',
+        'column_i',
+        'column_j',
+        'created_by',
+    ];
+
+
+    public function __construct()
+    {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
+    }
+    public static function getTableName()
+    {
+        return (new self())->getTable();
+    }
+
+
+    protected function removeRecordsOnCurrentCycle($cycle) {
+        $this->where('cycle_id',$cycle->id)->delete();
+    }
+
+    protected function checkIfStudentListHasRecordsOnCycle($cycle) {
+        $rows = $this->where('cycle_id',$cycle->id)->get();
+        if ($rows->isNotEmpty()) {
+            return true;
+        }
+        return false;
+
+    }
+
+    protected function getAllRecordsOnCycle($cycle) {
+        $rows = $this->where('cycle_id',$cycle->id)->get();
+        if ($rows->isNotEmpty()) {
+            return $rows;
+        }
+        return false;
+    }
+
+    protected function getAllRecordsByStudentIDOnCycle($cycle,$studentID) {
+        if (\Auth::user()->role_as == 1) {
+            $rows = $this->where('cycle_id',$cycle->id)
+                        ->where('student_id',$studentID)->get();
+        } else {
+            $rows = $this->where('cycle_id',$cycle->id)
+                        ->where('teacher_id',\Auth::user()->getTeacherId())
+                        ->where('student_id',$studentID)->get();
+        }
+        if ($rows->isNotEmpty()) {
+            return $rows;
+        }
+        return false;
+    }
+    protected function getAllTeacherStudentsByStudentIDOnCycle($cycle,$studentID) {
+        $rows = $this->where('cycle_id',$cycle->id)
+                    ->where('teacher_id',\Auth::user()->getTeacherId())
+                    ->where('student_id',$studentID)->get();
+        if ($rows->isNotEmpty()) {
+            return $rows;
+        }
+        return false;
+    }
+    protected function UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle) {
+        $this->where('cycle_id',$cycle->id)
+                ->where('student_id',$studentID)
+                ->whereNull('teacher_id')
+                ->update([
+                    'teacher_id' => $teacherId
+                ]);
+    }
+    public function teacherStudent(Cycle $cycle=null) {
+
+        $tmp = $this->belongsTo(TeacherStudent::class,'teacher_id','teacher_id');
+        if (!$cycle) {
+            return $tmp;
+        }
+        return $tmp->where("cycle_id",$cycle->id)->first();
+    }
+
+}

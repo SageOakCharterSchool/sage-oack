@@ -68,12 +68,64 @@ class TeacherStudent extends Model
         return false;
     }
 
-    protected function getAllTeacherStudents($teacherId) {
+    protected function getAllTeacherStudents($teacherId,$request) {
+        //dd($request->all(),$request->search);
+        if (\Auth::user()->role_as == 1) { // super admins
 
-        if (\Auth::user()->role_as == 1) {
-            $myStudents = $this->orderBy('column_f')->get();
-        } else {
-            $myStudents = $this->where('teacher_id',$teacherId)->orderBy('column_f')->get();
+            if ($request->has('search')) {
+                $myStudents = $this->select('st_ac.*','teacher_students.teacher_id','teacher_students.email','teacher_students.name')
+                    ->leftJoin('student_accounts as st_ac', function ($join) {
+                        $join->on('teacher_students.student_id','=','st_ac.student_id');
+                        $join->on('teacher_students.cycle_id','=','st_ac.cycle_id');
+                    })
+                ->whereNotNull('st_ac.student_id')
+                ->where('st_ac.student_id','like','%'.$request->search.'%')
+                    ->orWhere('st_ac.column_a','like','%'.$request->search.'%')
+                    ->orWhere('st_ac.column_b','like','%'.$request->search.'%')
+                ->orderBy('st_ac.column_b')
+                ->paginate(50);
+                //dd($myStudents);
+            } else {
+
+                $myStudents =  $this->select('st_ac.*','teacher_students.teacher_id','teacher_students.email','teacher_students.name')
+                    ->leftJoin('student_accounts as st_ac', function ($join) {
+                    $join->on('teacher_students.student_id','=','st_ac.student_id');
+                    $join->on('teacher_students.cycle_id','=','st_ac.cycle_id');
+                })
+                ->whereNotNull('st_ac.student_id')
+                ->orderBy('st_ac.column_b')
+                ->paginate(50);
+            }
+        } else { // teachers
+
+            if ($request->has('search')) {
+                $myStudents =  $this->select('st_ac.*','teacher_students.teacher_id','teacher_students.email','teacher_students.name')
+                    ->leftJoin('student_accounts as st_ac', function ($join) {
+                    $join->on('teacher_students.student_id','=','st_ac.student_id');
+                    $join->on('teacher_students.cycle_id','=','st_ac.cycle_id');
+                })
+                ->whereNotNull('st_ac.student_id')
+                ->where('teacher_students.teacher_id',$teacherId)
+                        ->where(function($query) use($request)
+                        {
+                            $query->where('st_ac.student_id','like','%'.$request->search.'%')
+                            ->orWhere('st_ac.column_a','like','%'.$request->search.'%')
+                            ->orWhere('st_ac.column_b','like','%'.$request->search.'%');
+                        })
+                        ->orderBy('st_ac.column_b')
+                        ->paginate(50);
+            } else {
+
+                $myStudents =  $this->select('st_ac.*','teacher_students.teacher_id','teacher_students.email','teacher_students.name')
+                    ->leftJoin('student_accounts as st_ac', function ($join) {
+                    $join->on('teacher_students.student_id','=','st_ac.student_id');
+                    $join->on('teacher_students.cycle_id','=','st_ac.cycle_id');
+                })
+                ->whereNotNull('st_ac.student_id')
+                ->where('teacher_students.teacher_id',$teacherId)
+                ->orderBy('st_ac.column_b')
+                ->paginate(50);
+            }
         }
         return $myStudents;
     }

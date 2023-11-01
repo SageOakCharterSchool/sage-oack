@@ -301,10 +301,11 @@ class ReportController extends Controller
         }
     }
 
-    public function ListStudents()
+    public function ListStudents(Request $request)
     {
+
         $teacherId = TeacherStudent::getIdFromEmail();
-        $myStudents = TeacherStudent::getAllTeacherStudents($teacherId);
+        $myStudents = TeacherStudent::getAllTeacherStudents($teacherId,$request);
         return view('reports/list-my-students', compact('myStudents'));
     }
 }
