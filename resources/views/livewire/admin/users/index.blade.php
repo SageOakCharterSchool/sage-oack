@@ -52,6 +52,7 @@
                                     <th>{{ $user->created_at }}</th>
                                     <th>{{ $user->last_login }}</th>
                                     <th>
+                                        @if (\Auth::user()->role_as == 1)
                                         <div class="btn-group" role="group"
                                             aria-label="Button group with nested dropdown">
 
@@ -76,6 +77,9 @@
                                                 </ul>
                                             </div>
                                         </div>
+                                        @else
+                                            &nbsp;
+                                        @endif
 
                                     </th>
                                 </tr>

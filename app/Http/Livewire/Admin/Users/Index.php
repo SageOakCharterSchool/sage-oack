@@ -10,6 +10,7 @@ use App\Mail\ResendEmail;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\VerificationEmail;
+use App\Mail\AdminNofiticationNewRegistrationEmail;
 
 
 
@@ -47,6 +48,10 @@ class Index extends Component
     {
         $validatedData = $this->validate();
         $validatedData['status'] = 1;
+        if (\Auth::user()->role_as != 1) {
+            // create account by a teacher and needs approval
+            $validatedData['status'] = 0;
+        }
         $password = Str::random(10);
         $validatedData['email_verification_token'] = Str::random(32);
         $validatedData['email_verified'] = 0;
@@ -57,7 +62,17 @@ class Index extends Component
         Mail::to($user->email)->send(new VerificationEmail($user,$password));
         // Mail::to($reveiverEmailAddress)
         // ->send(new InvitationEmail($user,$password));
-
+        // Notify all admins that a new account has been created by a teacher
+        if (\Auth::user()->role_as != 1) {
+            $allAdmins = User::where("role_as",1)->get(); // all admins
+            foreach ($allAdmins as $admin) {
+                if (getenv("APP_ENV") == "PROD") {
+                    Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user,$password));
+                } else {
+                    Mail::to('jmancera@gmail.com')->send(new AdminNofiticationNewRegistrationEmail($user,$password));
+                }
+            }
+        }
         session()->flash('message', 'User added succesfully');
         $this->resetInput();
         $this->dispatchBrowserEvent('close-add-modal');
