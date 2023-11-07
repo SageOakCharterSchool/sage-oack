@@ -43,6 +43,7 @@ class RegisterController extends Controller
      */
     public function __construct()
     {
+
         $this->middleware('guest');
     }
 
@@ -76,14 +77,21 @@ class RegisterController extends Controller
             'password' => Hash::make($data['password']),
             'email_verification_token' => Str::random(32),
             'email_verified' => 0,
-            'role_as' => 2
+            'role_as' => 2,
+            'status' => 0,
+
         ]);
 
         Mail::to($user->email)->send(new VerificationEmail($user,$password));
 
         $allAdmins = User::where("role_as",1)->get(); // all admins
         foreach ($allAdmins as $admin) {
-            Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user,$password));
+            if (getenv("APP_ENV") == "PROD") {
+                Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user,$password));
+            } else {
+                Mail::to('jmancera@gmail.com')->send(new AdminNofiticationNewRegistrationEmail($user,$password));
+            }
+            //Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user,$password));
         }
 
         session()->flash('message', 'Please check your email to activate your account');

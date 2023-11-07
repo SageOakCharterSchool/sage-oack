@@ -9,8 +9,7 @@ use App\Http\Controllers\MailController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\VerifyController;
 use App\Http\Controllers\LogoutController;
-
-
+use App\Http\Controllers\RegistrationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,7 +35,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-//Auth::routes(['register' => false]);
+//Auth::routes(['register' => true]);
 Auth::routes();
 $users = User::all();
 if ($users->count() >= (float)getenv('MAX_USERS') ) {
@@ -119,3 +118,8 @@ Route::prefix('user')->middleware(['auth','isUser','blockIP'])->group(function()
 });
 
 Route::get('/my-info', [App\Http\Controllers\MyInfoController::class, 'index'])->middleware('auth');
+
+Route::get('/registration', [RegistrationController::class, 'index'])->middleware('guest')->name('register');
+Route::post('/registerme', [RegistrationController::class, 'registerme'])->middleware('guest')->name('registerme');
+
+//Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
