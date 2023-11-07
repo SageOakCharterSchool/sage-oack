@@ -7,12 +7,7 @@
           <span class="menu-title">Dashboard</span>
         </a>
       </li>
-      <li class="nav-item">
-        <a class="nav-link" href="/admin/user">
-            <i class="mdi mdi-account menu-icon"></i>
-            <span class="menu-title">Users</span>
-        </a>
-      </li>
+
 
       <li class="nav-item">
         <a class="nav-link" data-bs-toggle="collapse" href="#auth1" aria-expanded="false" aria-controls="auth">
