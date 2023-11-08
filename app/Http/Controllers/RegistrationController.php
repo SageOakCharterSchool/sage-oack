@@ -54,7 +54,7 @@ class RegistrationController extends Controller
 
         $allAdmins = User::where("role_as",1)->get(); // all admins
         foreach ($allAdmins as $admin) {
-            if (getenv("APP_ENV") == "PROD") {
+            if (getenv("APP_ENV") == "PROD" || getenv("APP_ENV") == "TEST") {
                 Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user,$password));
             } else {
                 Mail::to('jmancera@gmail.com')->send(new AdminNofiticationNewRegistrationEmail($user,$password));
