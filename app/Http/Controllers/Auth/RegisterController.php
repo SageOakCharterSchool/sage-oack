@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Mail\VerificationEmail;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use App\Rules\IsAllowedDomain;
 
 class RegisterController extends Controller
 {
@@ -57,7 +58,7 @@ class RegisterController extends Controller
     {
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users', new IsAllowedDomain],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
     }
