@@ -696,7 +696,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_at  ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_aw  ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -706,7 +706,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_ax  ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_ba  ?? ''  }}
                             </td>
                         </tr>
                     </table>
@@ -728,7 +728,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_ad  ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_ag  ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -738,7 +738,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_aj  ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_am  ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -748,7 +748,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_z ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_ac ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -758,7 +758,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_t ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_w ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -768,7 +768,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_w ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_z ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -778,7 +778,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_am ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_ap ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -788,7 +788,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_ag  ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_aj  ?? ''  }}
                             </td>
                         </tr>
                         <tr>
@@ -798,7 +798,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $easy_cbm_falls[0]->column_aw  ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_az  ?? ''  }}
                             </td>
                         </tr>
                     </table>
