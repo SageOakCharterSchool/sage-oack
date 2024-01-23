@@ -396,7 +396,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_math_mid_years[0]->column_ab  ?? '' }}
+                                {{ $i_ready_math_mid_years[0]->column_ac  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -416,7 +416,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_math_mid_years[0]->column_ac  ?? '' }}
+                                {{ $i_ready_math_mid_years[0]->column_ad  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -426,7 +426,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_reading_mid_years[0]->column_ab  ?? '' }}
+                                {{ $i_ready_reading_mid_years[0]->column_ac  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -446,7 +446,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_reading_mid_years[0]->column_ac  ?? '' }}
+                                {{ $i_ready_reading_mid_years[0]->column_ad  ?? '' }}
                             </td>
                         </tr>
                     </table>
