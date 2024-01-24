@@ -84,22 +84,22 @@ class IReadyReadingMidYear extends Model
         'column_bo', //Diagnostic: Overall Scale Score (4)
         'column_bp', //Diagnostic: Overall Placement (4)
         'column_bq', //Diagnostic: Percentile (4)
-        'column_br', //Diagnostic: Overall Relative Placement (4)
-        'column_bs', //Diagnostic: Tier (4)
-        'column_bt', //Diagnostic: Start Date (5)
-        'column_bu', //Diagnostic: Completion Date (5)
-        'column_bv', //Diagnostic: Time on Task (min) (5)
-        'column_bw', //Diagnostic: Rush Flag (5)
-        'column_bx', //Diagnostic: Overall Scale Score (5)
-        'column_by', //Diagnostic: Overall Placement (5)
-        'column_bz', //Diagnostic: Percentile (5)
-        'column_ca', //Diagnostic: Overall Relative Placement (5)
-        'column_cb', //Diagnostic: Tier (5)
-        'column_cc', //Instruction: Overall Lessons Passed
-        'column_cd', //Instruction: Overall Lessons Not Passed
-        'column_ce', //Instruction: Overall Lessons Completed
-        'column_cf', //Instruction: Overall Pass Rate (%)
-        'column_cg', //Instruction: Overall Time on Task (min)
+        // 'column_br', //Diagnostic: Overall Relative Placement (4)
+        // 'column_bs', //Diagnostic: Tier (4)
+        // 'column_bt', //Diagnostic: Start Date (5)
+        // 'column_bu', //Diagnostic: Completion Date (5)
+        // 'column_bv', //Diagnostic: Time on Task (min) (5)
+        // 'column_bw', //Diagnostic: Rush Flag (5)
+        // 'column_bx', //Diagnostic: Overall Scale Score (5)
+        // 'column_by', //Diagnostic: Overall Placement (5)
+        // 'column_bz', //Diagnostic: Percentile (5)
+        // 'column_ca', //Diagnostic: Overall Relative Placement (5)
+        // 'column_cb', //Diagnostic: Tier (5)
+        // 'column_cc', //Instruction: Overall Lessons Passed
+        // 'column_cd', //Instruction: Overall Lessons Not Passed
+        // 'column_ce', //Instruction: Overall Lessons Completed
+        // 'column_cf', //Instruction: Overall Pass Rate (%)
+        // 'column_cg', //Instruction: Overall Time on Task (min)
     ];
 
     public static function getTableName()
