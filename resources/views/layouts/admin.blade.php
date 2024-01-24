@@ -9,7 +9,6 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
 
     <title>{{ config('app.name', 'Laravel') }}</title>
-
     <!-- plugins:css -->
     <link rel="stylesheet" href="{{ asset('admin/vendors/mdi/css/materialdesignicons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/vendors/base/vendor.bundle.base.css') }}">

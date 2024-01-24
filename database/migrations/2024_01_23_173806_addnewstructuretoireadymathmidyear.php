@@ -14,65 +14,65 @@ return new class extends Migration
     public function up()
     {
         Schema::table('i_ready_math_mid_years', function (Blueprint $table) {
-            // $table->dropColumn('column_a'); //Grade
-            // $table->dropColumn('column_b'); //Student
-            // $table->dropColumn('column_c'); //Assignment Type
-            // $table->dropColumn('column_d'); //Growth Proficiency Category
-            // $table->dropColumn('column_e'); //SGP (Expectation=50)
-            // $table->dropColumn('column_f'); //Test 1 Test Type
-            // $table->dropColumn('column_g'); //Test 1 Test Date
-            // $table->dropColumn('column_h'); //Test 1 Test Duration
-            // $table->dropColumn('column_i'); //Test 1 SS
-            // $table->dropColumn('column_j'); //Test 1 Benchmark Category
-            // $table->dropColumn('column_k'); //Test 1 PR
-            // $table->dropColumn('column_l'); //Test 1 NCE
-            // $table->dropColumn('column_m'); //Test 2 Test Type
-            // $table->dropColumn('column_n'); //Test 2 Test Date
-            // $table->dropColumn('column_o'); //Test 2 Test Duration
-            // $table->dropColumn('column_p'); //Test 2 SS
-            // $table->dropColumn('column_q'); //Test 2 Benchmark Category
-            // $table->dropColumn('column_r'); //Test 2 PR
-            // $table->dropColumn('column_s'); //Test 2 NCE
-            // $table->dropColumn('column_t'); //Test 3 Test Type
-            // $table->dropColumn('column_u'); //Test 3 Test Date
-            // $table->dropColumn('column_v'); //Test 3 Test Duration
-            // $table->dropColumn('column_w'); //Test 3 SS
-            // $table->dropColumn('column_x'); //Test 3 Benchmark Category
-            // $table->dropColumn('column_y'); //Test 3 PR
-            // $table->dropColumn('column_z'); //Test 3 NCE
-            // $table->dropColumn('column_aa'); //Latest Change in Score
-            // $table->dropColumn('column_ab'); //Latest Change in PR
-            // $table->dropColumn('column_ac'); //Latest Change in NCE
-            // $table->dropColumn('column_ad'); //Student Id
-            // $table->dropColumn('column_ae');
-            // $table->dropColumn('column_af');
-            // $table->dropColumn('column_ag');
-            // $table->dropColumn('column_ah');
-            // $table->dropColumn('column_ai');
-            // $table->dropColumn('column_aj');
-            // $table->dropColumn('column_ak');
-            // $table->dropColumn('column_al');
-            // $table->dropColumn('column_am');
-            // $table->dropColumn('column_an');
-            // $table->dropColumn('column_ao');
-            // $table->dropColumn('column_ap');
-            // $table->dropColumn('column_aq');
-            // $table->dropColumn('column_ar');
-            // $table->dropColumn('column_as');
-            // $table->dropColumn('column_at');
-            // $table->dropColumn('column_au');
-            // $table->dropColumn('column_av');
-            // $table->dropColumn('column_aw');
-            // $table->dropColumn('column_ax');
-            // $table->dropColumn('column_ay');
-            // $table->dropColumn('column_az');
-            // $table->dropColumn('column_ba');
-            // $table->dropColumn('column_bb');
-            // $table->dropColumn('column_bc');
-            // $table->dropColumn('column_bd');
-            // $table->dropColumn('column_be');
-            // $table->dropColumn('column_bf');
-            // $table->dropColumn('column_bg');
+            $table->dropColumn('column_a'); //Grade
+            $table->dropColumn('column_b'); //Student
+            $table->dropColumn('column_c'); //Assignment Type
+            $table->dropColumn('column_d'); //Growth Proficiency Category
+            $table->dropColumn('column_e'); //SGP (Expectation=50)
+            $table->dropColumn('column_f'); //Test 1 Test Type
+            $table->dropColumn('column_g'); //Test 1 Test Date
+            $table->dropColumn('column_h'); //Test 1 Test Duration
+            $table->dropColumn('column_i'); //Test 1 SS
+            $table->dropColumn('column_j'); //Test 1 Benchmark Category
+            $table->dropColumn('column_k'); //Test 1 PR
+            $table->dropColumn('column_l'); //Test 1 NCE
+            $table->dropColumn('column_m'); //Test 2 Test Type
+            $table->dropColumn('column_n'); //Test 2 Test Date
+            $table->dropColumn('column_o'); //Test 2 Test Duration
+            $table->dropColumn('column_p'); //Test 2 SS
+            $table->dropColumn('column_q'); //Test 2 Benchmark Category
+            $table->dropColumn('column_r'); //Test 2 PR
+            $table->dropColumn('column_s'); //Test 2 NCE
+            $table->dropColumn('column_t'); //Test 3 Test Type
+            $table->dropColumn('column_u'); //Test 3 Test Date
+            $table->dropColumn('column_v'); //Test 3 Test Duration
+            $table->dropColumn('column_w'); //Test 3 SS
+            $table->dropColumn('column_x'); //Test 3 Benchmark Category
+            $table->dropColumn('column_y'); //Test 3 PR
+            $table->dropColumn('column_z'); //Test 3 NCE
+            $table->dropColumn('column_aa'); //Latest Change in Score
+            $table->dropColumn('column_ab'); //Latest Change in PR
+            $table->dropColumn('column_ac'); //Latest Change in NCE
+            $table->dropColumn('column_ad'); //Student Id
+            $table->dropColumn('column_ae');
+            $table->dropColumn('column_af');
+            $table->dropColumn('column_ag');
+            $table->dropColumn('column_ah');
+            $table->dropColumn('column_ai');
+            $table->dropColumn('column_aj');
+            $table->dropColumn('column_ak');
+            $table->dropColumn('column_al');
+            $table->dropColumn('column_am');
+            $table->dropColumn('column_an');
+            $table->dropColumn('column_ao');
+            $table->dropColumn('column_ap');
+            $table->dropColumn('column_aq');
+            $table->dropColumn('column_ar');
+            $table->dropColumn('column_as');
+            $table->dropColumn('column_at');
+            $table->dropColumn('column_au');
+            $table->dropColumn('column_av');
+            $table->dropColumn('column_aw');
+            $table->dropColumn('column_ax');
+            $table->dropColumn('column_ay');
+            $table->dropColumn('column_az');
+            $table->dropColumn('column_ba');
+            $table->dropColumn('column_bb');
+            $table->dropColumn('column_bc');
+            $table->dropColumn('column_bd');
+            $table->dropColumn('column_be');
+            $table->dropColumn('column_bf');
+            $table->dropColumn('column_bg');
 
         });
 
