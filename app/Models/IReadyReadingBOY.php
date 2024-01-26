@@ -84,7 +84,7 @@ class IReadyReadingBOY extends Model
         'column_bo', //Gifted and Talented (GATE)
         'column_bp', //Homeless Youth
         'column_bq', //Student with Disabilities
-        'column_br', //Transitional Kindergarten
+        // 'column_br', //Transitional Kindergarten
     ];
 
     public static function getTableName()

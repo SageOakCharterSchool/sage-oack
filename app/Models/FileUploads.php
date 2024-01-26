@@ -451,7 +451,7 @@ class FileUploads extends Model
                 'column_be' => $row[$i++], //Gifted and Talented (GATE)
                 'column_bf' => $row[$i++], //Homeless Youth
                 'column_bg' => $row[$i++], //Student with Disabilities
-                'column_bh' => $row[$i++], //Transitional Kindergarten
+                // 'column_bh' => $row[$i++], //Transitional Kindergarten
 
             ];
             IReadyMathBOY::create($data);
@@ -758,8 +758,7 @@ class FileUploads extends Model
                 'column_bo' => $row[$i++], //Gifted and Talented (GATE)
                 'column_bp' => $row[$i++], //Homeless Youth
                 'column_bq' => $row[$i++], //Student with Disabilities
-                'column_br' => $row[$i++], //Transitional Kindergarten
-
+                // 'column_br' => $row[$i++], //Transitional Kindergarten
             ];
             IReadyReadingBOY::create($data);
             $inserts++;
