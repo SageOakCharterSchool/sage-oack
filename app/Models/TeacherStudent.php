@@ -237,22 +237,16 @@ class TeacherStudent extends Model
             foreach ($teachersStudents as $teacherId => $teachersStudent) {
                     //echo ($teacherId . " -> " . $studentID) . "<br>";
                     $myTable = $table;
-                    DB::table($myTable)->select(['id'])
+                    $myIds = DB::table($myTable)
                         ->where('cycle_id',$cycle->id)
                         ->whereIn('student_id',$teachersStudent)
                         ->whereNull('teacher_id')
-                        //->get();
-                        ->chunkById(100, function ($rows) use($teacherId,$myTable) {
-                            //dd($rows);
-                            foreach($rows as $row) {
-                                DB::table($myTable)
-                                    ->where('id',$row->id)
-                                    ->update([
-                                        'teacher_id' => $teacherId
-                                    ]);
-                            }
-                            unset($rows);
-                        });
+                        ->pluck('id')->toArray();
+                    DB::table($myTable)
+                        ->whereIn('id',$myIds)
+                        ->update([
+                            'teacher_id' => $teacherId
+                    ]);
 
                     //$myModel::UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle);
             }
