@@ -22,7 +22,14 @@ class TestController extends Controller
         }
     }
 
-    public function testMe() {
+    public function testMe(Request $request) {
+
+        if ($request->input('processMe') =="Y") {
+            TeacherStudent::reprocessTeacherStudentForAllTables2();
+        }
+        return view("welcome-test");
+        return false;
+
         $table = "student_lists";
         $fileToUploadInfo = FileUploads::returnLastUploadedFileInfo($table);
         dd($fileToUploadInfo);

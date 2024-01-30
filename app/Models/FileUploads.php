@@ -2366,7 +2366,8 @@ class FileUploads extends Model
 
             //dd($data);
         }
-        TeacherStudent::reprocessTeacherStudentForAllTables();
+
+        TeacherStudent::reprocessTeacherStudentForAllTables2();
         return $inserted;
     }
 
@@ -2500,7 +2501,7 @@ class FileUploads extends Model
             $inserted++;
             //dd($data);
         }
-        TeacherStudent::reprocessTeacherStudentForAllTables();
+        TeacherStudent::reprocessTeacherStudentForAllTables2();
         return $inserted;
     }
 
