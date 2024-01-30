@@ -151,6 +151,64 @@ class TeacherStudent extends Model
         }
     }
     protected function reprocessTeacherStudentForAllTables() {
+
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
+        return;
+        $cycle = Cycle::getCurrentCycle();
+        if (!$cycle) {
+            return;
+        }
+        $this->clearTeacherIdFromAllTables();
+        $models = GlobalActions::getModelNames();
+        $teachersStudents = [];
+        //$teachersStudents = TeacherStudent::select('student_id')->get()->keyBy('teacher_id')->toArray();
+        $rows = TeacherStudent::orderBy('teacher_id')
+                    ->orderBy('student_id')
+                    ->get(['student_id','teacher_id']);
+        foreach ($rows as $row) {
+            $teachersStudents[$row->teacher_id][] = $row->student_id;
+        }
+        $tables = config('constants.tables');
+        $tables[] = 'consolidateds';
+        //dd($tables);
+        foreach ($tables as $table) {
+        //foreach (['i_ready_reading_eoy_s'] as $table) {
+
+        //foreach ($models as $model) {
+            //$myModel = "\App\Models\\$model";
+            Log::info($table);
+            //DB::disableQueryLog();
+            foreach ($teachersStudents as $teacherId => $teachersStudent) {
+                foreach ($teachersStudent as $studentID) {
+                    //echo ($teacherId . " -> " . $studentID) . "<br>";
+                    $myTable = $table;
+                    DB::table($myTable)->select(['id'])
+                        ->where('cycle_id',$cycle->id)
+                        ->where('student_id',$studentID)
+                        ->whereNull('teacher_id')
+                        //->get();
+                        ->chunkById(100, function ($rows) use($teacherId,$myTable) {
+                            //dd($rows);
+                            foreach($rows as $row) {
+                                DB::table($myTable)
+                                    ->where('id',$row->id)
+                                    ->update([
+                                        'teacher_id' => $teacherId
+                                    ]);
+                            }
+                            unset($rows);
+                        });
+
+                    //$myModel::UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle);
+                }
+            }
+            Log::info("Completed -> " . $table);
+            Log::info('MEMORY USAGE: '.memory_get_usage(true) );
+        }
+
+    }
+    protected function reprocessTeacherStudentForAllTables2() {
         set_time_limit(0);
         ini_set('memory_limit','-1');
 
@@ -168,23 +226,22 @@ class TeacherStudent extends Model
         foreach ($rows as $row) {
             $teachersStudents[$row->teacher_id][] = $row->student_id;
         }
+        //dd( $teachersStudents);
         $tables = config('constants.tables');
         $tables[] = 'consolidateds';
+        // for ($i=2; $i<=30; $i++) {
+        //     unset($tables[$i]);
+        // }
+        //dd($tables);
         foreach ($tables as $table) {
-        //foreach (['i_ready_reading_eoy_s'] as $table) {
-
-        //foreach ($models as $model) {
-            //$myModel = "\App\Models\\$model";
-            Log::info($table);
-            DB::disableQueryLog();
             foreach ($teachersStudents as $teacherId => $teachersStudent) {
-                foreach ($teachersStudent as $studentID) {
                     //echo ($teacherId . " -> " . $studentID) . "<br>";
                     $myTable = $table;
                     DB::table($myTable)->select(['id'])
                         ->where('cycle_id',$cycle->id)
-                        ->where('student_id',$studentID)
+                        ->whereIn('student_id',$teachersStudent)
                         ->whereNull('teacher_id')
+                        //->get();
                         ->chunkById(100, function ($rows) use($teacherId,$myTable) {
                             //dd($rows);
                             foreach($rows as $row) {
@@ -198,7 +255,6 @@ class TeacherStudent extends Model
                         });
 
                     //$myModel::UpdateTeacherIdToItsStudents($teacherId,$studentID,$cycle);
-                }
             }
             Log::info("Completed -> " . $table);
             Log::info('MEMORY USAGE: '.memory_get_usage(true) );
