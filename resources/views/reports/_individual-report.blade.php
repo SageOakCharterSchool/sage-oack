@@ -654,8 +654,10 @@
                             </span>
                         </td>
                         <td>
-                            @if ($caasppsMath && isset($caasppsMath[0]) && $caasppsMath[0]->column_a == "02")
-                                {{ $caasppsMath[0]->column_ev  ?? ''  ?? ''}}
+                            @if ($caaspps && isset($caaspps[0]) && ($caaspps[0]->column_a == "02" || $caaspps[0]->column_a == "2"))
+                                {{ $caaspps[0]->column_ev  ?? ''  ?? ''}}
+                            @elseif ($caaspps && isset($caaspps[1]) && ($caaspps[1]->column_a == "02" || $caaspps[1]->column_a == "2"))
+                                {{ $caaspps[1]->column_ev  ?? ''  ?? ''}}
                             @endif
                         </td>
                     </tr>
@@ -666,8 +668,10 @@
                             </span>
                         </td>
                         <td>
-                            @if ($caasppsReading && isset($caasppsReading[0]) && $caasppsReading[0]->column_a == "01")
-                                {{ $caasppsReading[0]->column_ev  ?? ''  ?? ''}}
+                            @if ($caaspps && isset($caaspps[0]) && ($caaspps[0]->column_a == "01" || $caaspps[0]->column_a == "1"))
+                                {{ $caaspps[0]->column_ev  ?? ''  ?? ''}}
+                            @elseif ($caaspps && isset($caaspps[1]) && ($caaspps[1]->column_a == "01" || $caaspps[1]->column_a == "1"))
+                                {{ $caaspps[1]->column_ev  ?? ''  ?? ''}}
                             @endif
                         </td>
                     </tr>

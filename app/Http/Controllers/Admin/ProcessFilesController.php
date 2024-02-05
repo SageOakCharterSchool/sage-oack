@@ -33,6 +33,8 @@ class ProcessFilesController extends Controller
     }
 
     public function uploadfile(Request $request) {
+        ini_set('post_max_size', '128M');
+        ini_set('upload_max_filesize', '128M');
         if (!Auth::user()->isAdmin()) {
             return redirect('admin/dashboard');
         }
@@ -46,12 +48,18 @@ class ProcessFilesController extends Controller
                 response()->json(['message' => 'Invalid file type'], 405)
             );
         }
-        if ($size > 4000000) { // 2 MB
-            abort(
-                response()->json(['message' => 'Invalid file size'], 403)
-            );
+        $post_max_size = (ini_get('upload_max_filesize'));
+        //dd($post_max_size);
+        if ($size) {
+            if ($size > 40000000 ) { // 2 MB
+                abort(
+                    response()->json(['message' => 'Invalid file size'], 403)
+                );
+            }
         }
+        //dd($_FILES);
         //dd($request->all());
+        //dd($request->hasFile('data_file'));
         //dd($size,$fileType);
         if ($request->hasFile('data_file')) {
             $cycle = Cycle::getCurrentCycle();

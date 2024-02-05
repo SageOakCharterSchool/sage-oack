@@ -228,7 +228,6 @@ class ReportController extends Controller
             //dd($rows);
             foreach ($rows as $row) {
                 $result = FileUploads::generateReport($row->id);
-                //dd($result);
                 if (!$result) {
                     continue;
                 }
@@ -237,6 +236,7 @@ class ReportController extends Controller
                 $consolidate = $result[1];
                 //dd($student);
                 //dd($result);
+                //dd($caaspps);
                 //dd($consolidate);
                 //dd($student_list[0]);
                 //dd($easy_cbm_falls[0]);

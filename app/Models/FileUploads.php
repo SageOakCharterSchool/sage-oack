@@ -110,6 +110,7 @@ class FileUploads extends Model
         }
         $criticalError = 0;
         $fileToUploadInfo = FileUploads::returnFileToUploadInfo($table);
+        //dd($fileToUploadInfo);
         if ($fileToUploadInfo) {
             $tableColumnInfo = DB::select('SHOW FULL COLUMNS FROM '. $table);
             if ($table == "teacher_students") {
@@ -129,7 +130,6 @@ class FileUploads extends Model
             if (file_exists($fileName)) {
                 if (($handle = fopen($fileName, "r")) !== FALSE) {
                     while (($data = fgetcsv($handle, 10000, ",")) !== FALSE) {
-
                         $data = array_map(function($e) { return rtrim($e, "\n\r"); }, $data);
                         foreach ($data as $k => $field) {
                             $field = preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $field);
@@ -169,6 +169,7 @@ class FileUploads extends Model
                     }
                 }
                 $fileToUploadInfo->num_of_rows  = $row;
+
                 if ($hasError == 0) {
                     $loadMethod = 'loadRecords_on_'.$table;
                     $inserts = $this->$loadMethod($rowsToLoad,$cycle);
@@ -1784,9 +1785,12 @@ class FileUploads extends Model
     }
 
     protected function loadRecords_on_caaspps($rows,Cycle $cycle) {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
         Caaspp::removeRecordsOnCurrentCycle($cycle);
 
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[2] = encrypt($row[2]); //HIPPA & ERPA
@@ -2162,10 +2166,25 @@ class FileUploads extends Model
                 'column_mx' => $row[$i++], //Blank50
                 'column_my' => $row[$i++], //EndofRecord
             ];
-            Caaspp::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    Caaspp::insert($t);
+                };
+                $bulkData = [];
+            }
+            //Caaspp::create($data);
+            //var_dump($inserts);
             $inserts++;
         }
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            Caaspp::insert($t);
+        };
+        //dd($bulkData);
         $table = Caaspp::getTableName();
+        //dd("here");
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
