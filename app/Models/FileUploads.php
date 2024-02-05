@@ -2274,6 +2274,43 @@ class FileUploads extends Model
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
+
+    protected function loadRecords_on_brainpops($rows,Cycle $cycle) {
+        Brainpop::removeRecordsOnCurrentCycle($cycle);
+        $inserts = 0;
+        foreach ($rows as $row) {
+            $name = "";
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                $row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+            }
+            $i = 0;
+            // All the other tables will be updates via
+            // TeacheStudentObserver
+            $data = [
+                'cycle_id' => $cycle->id, //cicly id
+                'created_by' => Auth::id(), //created_by
+                'teacher_id' => $row[3],
+                'student_id' => $row[1],
+                'column_a' => $row[0], //Student_First_Name
+                'column_b' => $row[1], //Student ID
+                'column_c' => $row[2], //Username
+                'column_d' => $row[3], //Date_of_activity_unix
+                'column_e' => $row[4], //Date_of_activity
+                'column_f' => $row[5], //Topic_Name_or_Name_of_Game/Quiz
+                'column_g' => $row[6], //Type_of_Activity
+                'column_h' => $row[7], //Website
+                'column_i' => $row[8], //Score_(if_any)
+                'column_j' => $row[9], //How many lessons
+            ];
+            Brainpop::create($data);
+            $inserts++;
+        }
+        $table = Brainpop::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
+        return $inserts;
+    }
+
     protected function loadRecords_on_sst_reports($rows,Cycle $cycle) {
         Sstreports::removeRecordsOnCurrentCycle($cycle);
 
@@ -2671,6 +2708,7 @@ class FileUploads extends Model
         $caasppsReading = Caaspp::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id,"01");
         $elstudents = Elstudent::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $sst_reports = Sstreports::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $brainpops = Brainpop::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $return = compact(
             'student',
             'student_list',
@@ -2704,6 +2742,7 @@ class FileUploads extends Model
             'caasppsReading',
             'elstudents',
             'sst_reports',
+            'brainpops',
         );
         return $return;
     }
