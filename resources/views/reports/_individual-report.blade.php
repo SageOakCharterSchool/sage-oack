@@ -1063,7 +1063,7 @@
             {{ $math_lists[0]->column_aa ?? '' }}
         </div>
         <div>
-            {{ $students[0]->column_aa ?? '' }}
+            {{ $student->column_aa ?? '' }}
         </div>
     </div>
 
