@@ -1051,6 +1051,20 @@
                                 {{ $elstudents[0]->column_ad ?? '' }}
                             </td>
                         </tr>
+                        <tr>
+                            <td>
+                                <span style="background-color: #ffffff; padding:2px">
+                                    <strong>Brainpop: </strong>
+                                </span>
+                            </td>
+                            <td>
+                                @foreach ($brainpops as $brainpop )
+                                    @if ($brainpop->column_j)
+                                        {{ $brainpop->column_j ?? '' }}
+                                    @endif
+                                @endforeach
+                            </td>
+                        </tr>
                     </table>
                 </div>
             </div>
