@@ -120,7 +120,7 @@ class JMHelper
             case "column_h":
                 $return = [
                     'math_lists',
-                    ($tableValues['math_lists'][0]->column_f)
+                    ($tableValues['math_lists'][0]->column_f ?? "")
                 ];
                 return $return;
                 break;
@@ -134,7 +134,7 @@ class JMHelper
             case "column_j":
                 $return = [
                     'math_lists',
-                    ($tableValues['math_lists'][0]->column_j)
+                    ($tableValues['math_lists'][0]->column_j ?? "")
                 ];
                 return $return;
                 break;
@@ -148,28 +148,28 @@ class JMHelper
             case "column_l":
                 $return = [
                     'math_lists',
-                    ($tableValues['math_lists'][0]->column_o)
+                    ($tableValues['math_lists'][0]->column_o ?? "")
                 ];
                 return $return;
                 break;
             case "column_m":
                 $return = [
                     'i_ready_math_boys',
-                    ($tableValues['i_ready_math_boys'][0]->column_ab)
+                    ($tableValues['i_ready_math_boys'][0]->column_ab ?? "")
                 ];
                 return $return;
                 break;
             case "column_n":
                 $return = [
                     'i_ready_math_boys',
-                    ($tableValues['i_ready_math_boys'][0]->column_ae)
+                    ($tableValues['i_ready_math_boys'][0]->column_ae ?? "")
                 ];
                 return $return;
                 break;
             case "column_o":
                 $return = [
                     'i_ready_math_boys',
-                    ($tableValues['i_ready_math_boys'][0]->column_ac)
+                    ($tableValues['i_ready_math_boys'][0]->column_ac ?? "")
                 ];
                 return $return;
                 break;
