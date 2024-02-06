@@ -226,6 +226,7 @@ class FileUploads extends Model
         EasyCBMFall::removeRecordsOnCurrentCycle($cycle);
 
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -288,9 +289,21 @@ class FileUploads extends Model
                 'column_aw'  => $row[$i++], //season
                 'column_ax'  => $row[$i++], //rows_for_this_student
             ];
-            EasyCBMFall::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    EasyCBMFall::insert($t);
+                };
+                $bulkData = [];
+            }
+            //EasyCBMFall::create($data);
             $inserts++;
         }
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            EasyCBMFall::insert($t);
+        };
         $table = EasyCBMFall::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
@@ -299,6 +312,7 @@ class FileUploads extends Model
     protected function loadRecords_on_easy_cbm_progmons($rows,Cycle $cycle) {
         EasyCBMProgMon::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -336,10 +350,22 @@ class FileUploads extends Model
                 'column_x' => $row[$i++], //date_given
                 'column_y' => $row[$i++], //academic_year
             ];
-            EasyCBMProgMon::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    EasyCBMProgMon::insert($t);
+                };
+                $bulkData = [];
+            }
+            //EasyCBMProgMon::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            EasyCBMProgMon::insert($t);
+        };
+        $table = EasyCBMProgMon::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
@@ -347,6 +373,7 @@ class FileUploads extends Model
     protected function loadRecords_on_freckle_minutes($rows,Cycle $cycle) {
         FreckleMinutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -371,10 +398,23 @@ class FileUploads extends Model
                 'column_m' => $row[$i++], //TEACHERS
                 'column_n' => $row[$i++], //SCHOOLS
             ];
-            FreckleMinutes::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    FreckleMinutes::insert($t);
+                };
+                $bulkData = [];
+            }
+            //FreckleMinutes::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            FreckleMinutes::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = FreckleMinutes::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
@@ -382,6 +422,7 @@ class FileUploads extends Model
     protected function loadRecords_on_i_ready_math_boys($rows,Cycle $cycle) {
         IReadyMathBOY::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -455,16 +496,30 @@ class FileUploads extends Model
                 // 'column_bh' => $row[$i++], //Transitional Kindergarten
 
             ];
-            IReadyMathBOY::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    IReadyMathBOY::insert($t);
+                };
+                $bulkData = [];
+            }
+            //IReadyMathBOY::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            IReadyMathBOY::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = IReadyMathBOY::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_math_eoy_s($rows,Cycle $cycle) {
         IReadyMathEOY::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -562,16 +617,30 @@ class FileUploads extends Model
                 'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
                 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
             ];
-            IReadyMathEOY::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    IReadyMathEOY::insert($t);
+                };
+                $bulkData = [];
+            }
+            //IReadyMathEOY::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            IReadyMathEOY::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = IReadyMathEOY::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_math_mid_years($rows,Cycle $cycle) {
         IReadyMathMidYear::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -669,16 +738,30 @@ class FileUploads extends Model
                 // 'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
                 // 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
             ];
-            IReadyMathMidYear::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    IReadyMathMidYear::insert($t);
+                };
+                $bulkData = [];
+            }
+            //IReadyMathMidYear::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            IReadyMathMidYear::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = IReadyMathMidYear::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_reading_boy_s($rows,Cycle $cycle) {
         IReadyReadingBOY::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -761,16 +844,30 @@ class FileUploads extends Model
                 'column_bq' => $row[$i++], //Student with Disabilities
                 // 'column_br' => $row[$i++], //Transitional Kindergarten
             ];
-            IReadyReadingBOY::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    IReadyReadingBOY::insert($t);
+                };
+                $bulkData = [];
+            }
+            //IReadyReadingBOY::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            IReadyReadingBOY::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = IReadyReadingBOY::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_reading_eoy_s($rows,Cycle $cycle) {
         IReadyReadingEOY::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -869,16 +966,30 @@ class FileUploads extends Model
                 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
 
             ];
-            IReadyReadingEOY::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    IReadyReadingEOY::insert($t);
+                };
+                $bulkData = [];
+            }
+            //IReadyReadingEOY::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            IReadyReadingEOY::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = IReadyReadingEOY::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_reading_mid_years($rows,Cycle $cycle) {
         IReadyReadingMidYear::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -977,16 +1088,31 @@ class FileUploads extends Model
                 // 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
 
             ];
-            IReadyReadingMidYear::create($data);
+
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    IReadyReadingMidYear::insert($t);
+                };
+                $bulkData = [];
+            }
+            //IReadyReadingMidYear::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            IReadyReadingMidYear::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = IReadyReadingMidYear::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_math180_minutes($rows,Cycle $cycle) {
         Math180Minutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1008,16 +1134,31 @@ class FileUploads extends Model
                 'column_h' => $row[$i++], //Read 180 Minutes
 
             ];
-            Math180Minutes::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    Math180Minutes::insert($t);
+                };
+                $bulkData = [];
+            }
+            //Math180Minutes::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            Math180Minutes::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = Math180Minutes::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_read180_minutes($rows,Cycle $cycle) {
         Read180Minutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1038,16 +1179,30 @@ class FileUploads extends Model
                 'column_g' => $row[$i++], //Teacher Name
                 'column_h' => $row[$i++], //Read 180 Minutes
             ];
-            Read180Minutes::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    Read180Minutes::insert($t);
+                };
+                $bulkData = [];
+            }
+            //Read180Minutes::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            Read180Minutes::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = Read180Minutes::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_sheet15s($rows,Cycle $cycle) {
         Sheet15::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1064,16 +1219,31 @@ class FileUploads extends Model
                 'column_c' => $row[$i++], //Teacher
                 'column_d' => $row[$i++], //Report
             ];
-            Sheet15::create($data);
+
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    Sheet15::insert($t);
+                };
+                $bulkData = [];
+            }
+            //Sheet15::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            Sheet15::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = Sheet15::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_star_eoy_maths($rows,Cycle $cycle) {
         StarEOYMath::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[1] = encrypt($row[1]); //HIPPA & ERPA
@@ -1115,16 +1285,30 @@ class FileUploads extends Model
                 'column_ad' => $row[$i], //student id
                 'student_id' => $row[$i], //student_id
             ];
-            StarEOYMath::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    StarEOYMath::insert($t);
+                };
+                $bulkData = [];
+            }
+            //StarEOYMath::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            StarEOYMath::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = StarEOYMath::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_star_eoy_readings($rows,Cycle $cycle) {
         StarEOYReading::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[1] = encrypt($row[1]); //HIPPA & ERPA
@@ -1167,16 +1351,30 @@ class FileUploads extends Model
                 'column_ae' => $row[$i], //student id
                 'student_id' => $row[$i], //student_id
             ];
-            StarEOYReading::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    StarEOYReading::insert($t);
+                };
+                $bulkData = [];
+            }
+            //StarEOYReading::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            StarEOYReading::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = StarEOYReading::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_star_fall_maths($rows,Cycle $cycle) {
         StarFallMath::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1219,16 +1417,30 @@ class FileUploads extends Model
                 'column_ae' => $row[$i], //Student ID
                 'student_id' => $row[$i], //student_id
             ];
-            StarFallMath::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    StarFallMath::insert($t);
+                };
+                $bulkData = [];
+            }
+            //StarFallMath::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            StarFallMath::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = StarFallMath::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
     }
 
     protected function loadRecords_on_star_fall_readings($rows,Cycle $cycle) {
         StarFallReading::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1270,16 +1482,30 @@ class FileUploads extends Model
                 'column_ae' => $row[$i], //Student ID
                 'student_id' => $row[$i], //student_id
             ];
-            StarFallReading::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    StarFallReading::insert($t);
+                };
+                $bulkData = [];
+            }
+            //StarFallReading::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            StarFallReading::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = StarFallReading::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_star_mid_year_maths($rows,Cycle $cycle) {
         StarMidYearMath::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[1] = encrypt($row[1]); //HIPPA & ERPA
@@ -1321,16 +1547,30 @@ class FileUploads extends Model
                 'column_ad' => $row[$i], //student id
                 'student_id' => $row[$i], //student_id
             ];
-            StarMidYearMath::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    StarMidYearMath::insert($t);
+                };
+                $bulkData = [];
+            }
+            //StarMidYearMath::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            StarMidYearMath::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = StarMidYearMath::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_star_mid_year_readings($rows,Cycle $cycle) {
         StarMidYearReading::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[1] = encrypt($row[1]); //HIPPA & ERPA
@@ -1373,16 +1613,30 @@ class FileUploads extends Model
                 'column_ae' => $row[$i], //Student id
                 'student_id' => $row[$i], //student_id
             ];
-            StarMidYearReading::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    StarMidYearReading::insert($t);
+                };
+                $bulkData = [];
+            }
+            //StarMidYearReading::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            StarMidYearReading::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = StarMidYearReading::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_student_lists($rows,Cycle $cycle) {
         StudentList::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1422,16 +1676,30 @@ class FileUploads extends Model
                 'column_z' => $row[$i++], //Class info link
                 'column_aa' => $row[$i++], //Notes
             ];
-            StudentList::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    StudentList::insert($t);
+                };
+                $bulkData = [];
+            }
+            //StudentList::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            StudentList::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = StudentList::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_trans_math_minutes($rows,Cycle $cycle) {
         TransMathMinutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1452,10 +1720,23 @@ class FileUploads extends Model
                 'column_g' => $row[$i++], //Teacher Name
                 'column_h' => $row[$i++], //VMATH Minutes
             ];
-            TransMathMinutes::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    TransMathMinutes::insert($t);
+                };
+                $bulkData = [];
+            }
+            //TransMathMinutes::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            TransMathMinutes::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = TransMathMinutes::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
@@ -1463,6 +1744,7 @@ class FileUploads extends Model
     protected function loadRecords_on_v_math_minutes($rows,Cycle $cycle) {
         VMathMinutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1483,10 +1765,23 @@ class FileUploads extends Model
                 'column_g' => $row[$i++], //Teacher Name
                 'column_h' => $row[$i++], //VMATH Minutes
             ];
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    VMathMinutes::insert($t);
+                };
+                $bulkData = [];
+            }
             VMathMinutes::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            VMathMinutes::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = VMathMinutes::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
@@ -1494,6 +1789,7 @@ class FileUploads extends Model
     protected function loadRecords_on_i_ready_reading_minutes($rows,Cycle $cycle) {
         IReadyReadingMinutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1557,16 +1853,30 @@ class FileUploads extends Model
 
 
             ];
-            IReadyReadingMinutes::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    IReadyReadingMinutes::insert($t);
+                };
+                $bulkData = [];
+            }
+            //IReadyReadingMinutes::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            IReadyReadingMinutes::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = IReadyReadingMinutes::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
     protected function loadRecords_on_i_ready_math_minutes($rows,Cycle $cycle) {
         IReadyMathMinutes::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1621,10 +1931,23 @@ class FileUploads extends Model
                 'column_ao' => $row[$i++], //Year-to-Date Geometry % Lessons Passed
 
             ];
-            IReadyMathMinutes::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    IReadyMathMinutes::insert($t);
+                };
+                $bulkData = [];
+            }
+            //IReadyMathMinutes::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            IReadyMathMinutes::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = IReadyMathMinutes::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
@@ -1632,6 +1955,7 @@ class FileUploads extends Model
     protected function loadRecords_on_math_lists($rows,Cycle $cycle) {
         MathList::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1671,10 +1995,23 @@ class FileUploads extends Model
                 'column_z' => $row[$i++], //Class info link
                 'column_aa' => $row[$i++], //Notes
             ];
-            MathList::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    MathList::insert($t);
+                };
+                $bulkData = [];
+            }
+            //MathList::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            MathList::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = MathList::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
@@ -1682,6 +2019,7 @@ class FileUploads extends Model
     protected function loadRecords_on_attendance_elas($rows,Cycle $cycle) {
         AttendanceEla::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 //$row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1702,10 +2040,23 @@ class FileUploads extends Model
                 'column_g' => $row[$i++], //44996
                 'column_h' => $row[$i++], //Percentage of attendance
             ];
-            AttendanceEla::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    AttendanceEla::insert($t);
+                };
+                $bulkData = [];
+            }
+            //AttendanceEla::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            AttendanceEla::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = AttendanceEla::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
@@ -1713,6 +2064,7 @@ class FileUploads extends Model
     protected function loadRecords_on_attendance_maths($rows,Cycle $cycle) {
         AttendanceMath::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 //$row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -1733,10 +2085,23 @@ class FileUploads extends Model
                 'column_g' => $row[$i++], //44996
                 'column_h' => $row[$i++], //Percentage of attendance
             ];
-            AttendanceMath::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    AttendanceMath::insert($t);
+                };
+                $bulkData = [];
+            }
+            //AttendanceMath::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            AttendanceMath::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = AttendanceMath::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
@@ -1746,6 +2111,7 @@ class FileUploads extends Model
         TeacherStudent::removeRecordsOnCurrentCycle($cycle);
         TeacherStudent::clearTeacherIdFromAllTables();
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             $name = "";
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
@@ -1776,10 +2142,23 @@ class FileUploads extends Model
                 'column_i' => $row[8],
                 'column_j' => $row[9],
             ];
-            TeacherStudent::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    TeacherStudent::insert($t);
+                };
+                $bulkData = [];
+            }
+            //TeacherStudent::create($data);
             $inserts++;
         }
-        $table = EasyCBMFall::getTableName();
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            TeacherStudent::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = TeacherStudent::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
@@ -2192,6 +2571,7 @@ class FileUploads extends Model
         Elstudent::removeRecordsOnCurrentCycle($cycle);
 
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[4] = encrypt($row[4]); //HIPPA & ERPA
@@ -2267,9 +2647,21 @@ class FileUploads extends Model
                 'column_bi' => $row[$i++], //General
 
             ];
-            Elstudent::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    Elstudent::insert($t);
+                };
+                $bulkData = [];
+            }
+            //Elstudent::create($data);
             $inserts++;
         }
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            Elstudent::insert($t);
+        };
         $table = Elstudent::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
@@ -2278,6 +2670,7 @@ class FileUploads extends Model
     protected function loadRecords_on_brainpops($rows,Cycle $cycle) {
         Brainpop::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             $name = "";
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
@@ -2303,9 +2696,21 @@ class FileUploads extends Model
                 'column_i' => $row[8], //Score_(if_any)
                 'column_j' => $row[9], //How many lessons
             ];
-            Brainpop::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    Brainpop::insert($t);
+                };
+                $bulkData = [];
+            }
+            //Brainpop::create($data);
             $inserts++;
         }
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            Brainpop::insert($t);
+        };
         $table = Brainpop::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
@@ -2313,7 +2718,7 @@ class FileUploads extends Model
 
     protected function loadRecords_on_sst_reports($rows,Cycle $cycle) {
         Sstreports::removeRecordsOnCurrentCycle($cycle);
-
+        $bulkData = [];
         $inserts = 0;
         foreach ($rows as $row) {
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
@@ -2329,8 +2734,20 @@ class FileUploads extends Model
                 'column_c' => $row[$i++], //Type of SST
                 'column_d' => $row[$i++], //Date of
             ];
-            Sstreports::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    Sstreports::insert($t);
+                };
+                $bulkData = [];
+            }
+            //Sstreports::create($data);
             $inserts++;
+        }
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            Sstreports::insert($t);
         }
         $table = Sstreports::getTableName();
         $this->reprocessTeacherStudentForATable($table,$cycle);
@@ -2340,6 +2757,7 @@ class FileUploads extends Model
     protected function loadRecords_on_student_accounts($rows,Cycle $cycle) {
         StudentAccounts::removeRecordsOnCurrentCycle($cycle);
         $inserts = 0;
+        $bulkData = [];
         foreach ($rows as $row) {
             $name = "";
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
@@ -2364,10 +2782,22 @@ class FileUploads extends Model
                 'column_g' => $row[7],
                 'column_h' => $row[8],
             ];
-            StudentAccounts::create($data);
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    StudentAccounts::insert($t);
+                };
+                $bulkData = [];
+            }
+            //StudentAccounts::create($data);
             //dd($data);
             $inserts++;
         }
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            StudentAccounts::insert($t);
+        };
         $table = StudentAccounts::getTableName();
         return $inserts;
     }
