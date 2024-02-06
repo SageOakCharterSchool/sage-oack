@@ -66,6 +66,14 @@ class EasyCBMFall extends Model
         'column_aw', //season
         'column_ax', //rows_for_this_student
 
+        'column_ay', //proficient_math_benchmark_sp_count
+        'column_az', //reading_risk
+        'column_ba', //math_risk
+        'column_bb', //date_of_assessment
+        'column_bx', //academic_year
+        'column_bd', //season
+        'column_be', //rows_for_this_student
+
 
     ];
 

@@ -235,6 +235,7 @@ class ReportController extends Controller
                 extract($result[0]);
 
                 $consolidate = $result[1];
+                //dd($result);
                 //dd($student);
                 //dd($sst_reports);
                 //dd($caaspps);
