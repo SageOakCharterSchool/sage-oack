@@ -2887,21 +2887,21 @@ class FileUploads extends Model
             'column_n' => JMHelper::JMGetValues($i_ready_math_boys,'column_ae'), //IREADY POINTS READING FALL
             'column_o' => JMHelper::JMGetValues($i_ready_math_boys,'column_ac'), //IREADY POINTS READING FALL
             //
-            'column_p' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ab'), //IREADY POINTS READING FALL
+            'column_p' => JMHelper::JMGetValues($i_ready_math_boys,'column_ac'), //IREADY POINTS READING FALL
             'column_q' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ae'), //IREADY POINTS READING FALL
-            'column_r' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ac'), //IREADY POINTS READING FALL
+            'column_r' => JMHelper::JMGetValues($i_ready_math_boys,'column_ad'), //IREADY POINTS READING FALL
             //
-            'column_s' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ab'), //IREADY POINTS MATH MID YEAR
+            'column_s' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ac'), //IREADY POINTS MATH MID YEAR
             'column_t' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ae'), //IREADY RELATIVE PLACEMENT MATH MID YEAR
-            'column_u' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ac'), //IREADY LEVEL MATH MID YEAR
+            'column_u' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ad'), //IREADY LEVEL MATH MID YEAR
             //
-            'column_v' => JMHelper::JMGetValues($i_ready_reading_mid_years,'column_ab'), //IREADY POINTS READING MID YEAR
+            'column_v' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ac'), //IREADY POINTS READING MID YEAR
             'column_w' => JMHelper::JMGetValues($i_ready_reading_mid_years,'column_ae'), //IREADY RELATIVE PLACEMENT READING MID YEAR
-            'column_x' => JMHelper::JMGetValues($i_ready_reading_mid_years,'column_ac'), //IREADY LEVEL READING MID YEAR
+            'column_x' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ad'), //IREADY LEVEL READING MID YEAR
             //
-            'column_y'  => JMHelper::JMGetValues($i_ready_math_eoy_s,'column_ab'), //IREADY POINTS MATH END OF YEAR
+            'column_y'  => JMHelper::JMGetValues($i_ready_reading_mid_years,'column_ac'), //IREADY POINTS MATH END OF YEAR
             'column_z'  => JMHelper::JMGetValues($i_ready_math_eoy_s,'column_ae'), //IREADY RELATIVE PLACEMENT MATH END OF YEAR
-            'column_aa' => JMHelper::JMGetValues($i_ready_math_eoy_s,'column_ac'), //IREADY LEVEL MATH END OF YEAR
+            'column_aa' => JMHelper::JMGetValues($i_ready_reading_mid_years,'column_ad'), //IREADY LEVEL MATH END OF YEAR
             //
             'column_ab' => JMHelper::JMGetValues($i_ready_reading_eoy_s,'column_ab'), //IREADY POINTS READING END OF YEAR
             'column_ac' => JMHelper::JMGetValues($i_ready_reading_eoy_s,'column_ae'), //IREADY RELATIVE PLACEMENT READING END OF YAER
@@ -2960,11 +2960,12 @@ class FileUploads extends Model
 
         $data['column_ae'] = JMHelper::JMCalculate($data,'column_s','column_m','-');
         $data['column_af'] = JMHelper::JMCalculate($data,'column_u','column_o','-');
-        $data['column_ag'] = JMHelper::JMCalculate($data,'column_v','column_p','-');
-        $data['column_ah'] = JMHelper::JMCalculate($data,'column_x','column_r','-');
-        $data['column_ai'] = JMHelper::JMCalculate($data,'column_y','column_m','-');
-        $data['column_aj'] = JMHelper::JMCalculate($data,'column_aa','column_o','-');
-        $data['column_ak'] = JMHelper::JMCalculate($data,'column_ab','column_p','-');
+        //$data['column_ag'] = JMHelper::JMCalculate($data,'column_v','column_p','-');
+        $data['column_ah'] = JMHelper::JMCalculate($data,'column_v','column_p','-');
+        $data['column_ai'] = JMHelper::JMCalculate($data,'column_x','column_r','-');
+        $data['column_aj'] = JMHelper::JMCalculate($data,'column_y','column_s','-');
+        $data['column_ak'] = JMHelper::JMCalculate($data,'column_aa','column_u','-');
+        //$data['column_ak'] = JMHelper::JMCalculate($data,'column_ab','column_p','-');
         $data['column_al'] = JMHelper::JMCalculate($data,'column_ad','column_r','-');
         //
         $data['column_be'] = JMHelper::JMCalculate($data,'column_ba','column_ay','-');
