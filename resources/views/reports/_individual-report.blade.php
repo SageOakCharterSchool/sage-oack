@@ -1058,11 +1058,13 @@
                                 </span>
                             </td>
                             <td>
-                                @foreach ($brainpops as $brainpop )
-                                    @if ($brainpop->column_j)
-                                        {{ $brainpop->column_j ?? '' }}
-                                    @endif
-                                @endforeach
+                                @if ($brainpops)
+                                    @foreach ($brainpops  as $brainpop )
+                                        @if ($brainpop->column_j)
+                                            {{ $brainpop->column_j ?? '' }}
+                                        @endif
+                                    @endforeach
+                                @endif
                             </td>
                         </tr>
                     </table>
