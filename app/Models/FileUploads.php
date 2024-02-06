@@ -288,6 +288,13 @@ class FileUploads extends Model
                 'column_av'  => $row[$i++], //academic_year
                 'column_aw'  => $row[$i++], //season
                 'column_ax'  => $row[$i++], //rows_for_this_student
+                'column_ay'  => $row[$i++],
+                'column_az'  => $row[$i++],
+                'column_ba'  => $row[$i++],
+                'column_bb'  => $row[$i++],
+                'column_bx'  => $row[$i++],
+                'column_bd'  => $row[$i++],
+                'column_be'  => $row[$i++],
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
