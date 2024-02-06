@@ -1072,6 +1072,20 @@
             </div>
         </div>
     </div>
+    {{-- STUDENT SUCCESS TEAM HISTORY--}}
+    <div style="margin-top:10px;margin-bottom:10px;">
+        <div>
+            <span style="background-color: #ffffff; padding:2px">
+                <strong>STUDENT SUCCESS TEAM HISTORY</strong>
+            </span>
+        </div>
+        <div>
+            Type: {{ $sst_reports[0]->column_c ?? '' }}
+        </div>
+        <div>
+            Date: {{ $sst_reports[0]->column_d ?? '' }}
+        </div>
+    </div>
     {{-- Intervention Notes section --}}
     <div style="margin-top:10px;margin-bottom:10px;">
         <div>
@@ -1086,5 +1100,7 @@
             {{ $student->column_aa ?? '' }}
         </div>
     </div>
+
+
 
 </div>

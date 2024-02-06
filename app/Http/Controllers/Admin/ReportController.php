@@ -236,7 +236,7 @@ class ReportController extends Controller
 
                 $consolidate = $result[1];
                 //dd($student);
-                //dd($result);
+                //dd($sst_reports);
                 //dd($caaspps);
                 //dd($consolidate);
                 //dd($student_list[0]);
