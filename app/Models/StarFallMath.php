@@ -13,38 +13,54 @@ class StarFallMath extends Model
         'created_by', //created_by
         'student_id', //student_id
         'teacher_id', //teacher_id
-        'cycle_id', //student_id
-        'column_a', //Student
-        'column_b', //COLUMN_B
-        'column_c', //COLUMN_C
-        'column_d', //COLUMN_D
-        'column_e', //COLUMN_E
-        'column_f', //COLUMN_F
-        'column_g', //COLUMN_G
-        'column_h', //COLUMN_H
-        'column_i', //COLUMN_I
-        'column_j', //Benchmark Category
-        'column_k', //COLUMN_K
-        'column_l', //COLUMN_L
-        'column_m', //COLUMN_M
-        'column_n', //COLUMN_N
-        'column_o', //COLUMN_O
-        'column_p', //COLUMN_P
-        'column_q', //COLUMN_Q
-        'column_r', //COLUMN_R
-        'column_s', //COLUMN_S
-        'column_t', //COLUMN_T
-        'column_u', //COLUMN_U
-        'column_v', //COLUMN_V
-        'column_w', //COLUMN_W
-        'column_x', //COLUMN_X
-        'column_y', //COLUMN_Y
-        'column_z', //COLUMN_Z
-        'column_aa', //COLUMN_AA
-        'column_ab', //COLUMN_AB
-        'column_ac', //COLUMN_AC
-        'column_ad', //COLUMN_AD
+        'cycle_id', //cycle_id
+        'column_a',  //School
+        'column_b',  //Class/Group
+        'column_c',  //Student
+        'column_d',  //Student ID
+        'column_e',  //Grade
+        'column_f',  //SS (Star Unified)
+        'column_g',  //Benchmark Type
+        'column_h',  //
+        'column_i',  //
+        'column_j',  //
+        'column_k',  //PR
+        'column_l',  //Test Duration
+        'column_m',  //Test Fidelity
+        'column_n',  //Standard Set Description
+        'column_o',  //Domain Group 1
+        'column_p',  //Domain 1
+        'column_q',  //Domain Score 1
+        'column_r',  //Domain Group 2
+        'column_s',  //Domain 2
+        'column_t',  //Domain Score 2
+        'column_u',  //Domain Group 3
+        'column_v',  //Domain 3
+        'column_w',  //Domain Score 3
+        'column_x',  //Domain Group 4
+        'column_y',  //Domain 4
+        'column_z',  //Domain Score 4
+        'column_aa', //Domain Group 5
+        'column_ab', //Domain 5
+        'column_ac', //Domain Score 5
+        'column_ad', //Domain Group 6
         'column_ae', //Student ID
+        'column_af', //Domain Score 6
+        'column_ag', //Domain Group 7
+        'column_ah', //Domain 7
+        'column_ai', //Domain Score 7
+        'column_aj', //Domain Group 8
+        'column_ak', //Domain 8
+        'column_al', //Domain Score 8
+        'column_am', //Domain Group 9
+        'column_an', //Domain 9
+        'column_ao', //Domain Score 9
+        'column_ap', //Domain Group 10
+        'column_aq', //Domain 10
+        'column_ar', //Domain Score 10
+        'column_as', //Domain Group 11
+        'column_at', //Domain 11
+        'column_au', //Domain Score 11
     ];
 
     public static function getTableName()

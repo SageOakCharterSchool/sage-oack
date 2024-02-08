@@ -525,7 +525,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_math_eoy_s[0]->column_ab  ?? '' }}
+                                {{ $i_ready_math_eoy_s[0]->column_ac  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -545,7 +545,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_math_eoy_s[0]->column_ac  ?? '' }}
+                                {{ $i_ready_math_eoy_s[0]->column_ad  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -555,7 +555,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_reading_eoy_s[0]->column_ab  ?? '' }}
+                                {{ $i_ready_reading_eoy_s[0]->column_ac  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -575,7 +575,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_reading_eoy_s[0]->column_ac  ?? '' }}
+                                {{ $i_ready_reading_eoy_s[0]->column_ad  ?? '' }}
                             </td>
                         </tr>
                     </table>
@@ -598,7 +598,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidate->column_ai  ?? '' }}
+                                {{ $consolidate->column_al  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -608,7 +608,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{-- {{ $consolidate->column_aj  ?? '' }} --}}
+                                {{-- {{ $consolidate->column_am  ?? '' }} --}}
                                 0
                             </td>
                         </tr>
@@ -619,7 +619,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidate->column_ak ?? '' }}
+                                {{ $consolidate->column_an ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -629,7 +629,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{-- {{ $consolidate->column_al  ?? ''  ?? ''}} --}}
+                                {{-- {{ $consolidate->column_ao  ?? ''  ?? ''}} --}}
                                 0
                             </td>
                         </tr>
@@ -871,7 +871,7 @@
                             </td>
                             <td>
                                 {{-- {{ $star_fall_maths[0]->column_h  ?? ''}} --}}
-                                {{ $star_fall_maths[0]->column_j  ?? ''}}
+                                {{ $star_fall_maths[0]->column_i  ?? ''}}
                             </td>
                         </tr>
                         <tr>
@@ -882,140 +882,7 @@
                             </td>
                             <td>
                                 {{-- {{ $star_fall_readings[0]->column_h  ?? ''}} --}}
-                                {{ $star_fall_readings[0]->column_j  ?? ''}}
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-            <div style="margin-top: 10px">
-                <span style="color: #8FBC8F; padding:2px">
-                    <strong>Mid Year STAR Assessment  </strong>
-                </span>
-            </div>
-            <div style="margin-top:10px;margin-left:20px;">
-                <div>
-                    <table>
-
-                        <tr>
-                            <td>
-                                <span style="background-color: #ffffff; padding:2px">
-                                    <strong>Math: </strong>
-                                </span>
-                            </td>
-                            <td>
-                                {{ $star_mid_year_maths[0]->column_q  ?? ''}}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span style="background-color: #ffffff; padding:2px">
-                                    <strong>Reading: </strong>
-                                </span>
-                            </td>
-                            <td>
-                                {{ $star_mid_year_readings[0]->column_t ?? '' }}
-                            </td>
-                        </tr>
-
-                    </table>
-                </div>
-            </div>
-            <div style="margin-top:20px;">
-                <span style="color: #8FBC8F; padding:2px">
-                    <strong>STAR Growth Mid Year </strong>
-                </span>
-            </div>
-            <div style="margin-top:10px;margin-left:20px;">
-                <div>
-                    <table>
-
-                        <tr>
-                            <td>
-                                <span style="background-color: #ffffff; padding:2px">
-                                    <strong>Math: </strong>
-                                </span>
-                            </td>
-                            <td>
-                                {{ $consolidate->column_be  ?? ''}}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span style="background-color: #ffffff; padding:2px">
-                                    <strong>Reading: </strong>
-                                </span>
-                            </td>
-                            <td>
-                                {{ $consolidate->column_bf  ?? ''}}
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-
-            </div>
-
-            <div style="margin-top:20px;">
-                <span style="color: #8FBC8F; padding:2px">
-                    <strong>End of Year STAR Assessment </strong>
-                </span>
-            </div>
-            <div style="margin-top:10px;margin-left:20px;">
-                <div>
-                    <table>
-
-                        <tr>
-                            <td>
-                                <span style="background-color: #ffffff; padding:2px">
-                                    <strong>Math: </strong>
-                                </span>
-                            </td>
-                            <td>
-                                {{ $star_eoy_maths[0]->column_q ?? '' }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span style="background-color: #ffffff; padding:2px">
-                                    <strong>Reading: </strong>
-                                </span>
-                            </td>
-                            <td>
-                                {{ $star_eoy_readings[0]->column_t ?? ''}}
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-
-            </div>
-
-            <div style="margin-top:20px;">
-                <span style="color: #8FBC8F; padding:2px">
-                    <strong>STAR Growth End of  Year</strong>
-                </span>
-            </div>
-            <div style="margin-top:10px;margin-left:20px;">
-                <div>
-                    <table>
-
-                        <tr>
-                            <td>
-                                <span style="background-color: #ffffff; padding:2px">
-                                    <strong>Math: </strong>
-                                </span>
-                            </td>
-                            <td>
-                                {{ $consolidate->column_bg ?? '' }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span style="background-color: #ffffff; padding:2px">
-                                    <strong>Reading: </strong>
-                                </span>
-                            </td>
-                            <td>
-                                {{ $consolidate->column_bh ?? '' }}
+                                {{ $star_fall_readings[0]->column_i  ?? ''}}
                             </td>
                         </tr>
                     </table>
