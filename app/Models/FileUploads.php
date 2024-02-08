@@ -2983,14 +2983,14 @@ class FileUploads extends Model
             'column_by', //ELD
             'column_bz', //Options
         ];
-        $data['column_ah'] = JMHelper::JMCalculate($data,'column_v','column_p','-'); //IREADY GROWTH POINTS MATH MID YEAR
-        $data['column_ai'] = JMHelper::JMCalculate($data,'column_x','column_r','-'); //IREADY LEVELS MATH GROWTH MID YEAR
-        $data['column_aj'] = JMHelper::JMCalculate($data,'column_y','column_s','-'); //IREADY GROWTH POINTS READING MID YEAR
-        $data['column_ak'] = JMHelper::JMCalculate($data,'column_aa','column_u','-');  //IREADY LEVELS READING GROWTH MID YEAR
-        $data['column_al'] = JMHelper::JMCalculate($data,'column_ab','column_p','-');  //IREADY GROWTH POINTS MATH END OF YEAR
-        $data['column_am'] = JMHelper::JMCalculate($data,'column_ad','column_r','-');  //IREADY LEVELS MATH GROWTH END OF YEAR
-        $data['column_an'] = JMHelper::JMCalculate($data,'column_ae','column_s','-');  //IREADY GROWTH POINTS READING END OF YEAR
-        $data['column_ao'] = JMHelper::JMCalculate($data,'column_ag','column_u','-');  //IREADY LEVELS READING GROWTH END OF YEAR
+        $data['column_ah'] = JMHelper::JMCalculate($data,'column_v','column_p','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR
+        $data['column_ai'] = JMHelper::JMCalculate($data,'column_x','column_r','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY LEVELS MATH GROWTH MID YEAR
+        $data['column_aj'] = JMHelper::JMCalculate($data,'column_y','column_s','-',$i_ready_reading_mid_years,$i_ready_reading_boy_s); //IREADY GROWTH POINTS READING MID YEAR
+        $data['column_ak'] = JMHelper::JMCalculate($data,'column_aa','column_u','-',$i_ready_reading_mid_years,$i_ready_reading_boy_s);  //IREADY LEVELS READING GROWTH MID YEAR
+        $data['column_al'] = JMHelper::JMCalculate($data,'column_ab','column_p','-',$i_ready_math_eoy_s,$i_ready_math_boys);  //IREADY GROWTH POINTS MATH END OF YEAR
+        $data['column_am'] = JMHelper::JMCalculate($data,'column_ad','column_r','-',$i_ready_math_eoy_s,$i_ready_math_boys);  //IREADY LEVELS MATH GROWTH END OF YEAR
+        $data['column_an'] = JMHelper::JMCalculate($data,'column_ae','column_s','-',$i_ready_reading_eoy_s,$i_ready_reading_boy_s);  //IREADY GROWTH POINTS READING END OF YEAR
+        $data['column_ao'] = JMHelper::JMCalculate($data,'column_ag','column_u','-',$i_ready_reading_eoy_s,$i_ready_reading_boy_s);  //IREADY LEVELS READING GROWTH END OF YEAR
 
 
         Consolidate3::create($data);
