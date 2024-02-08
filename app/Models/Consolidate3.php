@@ -135,8 +135,14 @@ class Consolidate3 extends Model
         $equivalences['Late 8'] = 8;
         $equivalences['Level 8'] = 8;
         $equivalences['Level 9'] = 9;
+        $equivalences['Early 9'] = 9;
+        $equivalences['Mid 9'] = 9;
         $equivalences['Level 10'] = 10;
+        $equivalences['Early 10'] = 10;
+        $equivalences['Mid 10'] = 10;
         $equivalences['Level 11'] =	11;
+        $equivalences['Early 11'] = 11;
+        $equivalences['Mid 11'] = 11;
         $equivalences['Early Algebra 1'] = 9;
         $equivalences['Mid Algebra 1'] = 9;
         $equivalences['Late Algebra 1'] = 9;

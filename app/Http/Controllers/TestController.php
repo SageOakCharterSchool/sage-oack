@@ -10,7 +10,7 @@ use App\Models\TeacherStudent;
 use App\Models\Cycle;
 use App\Models\StudentList;
 use Illuminate\Http\Request;
-use App\Models\Consolidated;
+use App\Models\Consolidate3;
 use App\Models\FileUploads;
 
 class TestController extends Controller
@@ -45,7 +45,7 @@ class TestController extends Controller
         if (!$cycle) {
             die("No cycle");
         }
-        Consolidated::removeRecordsOnCurrentCycle($cycle); // remove all the records for that cycle
+        Consolidate3::removeRecordsOnCurrentCycle($cycle); // remove all the records for that cycle
         TeacherStudent::reprocessTeacherStudentForAllTables();
         echo "done";
         return;
@@ -57,10 +57,10 @@ class TestController extends Controller
             die("No cycle");
         }
         $id = 1353;
-        $consolidated = Consolidated::where('cycle_id',$cycle->id)
+        $consolidated = Consolidate3::where('cycle_id',$cycle->id)
                         ->where('id',$id)
                         ->first();
-        $rows = Consolidated::where('cycle_id',$cycle->id)
+        $rows = Consolidate3::where('cycle_id',$cycle->id)
                             //->where('student_id',$consolidated->student_id)
                             ->orderBy('column_b','DESC')->get();
         foreach ($rows as $row) {

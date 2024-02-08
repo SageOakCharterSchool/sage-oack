@@ -2,7 +2,7 @@
 
 namespace App\Http\Livewire\Admin\Consolidated;
 
-use App\Models\Consolidated;
+use App\Models\Consolidate3;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Illuminate\Support\Facades\DB;
@@ -34,11 +34,11 @@ class ShowConsolidated extends Component
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
             if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
-                $consolidated = Consolidated::where('cycle_id',$cycle->id)
+                $consolidated = Consolidate3::where('cycle_id',$cycle->id)
                         ->where('id',$consolidatedId)
                         ->first();
             } else {
-                $consolidated = Consolidated::where('cycle_id',$cycle->id)
+                $consolidated = Consolidate3::where('cycle_id',$cycle->id)
                         ->where('id',$consolidatedId)
                         ->where('teacher_id',\Auth::user()->getTeacherId())
                         ->first();
@@ -86,7 +86,7 @@ class ShowConsolidated extends Component
             }
             //dd($this->plainId,$this->encryptedSearch);
             if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
-                $rows = Consolidated::where('cycle_id',$this->cycleId)
+                $rows = Consolidate3::where('cycle_id',$this->cycleId)
                       ->where(function($query)
                         {
                             $query->where('student_id','like','%' . $this->plainId . '%')
@@ -99,7 +99,7 @@ class ShowConsolidated extends Component
                         })
                         ->orderBy('column_b','DESC')->paginate(50);
             } else {
-                $rows = Consolidated::where('cycle_id',$this->cycleId)
+                $rows = Consolidate3::where('cycle_id',$this->cycleId)
                             ->where('teacher_id',\Auth::user()->getTeacherId())
                             ->where(function($query)
                             {
@@ -113,12 +113,12 @@ class ShowConsolidated extends Component
             }
         } else {
             if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
-                $rows = Consolidated::where('cycle_id',$this->cycleId)
+                $rows = Consolidate3::where('cycle_id',$this->cycleId)
                         ->where('student_id','<>','')
                         ->orderBy('column_b','DESC')->paginate(50);
             } else {
                 //dd(\Auth::user()->getTeacherId());
-                $rows = Consolidated::where('cycle_id',$this->cycleId)
+                $rows = Consolidate3::where('cycle_id',$this->cycleId)
                         ->where('student_id','<>','')
                         ->where('teacher_id',\Auth::user()->getTeacherId())
                         ->orderBy('column_b','DESC')->paginate(50);

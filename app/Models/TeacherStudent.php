@@ -275,7 +275,7 @@ class TeacherStudent extends Model
 
     public function consolidated(Cycle $cycle=null) {
 
-        $tmp = $this->hasMany(Consolidated::class,'teacher_id','teacher_id');
+        $tmp = $this->hasMany(Consolidate3::class,'teacher_id','teacher_id');
         if (!$cycle) {
             return $tmp;
         }
