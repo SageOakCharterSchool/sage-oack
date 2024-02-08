@@ -25,11 +25,15 @@ class JMHelper
             return $var; //HIPPA & ERPA
         }
     }
-    public static function JMCalculate($row,$column1, $column2, $operation)
+    public static function JMCalculate($row,$column1, $column2, $operation,$source1,$source2)
     {
         $return = 0;
         if ($row) {
             if ($operation == "-") {
+                //var_dump($source1,$source2);
+                if (!$source1 || !$source2) {
+                    return 0;
+                }
                 $return = (float)$row[$column1] - (float)$row[$column2];
             }
         }
