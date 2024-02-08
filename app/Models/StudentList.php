@@ -140,7 +140,7 @@ class StudentList extends Model
 
     public function consolidated(Cycle $cycle=null) {
 
-        $tmp = $this->hasMany(Consolidated::class,'student_id','student_id');
+        $tmp = $this->hasMany(Consolidate3::class,'student_id','student_id');
         if (!$cycle) {
             return $tmp;
         }
