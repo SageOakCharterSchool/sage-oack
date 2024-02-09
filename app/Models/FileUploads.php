@@ -2164,7 +2164,7 @@ class FileUploads extends Model
                 'teacher_id' => $row[3],
                 'email' => $row[2],
                 'name' => $name,
-                'student_list' => "",
+                'students_list' => "",
                 'student_id' => $row[8],
                 'first_name' => $row[0],
                 'last_name' => $row[1],
@@ -2176,6 +2176,7 @@ class FileUploads extends Model
                 'column_i' => $row[8],
                 'column_j' => $row[9],
             ];
+            //TeacherStudent::create($data);
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
                 foreach (array_chunk($bulkData,100) as $t)
@@ -2184,7 +2185,7 @@ class FileUploads extends Model
                 };
                 $bulkData = [];
             }
-            //TeacherStudent::create($data);
+            TeacherStudent::create($data);
             $inserts++;
         }
         foreach (array_chunk($bulkData,100) as $t)
