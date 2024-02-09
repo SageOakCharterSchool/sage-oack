@@ -153,15 +153,17 @@ class ReportController extends Controller
                     ->where('teacher_id', \Auth::user()->getTeacherId())
                     ->orderBy('column_b', 'DESC')->get();
             }
-            $table = "Consolidated";
+            $table = "Consolidate3";
             $fields = GlobalActions::getModelExpectedFields($table);
+            $fields['consolidate3s']['fields'] = Consolidate3::getHeaders();
             //dd($fields);
             // generate header
             $header = [];
             $fieldsToPrint = [];
             $csvLine = [];
             $i = 1;
-            foreach ($fields['consolidateds']['fields'] as $key => $row) {
+
+            foreach ($fields['consolidate3s']['fields'] as $key => $row) {
                 $csvLine[$i][] = $row;
                 $fieldsToPrint[] = $key;
             }
