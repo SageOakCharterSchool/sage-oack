@@ -228,7 +228,8 @@ class TeacherStudent extends Model
         }
         //dd( $teachersStudents);
         $tables = config('constants.tables');
-        $tables[] = 'consolidateds';
+        //$tables[] = 'consolidateds';
+        $tables[] = 'consolidate3s';
         // for ($i=2; $i<=30; $i++) {
         //     unset($tables[$i]);
         // }
