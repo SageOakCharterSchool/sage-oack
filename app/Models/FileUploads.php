@@ -2185,7 +2185,7 @@ class FileUploads extends Model
                 };
                 $bulkData = [];
             }
-            TeacherStudent::create($data);
+            //TeacherStudent::create($data);
             $inserts++;
         }
         foreach (array_chunk($bulkData,100) as $t)
