@@ -39,23 +39,23 @@ class IReadyMathMinutes extends Model
         'column_v', //Year-to-Date Overall Time on Task (min)
         'column_w', //Year-to-Date Overall Lessons Passed
         'column_x', //Year-to-Date Overall Lessons Completed
-        'column_y', //Year-to-Date Overall % Lessons Passed
-        'column_z', //Year-to-Date Number and Operations Time on Task (min)
-        'column_aa', //Year-to-Date Number and Operations Lessons Passed
-        'column_ab', //Year-to-Date Number and Operations Lessons Completed
-        'column_ac', //Year-to-Date Number and Operations % Lessons Passed
-        'column_ad', //Year-to-Date Algebra and Algebraic Thinking Time on Task (min)
-        'column_ae', //Year-to-Date Algebra and Algebraic Thinking Lessons Passed
-        'column_af', //Year-to-Date Algebra and Algebraic Thinking Lessons Completed
-        'column_ag', //Year-to-Date Algebra and Algebraic Thinking % Lessons Passed
-        'column_ah', //Year-to-Date Measurement and Data Time on Task (min)
-        'column_ai', //Year-to-Date Measurement and Data Lessons Passed
-        'column_aj', //Year-to-Date Measurement and Data Lessons Completed
-        'column_ak', //Year-to-Date Measurement and Data % Lessons Passed
-        'column_al', //Year-to-Date Geometry Time on Task (min)
-        'column_am', //Year-to-Date Geometry Lessons Passed
-        'column_an', //Year-to-Date Geometry Lessons Completed
-        'column_ao', //Year-to-Date Geometry % Lessons Passed
+        // 'column_y', //Year-to-Date Overall % Lessons Passed
+        // 'column_z', //Year-to-Date Number and Operations Time on Task (min)
+        // 'column_aa', //Year-to-Date Number and Operations Lessons Passed
+        // 'column_ab', //Year-to-Date Number and Operations Lessons Completed
+        // 'column_ac', //Year-to-Date Number and Operations % Lessons Passed
+        // 'column_ad', //Year-to-Date Algebra and Algebraic Thinking Time on Task (min)
+        // 'column_ae', //Year-to-Date Algebra and Algebraic Thinking Lessons Passed
+        // 'column_af', //Year-to-Date Algebra and Algebraic Thinking Lessons Completed
+        // 'column_ag', //Year-to-Date Algebra and Algebraic Thinking % Lessons Passed
+        // 'column_ah', //Year-to-Date Measurement and Data Time on Task (min)
+        // 'column_ai', //Year-to-Date Measurement and Data Lessons Passed
+        // 'column_aj', //Year-to-Date Measurement and Data Lessons Completed
+        // 'column_ak', //Year-to-Date Measurement and Data % Lessons Passed
+        // 'column_al', //Year-to-Date Geometry Time on Task (min)
+        // 'column_am', //Year-to-Date Geometry Lessons Passed
+        // 'column_an', //Year-to-Date Geometry Lessons Completed
+        // 'column_ao', //Year-to-Date Geometry % Lessons Passed
     ];
 
     public static function getTableName()

@@ -146,7 +146,7 @@ class FileUploads extends Model
                                 }
                             }
                         }
-                        if ($numOfColumns > count($data)) {
+                        if ($numOfColumns < count($data)) {
                             $tmpMsg = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
                             $fileErrors[] = $tmpMsg;
                             if ($hasError==0) {
@@ -1859,31 +1859,31 @@ class FileUploads extends Model
                 'column_v' => $row[$i++], //Year-to-Date Overall Time on Task (min)
                 'column_w' => $row[$i++], //Year-to-Date Overall Lessons Passed
                 'column_x' => $row[$i++], //Year-to-Date Overall Lessons Completed
-                'column_y' => $row[$i++], //Year-to-Date Overall % Lessons Passed
-                'column_z' => $row[$i++], //Year-to-Date Phonological Awareness Time on Task (min)
-                'column_aa' => $row[$i++], //Year-to-Date Phonological Awareness Lessons Passed
-                'column_ab' => $row[$i++], //Year-to-Date Phonological Awareness Lessons Completed
-                'column_ac' => $row[$i++], //Year-to-Date Phonological Awareness % Lessons Passed
-                'column_ad' => $row[$i++], //Year-to-Date Phonics Time on Task (min)
-                'column_ae' => $row[$i++], //Year-to-Date Phonics Lessons Passed
-                'column_af' => $row[$i++], //Year-to-Date Phonics Lessons Completed
-                'column_ag' => $row[$i++], //Year-to-Date Phonics % Lessons Passed
-                'column_ah' => $row[$i++], //Year-to-Date High-Frequency Words Time on Task (min)
-                'column_ai' => $row[$i++], //Year-to-Date High-Frequency Words Lessons Passed
-                'column_aj' => $row[$i++], //Year-to-Date High-Frequency Words Lessons Completed
-                'column_ak' => $row[$i++], //Year-to-Date High-Frequency Words % Lessons Passed
-                'column_al' => $row[$i++], //Year-to-Date Vocabulary Time on Task (min)
-                'column_am' => $row[$i++], //Year-to-Date Vocabulary Lessons Passed
-                'column_an' => $row[$i++], //Year-to-Date Vocabulary Lessons Completed
-                'column_ao' => $row[$i++], //Year-to-Date Vocabulary % Lessons Passed
-                'column_ap' => $row[$i++], //Year-to-Date Comprehension Time on Task (min)
-                'column_aq' => $row[$i++], //Year-to-Date Comprehension Lessons Passed
-                'column_ar' => $row[$i++], //Year-to-Date Comprehension Lessons Completed
-                'column_as' => $row[$i++], //Year-to-Date Comprehension % Lessons Passed
-                'column_at' => $row[$i++], //Year-to-Date Comprehension: Close Reading Time on Task (min)
-                'column_au' => $row[$i++], //Year-to-Date Comprehension: Close Reading Lessons Passed
-                'column_av' => $row[$i++], //Year-to-Date Comprehension: Close Reading Lessons Completed
-                'column_aw' => $row[$i++], //Year-to-Date Comprehension: Close Reading % Lessons Passed
+                // 'column_y' => $row[$i++], //Year-to-Date Overall % Lessons Passed
+                // 'column_z' => $row[$i++], //Year-to-Date Phonological Awareness Time on Task (min)
+                // 'column_aa' => $row[$i++], //Year-to-Date Phonological Awareness Lessons Passed
+                // 'column_ab' => $row[$i++], //Year-to-Date Phonological Awareness Lessons Completed
+                // 'column_ac' => $row[$i++], //Year-to-Date Phonological Awareness % Lessons Passed
+                // 'column_ad' => $row[$i++], //Year-to-Date Phonics Time on Task (min)
+                // 'column_ae' => $row[$i++], //Year-to-Date Phonics Lessons Passed
+                // 'column_af' => $row[$i++], //Year-to-Date Phonics Lessons Completed
+                // 'column_ag' => $row[$i++], //Year-to-Date Phonics % Lessons Passed
+                // 'column_ah' => $row[$i++], //Year-to-Date High-Frequency Words Time on Task (min)
+                // 'column_ai' => $row[$i++], //Year-to-Date High-Frequency Words Lessons Passed
+                // 'column_aj' => $row[$i++], //Year-to-Date High-Frequency Words Lessons Completed
+                // 'column_ak' => $row[$i++], //Year-to-Date High-Frequency Words % Lessons Passed
+                // 'column_al' => $row[$i++], //Year-to-Date Vocabulary Time on Task (min)
+                // 'column_am' => $row[$i++], //Year-to-Date Vocabulary Lessons Passed
+                // 'column_an' => $row[$i++], //Year-to-Date Vocabulary Lessons Completed
+                // 'column_ao' => $row[$i++], //Year-to-Date Vocabulary % Lessons Passed
+                // 'column_ap' => $row[$i++], //Year-to-Date Comprehension Time on Task (min)
+                // 'column_aq' => $row[$i++], //Year-to-Date Comprehension Lessons Passed
+                // 'column_ar' => $row[$i++], //Year-to-Date Comprehension Lessons Completed
+                // 'column_as' => $row[$i++], //Year-to-Date Comprehension % Lessons Passed
+                // 'column_at' => $row[$i++], //Year-to-Date Comprehension: Close Reading Time on Task (min)
+                // 'column_au' => $row[$i++], //Year-to-Date Comprehension: Close Reading Lessons Passed
+                // 'column_av' => $row[$i++], //Year-to-Date Comprehension: Close Reading Lessons Completed
+                // 'column_aw' => $row[$i++], //Year-to-Date Comprehension: Close Reading % Lessons Passed
 
 
             ];
@@ -1945,24 +1945,24 @@ class FileUploads extends Model
                 'column_u' => $row[$i++], //Most Recent Lesson Completion Date
                 'column_v' => $row[$i++], //Year-to-Date Overall Time on Task (min)
                 'column_w' => $row[$i++], //Year-to-Date Overall Lessons Passed
-                'column_x' => $row[$i++], //Year-to-Date Overall Lessons Completed
-                'column_y' => $row[$i++], //Year-to-Date Overall % Lessons Passed
-                'column_z' => $row[$i++], //Year-to-Date Number and Operations Time on Task (min)
-                'column_aa' => $row[$i++], //Year-to-Date Number and Operations Lessons Passed
-                'column_ab' => $row[$i++], //Year-to-Date Number and Operations Lessons Completed
-                'column_ac' => $row[$i++], //Year-to-Date Number and Operations % Lessons Passed
-                'column_ad' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Time on Task (min)
-                'column_ae' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Lessons Passed
-                'column_af' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Lessons Completed
-                'column_ag' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking % Lessons Passed
-                'column_ah' => $row[$i++], //Year-to-Date Measurement and Data Time on Task (min)
-                'column_ai' => $row[$i++], //Year-to-Date Measurement and Data Lessons Passed
-                'column_aj' => $row[$i++], //Year-to-Date Measurement and Data Lessons Completed
-                'column_ak' => $row[$i++], //Year-to-Date Measurement and Data % Lessons Passed
-                'column_al' => $row[$i++], //Year-to-Date Geometry Time on Task (min)
-                'column_am' => $row[$i++], //Year-to-Date Geometry Lessons Passed
-                'column_an' => $row[$i++], //Year-to-Date Geometry Lessons Completed
-                'column_ao' => $row[$i++], //Year-to-Date Geometry % Lessons Passed
+                // 'column_x' => $row[$i++], //Year-to-Date Overall Lessons Completed
+                // 'column_y' => $row[$i++], //Year-to-Date Overall % Lessons Passed
+                // 'column_z' => $row[$i++], //Year-to-Date Number and Operations Time on Task (min)
+                // 'column_aa' => $row[$i++], //Year-to-Date Number and Operations Lessons Passed
+                // 'column_ab' => $row[$i++], //Year-to-Date Number and Operations Lessons Completed
+                // 'column_ac' => $row[$i++], //Year-to-Date Number and Operations % Lessons Passed
+                // 'column_ad' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Time on Task (min)
+                // 'column_ae' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Lessons Passed
+                // 'column_af' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Lessons Completed
+                // 'column_ag' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking % Lessons Passed
+                // 'column_ah' => $row[$i++], //Year-to-Date Measurement and Data Time on Task (min)
+                // 'column_ai' => $row[$i++], //Year-to-Date Measurement and Data Lessons Passed
+                // 'column_aj' => $row[$i++], //Year-to-Date Measurement and Data Lessons Completed
+                // 'column_ak' => $row[$i++], //Year-to-Date Measurement and Data % Lessons Passed
+                // 'column_al' => $row[$i++], //Year-to-Date Geometry Time on Task (min)
+                // 'column_am' => $row[$i++], //Year-to-Date Geometry Lessons Passed
+                // 'column_an' => $row[$i++], //Year-to-Date Geometry Lessons Completed
+                // 'column_ao' => $row[$i++], //Year-to-Date Geometry % Lessons Passed
 
             ];
             $bulkData[] = $data;
@@ -2969,8 +2969,8 @@ class FileUploads extends Model
             'column_bj' => "", //STAR Assessment GROWTH Math End of Year
             'column_bk' => "", //STAR Assessment GROWTH Reading End of Year
             'column_bl', //Intervention class attendance
-            'column_bm' => JMHelper::JMGetValues($i_ready_math_minutes,'column_h','i_ready_math_minutes'), //IREADY MINUTES MATH
-            'column_bn' => JMHelper::JMGetValues($i_ready_reading_minutes,'column_h','i_ready_reading_minutes'), //IREADY MINUTES READING
+            'column_bm' => JMHelper::JMGetValues($i_ready_math_minutes,'column_o','i_ready_math_minutes'), //IREADY MINUTES MATH
+            'column_bn' => JMHelper::JMGetValues($i_ready_reading_minutes,'column_o','i_ready_reading_minutes'), //IREADY MINUTES READING
             'column_bo' => JMHelper::JMGetValues($freckle_minutes,'column_h','freckle_minutes'), //FRECKLE MINUTES MATH
             'column_bp' => JMHelper::JMGetValues($freckle_minutes,'column_h','freckle_minutes'), //FRECKLE MINUTES READING
             'column_bq' => JMHelper::JMGetValues($read180_minutes,'column_h','read180_minutes'), //Read 180 Minutes

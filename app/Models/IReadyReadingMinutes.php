@@ -39,31 +39,31 @@ class IReadyReadingMinutes extends Model
         'column_v', //Year-to-Date Overall Time on Task (min)
         'column_w', //Year-to-Date Overall Lessons Passed
         'column_x', //Year-to-Date Overall Lessons Completed
-        'column_y', //Year-to-Date Overall % Lessons Passed
-        'column_z', //Year-to-Date Phonological Awareness Time on Task (min)
-        'column_aa', //Year-to-Date Phonological Awareness Lessons Passed
-        'column_ab', //Year-to-Date Phonological Awareness Lessons Completed
-        'column_ac', //Year-to-Date Phonological Awareness % Lessons Passed
-        'column_ad', //Year-to-Date Phonics Time on Task (min)
-        'column_ae', //Year-to-Date Phonics Lessons Passed
-        'column_af', //Year-to-Date Phonics Lessons Completed
-        'column_ag', //Year-to-Date Phonics % Lessons Passed
-        'column_ah', //Year-to-Date High-Frequency Words Time on Task (min)
-        'column_ai', //Year-to-Date High-Frequency Words Lessons Passed
-        'column_aj', //Year-to-Date High-Frequency Words Lessons Completed
-        'column_ak', //Year-to-Date High-Frequency Words % Lessons Passed
-        'column_al', //Year-to-Date Vocabulary Time on Task (min)
-        'column_am', //Year-to-Date Vocabulary Lessons Passed
-        'column_an', //Year-to-Date Vocabulary Lessons Completed
-        'column_ao', //Year-to-Date Vocabulary % Lessons Passed
-        'column_ap', //Year-to-Date Comprehension Time on Task (min)
-        'column_aq', //Year-to-Date Comprehension Lessons Passed
-        'column_ar', //Year-to-Date Comprehension Lessons Completed
-        'column_as', //Year-to-Date Comprehension % Lessons Passed
-        'column_at', //Year-to-Date Comprehension: Close Reading Time on Task (min)
-        'column_au', //Year-to-Date Comprehension: Close Reading Lessons Passed
-        'column_av', //Year-to-Date Comprehension: Close Reading Lessons Completed
-        'column_aw', //Year-to-Date Comprehension: Close Reading % Lessons Passed
+        // 'column_y', //Year-to-Date Overall % Lessons Passed
+        // 'column_z', //Year-to-Date Phonological Awareness Time on Task (min)
+        // 'column_aa', //Year-to-Date Phonological Awareness Lessons Passed
+        // 'column_ab', //Year-to-Date Phonological Awareness Lessons Completed
+        // 'column_ac', //Year-to-Date Phonological Awareness % Lessons Passed
+        // 'column_ad', //Year-to-Date Phonics Time on Task (min)
+        // 'column_ae', //Year-to-Date Phonics Lessons Passed
+        // 'column_af', //Year-to-Date Phonics Lessons Completed
+        // 'column_ag', //Year-to-Date Phonics % Lessons Passed
+        // 'column_ah', //Year-to-Date High-Frequency Words Time on Task (min)
+        // 'column_ai', //Year-to-Date High-Frequency Words Lessons Passed
+        // 'column_aj', //Year-to-Date High-Frequency Words Lessons Completed
+        // 'column_ak', //Year-to-Date High-Frequency Words % Lessons Passed
+        // 'column_al', //Year-to-Date Vocabulary Time on Task (min)
+        // 'column_am', //Year-to-Date Vocabulary Lessons Passed
+        // 'column_an', //Year-to-Date Vocabulary Lessons Completed
+        // 'column_ao', //Year-to-Date Vocabulary % Lessons Passed
+        // 'column_ap', //Year-to-Date Comprehension Time on Task (min)
+        // 'column_aq', //Year-to-Date Comprehension Lessons Passed
+        // 'column_ar', //Year-to-Date Comprehension Lessons Completed
+        // 'column_as', //Year-to-Date Comprehension % Lessons Passed
+        // 'column_at', //Year-to-Date Comprehension: Close Reading Time on Task (min)
+        // 'column_au', //Year-to-Date Comprehension: Close Reading Lessons Passed
+        // 'column_av', //Year-to-Date Comprehension: Close Reading Lessons Completed
+        // 'column_aw', //Year-to-Date Comprehension: Close Reading % Lessons Passed
     ];
 
 
