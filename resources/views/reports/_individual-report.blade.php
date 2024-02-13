@@ -83,7 +83,7 @@
         </table>
         <div style="margin-top:10px;margin-bottom:10px;">
             <div>
-                <strong>QUALIFYING QUALIFYING SUBJECT</strong>
+                <strong>QUALIFYING SUBJECT</strong>
             </div>
             <div>
                 {{$math_lists[0]->column_f  ?? ''}}
