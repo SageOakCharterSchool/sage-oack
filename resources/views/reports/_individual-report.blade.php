@@ -49,6 +49,7 @@
                 </tr>
             </thead>
             <tbody>
+                {{-- last name --}}
                 <td style="border: 1px solid black;">
                     @if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y")
                         {{decrypt($consolidate->column_b)  ?? ''}}
@@ -57,6 +58,7 @@
                     @endif
 
                 </td>
+                {{-- first name --}}
                 <td style="border: 1px solid black;">
                     @if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y")
                         {{decrypt($consolidate->column_c)  ?? ''}}
@@ -64,18 +66,23 @@
                         {{($consolidate->column_c)  ?? ''}}
                     @endif
                 </td>
+                {{-- SSID --}}
                 <td style="border: 1px solid black;">
                     {{($consolidate->column_a)  ?? ''  ?? ''}}
                 </td>
+                {{-- Grade --}}
                 <td style="border: 1px solid black;">
                     {{$consolidate->column_d  ?? ''}}
                 </td>
+                {{-- SIS --}}
                 <td style="border: 1px solid black;">
                     {{$consolidate->column_e  ?? ''}}
                 </td>
+                {{-- Program --}}
                 <td style="border: 1px solid black;">
                     {{$student_list[0]->column_e  ?? ''}}
                 </td>
+                {{-- Teacher name --}}
                 <td style="border: 1px solid black;">
                     {{$consolidate->column_g  ?? ''}}
                 </td>
