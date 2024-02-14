@@ -8,6 +8,14 @@
         </a>
       </li>
 
+    @if (Session::has('impersonateFrom'))
+    <li class="nav-item">
+        <a class="nav-link text-danger"  href="/user/unimpersonate">
+          <span class="">Leave Impersonation</span>
+        </a>
+      </li>
+
+    @endif
 
       <li class="nav-item">
         <a class="nav-link" data-bs-toggle="collapse" href="#auth1" aria-expanded="false" aria-controls="auth">
