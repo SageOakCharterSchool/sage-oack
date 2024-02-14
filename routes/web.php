@@ -72,6 +72,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     Route::controller(App\Http\Controllers\Admin\UserController::class)->group(function() {
         Route::get('/user','index');
         Route::get('/user/{user}/edit','edit');
+        Route::get('/user/{user}/show-students-feed','getUsersForTeacherFromFeeders');
         Route::put('/user/{user}','update');
     });
     // ProcessFiles Routes

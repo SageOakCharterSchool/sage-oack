@@ -130,6 +130,24 @@ class TeacherStudent extends Model
         return $myStudents;
     }
 
+    static function getUserInfoFromId($teacherStudentId) {
+        $cycle = Cycle::getCurrentCycle();
+        if (!$cycle) {
+            return;
+        }
+        $teacherStudent = TeacherStudent::where('teacher_id',$teacherStudentId)
+                            ->where('cycle_id',$cycle->id)
+                            ->first();
+        if ($teacherStudent) {
+            $user = User::where('email',$teacherStudent->email)
+                        ->first();
+            if ($user) {
+                return $user->email . " -> " . $user->name;
+            }
+            return "";
+        }
+    }
+
     protected function removeRecordsOnCurrentCycle($cycle) {
         $this->where('cycle_id',$cycle->id)->delete();
     }

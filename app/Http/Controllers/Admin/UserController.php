@@ -6,6 +6,10 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Helpers\LogActivity;
+use App\Models\Cycle;
+use App\Models\MathList;
+use App\Models\StudentList;
+use App\Models\TeacherStudent;
 
 class UserController extends Controller
 {
@@ -27,6 +31,32 @@ class UserController extends Controller
         $user->update();
 
         return redirect('admin/user')->with('message','User Updated Succesfully');
+
+    }
+
+    public function getUsersForTeacherFromFeeders(User $user) {
+        $email = $user->email;
+        $teacherStudent = TeacherStudent::where("email",$email)->first();
+        if ($teacherStudent) {
+            $cycle =  Cycle::getCurrentCycle();
+            $teacherId = $teacherStudent->teacher_id;
+            $studentListRows = StudentList::where('cycle_id',$cycle->id)
+                    ->where('teacher_id',$teacherId)
+                    ->get();
+
+            $mathListRows =MathList::where('cycle_id',$cycle->id)
+                    ->where('teacher_id',$teacherId)
+                    ->get();
+            return view('admin.users.show-students-teache-feed',
+                [
+                    'user' => $user,
+                    'teacherId' => $teacherId,
+                    'studentListRows' => $studentListRows,
+                    'mathListRows' => $mathListRows
+                ]
+            );
+        }
+        return redirect('admin/user')->with('message','Teacher Not Found');
 
     }
 
