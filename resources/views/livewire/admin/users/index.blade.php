@@ -78,6 +78,12 @@
                                                                 User</a>
                                                         @endif
                                                     </li>
+                                                    <li>
+                                                        @if ($user->email_verified != 0 and $user->role_as == 2)
+                                                            <a class="dropdown-item"
+                                                                href="{{ url('/admin/user/' . $user->id . '/show-students-feed') }}">Show sources</a>
+                                                        @endif
+                                                    </li>
                                                     <li><a class="dropdown-item"
                                                             wire:click="alertConfirm({{ $user->id }})">Delete
                                                             User</a></li>
