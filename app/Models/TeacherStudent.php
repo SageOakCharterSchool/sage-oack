@@ -70,7 +70,7 @@ class TeacherStudent extends Model
 
     protected function getAllTeacherStudents($teacherId,$request) {
         //dd($request->all(),$request->search);
-        if (\Auth::user()->role_as == 1) { // super admins
+        if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) { // super admins and managers
 
             if ($request->has('search')) {
                 $myStudents = $this->select('st_ac.*','teacher_students.teacher_id','teacher_students.email','teacher_students.name')
