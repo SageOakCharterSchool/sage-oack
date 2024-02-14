@@ -10,6 +10,8 @@ use App\Http\Controllers\TestController;
 use App\Http\Controllers\VerifyController;
 use App\Http\Controllers\LogoutController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\ImpersonateController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -56,6 +58,8 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
 
     Route::get('test-Me', [TestController::class, 'testMe'])->middleware('auth','isAdmin');
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
+    // Impersonate Users
+    Route::get('/impersonate/{user}', [ImpersonateController::class, 'impersonate'])->name('admin-impersonate-users');
     // Cycle Routes
     Route::controller(App\Http\Controllers\Admin\CycleController::class)->group(function() {
         Route::get('/cycle','index');
@@ -110,10 +114,14 @@ Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
     Route::match(['GET','POST'],"/view-students", [ReportController::class,'ListStudents']);
     Route::get("/view-students", [ReportController::class,'ListStudents']);
 
+
 });
 Route::prefix('user')->middleware(['auth','isUser','blockIP'])->group(function() {
 
     Route::get('dashboard', [App\Http\Controllers\HomeController::class, 'index']);
+    // Impersonate Reverse
+    Route::get('/unimpersonate', [ImpersonateController::class, 'unimpersonate'])->name('provider-unimpersonate-users');
+
 
 });
 

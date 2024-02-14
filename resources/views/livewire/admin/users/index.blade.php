@@ -67,6 +67,13 @@
                                                     <li>
                                                         @if ($user->email_verified != 0)
                                                             <a class="dropdown-item"
+                                                                href="{{ url('/admin/impersonate/' . $user->id . '') }}">Impersonate
+                                                                User</a>
+                                                        @endif
+                                                    </li>
+                                                    <li>
+                                                        @if ($user->email_verified != 0)
+                                                            <a class="dropdown-item"
                                                                 href="{{ url('/admin/user/' . $user->id . '/edit') }}">Edit
                                                                 User</a>
                                                         @endif
