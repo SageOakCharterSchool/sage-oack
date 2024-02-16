@@ -241,7 +241,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{$i_ready_math_minutes[0]->column_v  ?? ''}}
+                                {{$i_ready_math_minutes[0]->column_o  ?? ''}}
                             </td>
                         </tr>
                         <tr>
@@ -251,7 +251,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $i_ready_reading_minutes[0]->column_v ?? ''}}
+                                {{ $i_ready_reading_minutes[0]->column_o ?? ''}}
                             </td>
                         </tr>
                         <tr>
