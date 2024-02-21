@@ -182,6 +182,7 @@ class TeacherStudent extends Model
         $teachersStudents = [];
         //$teachersStudents = TeacherStudent::select('student_id')->get()->keyBy('teacher_id')->toArray();
         $rows = TeacherStudent::orderBy('teacher_id')
+                    ->where('cycle_id',$cycle->id)
                     ->orderBy('student_id')
                     ->get(['student_id','teacher_id']);
         foreach ($rows as $row) {
@@ -239,6 +240,7 @@ class TeacherStudent extends Model
         $teachersStudents = [];
         //$teachersStudents = TeacherStudent::select('student_id')->get()->keyBy('teacher_id')->toArray();
         $rows = TeacherStudent::orderBy('teacher_id')
+                    ->where('cycle_id',$cycle->id)
                     ->orderBy('student_id')
                     ->get(['student_id','teacher_id']);
         foreach ($rows as $row) {
