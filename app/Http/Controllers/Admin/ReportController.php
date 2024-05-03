@@ -251,6 +251,7 @@ class ReportController extends Controller
                 //dd($i_ready_math_boys[0],$i_ready_math_mid_years[0],$i_ready_math_eoy_s[0]);
                 $isConsolidated = "N";
                 //dd($caaspps,$caasppsMath,$caasppsReading);
+                //dd($i_ready_math_eoy_s);
                 $html .= view(
                     'reports/_individual-report',
                     compact(

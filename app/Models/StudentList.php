@@ -66,6 +66,8 @@ class StudentList extends Model
 
     protected function getAllRecordsOnCycle($cycle) {
         $rows = $this->where('cycle_id',$cycle->id)->get();
+        // $rows = $this->where('cycle_id',$cycle->id)
+        //                 ->where('student_id','7965082585')->get();
         if ($rows->isNotEmpty()) {
             return $rows;
         }

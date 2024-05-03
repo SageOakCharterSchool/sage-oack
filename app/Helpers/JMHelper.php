@@ -53,8 +53,10 @@ class JMHelper
                 }
             } else {
                 foreach ($rows as $row) {
+
                     if (!empty($row->{$column})) {
                         $return = $row->{$column};
+
                     }
                 }
             }
@@ -63,31 +65,31 @@ class JMHelper
         //dd(Consolidate3::columnACADEquivalences());
         if (
             $modelName == "i_ready_math_boys" ||
+            $modelName == "i_ready_math_eoy_s" ||
             $modelName == "i_ready_math_mid_years" ||
             $modelName == "i_ready_reading_boy_s" ||
+            $modelName == "i_ready_reading_eoy_s" ||
             $modelName == "i_ready_reading_mid_years"
         ) {
             if ($column == "column_ad") {
                 //var_dump($row['id'],$column,$modelName,$return);
                 if ($return) {
-                    $return = Consolidate3::columnACADEquivalences()[$return];
+                    $tmp = Consolidate3::columnACADEquivalences();
+
+                    if (isset($tmp[$return])) {
+                        $return = Consolidate3::columnACADEquivalences()[$return];
+
+                    } else {
+
+                        $return = 0;
+                    }
                 } else {
+
                     $return = 0;
                 }
             }
         }
-        if (
-            $modelName == "i_ready_math_eoy_s" ||
-            $modelName == "i_ready_reading_eoy_s"
-        ) {
-            if ($column == "column_ac") {
-                if ($return) {
-                    $return = Consolidate3::columnACADEquivalences()[$return];
-                } else {
-                    $return = 0;
-                }
-            }
-        }
+
 
         return $return;
     }
