@@ -70,6 +70,10 @@ class TeacherStudent extends Model
 
     protected function getAllTeacherStudents($teacherId,$request) {
         //dd($request->all(),$request->search);
+        $cycle = Cycle::getCurrentCycle();
+        if (!$cycle) {
+            return;
+        }
         if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) { // super admins and managers
 
             if ($request->has('search')) {
@@ -79,6 +83,7 @@ class TeacherStudent extends Model
                         $join->on('teacher_students.cycle_id','=','st_ac.cycle_id');
                     })
                 ->whereNotNull('st_ac.student_id')
+                ->where('teacher_students.cycle_id',$cycle->id)
                 ->where('st_ac.student_id','like','%'.$request->search.'%')
                     ->orWhere('st_ac.column_a','like','%'.$request->search.'%')
                     ->orWhere('st_ac.column_b','like','%'.$request->search.'%')
@@ -92,6 +97,7 @@ class TeacherStudent extends Model
                     $join->on('teacher_students.student_id','=','st_ac.student_id');
                     $join->on('teacher_students.cycle_id','=','st_ac.cycle_id');
                 })
+                ->where('teacher_students.cycle_id',$cycle->id)
                 ->whereNotNull('st_ac.student_id')
                 ->orderBy('st_ac.column_b')
                 ->paginate(50);
@@ -106,6 +112,7 @@ class TeacherStudent extends Model
                 })
                 ->whereNotNull('st_ac.student_id')
                 ->where('teacher_students.teacher_id',$teacherId)
+                ->where('teacher_students.cycle_id',$cycle->id)
                         ->where(function($query) use($request)
                         {
                             $query->where('st_ac.student_id','like','%'.$request->search.'%')
@@ -123,6 +130,7 @@ class TeacherStudent extends Model
                 })
                 ->whereNotNull('st_ac.student_id')
                 ->where('teacher_students.teacher_id',$teacherId)
+                ->where('teacher_students.cycle_id',$cycle->id)
                 ->orderBy('st_ac.column_b')
                 ->paginate(50);
             }

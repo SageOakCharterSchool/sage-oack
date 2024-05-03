@@ -63,7 +63,7 @@ class ProcessFilesController extends Controller
         //dd($size,$fileType);
         if ($request->hasFile('data_file')) {
             $cycle = Cycle::getCurrentCycle();
-
+            //dd($cycle);
             if ($cycle) {
 
                 $tableName = $request->header('tablename');

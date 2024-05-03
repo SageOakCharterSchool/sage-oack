@@ -478,7 +478,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidate->column_ah  ?? '' }}
+                                {{ $consolidate->column_ae  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -488,7 +488,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidate->column_ai  ?? '' }}
+                                {{ $consolidate->column_af  ?? '' }}
 
                             </td>
                         </tr>
@@ -499,7 +499,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidate->column_aj  ?? '' }}
+                                {{ $consolidate->column_ag  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -509,7 +509,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidate->column_ak  ?? '' }}
+                                {{ $consolidate->column_ah  ?? '' }}
 
                             </td>
                         </tr>
@@ -605,7 +605,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidate->column_al  ?? '' }}
+                                {{ $consolidate->column_ai  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -615,8 +615,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{-- {{ $consolidate->column_am  ?? '' }} --}}
-                                0
+                                {{ $consolidate->column_aj  ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -626,7 +625,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{ $consolidate->column_an ?? '' }}
+                                {{ $consolidate->column_ak ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -636,8 +635,7 @@
                                 </span>
                             </td>
                             <td>
-                                {{-- {{ $consolidate->column_ao  ?? ''  ?? ''}} --}}
-                                0
+                                {{ $consolidate->column_al  ?? ''  ?? ''}}
                             </td>
                         </tr>
                     </table>
