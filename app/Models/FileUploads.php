@@ -2868,6 +2868,7 @@ class FileUploads extends Model
         }
         foreach ($students as $student) {
             $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
+            //dd($allTables);
             //$this->createConsolidatedRecord($student,$cycle,$allTables);
             $this->createConsolidatedV3Record($student,$cycle,$allTables);
 
@@ -3007,12 +3008,12 @@ class FileUploads extends Model
         ];
         $data['column_ae'] = JMHelper::JMCalculate($data,'column_s','column_m','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
         $data['column_af'] = JMHelper::JMCalculate($data,'column_u','column_o','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_ag'] = JMHelper::JMCalculate($data,'column_v','column_p','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_ah'] = JMHelper::JMCalculate($data,'column_x','column_r','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_ai'] = JMHelper::JMCalculate($data,'column_y','column_m','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_aj'] = JMHelper::JMCalculate($data,'column_aa','column_o','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_ak'] = JMHelper::JMCalculate($data,'column_ab','column_p','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_al'] = JMHelper::JMCalculate($data,'column_ad','column_r','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
+        $data['column_ag'] = JMHelper::JMCalculate($data,'column_v','column_p','-',$i_ready_reading_mid_years,$i_ready_reading_boy_s); //IREADY GROWTH POINTS MATH MID YEAR,
+        $data['column_ah'] = JMHelper::JMCalculate($data,'column_x','column_r','-',$i_ready_reading_mid_years,$i_ready_reading_boy_s); //IREADY GROWTH POINTS MATH MID YEAR,
+        $data['column_ai'] = JMHelper::JMCalculate($data,'column_y','column_m','-',$i_ready_math_eoy_s,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
+        $data['column_aj'] = JMHelper::JMCalculate($data,'column_aa','column_o','-',$i_ready_math_eoy_s,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
+        $data['column_ak'] = JMHelper::JMCalculate($data,'column_ab','column_p','-',$i_ready_reading_eoy_s,$i_ready_reading_boy_s); //IREADY GROWTH POINTS MATH MID YEAR,
+        $data['column_al'] = JMHelper::JMCalculate($data,'column_ad','column_r','-',$i_ready_reading_eoy_s,$i_ready_reading_boy_s); //IREADY GROWTH POINTS MATH MID YEAR,
         //dd($data);
         Consolidate3::create($data);
     }
