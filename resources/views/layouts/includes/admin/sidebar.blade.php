@@ -34,6 +34,24 @@
           </ul>
         </div>
       </li>
+{{-- Define Structues --}}
+<li class="nav-item">
+    <a class="nav-link" data-bs-toggle="collapse" href="#auth3" aria-expanded="false" aria-controls="auth">
+      <i class="mdi mdi-file-cabinet menu-icon"></i>
+      <span class="menu-title">Tables Definition</span>
+      <i class="menu-arrow"></i>
+    </a>
+    <div class="collapse" id="auth3">
+      <ul class="nav flex-column sub-menu">
+        <li class="nav-item"> <a class="nav-link" href="/admin/table-def"> Define Tables </a></li>
+      </ul>
+      <ul class="nav flex-column sub-menu">
+        <li class="nav-item"> <a class="nav-link" href="/admin/table-def/clone-tables"> Clone Tables </a></li>
+      </ul>
+    </div>
+  </li>
+{{-- End Define Structures --}}
+
       <li class="nav-item">
         <a class="nav-link" data-bs-toggle="collapse" href="#auth1" aria-expanded="false" aria-controls="auth">
           <i class="mdi mdi-file-cabinet menu-icon"></i>

@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\TablesFieldsDefinitionController;
+use App\Http\Controllers\Admin\TablesDefinitionController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -67,6 +69,28 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::post('/cycle','store');
         Route::get('/cycle/{cycle}/edit','edit');
         Route::put('/cycle/{cycle}','update');
+    });
+    // Tables Definition
+    Route::controller(TablesDefinitionController::class)->group(function() {
+        Route::get('/table-def','index');
+        Route::get('/table-def/create','create');
+        Route::get('/table-def/build-formulas/{tableId}','buildFormulas');
+        Route::post('/table-def/build-formulas-store/{tableId}','buildFormulasStore');
+        Route::get('/table-def/clone-tables','cloneTables');
+        Route::post('/table-def/clone-tables-store','cloneTablesStore');
+        Route::post('/table-def/store','store');
+        Route::post('/table-def/upload','uploadFiles');
+        Route::get('/table-def/{tablefield}/edit','edit');
+        Route::put('/table-def/{tablefield}','update');
+    });
+    // Tables Fields Definition
+    Route::controller(TablesFieldsDefinitionController::class)->group(function() {
+        Route::get('/field-def/{table}/fields','index');
+        Route::get('/field-def/{table}/create','create');
+        Route::post('/field-def/{table}/store','store');
+        Route::get('/field-def/{table}/{tablefield}/edit','edit');
+        Route::put('/field-def/{table}/{tablefield}/update','update');
+        Route::delete('/field-def/delete','delete');
     });
     // Users Routes
     Route::controller(App\Http\Controllers\Admin\UserController::class)->group(function() {
