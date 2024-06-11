@@ -17,13 +17,13 @@ class StudentAccounts extends Model
         'name',
         'students_list',
         'student_id',
-        'column_a',
-        'column_b',
-        'column_c',
-        'column_d',
-        'column_e',
-        'column_f',
-        'column_g',
+        'column_a', // First Name
+        'column_b', // Last Name
+        'column_c', // Student Id
+        'column_d', // Grade
+        'column_e', // email
+        'column_f', // Password
+        'column_g', // Date of Birth
         'column_h',
         'column_i',
         'column_j',

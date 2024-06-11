@@ -2801,6 +2801,17 @@ class FileUploads extends Model
                 $row[4] = encrypt($row[4]); //HIPPA & ERPA
             }
             $i = 0;
+            // special formula for password (column_f)
+            // Jun 08 2024
+            // Here is the password format.
+            // BB060824 FirstNameInital+LastNameInitial+DD+MM+YR
+            // (Six digit date of birth)
+            $tmp1 = substr(trim(strtoupper($row[0])),0,1); // FirstNameInital
+            $tmp2 = substr(trim(strtoupper($row[1])),0,1); // LastNameInitial
+            $tmp3 = date("d", strtotime($row[7]));
+            $tmp4 = date("m", strtotime($row[7]));
+            $tmp5 = date("y", strtotime($row[7]));
+            $pass = $tmp1 . $tmp2 . $tmp3 . $tmp4 . $tmp5;
             // All the other tables will be updates via
             // TeacheStudentObserver
             $data = [
@@ -2808,13 +2819,13 @@ class FileUploads extends Model
                 'created_by' => Auth::id(), //created_by
                 'teacher_id' => null,
                 'student_id' => $row[3],
-                'column_a' => $row[0],
-                'column_b' => $row[1],
+                'column_a' => $row[0], // first name
+                'column_b' => $row[1], // last name
                 'column_c' => $row[3],
                 'column_d' => $row[4],
                 'column_e' => $row[5],
-                'column_f' => $row[6],
-                'column_g' => $row[7],
+                'column_f' => $pass, // Password
+                'column_g' => $row[7], // Date of Birth
                 'column_h' => $row[8],
             ];
             $bulkData[] = $data;
