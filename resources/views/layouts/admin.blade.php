@@ -72,6 +72,7 @@
     @include('layouts.includes._google_analytics')
     @livewireScripts
     @stack('script')
+    @stack('css')
     @yield('custom_script')
 </body>
 </html>

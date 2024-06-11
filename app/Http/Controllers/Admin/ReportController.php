@@ -82,6 +82,7 @@ class ReportController extends Controller
                 $isConsolidated = "Y";
                 $html .= view(
                     'reports/_individual-report',
+                    //'reports/_individual-report-V2',
                     compact(
                         'isConsolidated',
                         'isPDF',
@@ -254,6 +255,7 @@ class ReportController extends Controller
                 //dd($i_ready_math_eoy_s);
                 $html .= view(
                     'reports/_individual-report',
+                    //'reports/_individual-report-v2',
                     compact(
                         'isConsolidated',
                         'isPDF',
