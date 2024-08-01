@@ -54,7 +54,9 @@ class ReportController extends Controller
 
     public function generateConsolidatedReport($overrideCycle=null)
     {
-
+        if (!\Auth::user()->isAdmin()) {
+            $overrideCycle=null;
+        }
         LogActivity::addToLog('Generate Consolidated Report');
         $allTablesPerStudent = [];
         if (!$overrideCycle) {
