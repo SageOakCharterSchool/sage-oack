@@ -18,7 +18,8 @@ class ReportController extends Controller
 
     public function index()
     {
-        return view('reports.reports-list');
+        $cycles = Cycle::getAllCycles();
+        return view('reports.reports-list',compact('cycles'));
     }
 
 
@@ -51,11 +52,17 @@ class ReportController extends Controller
         }
     }
 
-    public function generateConsolidatedReport()
+    public function generateConsolidatedReport($overrideCycle=null)
     {
+
         LogActivity::addToLog('Generate Consolidated Report');
         $allTablesPerStudent = [];
-        $cycle = Cycle::getCurrentCycle();
+        if (!$overrideCycle) {
+            $cycle = Cycle::getCurrentCycle();
+        } else {
+            $cycle = Cycle::where('id',$overrideCycle)->first();
+        }
+        //dd($cycle,$overrideCycle);
         if ($cycle) {
             if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
                 $rows = Consolidate3::where('cycle_id', $cycle->id)
@@ -73,7 +80,7 @@ class ReportController extends Controller
 
             $html = "";
             foreach ($rows as $row) {
-                $result = FileUploads::generateReport($row->id);
+                $result = FileUploads::generateReport($row->id,$overrideCycle);
                 if (!$result) {
                     continue;
                 }
