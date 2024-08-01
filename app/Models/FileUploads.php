@@ -3105,10 +3105,17 @@ class FileUploads extends Model
         return $return;
     }
 
-    protected function generateReport($id) {
+    protected function generateReport($id,$overrideCycle=null) {
+        if (!\Auth::user()->isAdmin()) {
+            $overrideCycle=null;
+        }
         $consolidate = Consolidate3::find($id);
+        if (!$overrideCycle) {
+            $cycle = Cycle::getCurrentCycle();
+        } else {
+            $cycle = Cycle::where('id',$overrideCycle)->first();
+        }
 
-        $cycle = Cycle::getCurrentCycle();
 
         if (!$cycle || !$consolidate ) {
             return false;
