@@ -146,7 +146,7 @@ class FileUploads extends Model
                                 }
                             }
                         }
-                        if ($numOfColumns < count($data)) {
+                        if ($numOfColumns > count($data)) {
                             $tmpMsg = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
                             $fileErrors[] = $tmpMsg;
                             if ($hasError==0) {
@@ -155,7 +155,7 @@ class FileUploads extends Model
                             }
                             $hasError = 1;
                         }
-                        if ($numOfColumns < count($data)) {
+                        if ($numOfColumns > count($data)) {
                             $fileErrors[] = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
                             //$hasError = 1;
                         }
@@ -2175,6 +2175,8 @@ class FileUploads extends Model
                 'column_h' => $row[7],
                 'column_i' => $row[8],
                 'column_j' => $row[9],
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             //TeacherStudent::create($data);
             $bulkData[] = $data;
@@ -2821,12 +2823,14 @@ class FileUploads extends Model
                 'student_id' => $row[3],
                 'column_a' => $row[0], // first name
                 'column_b' => $row[1], // last name
-                'column_c' => $row[3],
-                'column_d' => $row[4],
-                'column_e' => $row[5],
+                'column_c' => $row[3], // student id
+                'column_d' => $row[4], // grade
+                'column_e' => $row[5], // email
                 'column_f' => $pass, // Password
                 'column_g' => $row[7], // Date of Birth
                 'column_h' => $row[8],
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {

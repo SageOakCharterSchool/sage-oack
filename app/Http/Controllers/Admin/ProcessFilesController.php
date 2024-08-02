@@ -22,6 +22,7 @@ class ProcessFilesController extends Controller
         }
         LogActivity::addToLog('Show screen to upload Files');
         $cycle = Cycle::getCurrentCycle();
+        //dd($cycle);
         if ($cycle) {
             $haveRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
             $modelInfo = GlobalActions::getModelsExpectedFields();
