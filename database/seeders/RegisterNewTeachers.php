@@ -33,7 +33,7 @@ class RegisterNewTeachers extends Seeder
                     'name' => $row->first_name . ' ' . $row->last_name,
                     'email' => $row->email,
                     'password' => bcrypt($password),
-                    'status' => 0,
+                    'status' => 1,
                     'email_verification_token' => Str::random(32),
                     'email_verified' => 0,
                     'role_as' => 2, // teacher
