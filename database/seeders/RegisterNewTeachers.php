@@ -21,13 +21,17 @@ class RegisterNewTeachers extends Seeder
      */
     public function run()
     {
-        $newTeachers = TeacherStudent::whereDate('cycle_id',6)
+        $newTeachers = TeacherStudent::where('cycle_id',6)
             //->take(3)
             ->get();
         //dd($newTeachers);
+        $count = $registered =  0;
         foreach ($newTeachers as $row) {
+            $count++;
             $teacherExists = User::where("email", strtolower($row->email))->first();
             if (!$teacherExists) {
+                $registered++;
+
                 $password = Str::random(10);
                 $data = [
                     'name' => $row->first_name . ' ' . $row->last_name,
@@ -51,5 +55,6 @@ class RegisterNewTeachers extends Seeder
                 }
             }
         }
+        echo "Registered = " . $registered . " total = " . $total;
     }
 }
