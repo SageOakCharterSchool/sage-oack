@@ -21,7 +21,7 @@ class RegisterNewTeachers extends Seeder
      */
     public function run()
     {
-        $newTeachers = TeacherStudent::whereDate('created_at', '>=', date('Y-m-d'))
+        $newTeachers = TeacherStudent::whereDate('cycle_id',6)
             //->take(3)
             ->get();
         //dd($newTeachers);
