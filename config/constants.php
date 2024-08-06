@@ -35,6 +35,7 @@
             'sst_reports',
             'student_accounts',
             'brainpops',
+            'tutor',
         ],
         'noSID' => [
 

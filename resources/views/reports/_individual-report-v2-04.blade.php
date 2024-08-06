@@ -1,11 +1,11 @@
 <div class="row">
     {{-- Second Group --}}
-    <table class="table" style="border: 0px solid black;border-collapse:collapse;margin-top:5px;width:100%" cellpadding="5" cellspacing="5">
+    <table class="table" style="border: 1px solid black;border-collapse:collapse;margin-top:5px;width:100%" cellpadding="5" cellspacing="5">
         <tbody>
             <tr style="width:100%">
                 {{-- col 1 --}}
-                <td style="vertical-align: top;width:30%px">
-                    <table class="table" style="border: 0px solid black;" cellpadding="5" cellspacing="5">
+                <td style="vertical-align: top;">
+                    <table class="table " style="border: 1px solid black;border-collapse:collapse;margin-top:5px;width:100%" cellpadding="5" cellspacing="5">
                         <th colspan="2" style="text-align: center;">
                             CAASPP Score
                         </th>
@@ -37,8 +37,8 @@
                     </table>
                 </td>
                 {{-- col 2 --}}
-                <td style="vertical-align: top;width:40%">
-                    <table class="table" style="border: 0px solid black;" cellpadding="5" cellspacing="5">
+                <td style="vertical-align: top">
+                    <table class="table " style="border: 1px solid black;border-collapse:collapse;margin-top:5px;width:100%" cellpadding="5" cellspacing="5">
                         <th colspan="2" style="text-align: center;">
                             ELL Status
                         </th>
@@ -75,10 +75,10 @@
                     </table>
                 </td>
                 {{-- col 3 --}}
-                <td style="vertical-align: top;width:30%">
-                    <table class="table" style="border: 0px solid black;" cellpadding="5" cellspacing="5">
+                <td style="vertical-align: top;">
+                    <table class="table " style="border: 1px solid black;border-collapse:collapse;margin-top:5px;width:100%" cellpadding="5" cellspacing="5">
                         <th colspan="2" style="text-align: center;">
-                            SST History
+                            SST/TREP
                         </th>
                         <tr>
                             <td>
@@ -99,11 +99,10 @@
 
                     </table>
                 </td>
-            </tr>
-            <tr style="width:100%">
+
                 {{-- col 4 --}}
-                <td colspan="3" style="vertical-align: top;width:100%">
-                    <table class="table" style="border: 0px solid black;" cellpadding="5" cellspacing="5">
+                <td colspan="3" style="vertical-align: top;">
+                    <table class="table " style="border: 1px solid black;border-collapse:collapse;margin-top:5px;width:100%" cellpadding="5" cellspacing="5">
                         <tr>
                             <th colspan="2" style="text-align: center;width:10%">
                                 easyCBM Fall
@@ -125,7 +124,7 @@
                                 {{ $easy_cbm_falls[0]->column_az  ?? ''  }}
                             </td>
                         </tr>
-                        <tr>
+                        {{-- <tr>
                             <td style="vertical-align: top;">
                                 Progress Monitoring
                             </td>
@@ -144,7 +143,7 @@
                                     @endif
                                 </table>
                             </td>
-                        </tr>
+                        </tr> --}}
                     </table>
                 </td>
             </tr>

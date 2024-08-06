@@ -21,14 +21,14 @@
 
                             <div class="col-md-6 mb-3">
                                 <label for="" class="form-label">Start Date</label>
-                                <input type="date" value="{{ (  !is_null(request()->input('date_from')) ? (date('Y-m-d',strtotime(request()->input('date_from')  ))) : ( old('date_from',$cycle->date_from  ) ) ) }}" class="form-control" id="date_from" name="date_from" placeholder="Enter Cycle start Date">
+                                <input readonly  type="date" value="{{ (  !is_null(request()->input('date_from')) ? (date('Y-m-d',strtotime(request()->input('date_from')  ))) : ( old('date_from',$cycle->date_from  ) ) ) }}" class="form-control" id="date_from" name="date_from" placeholder="Enter Cycle start Date">
                                 @error('date_from')
                                     <small class="text-danger">{{$message}}</small>
                                 @enderror
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="" class="form-label">End Date</label>
-                                <input type="date" value="{{ (  !is_null(request()->input('date_to')) ? (date('Y-m-d',strtotime(request()->input('date_to')  ))) : ( old('date_to',$cycle->date_to  ) ) ) }}" class="form-control" id="date_to" name="date_to" placeholder="Enter Cycle end Date">
+                                <input readonly  type="date" value="{{ (  !is_null(request()->input('date_to')) ? (date('Y-m-d',strtotime(request()->input('date_to')  ))) : ( old('date_to',$cycle->date_to  ) ) ) }}" class="form-control" id="date_to" name="date_to" placeholder="Enter Cycle end Date">
                                 @error('date_to')
                                     <small class="text-danger">{{$message}}</small>
                                 @enderror

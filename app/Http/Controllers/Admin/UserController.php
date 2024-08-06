@@ -8,8 +8,13 @@ use App\Models\User;
 use App\Helpers\LogActivity;
 use App\Models\Cycle;
 use App\Models\MathList;
+use App\Models\StudentAccounts;
 use App\Models\StudentList;
 use App\Models\TeacherStudent;
+use Illuminate\Support\Facades\Log;
+use App\Rules\validTeacher;
+use App\Rules\studentUniqueByCycle;
+use App\Rules\validStudentEmailUnique;
 
 class UserController extends Controller
 {
@@ -32,6 +37,72 @@ class UserController extends Controller
 
         return redirect('admin/user')->with('message','User Updated Succesfully');
 
+    }
+
+    public function resetStudentPassword(Request $request) {
+        //dd($request->all());
+        LogActivity::addToLog('change student password ' . $request->studentId);
+        $cycle =  Cycle::getCurrentCycle();
+        $studAccount = StudentAccounts::where('student_id',$request->studentId)
+                            ->where('cycle_id',$cycle->id)
+                            ->first();
+        if (!$studAccount) {
+            $data = 'Wrong Student Id';
+            return response()->json(['msg'=> $data], 401);
+        }
+        if (!$request->newPass || $request->newPass == "") {
+            $data = 'Wrong Password';
+            return response()->json(['msg'=> $data], 401);
+        }
+        StudentAccounts::where('student_id',$request->studentId)
+                            ->where('cycle_id',$cycle->id)
+                            ->update(['column_f' => $request->newPass]);
+        $data = 'Update Completed';
+        return response()->json(['msg'=> $data], 200);
+    }
+
+    public function deleteStudentAccount(Request $request) {
+        //dd($request->all());
+        LogActivity::addToLog('delete student account ' . $request->studentId);
+        $cycle =  Cycle::getCurrentCycle();
+        $studAccount = StudentAccounts::where('student_id',$request->studentId)
+                            ->where('cycle_id',$cycle->id)
+                            ->first();
+        if (!$studAccount) {
+            $data = 'Wrong Student Id';
+            return response()->json(['msg'=> $data], 401);
+        }
+
+        StudentAccounts::where('student_id',$request->studentId)
+                            ->where('cycle_id',$cycle->id)
+                            ->delete();
+        TeacherStudent::where('student_id',$request->studentId)
+                    ->where('cycle_id',$cycle->id)
+                                        ->delete();
+
+        $data = 'Delete Completed';
+        return response()->json(['msg'=> $data], 200);
+    }
+
+    public function createStudentAccount(Request $request) {
+        //dd($request->all());
+        $this->validate($request, [
+            'teacher_id' => ['required', new validTeacher],
+            'student_id' => ['required', new studentUniqueByCycle],
+            'student_first_name' => 'required',
+            'student_last_name' => 'required',
+            'student_email' => ['required','email', new validStudentEmailUnique],
+            'student_grade' => 'required',
+            'student_password' => 'required|min:8|max:8',
+            'student_dob' => 'required|date_format:m/d/Y',
+        ]);
+        LogActivity::addToLog('create student account ' . $request->studentId);
+        $cycle =  Cycle::getCurrentCycle();
+
+        StudentAccounts::createStudentAccount($request,$cycle);
+        TeacherStudent::manualCreateStudentAccount($request,$cycle);
+        $data = "Student Successfully created";
+        return response()->json(['msg'=> $data], 200);
     }
 
     public function getUsersForTeacherFromFeeders(User $user) {
