@@ -86,12 +86,13 @@ class ReportController extends Controller
                 if (!$result) {
                     continue;
                 }
+                //dd($result);
                 extract($result[0]);
                 $consolidate = $result[1];
                 $isConsolidated = "Y";
                 $html .= view(
-                    'reports/_individual-report',
-                    //'reports/_individual-report-V2',
+                    //'reports/_individual-report',
+                    'reports/_individual-report-V2',
                     compact(
                         'isConsolidated',
                         'isPDF',
@@ -129,6 +130,7 @@ class ReportController extends Controller
                         'elstudents',
                         'sst_reports',
                         'brainpops',
+                        'tutor',
                     )
                 )->render();
             }
@@ -263,8 +265,8 @@ class ReportController extends Controller
                 //dd($caaspps,$caasppsMath,$caasppsReading);
                 //dd($i_ready_math_eoy_s);
                 $html .= view(
-                    'reports/_individual-report',
-                    //'reports/_individual-report-v2',
+                    //'reports/_individual-report',
+                    'reports/_individual-report-v2',
                     compact(
                         'isConsolidated',
                         'isPDF',
@@ -302,6 +304,7 @@ class ReportController extends Controller
                         'elstudents',
                         'sst_reports',
                         'brainpops',
+                        'tutor',
                     )
                 )->render();
                 //dd($consolidate);

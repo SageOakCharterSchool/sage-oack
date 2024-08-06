@@ -104,7 +104,7 @@
                 </tr>
                 <tr>
                     <td colspan="6">
-                        Tutor com Sessions:
+                        Tutor com Sessions: &nbsp;&nbsp;{{isset($tutor[0])?$tutor[0]['column_j']:''}}
                     </td>
                 </tr>
                 <tr>
