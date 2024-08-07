@@ -519,7 +519,34 @@ class TeacherStudent extends Model
         return $tmp->where("cycle_id",$cycle->id)->get();
     }
 
-
+    protected function manualCreateStudentAccount($request,$cycle) {
+        $teacherStudent = TeacherStudent::where('teacher_id',$request->teacher_id)
+                            ->where('cycle_id',$cycle->id)
+                            ->first();
+        if ($teacherStudent) {
+            $data = [
+                'cycle_id' => $cycle->id, //cicly id
+                'created_by' => \Auth::id(), //created_by
+                'teacher_id' => $request->teacher_id,
+                'email' => $teacherStudent->email,
+                'name' => '',
+                'students_list' => "",
+                'student_id' => $request->student_id,
+                'first_name' => $teacherStudent->first_name, // first name
+                'last_name' => $teacherStudent->last_name, // last name
+                'column_d' => $request->teacher_id,
+                'column_e' => null,
+                'column_f' => $request->student_first_name, // first name
+                'column_g' => $request->student_last_name, // last name
+                'column_h' => null,
+                'column_i' => $request->student_id,
+                'column_j' => null,
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
+            ];
+            TeacherStudent::insert($data);
+        }
+    }
 
 
 

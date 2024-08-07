@@ -44,7 +44,7 @@
                         {{ $attendance_maths[0]->column_h ?? ''}}
                     </td>
                     <td style="border: 1px solid black;text-align: center; ">
-                        <table>
+                        <table class="noBorder">
                             <tr>
                                 <td style="border: 1px solid black;text-align: center; padding: 10px">
                                     iReady
@@ -82,7 +82,7 @@
                         {{ $attendance_elas[0]->column_h ?? ''}}
                     </td>
                     <td style="border: 1px solid black;text-align: center; ">
-                        <table>
+                        <table class="noBorder">
                             <tr>
                                 <td style="border: 1px solid black;text-align: center; padding: 10px">
                                     iReady
@@ -104,7 +104,7 @@
                 </tr>
                 <tr>
                     <td colspan="6">
-                        Tutor com Sessions:
+                        Tutor com Sessions: &nbsp;&nbsp;{{isset($tutor[0])?$tutor[0]['column_j']:''}}
                     </td>
                 </tr>
                 <tr>

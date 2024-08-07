@@ -146,6 +146,7 @@ class FileUploads extends Model
                                 }
                             }
                         }
+                        //dd($data);
                         if ($numOfColumns > count($data)) {
                             $tmpMsg = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
                             $fileErrors[] = $tmpMsg;
@@ -296,6 +297,8 @@ class FileUploads extends Model
                 'column_bx'  => $row[$i++],
                 'column_bd'  => $row[$i++],
                 'column_be'  => $row[$i++],
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -357,6 +360,8 @@ class FileUploads extends Model
                 'column_w' => $row[$i++], //accuracy
                 'column_x' => $row[$i++], //date_given
                 'column_y' => $row[$i++], //academic_year
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -405,6 +410,8 @@ class FileUploads extends Model
                 'column_l' => $row[$i++], //MINS_SPENT_IN_SCIENCE
                 'column_m' => $row[$i++], //TEACHERS
                 'column_n' => $row[$i++], //SCHOOLS
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -502,6 +509,8 @@ class FileUploads extends Model
                 'column_bf' => $row[$i++], //Homeless Youth
                 'column_bg' => $row[$i++], //Student with Disabilities
                 // 'column_bh' => $row[$i++], //Transitional Kindergarten
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
 
             ];
             $bulkData[] = $data;
@@ -624,6 +633,8 @@ class FileUploads extends Model
                 // 'column_ce' => $row[$i++], //Instruction: Overall Lessons Completed
                 // 'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
                 // 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -745,6 +756,8 @@ class FileUploads extends Model
                 // 'column_ce' => $row[$i++], //Instruction: Overall Lessons Completed
                 // 'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
                 // 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -851,6 +864,8 @@ class FileUploads extends Model
                 'column_bp' => $row[$i++], //Homeless Youth
                 'column_bq' => $row[$i++], //Student with Disabilities
                 // 'column_br' => $row[$i++], //Transitional Kindergarten
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -972,7 +987,8 @@ class FileUploads extends Model
                 // 'column_ce' => $row[$i++], //Instruction: Overall Lessons Completed
                 // 'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
                 // 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
-
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1094,7 +1110,8 @@ class FileUploads extends Model
                 // 'column_ce' => $row[$i++], //Instruction: Overall Lessons Completed
                 // 'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
                 // 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
-
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
 
             $bulkData[] = $data;
@@ -1140,7 +1157,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //Qualifying Subject
                 'column_g' => $row[$i++], //Teacher Name
                 'column_h' => $row[$i++], //Read 180 Minutes
-
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1186,6 +1204,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //Qualifying Subject
                 'column_g' => $row[$i++], //Teacher Name
                 'column_h' => $row[$i++], //Read 180 Minutes
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1226,6 +1246,8 @@ class FileUploads extends Model
                 'column_b' => $row[$i++], //Student First Name
                 'column_c' => $row[$i++], //Teacher
                 'column_d' => $row[$i++], //Report
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
 
             $bulkData[] = $data;
@@ -1292,6 +1314,8 @@ class FileUploads extends Model
                 'column_ac' => $row[$i++], //Latest Change in NCE
                 'column_ad' => $row[$i], //student id
                 'student_id' => $row[$i], //student_id
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1358,6 +1382,8 @@ class FileUploads extends Model
                 'column_ad' => $row[$i++], //Latest Change in Est. ORF
                 'column_ae' => $row[$i], //student id
                 'student_id' => $row[$i], //student_id
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1440,6 +1466,8 @@ class FileUploads extends Model
                 'column_as' => $row[$i++], //Domain Group 11
                 'column_at' => $row[$i++], //Domain 11
                 'column_au' => $row[$i++], //Domain Score 11
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1515,6 +1543,8 @@ class FileUploads extends Model
                 'column_am' => $row[$i++], //Domain Group 8
                 'column_an' => $row[$i++], //Domain 8
                 'column_ao' => $row[$i++], //Domain Score 8
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1580,6 +1610,8 @@ class FileUploads extends Model
                 'column_ac' => $row[$i++], //Latest Change in NCE
                 'column_ad' => $row[$i], //student id
                 'student_id' => $row[$i], //student_id
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1646,6 +1678,8 @@ class FileUploads extends Model
                 'column_ad' => $row[$i++], //Latest Change in Est. ORF
                 'column_ae' => $row[$i], //Student id
                 'student_id' => $row[$i], //student_id
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1709,6 +1743,8 @@ class FileUploads extends Model
                 'column_y' => $row[$i++], //Growth Easycbm points/percent
                 'column_z' => $row[$i++], //Class info link
                 'column_aa' => $row[$i++], //Notes
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1753,6 +1789,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //Qualifying Subject
                 'column_g' => $row[$i++], //Teacher Name
                 'column_h' => $row[$i++], //VMATH Minutes
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1798,6 +1836,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //Qualifying Subject
                 'column_g' => $row[$i++], //Teacher Name
                 'column_h' => $row[$i++], //VMATH Minutes
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1884,7 +1924,8 @@ class FileUploads extends Model
                 // 'column_au' => $row[$i++], //Year-to-Date Comprehension: Close Reading Lessons Passed
                 // 'column_av' => $row[$i++], //Year-to-Date Comprehension: Close Reading Lessons Completed
                 // 'column_aw' => $row[$i++], //Year-to-Date Comprehension: Close Reading % Lessons Passed
-
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
 
             ];
             $bulkData[] = $data;
@@ -1963,7 +2004,8 @@ class FileUploads extends Model
                 // 'column_am' => $row[$i++], //Year-to-Date Geometry Lessons Passed
                 // 'column_an' => $row[$i++], //Year-to-Date Geometry Lessons Completed
                 // 'column_ao' => $row[$i++], //Year-to-Date Geometry % Lessons Passed
-
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2028,6 +2070,8 @@ class FileUploads extends Model
                 'column_y' => $row[$i++], //Growth Easycbm points/percent
                 'column_z' => $row[$i++], //Class info link
                 'column_aa' => $row[$i++], //Notes
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2073,6 +2117,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //44995
                 'column_g' => $row[$i++], //44996
                 'column_h' => $row[$i++], //Percentage of attendance
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2118,6 +2164,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //44995
                 'column_g' => $row[$i++], //44996
                 'column_h' => $row[$i++], //Percentage of attendance
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2581,6 +2629,8 @@ class FileUploads extends Model
                 'column_mw' => $row[$i++], //UIN
                 'column_mx' => $row[$i++], //Blank50
                 'column_my' => $row[$i++], //EndofRecord
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2682,6 +2732,8 @@ class FileUploads extends Model
                 'column_bg' => $row[$i++], //Overall 22/23
                 'column_bh' => $row[$i++], //Overall 23/24
                 'column_bi' => $row[$i++], //General
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
 
             ];
             $bulkData[] = $data;
@@ -2732,6 +2784,8 @@ class FileUploads extends Model
                 'column_h' => $row[7], //Website
                 'column_i' => $row[8], //Score_(if_any)
                 'column_j' => $row[9], //How many lessons
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2770,6 +2824,8 @@ class FileUploads extends Model
                 'column_b' => $row[$i++], //SSID
                 'column_c' => $row[$i++], //Type of SST
                 'column_d' => $row[$i++], //Date of
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2849,6 +2905,70 @@ class FileUploads extends Model
             StudentAccounts::insert($t);
         };
         $table = StudentAccounts::getTableName();
+        return $inserts;
+    }
+
+    protected function loadRecords_on_tutor($rows,Cycle $cycle) {
+        Tutor::removeRecordsOnCurrentCycle($cycle);
+        $inserts = 0;
+        $bulkData = [];
+        foreach ($rows as $row) {
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                //$row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+                $row[3] = encrypt($row[3]); //HIPPA & ERPA
+                $row[4] = encrypt($row[4]); //HIPPA & ERPA
+                $row[20] = encrypt($row[20]); //HIPPA & ERPA
+            }
+            $i = 0;
+            $data = [
+                'created_by' => Auth::id(), //created_by
+                'teacher_id' => null,
+                'student_id' => $row[20], //student_id
+                'cycle_id' => $cycle->id, //student_id
+                'column_a' => $row[$i++], //user id
+                'column_b' => $row[$i++], //first name
+                'column_c' => $row[$i++], //last name
+                'column_d' => $row[$i++], //First Name
+                'column_e' => $row[$i++], //Last Name
+                'column_f' => $row[$i++], //Email
+                'column_g' => $row[$i++], //Username
+                'column_h' => $row[$i++], //Access Point
+                'column_i' => $row[$i++], //Start Date
+                'column_j' => $row[$i++], //Total Minutes Used
+                'column_k' => $row[$i++], //Minutes Used this period
+                'column_l' => $row[$i++], //Total Sessions
+                'column_m' => $row[$i++], //Sessions this period
+                'column_n' => $row[$i++], //Total Early Alerts
+                'column_o' => $row[$i++], //Early Alerts this period
+                'column_p' => $row[$i++], //Subjects
+                'column_q' => $row[$i++], //Total Minutes Used
+                'column_r' => $row[$i++], //Minutes Used this period
+                'column_s' => $row[$i++], //Total Sessions
+                'column_t' => $row[$i++], //Sessions this period
+                'column_u' => $row[$i++], //Total Early Alerts
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
+            ];
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    Tutor::insert($t);
+                };
+                $bulkData = [];
+            }
+            //AttendanceMath::create($data);
+            $inserts++;
+        }
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            Tutor::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = Tutor::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -3071,6 +3191,7 @@ class FileUploads extends Model
         $elstudents = Elstudent::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $sst_reports = Sstreports::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $brainpops = Brainpop::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $tutor = Tutor::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $return = compact(
             'student',
             'student_list',
@@ -3105,6 +3226,7 @@ class FileUploads extends Model
             'elstudents',
             'sst_reports',
             'brainpops',
+            'tutor',
         );
         return $return;
     }

@@ -103,4 +103,24 @@ class StudentAccounts extends Model
         return $tmp->where("cycle_id",$cycle->id)->first();
     }
 
+    protected function createStudentAccount($request,$cycle) {
+        $data = [
+            'cycle_id' => $cycle->id, //cicly id
+            'created_by' => \Auth::id(), //created_by
+            'teacher_id' => $request->teacher_id,
+            'student_id' => $request->student_id,
+            'column_a' => $request->student_first_name, // first name
+            'column_b' => $request->student_last_name, // last name
+            'column_c' => $request->student_id, // student id
+            'column_d' => $request->student_grade, // grade
+            'column_e' => $request->student_email, // email
+            'column_f' => $request->student_password, // Password
+            'column_g' => $request->student_dob, // Date of Birth
+            'column_h' => "Manually Created",
+            "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+            "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
+        ];
+        StudentAccounts::create($data);
+    }
+
 }
