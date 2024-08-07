@@ -327,9 +327,14 @@ class ReportController extends Controller
 
     public function ListStudents(Request $request)
     {
-
+        $cycle =  Cycle::getCurrentCycle();
         $teacherId = TeacherStudent::getIdFromEmail();
         $myStudents = TeacherStudent::getAllTeacherStudents($teacherId,$request);
-        return view('reports/list-my-students', compact('myStudents'));
+        $teachersAvailable = TeacherStudent::select('teacher_id','first_name','last_name')
+                                ->where('cycle_id',$cycle->id)
+                                ->groupBy('teacher_id','first_name','last_name')
+                                ->orderBy('last_name')
+                                ->get();
+        return view('reports/list-my-students', compact('myStudents','teachersAvailable'));
     }
 }

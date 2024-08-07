@@ -10,7 +10,10 @@
             <button class="btn btn-outline-secondary" type="submit" id="button-addon2">Search</button>
         </div>
     </form>
-    <button class="btn btn-primary btn-sm float-end p-2" onclick="javascript:createStudentForm()">Create Students</button>
+    @if (Auth::user()->isAdmin())
+        <button class="btn btn-primary btn-sm float-end p-2" onclick="javascript:createStudentForm()">Create
+            Students</button>
+    @endif
     <table class="table ">
         <tr>
             <td style="width:10%">
@@ -32,7 +35,9 @@
                 Student DOB
             </td>
             <td>
-                Options
+                @if (Auth::user()->isAdmin())
+                    Options
+                @endif
             </td>
 
         </tr>
@@ -57,11 +62,32 @@
                     {{ $row->column_g }}
                 </td>
                 <td>
-                    <a class="btn btn-warning btn-sm"
-                        href="javascript:changeUserPassword({{ $row->student_id }},'{{ $row->column_a }} {{ $row->column_b }}','{{ $row->column_f }}')">Change
-                        Password</a>
-                    <a class="btn btn-danger btn-sm" href="javascript:deleteUserAccount({{ $row->student_id }})">Delete
-                        User</a>
+                    @if (Auth::user()->isAdmin())
+                        <div class="btn-group" role="group">
+                            <button id="btnGroupDrop1" type="button" class="btn btn-primary dropdown-toggle"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Options
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+
+                                <li>
+                                    <a class="dropdown-item"
+                                        href="javascript:changeUserPassword({{ $row->student_id }},'{{ $row->column_a }} {{ $row->column_b }}','{{ $row->column_f }}')">Change
+                                        Password</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item"
+                                        href="javascript:deleteUserAccount({{ $row->student_id }})">Delete
+                                        User</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item"
+                                        href="javascript:reassignStudents({{ $row->student_id }})">Reassign User</a>
+                                </li>
+                            </ul>
+                        </div>
+                    @endif
+
                 </td>
             </tr>
         @empty
@@ -72,6 +98,7 @@
     {{ $myStudents->links('pagination::simple-bootstrap-5') }}
     @include('reports._change_student_password_modal')
     @include('reports._create_students_modal')
+    @include('reports._reassign_students_modal')
 @endsection
 @push('script')
     <script>
@@ -91,6 +118,70 @@
 
         }
 
+        function reassignStudents(sId) {
+            var data = {
+                studentId: sId,
+            };
+            $.ajax({
+                type: "POST",
+                url: '/admin/user/get-students-teacher-info',
+                data: data,
+                success: function(response) {
+                    $("#reassignTeaqchersAvailable").val(0);
+                    $("#reassignStudentId").val(sId);
+                    var studInfo = "<p>" + 'Student Id: ' + response.studAccount.student_id + "<br>" +
+                        'Student Name: ' + response.studAccount.column_a + ' ' + response.studAccount.column_b +
+                        '<br>' +
+                        'Current Teacher Id: ' + response.currentTeacherAssigned.teacher_id + '<br>' +
+                        'Current Teacher: ' + response.currentTeacherAssigned.first_name + ' ' + response
+                        .currentTeacherAssigned.last_name + '<br>' +
+                        "</p>"
+                    $('#reassignStudentInfo').html(studInfo);
+                    var myModal = document.getElementById("studentReassginModal");
+                    var modal = new bootstrap.Modal(myModal);
+                    modal.show();
+                },
+                error: function(error) {
+                    Swal.fire({
+                        title: "Error!",
+                        text: error.responseJSON.msg,
+                        icon: "error"
+                    });
+                }
+            });
+        }
+
+        function saveReassignStudent() {
+            var data = {
+                studentId: $('#reassignStudentId').val(),
+                newTeacherId: $('#reassignTeaqchersAvailable').val(),
+            };
+            $.blockUI({
+                message: '<h1>Please Wait</h1>',
+            });
+            $.ajax({
+                type: "POST",
+                url: '/admin/user/reassign-student-teacher',
+                data: data,
+                success: function(response) {
+                    $.unblockUI();
+                    Swal.fire({
+                        title: "Reassing Completed!",
+                        text: response.msg,
+                        icon: "success"
+                    });
+                },
+                error: function(error) {
+                    Swal.fire({
+                        title: "Error!",
+                        text: error.responseJSON.msg,
+                        icon: "error"
+                    });
+                }
+            });
+            closeReassignStudents();
+        }
+
         function changeStudentPassword() {
 
             var data = {
@@ -102,7 +193,6 @@
                 url: '/admin/user/reset-student-password',
                 data: data,
                 success: function(response) {
-                    console.log(response.msg);
                     Swal.fire({
                         title: "Sent!",
                         text: response.msg,
@@ -134,6 +224,9 @@
                 confirmButtonText: "Yes Delete "
             }).then((result) => {
                 if (result.isConfirmed) {
+                    $.blockUI({
+                        message: '<h1>Please Wait</h1>',
+                    });
                     $.ajax({
                         type: "POST",
                         url: '/admin/user/delete-student-account',
@@ -165,6 +258,12 @@
             $("#studentChangePasswordModal").modal('hide');
             $('.modal-backdrop').remove();
         }
+
+        function closeReassignStudents() {
+            $("#studentReassginModal").modal('hide');
+            $('.modal-backdrop').remove();
+        }
+
         function closeCreateStudent() {
             $("#studentCreateModal").modal('hide');
             $('.modal-backdrop').remove();
@@ -183,6 +282,7 @@
             var modal = new bootstrap.Modal(myModal);
             modal.show();
         }
+
         function createStudent() {
             $(".createStudentValidation").removeClass('is-invalid')
             var data = {
@@ -200,6 +300,9 @@
                 url: '/admin/user/create-student-account',
                 data: data,
                 success: function(response) {
+                    $.blockUI({
+                        message: '<h1>Please Wait</h1>',
+                    });
                     closeCreateStudent();
                     window.location.href = '/admin/view-students?search=' + data.student_id;
                 },
@@ -208,7 +311,7 @@
                         var errors = xhr.responseJSON.errors;
                         var html = '<ul>';
                         $.each(errors, (key, error) => {
-                            $("#"+key).addClass('is-invalid')
+                            $("#" + key).addClass('is-invalid')
                             html += `<li>${error}</li>`;
                         });
                         html += '</ul>'

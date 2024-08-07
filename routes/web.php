@@ -77,6 +77,8 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::post('/user/reset-student-password', 'resetStudentPassword');
         Route::post('/user/delete-student-account', 'deleteStudentAccount');
         Route::post('/user/create-student-account', 'createStudentAccount');
+        Route::post('/user/get-students-teacher-info', 'getStudentsTeacherInfo');
+        Route::post('/user/reassign-student-teacher', 'reassignStudentTeacher');
     });
     // ProcessFiles Routes
     Route::controller(App\Http\Controllers\Admin\ProcessFilesController::class)->group(function() {

@@ -81,6 +81,7 @@ class UserController extends Controller
                                         ->delete();
 
         $data = 'Delete Completed';
+        TeacherStudent::reprocessTeacherStudentForAllTables2();
         return response()->json(['msg'=> $data], 200);
     }
 
@@ -101,8 +102,69 @@ class UserController extends Controller
 
         StudentAccounts::createStudentAccount($request,$cycle);
         TeacherStudent::manualCreateStudentAccount($request,$cycle);
+        TeacherStudent::reprocessTeacherStudentForAllTables2();
         $data = "Student Successfully created";
         return response()->json(['msg'=> $data], 200);
+    }
+
+    public function getStudentsTeacherInfo(Request $request) {
+        LogActivity::addToLog('get student teacher Info ' . $request->studentId);
+        $cycle =  Cycle::getCurrentCycle();
+        $studAccount = StudentAccounts::where('student_id',$request->studentId)
+                            ->where('cycle_id',$cycle->id)
+                            ->first();
+        if (!$studAccount) {
+            $data = 'Wrong Student Id';
+            return response()->json(['msg'=> $data], 401);
+        }
+        $currentTeacherAssigned = TeacherStudent::select('teacher_id','first_name','last_name')
+                                ->where('student_id',$request->studentId)
+                                ->where('cycle_id',$cycle->id)
+                                ->first();
+        if (!$currentTeacherAssigned) {
+            $data = 'Wrong Student Id';
+            return response()->json(['msg'=> $data], 401);
+        }
+        return response()->json([
+            'studAccount'=> $studAccount,
+            'currentTeacherAssigned'=> $currentTeacherAssigned,
+        ], 200);
+
+    }
+
+    public function reassignStudentTeacher(Request $request) {
+        LogActivity::addToLog('reassign student teacher  ' . $request->studentId);
+        $cycle =  Cycle::getCurrentCycle();
+        if (!$request->newTeacherId || $request->newTeacherId == "") {
+            $data = 'Wrong Teacher Id';
+            return response()->json(['msg'=> $data], 401);
+        }
+        if (!$request->studentId || $request->studentId == "") {
+            $data = 'Wrong Student Id';
+            return response()->json(['msg'=> $data], 401);
+        }
+
+        $studAccount = StudentAccounts::where('student_id',$request->studentId)
+                            ->where('cycle_id',$cycle->id)
+                            ->first();
+        if (!$studAccount) {
+            $data = 'Wrong Student Id';
+            return response()->json(['msg'=> $data], 401);
+        }
+        $currentTeacherAssigned = TeacherStudent::where('student_id',$request->studentId)
+                                ->where('teacher_id',$request->newTeacherId)
+                                ->where('cycle_id',$cycle->id)
+                                ->first();
+        if ($currentTeacherAssigned) {
+            $data = 'This student is already assigned to that Teacher';
+            return response()->json(['msg'=> $data], 401);
+        }
+        TeacherStudent::where('student_id',$request->studentId)
+                            ->where('cycle_id',$cycle->id)
+                            ->update(['teacher_id' => $request->newTeacherId]);
+        TeacherStudent::reprocessTeacherStudentForAllTables2();
+        return response()->json(['msg'=> 'Reassign Completed'], 200);
+
     }
 
     public function getUsersForTeacherFromFeeders(User $user) {
