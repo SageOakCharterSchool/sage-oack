@@ -10,6 +10,18 @@ class StudentAccounts extends Model
     use HasFactory;
     protected $table = "student_accounts";
 
+    // New set of fields from 08/10/2024
+    //(Students1) First Name
+    //(Students1) Last Name
+    //(Enrollments1) Program
+    //(Students1) SSID (State Student ID Number)
+    //(Enrollments1) Grade Level
+    //(Students1) School Email Address
+    //Password
+    //(Students1) Birth Date
+    //SIS
+
+
     protected $fillable = [
         'cycle_id',
         'teacher_id',
@@ -24,8 +36,8 @@ class StudentAccounts extends Model
         'column_e', // email
         'column_f', // Password
         'column_g', // Date of Birth
-        'column_h',
-        'column_i',
+        'column_h', // Program
+        'column_i', // SIS
         'column_j',
         'created_by',
     ];

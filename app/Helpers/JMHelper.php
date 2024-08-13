@@ -25,7 +25,7 @@ class JMHelper
             return $var; //HIPPA & ERPA
         }
     }
-    public static function JMCalculate($row,$column1, $column2, $operation,$source1,$source2)
+    public static function JMCalculate($row, $column1, $column2, $operation, $source1, $source2)
     {
         $return = 0;
         if ($row) {
@@ -39,7 +39,7 @@ class JMHelper
         }
         return $return;
     }
-    public static function JMGetValues($rows,$column,$modelName)
+    public static function JMGetValues($rows, $column, $modelName)
     {
         $return = "";
 
@@ -56,7 +56,6 @@ class JMHelper
 
                     if (!empty($row->{$column})) {
                         $return = $row->{$column};
-
                     }
                 }
             }
@@ -78,7 +77,6 @@ class JMHelper
 
                     if (isset($tmp[$return])) {
                         $return = Consolidate3::columnACADEquivalences()[$return];
-
                     } else {
 
                         $return = 0;
@@ -94,7 +92,67 @@ class JMHelper
         return $return;
     }
 
-    public static function JMGetFieldAnalysis($field,$tableValues,$consolidate)  {
+    public static function JMGetMultipleValues($rows, $column, $modelName)
+    {
+        $return = "";
+        $columns = explode(",", $column);
+        if (empty($columns)) {
+            return "";
+        }
+
+        if ($rows && $rows->isNotEmpty()) {
+            if (count($rows) > 1) {
+                foreach ($rows as $row) {
+                    foreach ($columns as $colToGet) {
+                        if (!empty($row->{$colToGet})) {
+                            $return .=  $row->{$colToGet} . " ";
+                        }
+                    }
+                }
+            } else {
+                foreach ($rows as $row) {
+                    foreach ($columns as $colToGet) {
+                        if (!empty($row->{$colToGet})) {
+                            $return = $row->{$colToGet};
+                        }
+                    }
+                }
+            }
+        }
+        $return = trim($return);
+        //dd(Consolidate3::columnACADEquivalences());
+        if (
+            $modelName == "i_ready_math_boys" ||
+            $modelName == "i_ready_math_eoy_s" ||
+            $modelName == "i_ready_math_mid_years" ||
+            $modelName == "i_ready_reading_boy_s" ||
+            $modelName == "i_ready_reading_eoy_s" ||
+            $modelName == "i_ready_reading_mid_years"
+        ) {
+            if ($column == "column_ad") {
+                //var_dump($row['id'],$column,$modelName,$return);
+                if ($return) {
+                    $tmp = Consolidate3::columnACADEquivalences();
+
+                    if (isset($tmp[$return])) {
+                        $return = Consolidate3::columnACADEquivalences()[$return];
+                    } else {
+
+                        $return = 0;
+                    }
+                } else {
+
+                    $return = 0;
+                }
+            }
+        }
+
+
+        return $return;
+    }
+
+    public static function JMGetFieldAnalysis($field, $tableValues, $consolidate)
+    {
         // dd($tableValues);
         switch ($field->Field) {
             case "column_a":
@@ -106,7 +164,7 @@ class JMHelper
                 break;
             case "column_b":
                 //var_dump($field);
-                if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING") == "Y") {
                     $tmp = decrypt($tableValues['student']->column_a);
                 } else {
                     $tmp = ($tableValues['student']->column_a);
@@ -118,7 +176,7 @@ class JMHelper
                 return $return;
                 break;
             case "column_c":
-                if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING") == "Y") {
                     $tmp = decrypt($tableValues['student']->column_b);
                 } else {
                     $tmp = ($tableValues['student']->column_b);
@@ -213,7 +271,7 @@ class JMHelper
                 ];
                 return $return;
                 break;
-            //
+                //
             case "column_p":
                 $return = [
                     'i_ready_reading_boy_s',
@@ -235,7 +293,7 @@ class JMHelper
                 ];
                 return $return;
                 break;
-            //
+                //
             case "column_s":
                 $return = [
                     'i_ready_math_mid_years',
@@ -257,7 +315,7 @@ class JMHelper
                 ];
                 return $return;
                 break;
-            //
+                //
             case "column_v":
                 $return = [
                     'i_ready_reading_mid_years',
@@ -279,7 +337,7 @@ class JMHelper
                 ];
                 return $return;
                 break;
-            //
+                //
             case "column_y":
                 $return = [
                     'i_ready_math_eoy_s',
@@ -301,7 +359,7 @@ class JMHelper
                 ];
                 return $return;
                 break;
-            //
+                //
             case "column_ab":
                 $return = [
                     'i_ready_reading_eoy_s',
@@ -323,7 +381,7 @@ class JMHelper
                 ];
                 return $return;
                 break;
-            // dd($tableValues);
+                // dd($tableValues);
             case "column_ae":
                 $return = [
                     'consolidated S-M',
@@ -631,9 +689,6 @@ class JMHelper
                 break;
             default:
                 return "";
-
         }
-
     }
-
 }
