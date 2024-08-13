@@ -2856,7 +2856,7 @@ class FileUploads extends Model
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
                 $row[1] = encrypt($row[1]); //HIPPA & ERPA
-                $row[4] = encrypt($row[4]); //HIPPA & ERPA
+                $row[4] = encrypt($row[3]); //HIPPA & ERPA
             }
             $i = 0;
             // special formula for password (column_f)
@@ -2884,7 +2884,8 @@ class FileUploads extends Model
                 'column_e' => $row[5], // email
                 'column_f' => $pass, // Password
                 'column_g' => $row[7], // Date of Birth
-                'column_h' => $row[8],
+                'column_h' => $row[2], // Program
+                'column_i' => $row[8], // SIS
                 "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
                 "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
@@ -3045,12 +3046,12 @@ class FileUploads extends Model
             'student_id' => $student->student_id, //student id
             'cycle_id' => $cycle->id,
             'column_a' => $student->student_id, //Student ID
-            'column_b' => JMHelper::JMEncrypt($student->column_a), //Student Last Name
-            'column_c' => JMHelper::JMEncrypt($student->column_b), //Student First Name
-            'column_d' => $student->column_d,
-            'column_e' => $student->column_e,
+            'column_b' => JMHelper::JMGetValues($student_accounts,'column_b','student_accounts'),
+            'column_c' => JMHelper::JMGetValues($student_accounts,'column_a','student_accounts'),
+            'column_d' => JMHelper::JMGetValues($student_accounts,'column_e','student_accounts'),
+            'column_e' => JMHelper::JMGetValues($student_accounts,'column_i','student_accounts'),
             'column_f' => $student->column_f,
-            'column_g' => $student->column_g,
+            'column_g' => JMHelper::JMGetMultipleValues($teacherStudent,'column_b,column_c','teacher_student'),
             'column_h' => JMHelper::JMGetValues($math_lists,'column_f','math_lists'),
             'column_i' => $student->column_j,
             'column_j' => JMHelper::JMGetValues($math_lists,'column_j','math_lists'),
@@ -3160,6 +3161,7 @@ class FileUploads extends Model
 
         //$attendances = Attendance::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $student_list = StudentList::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $student_accounts = StudentAccounts::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $attendance_elas = AttendanceEla::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $attendance_maths = AttendanceMath::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $easy_cbm_falls = EasyCBMFall::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
@@ -3192,9 +3194,11 @@ class FileUploads extends Model
         $sst_reports = Sstreports::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $brainpops = Brainpop::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $tutor = Tutor::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $teacherStudent = TeacherStudent::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $return = compact(
             'student',
             'student_list',
+            'student_accounts',
             //'attendances',
             'easy_cbm_falls',
             'easy_cbm_progmons',
@@ -3227,6 +3231,7 @@ class FileUploads extends Model
             'sst_reports',
             'brainpops',
             'tutor',
+            'teacherStudent',
         );
         return $return;
     }
