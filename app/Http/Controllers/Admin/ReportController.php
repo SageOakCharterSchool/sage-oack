@@ -131,6 +131,7 @@ class ReportController extends Controller
                         'sst_reports',
                         'brainpops',
                         'tutor',
+                        'student_accounts',
                     )
                 )->render();
             }
