@@ -14,6 +14,7 @@ use App\Models\StudentList;
 use Illuminate\Http\Request;
 use App\Models\Consolidate3;
 use App\Models\FileUploads;
+use App\Models\StudentAccounts;
 
 class TestController extends Controller
 {
@@ -28,10 +29,18 @@ class TestController extends Controller
 
 
         $cycle = Cycle::getCurrentCycle();
-    if (!$cycle) {
+        if (!$cycle) {
             die("No cycle");
         }
-        $student = StudentList::where("student_id",5228209271)->first();
+        //$student = StudentList::where("student_id",9924616686)->first();
+        $student = StudentAccounts::where("student_id",9924616686)->first();
+
+        $teacherStudent = TeacherStudent::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+
+        $value = JMHelper::JMGetMultipleValues($teacherStudent,'first_name','last_name','teacher_student');
+        dd($value,$student,$teacherStudent);
+
+
         //dd($student);
         $result = FileUploads::generateReport(11259); //5228209271
         //$result = FileUploads::generateReport(7766); //6654952517

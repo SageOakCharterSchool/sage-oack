@@ -99,11 +99,14 @@ class JMHelper
         if (empty($columns)) {
             return "";
         }
-
+        //dd($rows);
         if ($rows && $rows->isNotEmpty()) {
+            //
             if (count($rows) > 1) {
+                //dd("here");
                 foreach ($rows as $row) {
                     foreach ($columns as $colToGet) {
+                        //dd($row,$colToGet);
                         if (!empty($row->{$colToGet})) {
                             $return .=  $row->{$colToGet} . " ";
                         }
@@ -111,9 +114,11 @@ class JMHelper
                 }
             } else {
                 foreach ($rows as $row) {
+                    //dd($row);
                     foreach ($columns as $colToGet) {
+                        //dd($row,$colToGet,$row->{$colToGet});
                         if (!empty($row->{$colToGet})) {
-                            $return = $row->{$colToGet};
+                            $return .= $row->{$colToGet} . ' ';
                         }
                     }
                 }

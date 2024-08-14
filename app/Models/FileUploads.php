@@ -2997,6 +2997,7 @@ class FileUploads extends Model
         Consolidate3::removeRecordsOnCurrentCycle($cycle); // remove all the records for that cycle
 
         $students = StudentList::getAllRecordsOnCycle($cycle);
+
         //dd($students);
         $inserted = 0;
         if (!$students) {
@@ -3056,6 +3057,10 @@ class FileUploads extends Model
         extract($allTables);
         $tmp = JMHelper::JMGetValues($i_ready_math_eoy_s,'column_ac','i_ready_math_eoy_s');
         //dd($allTables);
+        // if ($student->student_id != 9924616686) {
+        //     return;
+        // }
+        //dd($allTables);
         $data = [
             'created_by' => Auth::id(), //created_by
             'student_id' => $student->student_id, //student id
@@ -3066,7 +3071,7 @@ class FileUploads extends Model
             'column_d' => JMHelper::JMGetValues($student_accounts,'column_e','student_accounts'),
             'column_e' => JMHelper::JMGetValues($student_accounts,'column_i','student_accounts'),
             'column_f' => $student->column_f,
-            'column_g' => JMHelper::JMGetMultipleValues($teacherStudent,'column_b,column_c','teacher_student'),
+            'column_g' => JMHelper::JMGetMultipleValues($teacherStudent,'first_name,last_name','teacher_student'),
             'column_h' => JMHelper::JMGetValues($math_lists,'column_f','math_lists'),
             'column_i' => $student->column_j,
             'column_j' => JMHelper::JMGetValues($math_lists,'column_j','math_lists'),
@@ -3165,7 +3170,7 @@ class FileUploads extends Model
         $data['column_aj'] = JMHelper::JMCalculate($data,'column_aa','column_o','-',$i_ready_math_eoy_s,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
         $data['column_ak'] = JMHelper::JMCalculate($data,'column_ab','column_p','-',$i_ready_reading_eoy_s,$i_ready_reading_boy_s); //IREADY GROWTH POINTS MATH MID YEAR,
         $data['column_al'] = JMHelper::JMCalculate($data,'column_ad','column_r','-',$i_ready_reading_eoy_s,$i_ready_reading_boy_s); //IREADY GROWTH POINTS MATH MID YEAR,
-        //dd($data);
+        //dd($data,$allTables);
         Consolidate3::create($data);
     }
 
