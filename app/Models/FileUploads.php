@@ -3071,7 +3071,7 @@ class FileUploads extends Model
             'column_d' => JMHelper::JMGetValues($student_accounts,'column_e','student_accounts'),
             'column_e' => JMHelper::JMGetValues($student_accounts,'column_i','student_accounts'),
             'column_f' => $student->column_f,
-            'column_g' => JMHelper::JMGetMultipleValues($teacherStudent,'column_b,column_c','teacher_student'),
+            'column_g' => JMHelper::JMGetMultipleValues($teacherStudent,'first_name,last_name','teacher_student'),
             'column_h' => JMHelper::JMGetValues($math_lists,'column_f','math_lists'),
             'column_i' => $student->column_j,
             'column_j' => JMHelper::JMGetValues($math_lists,'column_j','math_lists'),
