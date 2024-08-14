@@ -3072,7 +3072,7 @@ class FileUploads extends Model
             'column_e' => JMHelper::JMGetValues($student_accounts,'column_i','student_accounts'),
             'column_f' => $student->column_f,
             //'column_g' => JMHelper::JMGetMultipleValues($teacherStudent,'first_name,last_name','teacher_student'),
-            'column_g' => ($teacherStudent) ? $teacherStudent[0]->first_name ?? '' . ' ' . $teacherStudent[0]->last_name ?? '' : '',
+            'column_g' => JMHelper::getTeacherName($teacherStudent),
             'column_h' => JMHelper::JMGetValues($math_lists,'column_f','math_lists'),
             'column_i' => $student->column_j,
             'column_j' => JMHelper::JMGetValues($math_lists,'column_j','math_lists'),
