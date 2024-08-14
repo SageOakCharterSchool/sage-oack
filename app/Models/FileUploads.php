@@ -3060,7 +3060,7 @@ class FileUploads extends Model
         // if ($student->student_id != 9924616686) {
         //     return;
         // }
-        dd($allTables,$teacherStudent);
+        //dd($allTables,$teacherStudent);
         $data = [
             'created_by' => Auth::id(), //created_by
             'student_id' => $student->student_id, //student id
