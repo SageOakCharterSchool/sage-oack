@@ -253,6 +253,7 @@ class ReportController extends Controller
                 $consolidate = $result[1];
                 //dd($result);
                 //dd($student);
+                //dd($student_accounts);
                 //dd($sst_reports);
                 //dd($caaspps);
                 //dd($consolidate);
@@ -307,6 +308,7 @@ class ReportController extends Controller
                         'sst_reports',
                         'brainpops',
                         'tutor',
+                        'student_accounts',
                     )
                 )->render();
                 //dd($consolidate);
