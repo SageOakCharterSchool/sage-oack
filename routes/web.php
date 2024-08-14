@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\admin\ChrometrackingController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -11,7 +12,6 @@ use App\Http\Controllers\VerifyController;
 use App\Http\Controllers\LogoutController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\ImpersonateController;
-
 
 /*
 |--------------------------------------------------------------------------
@@ -119,6 +119,7 @@ Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
     Route::get("/reports", [ReportController::class,'index']);
     Route::match(['GET','POST'],"/view-students", [ReportController::class,'ListStudents']);
     Route::get("/view-students", [ReportController::class,'ListStudents']);
+    Route::get("/chrome-tracking", [ChrometrackingController::class,'index']);
 
 
 });
