@@ -35,7 +35,7 @@
                     </th>
                     <th style="border: 1px solid black; width:110px">
                         {{-- Program --}}
-                        Program: <br>{{$student_list[0]->column_e  ?? ''}}
+                        Program: <br>{{$student_accounts[0]->column_h  ?? ''}}
                     </th>
                 </tr>
             </tbody>
