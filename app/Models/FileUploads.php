@@ -3060,7 +3060,7 @@ class FileUploads extends Model
         // if ($student->student_id != 9924616686) {
         //     return;
         // }
-        //dd($allTables);
+        dd($allTables,$teacherStudent);
         $data = [
             'created_by' => Auth::id(), //created_by
             'student_id' => $student->student_id, //student id
@@ -3071,8 +3071,8 @@ class FileUploads extends Model
             'column_d' => JMHelper::JMGetValues($student_accounts,'column_e','student_accounts'),
             'column_e' => JMHelper::JMGetValues($student_accounts,'column_i','student_accounts'),
             'column_f' => $student->column_f,
-            'column_g' => JMHelper::JMGetMultipleValues($teacherStudent,'first_name,last_name','teacher_student'),
-            'column_g' => ($teacherStudent) ? $teacherStudent->first_name ?? '' . ' ' . $teacherStudent->last_name ?? '' : '',
+            //'column_g' => JMHelper::JMGetMultipleValues($teacherStudent,'first_name,last_name','teacher_student'),
+            'column_g' => ($teacherStudent) ? $teacherStudent[0]->first_name ?? '' . ' ' . $teacherStudent[0]->last_name ?? '' : '',
             'column_h' => JMHelper::JMGetValues($math_lists,'column_f','math_lists'),
             'column_i' => $student->column_j,
             'column_j' => JMHelper::JMGetValues($math_lists,'column_j','math_lists'),
