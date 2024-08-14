@@ -219,6 +219,7 @@ class ReportController extends Controller
                     ->where('teacher_id', \Auth::user()->getTeacherId())
                     ->first();
             }
+
             if (!$consolidated) {
                 return view('reports.reports-list');
             }
@@ -240,9 +241,10 @@ class ReportController extends Controller
             if (request()->has('to-pdf')) {
                 $isPDF = 'Y';
             }
-            //dd($rows);
+
             foreach ($rows as $row) {
                 $result = FileUploads::generateReport($row->id);
+
                 if (!$result) {
                     continue;
                 }
