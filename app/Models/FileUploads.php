@@ -3027,6 +3027,21 @@ class FileUploads extends Model
 
             //dd($data);
         }
+        // step 3 find student Id for all student_accounts
+
+        $students = StudentAccounts::getAllRecordsOnCycle($cycle);
+        if (!$students) {
+            return false;
+        }
+        foreach ($students as $student) {
+            if (!Consolidate3::checkIfStudentAlreadyExistsOnCycle($cycle,$student)) {
+                $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
+                //$this->createConsolidatedRecord($student,$cycle,$allTables);
+                $this->createConsolidatedV3Record($student,$cycle,$allTables);
+                $inserted++;
+            }
+            //dd($data);
+        }
 
         TeacherStudent::reprocessTeacherStudentForAllTables2();
         return $inserted;
