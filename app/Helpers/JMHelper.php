@@ -92,6 +92,16 @@ class JMHelper
         return $return;
     }
 
+    public static function getTeacherName($teacherStudent) {
+        if (!$teacherStudent) {
+            return '';
+        }
+        if (!isset($teacherStudent[0])) {
+            return '';
+        }
+        return $teacherStudent[0]->first_name . ' ' . $teacherStudent[0]->last_name;
+    }
+
     public static function JMGetMultipleValues($rows, $column, $modelName)
     {
         $return = "";
