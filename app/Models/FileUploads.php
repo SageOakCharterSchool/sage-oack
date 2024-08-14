@@ -3271,7 +3271,12 @@ class FileUploads extends Model
         if (!$student ) {
             $student = MathList::getAllRecordsByStudentIDOnCycle($cycle,$consolidate->student_id);
             if (!$student ) {
-                $isValid = 0;
+                $student = StudentAccounts::getAllRecordsByStudentIDOnCycle($cycle,$consolidate->student_id);
+                if (!$student ) {
+                    $isValid = 0;
+                } else {
+                    $isValid = 1;
+                }
             } else {
                 $isValid = 1;
             }
