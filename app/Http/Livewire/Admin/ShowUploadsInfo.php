@@ -26,8 +26,10 @@ class ShowUploadsInfo extends Component
     public function showFileUploadInfo($table) {
         $this->openModal1 = true;
         $this->openModal2 = false;
-        $this->modelInfo = $this->modelInfoGlobal[$table]['fields'];
-        $this->expectedFields = count($this->modelInfoGlobal[$table]['fields']);
+        //$this->modelInfo = $this->modelInfoGlobal[$table]['fields'];
+        $this->modelInfo = GlobalActions::fullMapping($table);
+        //dd($this->modelInfo);
+        $this->expectedFields = count($this->modelInfo);
         $this->table = $table;
         $this->dispatchBrowserEvent('launch-show-info-modal');
     }
