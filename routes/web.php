@@ -88,6 +88,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::post('/start-process-file','startProcessFile');
         Route::post('/start-process-all-file','startProcessAllFile');
         Route::get('/consolidate','consolidate');
+        Route::get('/export-file-info/{table}','exportFileInfoToCSV');
         Route::post('/consolidate-all-files','consolidateAllFiles');
     });
     //

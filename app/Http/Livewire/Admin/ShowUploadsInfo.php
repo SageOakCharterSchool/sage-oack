@@ -9,7 +9,7 @@ use App\Models\User;
 
 class ShowUploadsInfo extends Component
 {
-    public $listeners = ['showFileUploadInfo','showLastUploadInfo'];
+    public $listeners = ['showFileUploadInfo','showLastUploadInfo','exportFileUploadInfoCSV'];
     public $openModal1 = false;
     public $openModal2 = false;
     public $modelInfoGlobal = null;
@@ -23,6 +23,7 @@ class ShowUploadsInfo extends Component
         $this->modelInfoGlobal = (GlobalActions::getModelsExpectedFields());
         //dd($this->modelInfoGlobal );
     }
+
     public function showFileUploadInfo($table) {
         $this->openModal1 = true;
         $this->openModal2 = false;
