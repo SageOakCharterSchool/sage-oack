@@ -98,6 +98,7 @@ class ProcessFilesController extends Controller
         return '';
     }
 
+
     public function processFiles() {
         if (!Auth::user()->isAdmin()) {
             return redirect('admin/dashboard');
@@ -197,5 +198,24 @@ class ProcessFilesController extends Controller
 
     }
 
+    public function exportFileInfoToCSV($table) {
+        $modelInfo = GlobalActions::fullMapping($table);
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$table.csv\"",
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
+        ];
+        $callback = function() use ($table, $modelInfo)
+        {
+            $handle = fopen('php://output', 'w');
+            fputcsv($handle, array_keys($modelInfo));
+            fputcsv($handle, $modelInfo );
+            fclose(($handle));
+        };
+        //return Response::download($table, 'tweets.csv', $headers);
+        return response()->stream($callback, 200, $headers)->send();
+    }
 
 }
