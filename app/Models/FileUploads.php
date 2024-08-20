@@ -2867,9 +2867,9 @@ class FileUploads extends Model
             // (Six digit date of birth)
             $tmp1 = substr(trim(strtoupper($row[0])),0,1); // FirstNameInital
             $tmp2 = substr(trim(strtoupper($row[1])),0,1); // LastNameInitial
-            $tmp3 = date("d", strtotime($row[7]));
-            $tmp4 = date("m", strtotime($row[7]));
-            $tmp5 = date("y", strtotime($row[7]));
+            $tmp3 = date("d", strtotime($row[6]));
+            $tmp4 = date("m", strtotime($row[6]));
+            $tmp5 = date("y", strtotime($row[6]));
             $pass = $tmp1 . $tmp2 . $tmp3 . $tmp4 . $tmp5;
             // All the other tables will be updates via
             // TeacheStudentObserver
@@ -2891,6 +2891,9 @@ class FileUploads extends Model
                 "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
+            // if (count($bulkData) == 5) {
+            //     //dd($data);
+            // }
             if (count($bulkData) == 500) {
                 foreach (array_chunk($bulkData,100) as $t)
                 {
