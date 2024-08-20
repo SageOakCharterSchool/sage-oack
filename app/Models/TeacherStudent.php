@@ -131,7 +131,6 @@ class TeacherStudent extends Model
                         ->orderBy('st_ac.column_b')
                         ->paginate(50);
             } else {
-
                 $myStudents =  $this->select('st_ac.*','teacher_students.teacher_id','teacher_students.email','teacher_students.name')
                     ->leftJoin('student_accounts as st_ac', function ($join) {
                     $join->on('teacher_students.student_id','=','st_ac.student_id');
@@ -141,7 +140,9 @@ class TeacherStudent extends Model
                 ->where('teacher_students.teacher_id',$teacherId)
                 ->where('teacher_students.cycle_id',$cycle->id)
                 ->orderBy('st_ac.column_b')
+                //->toSql();
                 ->paginate(50);
+                //dd($myStudents,$teacherId,$cycle->id);
             }
         }
         return $myStudents;
