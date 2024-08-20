@@ -2852,6 +2852,7 @@ class FileUploads extends Model
         $inserts = 0;
         $bulkData = [];
         foreach ($rows as $row) {
+
             $name = "";
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
@@ -2876,16 +2877,16 @@ class FileUploads extends Model
                 'cycle_id' => $cycle->id, //cicly id
                 'created_by' => Auth::id(), //created_by
                 'teacher_id' => null,
-                'student_id' => $row[3],
+                'student_id' => $row[2],
                 'column_a' => $row[0], // first name
                 'column_b' => $row[1], // last name
-                'column_c' => $row[3], // student id
-                'column_d' => $row[4], // grade
-                'column_e' => $row[5], // email
+                'column_c' => $row[2], // student id
+                'column_d' => $row[3], // grade
+                'column_e' => $row[4], // email
                 'column_f' => $pass, // Password
-                'column_g' => $row[7], // Date of Birth
-                'column_h' => $row[2], // Program
-                'column_i' => $row[8], // SIS
+                'column_g' => $row[6], // Date of Birth
+                'column_h' => $row[6], // Program
+                'column_i' => $row[7], // SIS
                 "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
                 "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
