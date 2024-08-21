@@ -2870,7 +2870,7 @@ class FileUploads extends Model
             $tmp3 = date("d", strtotime($row[6]));
             $tmp4 = date("m", strtotime($row[6]));
             $tmp5 = date("y", strtotime($row[6]));
-            $pass = $tmp1 . $tmp2 . $tmp3 . $tmp4 . $tmp5;
+            $pass = $tmp1 . $tmp2 . $tmp4 . $tmp3 . $tmp5;
             // All the other tables will be updates via
             // TeacheStudentObserver
             $data = [
