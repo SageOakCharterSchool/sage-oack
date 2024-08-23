@@ -2885,8 +2885,8 @@ class FileUploads extends Model
                 'column_e' => $row[4], // email
                 'column_f' => $pass, // Password
                 'column_g' => $row[6], // Date of Birth
-                'column_h' => $row[6], // Program
-                'column_i' => $row[7], // SIS
+                'column_h' => $row[7], // Program
+                'column_i' => $row[8], // SIS
                 "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
                 "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
@@ -3072,7 +3072,7 @@ class FileUploads extends Model
             'column_a' => $student->student_id, //Student ID
             'column_b' => JMHelper::JMGetValues($student_accounts,'column_b','student_accounts'),
             'column_c' => JMHelper::JMGetValues($student_accounts,'column_a','student_accounts'),
-            'column_d' => JMHelper::JMGetValues($student_accounts,'column_e','student_accounts'),
+            'column_d' => JMHelper::JMGetValues($student_accounts,'column_d','student_accounts'),
             'column_e' => JMHelper::JMGetValues($student_accounts,'column_i','student_accounts'),
             'column_f' => $student->column_f,
             //'column_g' => JMHelper::JMGetMultipleValues($teacherStudent,'first_name,last_name','teacher_student'),
