@@ -29,6 +29,14 @@
                                 </div>
                             </td>
                         </tr>
+                        <tr>
+                            <th>Password Updated?</th>
+                            <td>
+                                <div class="form-group">
+                                    <input type="checkbox" class="" id="password_changed" value="1">
+                                </div>
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

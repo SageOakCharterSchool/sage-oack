@@ -183,10 +183,14 @@
         }
 
         function changeStudentPassword() {
-
+            var passChanged = 0;
+            if($("#password_changed").is(':checked')) {
+                passChanged = 1;
+            }
             var data = {
                 studentId: $('#studentIdToChange').html(),
                 newPass: $('#studentPassword').val(),
+                passChanged: passChanged,
             };
             $.ajax({
                 type: "POST",

@@ -116,6 +116,8 @@ class FileUploads extends Model
             $tableColumnInfo = DB::select('SHOW FULL COLUMNS FROM '. $table);
             if ($table == "teacher_students") {
                 $numOfColumns = count($tableColumnInfo) - 9; // remove ids
+            } else if ($table == "student_accounts") {
+                $numOfColumns = count($tableColumnInfo) - 8; // remove ids
             } else {
                 $numOfColumns = count($tableColumnInfo) - 7; // remove ids
             }
@@ -2895,9 +2897,17 @@ class FileUploads extends Model
             //     //dd($data);
             // }
             if (count($bulkData) == 500) {
-                foreach (array_chunk($bulkData,100) as $t)
+                foreach (array_chunk($bulkData,100) as $k => $t)
                 {
-                    StudentAccounts::insert($t);
+                    foreach ($t as $t1) {
+                        if (StudentAccounts::checkIfStudentHasPasswordChangedOnCurrentCycle($cycle,$t1['student_id'])) {
+                            //dd($t1,$k,$t[$k]);
+                            //unset($t[$k]);
+                        } else {
+                            StudentAccounts::insert($t1);
+                        }
+                    }
+
                 };
                 $bulkData = [];
             }

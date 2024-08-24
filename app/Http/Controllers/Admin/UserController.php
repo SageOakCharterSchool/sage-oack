@@ -54,9 +54,16 @@ class UserController extends Controller
             $data = 'Wrong Password';
             return response()->json(['msg'=> $data], 401);
         }
+        if (!$request->passChanged || $request->passChanged == "0") {
+            $data = 'Password changed flag missing';
+            return response()->json(['msg'=> $data], 401);
+        }
         StudentAccounts::where('student_id',$request->studentId)
                             ->where('cycle_id',$cycle->id)
-                            ->update(['column_f' => $request->newPass]);
+                            ->update([
+                                'column_f' => $request->newPass,
+                                'password_changed' => 1
+                            ]);
         $data = 'Update Completed';
         return response()->json(['msg'=> $data], 200);
     }

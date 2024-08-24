@@ -29,6 +29,7 @@ class StudentAccounts extends Model
         'name',
         'students_list',
         'student_id',
+        'password_changed',
         'column_a', // First Name
         'column_b', // Last Name
         'column_c', // Student Id
@@ -55,7 +56,21 @@ class StudentAccounts extends Model
 
 
     protected function removeRecordsOnCurrentCycle($cycle) {
-        $this->where('cycle_id',$cycle->id)->delete();
+        // preserves records with password changed
+        $this->where('cycle_id',$cycle->id)
+                ->where('password_changed',0)
+                ->delete();
+    }
+
+    protected function checkIfStudentHasPasswordChangedOnCurrentCycle($cycle,$studentID) {
+        $row = $this->where('cycle_id',$cycle->id)
+                    ->where('password_changed',1)
+                    ->where('student_id',$studentID)
+                    ->first();
+        if ($row) {
+            return true; // has password changed
+        }
+        return false; // no password changed
     }
 
     protected function checkIfStudentListHasRecordsOnCycle($cycle) {
