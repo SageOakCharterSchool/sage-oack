@@ -3010,7 +3010,8 @@ class FileUploads extends Model
 
         Consolidate3::removeRecordsOnCurrentCycle($cycle); // remove all the records for that cycle
 
-        $students = StudentList::getAllRecordsOnCycle($cycle);
+        //$students = StudentList::getAllRecordsOnCycle($cycle);
+        $students = StudentAccounts::getAllRecordsOnCycle($cycle);
 
         //dd($students);
         $inserted = 0;
@@ -3030,32 +3031,37 @@ class FileUploads extends Model
 
         $students = MathList::getAllRecordsOnCycle($cycle);
         if (!$students) {
-            return false;
-        }
-        foreach ($students as $student) {
-            if (!Consolidate3::checkIfStudentAlreadyExistsOnCycle($cycle,$student)) {
-                $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
-                //$this->createConsolidatedRecord($student,$cycle,$allTables);
-                $this->createConsolidatedV3Record($student,$cycle,$allTables);
-                $inserted++;
-            }
+            // now return false because the student_account is principal now
+            //return false;
+        } else {
+            foreach ($students as $student) {
+                if (!Consolidate3::checkIfStudentAlreadyExistsOnCycle($cycle,$student)) {
+                    $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
+                    //$this->createConsolidatedRecord($student,$cycle,$allTables);
+                    $this->createConsolidatedV3Record($student,$cycle,$allTables);
+                    $inserted++;
+                }
 
-            //dd($data);
+                //dd($data);
+            }
         }
         // step 3 find student Id for all student_accounts
 
-        $students = StudentAccounts::getAllRecordsOnCycle($cycle);
+        $students = StudentList::getAllRecordsOnCycle($cycle);
         if (!$students) {
-            return false;
-        }
-        foreach ($students as $student) {
-            if (!Consolidate3::checkIfStudentAlreadyExistsOnCycle($cycle,$student)) {
-                $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
-                //$this->createConsolidatedRecord($student,$cycle,$allTables);
-                $this->createConsolidatedV3Record($student,$cycle,$allTables);
-                $inserted++;
+            // now return false because the student_account is principal now
+            // return false;
+        } else {
+
+            foreach ($students as $student) {
+                if (!Consolidate3::checkIfStudentAlreadyExistsOnCycle($cycle,$student)) {
+                    $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
+                    //$this->createConsolidatedRecord($student,$cycle,$allTables);
+                    $this->createConsolidatedV3Record($student,$cycle,$allTables);
+                    $inserted++;
+                }
+                //dd($data);
             }
-            //dd($data);
         }
 
         TeacherStudent::reprocessTeacherStudentForAllTables2();

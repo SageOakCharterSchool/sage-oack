@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\Auth;
 use App\Helpers\LogActivity;
 use Illuminate\Support\Facades\Validator;
 use App\Models\GlobalActions;
-
+use App\Models\StudentAccounts;
+use App\Models\TeacherStudent;
 
 class ProcessFilesController extends Controller
 {
@@ -106,7 +107,8 @@ class ProcessFilesController extends Controller
         LogActivity::addToLog('Process Files');
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
-            $studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            //$studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            $studentListhasRecords = StudentAccounts::checkIfStudentListHasRecordsOnCycle($cycle);
             return view('admin/files/process-files',compact('studentListhasRecords'));
         } else {
             return view('admin/files/no-cycle');
@@ -188,11 +190,16 @@ class ProcessFilesController extends Controller
             \Session::flash('error-message', 'Please confirm you want to run the process');
             return redirect('/admin/consolidate');
         }
-        $result = FileUploads::consolidateFiles();
-        if ($result) {
-            \Session::flash('success-message', 'Consolidation process finished successfully, records generated ' . $result);
+        // check if teacher_student has been uploaded for the current cycle
+        if (!TeacherStudent::checkIfTeacherStudentHasRecordsOnCycle()) {
+            \Session::flash('error-message', 'Consolidation process FAILED due no data on Teacher Student for this cycle ');
         } else {
-            \Session::flash('error-message', 'Consolidation process FAILED due wrong Cycle, records generated ' . $result);
+            $result = FileUploads::consolidateFiles();
+            if ($result) {
+                \Session::flash('success-message', 'Consolidation process finished successfully, records generated ' . $result);
+            } else {
+                \Session::flash('error-message', 'Consolidation process FAILED due wrong Cycle, records generated ' . $result);
+            }
         }
         return redirect('/admin/consolidate');
 
