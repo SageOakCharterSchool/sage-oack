@@ -25,7 +25,8 @@ class ProcessFilesController extends Controller
         $cycle = Cycle::getCurrentCycle();
         //dd($cycle);
         if ($cycle) {
-            $haveRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            //$haveRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            $studentListhasRecords = StudentAccounts::checkIfStudentListHasRecordsOnCycle($cycle);
             $modelInfo = GlobalActions::getModelsExpectedFields();
             return view('admin/files/upload-files');
         } else {
@@ -122,7 +123,8 @@ class ProcessFilesController extends Controller
         }
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
-            $studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            //$studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            $studentListhasRecords = StudentAccounts::checkIfStudentListHasRecordsOnCycle($cycle);
         }
         $uploadingErrorResults = [];
         $uploadingSuccessResults = [];
@@ -173,7 +175,8 @@ class ProcessFilesController extends Controller
         LogActivity::addToLog('Consolidate Files');
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
-            $studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            //$studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            $studentListhasRecords = StudentAccounts::checkIfStudentListHasRecordsOnCycle($cycle);
             return view('admin/files/consolidate',compact('studentListhasRecords'));
         } else {
             return view('admin/files/no-cycle');
