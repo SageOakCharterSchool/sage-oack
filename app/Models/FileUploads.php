@@ -111,13 +111,16 @@ class FileUploads extends Model
         }
         $criticalError = 0;
         $fileToUploadInfo = FileUploads::returnFileToUploadInfo($table);
-        //dd($fileToUploadInfo);
+        //dd($fileToUploadInfo,$table);
         if ($fileToUploadInfo) {
             $tableColumnInfo = DB::select('SHOW FULL COLUMNS FROM '. $table);
             if ($table == "teacher_students") {
                 $numOfColumns = count($tableColumnInfo) - 9; // remove ids
             } else if ($table == "student_accounts") {
                 $numOfColumns = count($tableColumnInfo) - 8; // remove ids
+            } else if ($table == "easy_cbm_falls") {
+                $numOfColumns = count($tableColumnInfo) - 13; // remove ids
+                //dd($fileToUploadInfo,$table,$numOfColumns,count($tableColumnInfo));
             } else {
                 $numOfColumns = count($tableColumnInfo) - 7; // remove ids
             }
@@ -238,67 +241,68 @@ class FileUploads extends Model
                 //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
+
             $data = [
                 'created_by' => Auth::id(), //created_by
                 'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //student_id
-                'column_a'  => $row[$i++], //last
-                'column_b'  => $row[$i++], //first
-                'column_c'  => $row[$i++], //student_id
-                'column_d'  => $row[$i++], //student_dob
-                'column_e'  => $row[$i++], //student_easycbmid
-                'column_f'  => $row[$i++], //student_gender
-                'column_g'  => $row[$i++], //student_grade
-                'column_h'  => $row[$i++], //student_sped
-                'column_i'  => $row[$i++], //student_ethnicity
-                'column_j'  => $row[$i++], //student_race
-                'column_k'  => $row[$i++], //student_ell
-                'column_l'  => $row[$i++], //student_active
-                'column_m'  => $row[$i++], //building_name
-                'column_n'  => $row[$i++], //district_data_1
-                'column_o'  => $row[$i++], //district_data_2
-                'column_p'  => $row[$i++], //district_data_3
-                'column_q'  => $row[$i++], //district_data_4
-                'column_r'  => $row[$i++], //district_data_5
-                'column_s'  => $row[$i++], //letter_names_score
-                'column_t'  => $row[$i++], //letter_names_percentile
-                'column_u'  => $row[$i++], //letter_names_accuracy
-                'column_v'  => $row[$i++], //letter_sounds_score
-                'column_w'  => $row[$i++], //letter_sounds_percentile
-                'column_x'  => $row[$i++], //letter_sounds_accuracy
-                'column_y'  => $row[$i++], //proficient_reading_score
-                'column_z'  => $row[$i++], //proficient_reading_percentile
-                'column_aa'  => $row[$i++], //proficient_reading_accuracy
-                'column_ab'  => $row[$i++], //Lexile Suggestion
-                'column_ac'  => $row[$i++], //passage_reading_fluency_score
-                'column_ad'  => $row[$i++], //passage_reading_fluency_percentile
-                'column_ae'  => $row[$i++], //passage_reading_fluency_accuracy
-                'column_af'  => $row[$i++], //phoneme_segmenting_score
-                'column_ag'  => $row[$i++], //phoneme_segmenting_percentile
-                'column_ah'  => $row[$i++], //phoneme_segmenting_accuracy
-                'column_ai'  => $row[$i++], //vocabulary_score
-                'column_aj'  => $row[$i++], //vocabulary_percentile
-                'column_ak'  => $row[$i++], //vocabulary_accuracy
-                'column_al'  => $row[$i++], //word_reading_fluency_score
-                'column_am'  => $row[$i++], //word_reading_fluency_percentile
-                'column_an'  => $row[$i++], //word_reading_fluency_accuracy
-                'column_ao'  => $row[$i++], //proficient_math_benchmark_score
-                'column_ap'  => $row[$i++], //proficient_math_benchmark_percentile
-                'column_aq'  => $row[$i++], //proficient_math_benchmark_accuracy
-                'column_ar'  => $row[$i++], //proficient_math_benchmark_sp_count
-                'column_as'  => $row[$i++], //reading_risk
-                'column_at'  => $row[$i++], //math_risk
-                'column_au'  => $row[$i++], //date_of_assessment
-                'column_av'  => $row[$i++], //academic_year
-                'column_aw'  => $row[$i++], //season
-                'column_ax'  => $row[$i++], //rows_for_this_student
-                'column_ay'  => $row[$i++],
-                'column_az'  => $row[$i++],
-                'column_ba'  => $row[$i++],
-                'column_bb'  => $row[$i++],
-                'column_bx'  => $row[$i++],
-                'column_bd'  => $row[$i++],
-                'column_be'  => $row[$i++],
+                'column_a'  =>  $row[0], //last
+                'column_b'  =>  $row[1], //first
+                'column_c'  =>  $row[2], //student_id
+                'column_d'  =>  $row[3], //student_dob
+                'column_e'  =>  $row[4], //student_easycbmid
+                'column_f'  =>  $row[5], //student_gender
+                'column_g'  =>  $row[6], //student_grade
+                'column_h'  =>  $row[7], //student_sped
+                'column_i'  =>  $row[8], //student_ethnicity
+                'column_j'  =>  $row[9], //student_race
+                'column_k'  =>  $row[10], //student_ell
+                'column_l'  =>  $row[11], //student_active
+                'column_m'  =>  $row[12], //building_name
+                'column_n'  =>  $row[13], //district_data_1
+                'column_o'  =>  $row[14], //district_data_2
+                'column_p'  =>  $row[15], //district_data_3
+                'column_q'  =>  $row[16], //district_data_4
+                'column_r'  =>  $row[17], //district_data_5
+                'column_s'  =>  $row[18], //letter_names_score
+                'column_t'  =>  $row[19], //letter_names_percentile
+                'column_u'  =>  $row[20], //letter_names_accuracy
+                'column_v'  =>  $row[21], //letter_sounds_score
+                'column_w'  =>  $row[22], //letter_sounds_percentile
+                'column_x'  =>  $row[23], //letter_sounds_accuracy
+                'column_y'  =>  $row[28], //proficient_reading_score
+                'column_z'  =>  $row[29], //proficient_reading_percentile
+                'column_aa'  => $row[30], //proficient_reading_accuracy
+                'column_ab'  => $row[31], //Lexile Suggestion
+                'column_ac'  => $row[32], //passage_reading_fluency_score
+                'column_ad'  => $row[33], //passage_reading_fluency_percentile
+                'column_ae'  => $row[34], //passage_reading_fluency_accuracy
+                'column_af'  => $row[35], //phoneme_segmenting_score
+                'column_ag'  => $row[36], //phoneme_segmenting_percentile
+                'column_ah'  => $row[37], //phoneme_segmenting_accuracy
+                'column_ai'  => $row[38], //vocabulary_score
+                'column_aj'  => $row[39], //vocabulary_percentile
+                'column_ak'  => '', //vocabulary_accuracy
+                'column_al'  => '', //word_reading_fluency_score
+                'column_am'  => '', //word_reading_fluency_percentile
+                'column_an'  => '', //word_reading_fluency_accuracy
+                'column_ao'  => $row[40], //proficient_math_benchmark_score
+                'column_ap'  => $row[41], //proficient_math_benchmark_percentile
+                'column_aq'  => $row[42], //proficient_math_benchmark_accuracy
+                'column_ar'  => $row[43], //proficient_math_benchmark_sp_count
+                'column_as'  => $row[44], //reading_risk
+                'column_at'  => $row[45], //math_risk
+                'column_au'  => $row[46], //date_of_assessment
+                'column_av'  => $row[47], //academic_year
+                'column_aw'  => $row[48], //season
+                'column_ax'  => $row[49], //rows_for_this_student
+                'column_ay'  => '',
+                'column_az'  => '',
+                'column_ba'  => '',
+                'column_bb'  => '',
+                'column_bx'  => '',
+                'column_bd'  => '',
+                'column_be'  => '',
                 "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
                 "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
@@ -3099,14 +3103,14 @@ class FileUploads extends Model
             'column_k' => $student->column_o,
             'column_l' => JMHelper::JMGetValues($math_lists,'column_o','math_lists'),
             //
-            'column_m' => JMHelper::JMGetValues($i_ready_math_boys,'column_ac','i_ready_math_boys'), //IREADY POINTS MATH FALL
-            'column_n' => JMHelper::JMGetValues($i_ready_math_boys,'column_ae','i_ready_math_boys'), //IREADY POINTS MATH FALL
-            'column_o' => JMHelper::JMGetValues($i_ready_math_boys,'column_ad','i_ready_math_boys'), //IREADY POINTS MATH FALL
+            'column_m' => JMHelper::JMGetValues($i_ready_math_boys,'column_ae','i_ready_math_boys'), //IREADY POINTS MATH FALL
+            'column_n' => JMHelper::JMGetValues($i_ready_math_boys,'column_ag','i_ready_math_boys'), //IREADY POINTS MATH FALL
+            'column_o' => JMHelper::JMGetValues($i_ready_math_boys,'column_af','i_ready_math_boys'), //IREADY POINTS MATH FALL
             //
 
-            'column_p' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ac','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
-            'column_q' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ae','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
-            'column_r' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ad','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
+            'column_p' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ae','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
+            'column_q' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ag','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
+            'column_r' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_af','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
             //
             'column_s' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ac','i_ready_math_mid_years'), //IREADY POINTS MATH FALL
             'column_t' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ae','i_ready_math_mid_years'), //IREADY POINTS MATH FALL

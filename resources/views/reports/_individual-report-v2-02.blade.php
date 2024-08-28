@@ -1,6 +1,6 @@
     <div class="row">
         {{-- Second Group --}}
-        <table class="table" style="border: 1px solid black;border-collapse:collapse;margin-top:5px" cellpadding="5" cellspacing="5">
+        <table class="table" style="border: 1px solid black;border-collapse:collapse;margin-top:5px;width: 100%" >
             <tbody>
                 <tr>
                     <th colspan="6"  style="border: 1px solid black;text-align: center; ">
