@@ -91,7 +91,7 @@ class StudentAccounts extends Model
     }
 
     protected function getAllRecordsByStudentIDOnCycle($cycle,$studentID) {
-        if (\Auth::user()->role_as == 1) {
+        if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
             $rows = $this->where('cycle_id',$cycle->id)
                         ->where('student_id',$studentID)->get();
         } else {
