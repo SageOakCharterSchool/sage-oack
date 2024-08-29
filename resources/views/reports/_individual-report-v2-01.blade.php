@@ -35,7 +35,10 @@
                     </th>
                     <th style="border: 1px solid black; width:110px">
                         {{-- Program --}}
-                        Program: <br>{{$student_accounts[0]->column_h  ?? ''}}
+                        @php
+                            $programName = str_replace("Independent Study - " , "", $student_accounts[0]->column_h);
+                        @endphp
+                        Program: <br>{{$programName  ?? ''}}
                     </th>
                 </tr>
             </tbody>
