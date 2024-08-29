@@ -77,6 +77,23 @@ class TeacherStudent extends Model
         return false;
     }
 
+    protected function checkIfTeacherStudentHasRecordsOnCycle($cycle=null) {
+        if (!$cycle) {
+            $cycle = Cycle::getCurrentCycle();
+            if (!$cycle) {
+                return;
+            }
+        }
+        $rows = $this->where('cycle_id',$cycle->id)->get();
+        if ($rows->isNotEmpty()) {
+            return true;
+        }
+        return false;
+
+    }
+
+
+
     protected function getAllTeacherStudents($teacherId,$request) {
         //dd($request->all(),$request->search);
         $cycle = Cycle::getCurrentCycle();

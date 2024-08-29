@@ -44,7 +44,7 @@
             </li>
         </ul>
         @foreach (config('constants.tables') as $table)
-            @if (($table == 'student_lists' && !$studentListhasRecords) || ($studentListhasRecords))
+            @if (($table == 'student_accounts' && !$studentListhasRecords) || ($studentListhasRecords))
 
                     <div class="col-6 ">
                         <div class=" card m-2 border border-warning" style="height: 200px; ">
