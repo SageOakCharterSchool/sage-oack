@@ -113,7 +113,7 @@
                                 Math Risk
                             </td>
                             <td style="width:80%">
-                                {{ $easy_cbm_falls[0]->column_ba  ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_at  ?? ''  }}
                             </td>
                         </tr>
                         <tr >
@@ -121,7 +121,7 @@
                                 Reading Risk
                             </td>
                             <td style="width:80%">
-                                {{ $easy_cbm_falls[0]->column_az  ?? ''  }}
+                                {{ $easy_cbm_falls[0]->column_as  ?? ''  }}
                             </td>
                         </tr>
                         {{-- <tr>
