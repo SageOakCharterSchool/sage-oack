@@ -2,10 +2,10 @@
         <div class="row" style="height:120px;     background-repeat: no-repeat; background-size: 100% 100%;background-image: url('{{getenv('APP_URL')}}/assets/images/report-header.png') ">
             @if ($isPDF == "Y")
             {{-- <img src="{{getenv('APP_URL')}}/assets/images/report-header.png" alt="" width="90%"> --}}
-            <br><br><span style="margin-top:95px; margin-left:120px;font-size:35px; font-weight:bolder;  color:#151B54">Student Information Report 24/25</span>
+            <br><br><span style="margin-top:95px; margin-left:120px;font-size:2.0rem; font-weight:bolder;  color:#151B54">Student Information Report 24/25</span>
             @else
             {{-- <img src="{{getenv('APP_URL')}}/assets/images/report-header.png" alt="" width="90%"> --}}
-            <span style="margin-top:15px; margin-left:120px;font-size:65px; font-weight:bolder;  color:#151B54">Student Information Report 24/25</span>
+            <span style="margin-top:15px; margin-left:120px;font-size:4.5rem; font-weight:bolder;  color:#151B54">Student Information Report 24/25</span>
             @endif
         </div>
     </div>

@@ -96,7 +96,7 @@
                                     Read 180
                                 </td>
                                 <td style="border: 1px solid black;text-align: center; padding: 10px">
-                                    {{ $i_ready_math_boys[0]->column_ac  ?? '' }}
+                                    {{ $read180_minutes[0]->column_h  ?? '' }}
                                 </td>
                             </tr>
                         </table>
