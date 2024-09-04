@@ -55,7 +55,7 @@
                             </tr>
                             <tr>
                                 <td style="border: 1px solid black;text-align: center; padding: 10px">
-                                    V Math
+                                    Math Class
                                 </td>
                                 <td style="border: 1px solid black;text-align: center; padding: 10px">
                                     {{ $v_math_minutes[0]->column_h ?? '' }}
@@ -93,7 +93,7 @@
                             </tr>
                             <tr>
                                 <td style="border: 1px solid black;text-align: center; padding: 10px">
-                                    Read 180
+                                    Reading Class
                                 </td>
                                 <td style="border: 1px solid black;text-align: center; padding: 10px">
                                     {{ $read180_minutes[0]->column_h  ?? '' }}
