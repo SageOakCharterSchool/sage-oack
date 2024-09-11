@@ -41,7 +41,7 @@
       <li class="nav-item">
         <a class="nav-link" data-bs-toggle="collapse" href="#auth1" aria-expanded="false" aria-controls="auth">
           <i class="mdi mdi-file-cabinet menu-icon"></i>
-          <span class="menu-title">Process Files</span>
+          <span class="menu-title">Student Reports</span>
           <i class="menu-arrow"></i>
         </a>
         <div class="collapse" id="auth1">
@@ -49,7 +49,7 @@
             <li class="nav-item"> <a class="nav-link" href="/admin/upload"> Upload Files </a></li>
             <li class="nav-item"> <a class="nav-link" href="/admin/process-files"> Process </a></li>
             <li class="nav-item"> <a class="nav-link" href="/admin/consolidate"> Consolidate </a></li>
-            <li class="nav-item protectMe"> <a class="nav-link" href="/admin/view-consolidated"> View Consolidate </a></li>
+            <li class="nav-item protectMe"> <a class="nav-link" href="/admin/view-consolidated"> View Reports </a></li>
           </ul>
         </div>
       </li>
