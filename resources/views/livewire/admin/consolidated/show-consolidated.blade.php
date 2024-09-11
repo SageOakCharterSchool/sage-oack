@@ -12,7 +12,7 @@
         </li>
         @endif
         <li class="nav-item protectMe">
-          <a class="nav-link  active" href="{{ url('/admin/view-consolidated') }}">Step 4 - Consolidated Report</a>
+          <a class="nav-link  active" href="{{ url('/admin/view-consolidated') }}">Step 4 - View Reports</a>
         </li>
     </ul>
     <div class="row">

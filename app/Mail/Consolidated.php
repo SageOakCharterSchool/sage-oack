@@ -31,7 +31,7 @@ class Consolidated extends Mailable
     public function envelope()
     {
         return new Envelope(
-            subject: 'Consolidated Report',
+            subject: 'View Reports',
         );
     }
 

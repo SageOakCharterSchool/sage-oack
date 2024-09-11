@@ -20,7 +20,7 @@
           <a class="nav-link" href="{{ url('/admin/consolidate') }}">Step 3 - Consolidate</a>
         </li>
         <li class="nav-item protectMe">
-          <a class="nav-link  protectMe" href="{{ url('/admin/view-consolidated') }}">Step 4 - Consolidated Report</a>
+          <a class="nav-link  protectMe" href="{{ url('/admin/view-consolidated') }}">Step 4 - View Reports</a>
         </li>
     </ul>
     <div class="row">
