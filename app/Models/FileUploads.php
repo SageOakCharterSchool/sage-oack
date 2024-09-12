@@ -3144,9 +3144,9 @@ class FileUploads extends Model
             'column_aq' => JMHelper::JMGetValues($easy_cbm_falls,'column_z', 'easy_cbm_falls'), //FLUENCY Percentile
             'column_ar' => JMHelper::JMGetValues($easy_cbm_falls,'column_ap','easy_cbm_falls'), //FLUENCY Percentile
             'column_as' => JMHelper::JMGetValues($easy_cbm_falls,'column_aj','easy_cbm_falls'), //FLUENCY Percentile
-            'column_at' => JMHelper::JMGetValues($easy_cbm_falls,'column_az','easy_cbm_falls'), //FLUENCY Percentile
+            'column_at' => JMHelper::JMGetValues($easy_cbm_falls,'column_as','easy_cbm_falls'), //FLUENCY Percentile
             'column_au' => JMHelper::JMGetValues($easy_cbm_falls,'column_aw','easy_cbm_falls'), //FLUENCY Percentile
-            'column_av' => JMHelper::JMGetValues($easy_cbm_falls,'column_ba','easy_cbm_falls'), //FLUENCY Percentile
+            'column_av' => JMHelper::JMGetValues($easy_cbm_falls,'column_at','easy_cbm_falls'), //FLUENCY Percentile
             //
             'column_aw' => JMHelper::JMGetValues($easy_cbm_progmons,'column_s','easy_cbm_progmons'), //Progress Monitoring Test Given
             'column_ax' => JMHelper::JMGetValues($easy_cbm_progmons,'column_w','easy_cbm_progmons'), //Progress Monitoring Accuracy Percentile
@@ -3163,10 +3163,10 @@ class FileUploads extends Model
             'column_bg' => '',
             'column_bh' => '',
             //
-            'column_bi' => '',
+            'column_bi' => JMHelper::JMGetValues($attendance_elas,'column_h','attendance_elas') . ', ' . JMHelper::JMGetValues($attendance_maths,'column_h','attendance_elas'),
             //
-            'column_bj' => '',
-            'column_bk' => '',
+            'column_bj' => JMHelper::JMGetValues($read180_minutes ,'column_cn','read180_minutes'),
+            'column_bk' => JMHelper::JMGetValues($math180_minutes ,'column_cn','math180_minutes'),
             //
             'column_bl' => JMHelper::JMGetValues($freckle_minutes,'column_i','freckle_minutes'), //FRECKLE MINUTES MATH
             'column_bm' => JMHelper::JMGetValues($freckle_minutes,'column_j','freckle_minutes'), //FRECKLE MINUTES READING
