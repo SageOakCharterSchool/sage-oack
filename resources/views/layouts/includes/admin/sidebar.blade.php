@@ -23,6 +23,13 @@
       </li>
 
       <li class="nav-item">
+        <a class="nav-link" href="/admin/impersonate-list">
+            <i class="mdi mdi-drama-masks menu-icon"></i>
+            <span class="menu-title">Impersonate List</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
         <a class="nav-link" data-bs-toggle="collapse" href="#auth0" aria-expanded="false" aria-controls="auth">
           <i class="mdi mdi-file-cabinet menu-icon"></i>
           <span class="menu-title">Students</span>

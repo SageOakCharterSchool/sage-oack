@@ -54,12 +54,15 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
 
 Route::get('/verify/{token}', [VerifyController::class,'VerifyEmail'])->name('verify');
 
+Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
+    // Impersonate Users
+    Route::get('/impersonate/{user}', [ImpersonateController::class, 'impersonate'])->name('admin-impersonate-users');
+});
 Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function() {
 
     Route::get('test-Me', [TestController::class, 'testMe'])->middleware('auth','isAdmin');
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
-    // Impersonate Users
-    Route::get('/impersonate/{user}', [ImpersonateController::class, 'impersonate'])->name('admin-impersonate-users');
+
     // Cycle Routes
     Route::controller(App\Http\Controllers\Admin\CycleController::class)->group(function() {
         Route::get('/cycle','index');
@@ -70,6 +73,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     });
     // Users Routes
     Route::controller(App\Http\Controllers\Admin\UserController::class)->group(function() {
+        Route::get('/impersonate-list','impersonateList');
         Route::get('/user','index');
         Route::get('/user/{user}/edit','edit');
         Route::get('/user/{user}/show-students-feed','getUsersForTeacherFromFeeders');
@@ -126,9 +130,14 @@ Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
 });
 Route::prefix('user')->middleware(['auth','isUser','blockIP'])->group(function() {
 
+
     Route::get('dashboard', [App\Http\Controllers\HomeController::class, 'index']);
     // Impersonate Reverse
     Route::get('/unimpersonate', [ImpersonateController::class, 'unimpersonate'])->name('provider-unimpersonate-users');
+
+    Route::controller(App\Http\Controllers\Admin\UserController::class)->group(function() {
+        Route::get('/user','index');
+    });
 
 
 });
