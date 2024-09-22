@@ -11,8 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\VerificationEmail;
 use App\Mail\AdminNofiticationNewRegistrationEmail;
-
-
+use App\Models\UsersEnabledToImpersonate;
 
 class Index extends Component
 {
@@ -172,5 +171,24 @@ class Index extends Component
         $this->email = null;
         $this->status = null;
         $this->user_type = null;
+    }
+
+    public function enableImpersonation($userId) {
+        $this->dispatchBrowserEvent('swal:enable-impersonation', [
+            'type' => 'success',
+            'message' => 'Impersonation enabled Successfully!',
+            'text' => ''
+        ]);
+        UsersEnabledToImpersonate::createImpersonatePermission($userId);
+    }
+
+    public function disableImpersonation($userId) {
+        UsersEnabledToImpersonate::removeImpersonatePermission($userId);
+        $this->dispatchBrowserEvent('swal:disable-impersonation', [
+            'type' => 'success',
+            'message' => 'Impersonation disabled Successfully!',
+            'text' => ''
+        ]);
+
     }
 }
