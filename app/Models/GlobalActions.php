@@ -22,7 +22,8 @@ class GlobalActions extends Model
                 'FileUploads',
                 'Cycle',
                 'ActivityLogs',
-                'GlobalActions'
+                'GlobalActions',
+                'UsersEnabledToImpersonate',
             ];
         } else {
             $modelsToExclude = [
@@ -32,7 +33,8 @@ class GlobalActions extends Model
                 'Cycle',
                 'ActivityLogs',
                 'TeacherStudent',
-                'GlobalActions'
+                'GlobalActions',
+                'UsersEnabledToImpersonate',
             ];
         }
 
