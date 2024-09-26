@@ -3168,8 +3168,8 @@ class FileUploads extends Model
             //
             'column_bi' => JMHelper::JMGetValues($attendance_elas,'column_h','attendance_elas') . ', ' . JMHelper::JMGetValues($attendance_maths,'column_h','attendance_elas'),
             //
-            'column_bj' => JMHelper::JMGetValues($read180_minutes ,'column_cn','read180_minutes'),
-            'column_bk' => JMHelper::JMGetValues($math180_minutes ,'column_cn','math180_minutes'),
+            'column_bj' => JMHelper::JMGetValues($read180_minutes ,'column_cn','i_ready_math_minutes'),
+            'column_bk' => JMHelper::JMGetValues($math180_minutes ,'column_cn','i_ready_reading_minutes'),
             //
             'column_bl' => JMHelper::JMGetValues($freckle_minutes,'column_i','freckle_minutes'), //FRECKLE MINUTES MATH
             'column_bm' => JMHelper::JMGetValues($freckle_minutes,'column_j','freckle_minutes'), //FRECKLE MINUTES READING
