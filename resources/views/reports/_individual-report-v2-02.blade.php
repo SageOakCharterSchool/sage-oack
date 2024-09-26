@@ -50,7 +50,7 @@
                                     iReady
                                 </td>
                                 <td style="border: 1px solid black;text-align: center; padding: 10px">
-                                    {{$i_ready_math_minutes[0]->column_o  ?? ''}}
+                                    {{$i_ready_math_minutes[0]->column_cn  ?? ''}}
                                 </td>
                             </tr>
                             <tr>
@@ -88,7 +88,7 @@
                                     iReady
                                 </td>
                                 <td style="border: 1px solid black;text-align: center; padding: 10px">
-                                    {{ $i_ready_reading_minutes[0]->column_o ?? ''}}
+                                    {{ $i_ready_reading_minutes[0]->column_cn ?? ''}}
                                 </td>
                             </tr>
                             <tr>
