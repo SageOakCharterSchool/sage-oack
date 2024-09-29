@@ -301,4 +301,44 @@ class Consolidate3 extends Model
             $tmp = $this->belongsTo(StudentList::class,'student_id','student_id');
             return $tmp->where("cycle_id",$cycle->id)->first();
         }
+
+        public static function getProgramName($cycle,$studentId) {
+            $student_accounts = StudentAccounts::getAllRecordsByStudentIDOnCycle($cycle,$studentId);
+            $programName = "";
+            if ($student_accounts) {
+                $programName = str_replace("Independent Study - " , "", $student_accounts[0]->column_h);
+            }
+            return $programName;
+        }
+        public static function getCaasppMath($cycle,$studentId) {
+            $caasppsMath = Caaspp::getAllRecordsByStudentIDOnCycle($cycle,$studentId,"02");
+            $fieldValue = "";
+            if ($caasppsMath && isset($caasppsMath[0]) && ($caasppsMath[0]->column_a == "02" || $caasppsMath[0]->column_a == "2")) {
+                $fieldValue = $caasppsMath[0]->column_ev  ?? '';
+            } elseif ($caasppsMath && isset($caasppsMath[1]) && ($caasppsMath[1]->column_a == "02" || $caasppsMath[1]->column_a == "2")) {
+                $fieldValue = $caasppsMath[1]->column_ev  ?? '';
+            }
+            return $fieldValue;
+        }
+
+        public static function getCaasppReading($cycle,$studentId) {
+            $caasppsReading = Caaspp::getAllRecordsByStudentIDOnCycle($cycle,$studentId,"01");
+            $fieldValue = "";
+            if ($caasppsReading && isset($caasppsReading[0]) && ($caasppsReading[0]->column_a == "01" || $caasppsReading[0]->column_a == "1")) {
+                $fieldValue = $caasppsReading[0]->column_ev  ?? '';
+            } elseif ($caasppsReading && isset($caasppsReading[1]) && ($caasppsReading[1]->column_a == "01" || $caasppsReading[1]->column_a == "1")) {
+                $fieldValue = $caasppsReading[1]->column_ev  ?? '';
+            }
+            return $fieldValue;
+
+        }
+        public static function getTutorSessions($cycle,$studentId) {
+            $tutor = Tutor::getAllRecordsByStudentIDOnCycle($cycle,$studentId);
+            $fieldValue = "";
+            if ($tutor) {
+                $fieldValue = $tutor[0]?$tutor[0]['column_j']:'';
+            }
+            return $fieldValue;
+
+        }
 }
