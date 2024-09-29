@@ -16,6 +16,7 @@ class ShowConsolidated extends Component
 {
     use WithPagination;
     protected $paginationTheme = 'bootstrap';
+    public $cycle;
     public $cycleId;
     public $studentId;
     public $encId;
@@ -64,12 +65,12 @@ class ShowConsolidated extends Component
 
     public function mount($urlslug = null)
     {
-        $cycle = Cycle::getCurrentCycle();
-        if (!$cycle) {
+        $this->cycle = Cycle::getCurrentCycle();
+        if (!$this->cycle) {
             $fileErrors = "No available cycle to run ";
             return redirect('admin/cycle')->with('error-message', $fileErrors);
         }
-        $this->cycleId = $cycle->id;
+        $this->cycleId = $this->cycle->id;
     }
 
     public function render()
@@ -134,13 +135,16 @@ class ShowConsolidated extends Component
             ['header' => 'Student First Name','field'=>'column_c'],
             ['header' => 'Grade','field'=>'column_d'],
             ['header' => 'SIS','field'=>'column_e'],
-            ['header' => 'Qualifying Subject 1','field'=>'column_f'],
+            ['header' => 'Program','field'=>'program'],
             ['header' => 'Teacher Name','table' => 'teacher_students','field'=>'column_g'],
+            ['header' => 'Qualifying Subject 1','field'=>'column_f'],
             ['header' => 'Qualifying Subject 2','field'=>'column_h'],
             ['header' => 'ELA Intervention Recommendation','field'=>'column_i'],
-            ['header' => 'Math Intervention Recommendation','field'=>'column_j'],
             ['header' => 'ELA Intervention Selected','field'=>'column_k'],
+            ['header' => 'Math Intervention Recommendation','field'=>'column_j'],
             ['header' => 'MATH Intervention Selected','field'=>'column_l'],
+            ['header' => 'CAASPP Math','field'=>'caaspp_math'],
+            ['header' => 'CAASPP Reading','field'=>'caaspp_reading'],
             ['header' => 'iReady Math Points Fall','field'=>'column_m'],
             ['header' => 'iReady Relative Placement Math Fall','field'=>'column_n'],
             ['header' => 'iReady Level Math Fall','field'=>'column_o'],
@@ -195,8 +199,10 @@ class ShowConsolidated extends Component
             ['header' => 'iReady Minutes Reading','field'=>'column_bk'],
             // ['header' => 'FRECKLE MINUTES MATH','field'=>'column_bo'],
             // ['header' => 'FRECKLE MINUTES READING','field'=>'column_bp'],
-            ['header' => 'Read 180 Minutes','field'=>'column_bn'],
-            ['header' => 'Vmath Minutes','field'=>'column_bp'],
+            ['header' => 'Reading Class Minutes','field'=>'column_bn'],
+            ['header' => 'Math Class Minutes','field'=>'column_bp'],
+            ['header' => 'Tutor.com Sessions','field'=>'tutorcom'],
+
             //['header' => 'Math 180 Minutes','field'=>'column_bs'],
             ['header' => 'Class Info','field'=>'column_bq'],
             ['header' => 'Notes','field'=>'column_br'],
@@ -209,10 +215,10 @@ class ShowConsolidated extends Component
         //dd($tableColumnInfo);
 
         if (Auth::user()->role_as == 0) {
-            return view('livewire.admin.consolidated.show-consolidated', ['rows' => $rows, 'headers'=> $headers])
+            return view('livewire.admin.consolidated.show-consolidated', ['rows' => $rows, 'headers'=> $headers,'cycle'=>$this->cycle])
                     ->layout('layouts.user');
         } else {
-            return view('livewire.admin.consolidated.show-consolidated', ['rows' => $rows, 'headers'=> $headers])
+            return view('livewire.admin.consolidated.show-consolidated', ['rows' => $rows, 'headers'=> $headers,'cycle'=>$this->cycle])
                     ->layout('layouts.admin');
         }
     }

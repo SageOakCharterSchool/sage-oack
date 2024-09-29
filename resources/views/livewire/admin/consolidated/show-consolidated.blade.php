@@ -81,7 +81,17 @@
                                             @endif
 
                                         @else
-                                            {{ trim($row->{$header['field']}) }}
+                                            @if ($header['header']=='Program')
+                                                {{\App\Models\Consolidate3::getProgramName($cycle,$row->student_id)}}
+                                            @elseif ($header['header']=='CAASPP Math')
+                                                {{\App\Models\Consolidate3::getCaasppMath($cycle,$row->student_id)}}
+                                            @elseif ($header['header']=='CAASPP Reading')
+                                                {{\App\Models\Consolidate3::getCaasppReading($cycle,$row->student_id)}}
+                                            @elseif ($header['header']=='Tutor.com Sessions')
+                                                {{\App\Models\Consolidate3::getTutorSessions($cycle,$row->student_id)}}
+                                            @else
+                                                {{ trim($row->{$header['field']}) }}
+                                            @endif
                                         @endif
                                         <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
                                             @if ($header['field'] == 'id')
