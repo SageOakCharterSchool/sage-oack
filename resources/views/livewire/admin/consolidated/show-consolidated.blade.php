@@ -12,7 +12,7 @@
         </li>
         @endif
         <li class="nav-item protectMe">
-          <a class="nav-link  active" href="{{ url('/admin/view-consolidated') }}">Step 4 - Consolidated Report</a>
+          <a class="nav-link  active" href="{{ url('/admin/view-consolidated') }}">Step 4 - View Reports</a>
         </li>
     </ul>
     <div class="row">
@@ -40,21 +40,18 @@
                             <tr>
                                 @foreach ($headers as $header)
                                     @if (
-                                        $header->Field == 'created_at' ||
-                                        $header->Field == 'updated_at' ||
-                                        $header->Field == 'student_id' ||
-                                        $header->Field == 'created_by'
+
+                                        $header['header'] == 'created_at' ||
+                                        $header['header'] == 'updated_at' ||
+                                        $header['header'] == 'student_id' ||
+                                        $header['header'] == 'created_by'
                                     )
                                         @php
                                             continue;
                                         @endphp
                                     @endif
                                     <th>
-                                        @if (empty($header->Comment))
-                                            {{$header->Field}}
-                                        @else
-                                            {{$header->Comment}}
-                                        @endif
+                                        {{$header['header']}}
                                     </th>
                                 @endforeach
                                 <th>Options</th>
@@ -65,29 +62,39 @@
 
                             <tr>
                                 @foreach ($headers as $header)
-                                @if (
-                                            $header->Field == 'created_at' ||
-                                            $header->Field == 'updated_at' ||
-                                            $header->Field == 'student_id' ||
-                                            $header->Field == 'created_by'
+                                    @if (
+                                            $header['header'] == 'created_at' ||
+                                            $header['header'] == 'updated_at' ||
+                                            $header['header'] == 'student_id' ||
+                                            $header['header'] == 'created_by'
                                         )
                                         @php
                                             continue;
                                         @endphp
                                         @endif
                                     <th>
-                                        @if ($header->Field == 'column_b' || $header->Field == 'column_c')
+                                        @if ($header['header'] == 'column_b' || $header['header'] == 'column_c')
                                             @if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y")
-                                                {{ trim(decrypt($row->{$header->Field})) }}
+                                                {{ trim(decrypt($row->{$header['field']})) }}
                                             @else
-                                                {{ trim(($row->{$header->Field})) }}
+                                                {{ trim(($row->{$header['field']})) }}
                                             @endif
 
                                         @else
-                                            {{ trim($row->{$header->Field}) }}
+                                            @if ($header['header']=='Program')
+                                                {{\App\Models\Consolidate3::getProgramName($cycle,$row->student_id)}}
+                                            @elseif ($header['header']=='CAASPP Math')
+                                                {{\App\Models\Consolidate3::getCaasppMath($cycle,$row->student_id)}}
+                                            @elseif ($header['header']=='CAASPP Reading')
+                                                {{\App\Models\Consolidate3::getCaasppReading($cycle,$row->student_id)}}
+                                            @elseif ($header['header']=='Tutor.com Sessions')
+                                                {{\App\Models\Consolidate3::getTutorSessions($cycle,$row->student_id)}}
+                                            @else
+                                                {{ trim($row->{$header['field']}) }}
+                                            @endif
                                         @endif
                                         <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
-                                            @if ($header->Field == 'id')
+                                            @if ($header['field'] == 'id')
                                                 <div class="btn-group" role="group">
                                                     <button type="button" class="btn btn-warning btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                                                         Report

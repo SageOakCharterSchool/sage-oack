@@ -10,6 +10,18 @@ class StudentAccounts extends Model
     use HasFactory;
     protected $table = "student_accounts";
 
+    // New set of fields from 08/10/2024
+    //(Students1) First Name
+    //(Students1) Last Name
+    //(Enrollments1) Program
+    //(Students1) SSID (State Student ID Number)
+    //(Enrollments1) Grade Level
+    //(Students1) School Email Address
+    //Password
+    //(Students1) Birth Date
+    //SIS
+
+
     protected $fillable = [
         'cycle_id',
         'teacher_id',
@@ -17,15 +29,16 @@ class StudentAccounts extends Model
         'name',
         'students_list',
         'student_id',
-        'column_a',
-        'column_b',
-        'column_c',
-        'column_d',
-        'column_e',
-        'column_f',
-        'column_g',
-        'column_h',
-        'column_i',
+        'password_changed',
+        'column_a', // First Name
+        'column_b', // Last Name
+        'column_c', // Student Id
+        'column_d', // Grade
+        'column_e', // email
+        'column_f', // Password
+        'column_g', // Date of Birth
+        'column_h', // Program
+        'column_i', // SIS
         'column_j',
         'created_by',
     ];
@@ -43,7 +56,21 @@ class StudentAccounts extends Model
 
 
     protected function removeRecordsOnCurrentCycle($cycle) {
-        $this->where('cycle_id',$cycle->id)->delete();
+        // preserves records with password changed
+        $this->where('cycle_id',$cycle->id)
+                ->where('password_changed',0)
+                ->delete();
+    }
+
+    protected function checkIfStudentHasPasswordChangedOnCurrentCycle($cycle,$studentID) {
+        $row = $this->where('cycle_id',$cycle->id)
+                    ->where('password_changed',1)
+                    ->where('student_id',$studentID)
+                    ->first();
+        if ($row) {
+            return true; // has password changed
+        }
+        return false; // no password changed
     }
 
     protected function checkIfStudentListHasRecordsOnCycle($cycle) {
@@ -64,7 +91,7 @@ class StudentAccounts extends Model
     }
 
     protected function getAllRecordsByStudentIDOnCycle($cycle,$studentID) {
-        if (\Auth::user()->role_as == 1) {
+        if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
             $rows = $this->where('cycle_id',$cycle->id)
                         ->where('student_id',$studentID)->get();
         } else {
@@ -101,6 +128,26 @@ class StudentAccounts extends Model
             return $tmp;
         }
         return $tmp->where("cycle_id",$cycle->id)->first();
+    }
+
+    protected function createStudentAccount($request,$cycle) {
+        $data = [
+            'cycle_id' => $cycle->id, //cicly id
+            'created_by' => \Auth::id(), //created_by
+            'teacher_id' => $request->teacher_id,
+            'student_id' => $request->student_id,
+            'column_a' => $request->student_first_name, // first name
+            'column_b' => $request->student_last_name, // last name
+            'column_c' => $request->student_id, // student id
+            'column_d' => $request->student_grade, // grade
+            'column_e' => $request->student_email, // email
+            'column_f' => $request->student_password, // Password
+            'column_g' => $request->student_dob, // Date of Birth
+            'column_h' => "Manually Created",
+            "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+            "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
+        ];
+        StudentAccounts::create($data);
     }
 
 }

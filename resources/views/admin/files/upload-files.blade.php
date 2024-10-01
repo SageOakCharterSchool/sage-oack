@@ -20,7 +20,7 @@
           <a class="nav-link" href="{{ url('/admin/consolidate') }}">Step 3 - Consolidate</a>
         </li>
         <li class="nav-item protectMe">
-          <a class="nav-link  protectMe" href="{{ url('/admin/view-consolidated') }}">Step 4 - Consolidated Report</a>
+          <a class="nav-link  protectMe" href="{{ url('/admin/view-consolidated') }}">Step 4 - View Reports</a>
         </li>
     </ul>
     <div class="row">
@@ -41,7 +41,9 @@
                     </div>
                     <div class="card-footer">
                         <div class="btn-group float-end" role="group" aria-label="File-info">
-                            <button type="button" class="btn btn-outline-warning btn-sm " onclick="window.livewire.emit('showFileUploadInfo','{{$table}}')">File Info</button>
+                            <a type="button" class="btn btn-outline-warning btn-sm " href="/admin/export-file-info/{{$table}}">Export Info CSV</a>
+
+                            <button type="button" class="btn btn-outline-info btn-sm " onclick="window.livewire.emit('showFileUploadInfo','{{$table}}')">File Info</button>
                             <button type="button" class="btn btn-outline-warning btn-sm "  onclick="window.livewire.emit('showLastUploadInfo','{{$table}}')">Last Upload Info</button>
                         </div>
                     </div>

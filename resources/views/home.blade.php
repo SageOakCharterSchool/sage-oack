@@ -27,7 +27,7 @@
                   </p>
                   <div class="text-center mt-5">
                     <a href="/admin/reports"  class="btn btn-danger text " >
-                        Reports
+                        View all students as csv
                     </a>
                 </div>
                 </div>

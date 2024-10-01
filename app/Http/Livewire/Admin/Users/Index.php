@@ -11,8 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\VerificationEmail;
 use App\Mail\AdminNofiticationNewRegistrationEmail;
-
-
+use App\Models\UsersEnabledToImpersonate;
 
 class Index extends Component
 {
@@ -67,7 +66,7 @@ class Index extends Component
             $allAdmins = User::where("role_as",1)->get(); // all admins
             foreach ($allAdmins as $admin) {
                 if (getenv("APP_ENV") == "PROD" || getenv("APP_ENV") == "TEST") {
-                    Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user,$password));
+                    //Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user,$password));
                 } else {
                     Mail::to('jmancera@gmail.com')->send(new AdminNofiticationNewRegistrationEmail($user,$password));
                 }
@@ -172,5 +171,24 @@ class Index extends Component
         $this->email = null;
         $this->status = null;
         $this->user_type = null;
+    }
+
+    public function enableImpersonation($userId) {
+        $this->dispatchBrowserEvent('swal:enable-impersonation', [
+            'type' => 'success',
+            'message' => 'Impersonation enabled Successfully!',
+            'text' => ''
+        ]);
+        UsersEnabledToImpersonate::createImpersonatePermission($userId);
+    }
+
+    public function disableImpersonation($userId) {
+        UsersEnabledToImpersonate::removeImpersonatePermission($userId);
+        $this->dispatchBrowserEvent('swal:disable-impersonation', [
+            'type' => 'success',
+            'message' => 'Impersonation disabled Successfully!',
+            'text' => ''
+        ]);
+
     }
 }

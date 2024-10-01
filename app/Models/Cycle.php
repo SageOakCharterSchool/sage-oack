@@ -23,7 +23,7 @@ class Cycle extends Model
     {
         return (new self())->getTable();
     }
-    
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id', 'created_by');
@@ -32,5 +32,9 @@ class Cycle extends Model
     protected function getCurrentCycle() {
         return $this->whereRaw("'" . date("Y-m-d") . "' BETWEEN date_from and date_to")
                     ->first();
+    }
+
+    protected function getAllCycles() {
+        return $this->orderBy('date_from','asc')->get();
     }
 }

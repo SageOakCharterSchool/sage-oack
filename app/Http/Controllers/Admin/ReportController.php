@@ -18,7 +18,8 @@ class ReportController extends Controller
 
     public function index()
     {
-        return view('reports.reports-list');
+        $cycles = Cycle::getAllCycles();
+        return view('reports.reports-list',compact('cycles'));
     }
 
 
@@ -51,11 +52,19 @@ class ReportController extends Controller
         }
     }
 
-    public function generateConsolidatedReport()
+    public function generateConsolidatedReport($overrideCycle=null)
     {
+        if (!\Auth::user()->isAdmin()) {
+            $overrideCycle=null;
+        }
         LogActivity::addToLog('Generate Consolidated Report');
         $allTablesPerStudent = [];
-        $cycle = Cycle::getCurrentCycle();
+        if (!$overrideCycle) {
+            $cycle = Cycle::getCurrentCycle();
+        } else {
+            $cycle = Cycle::where('id',$overrideCycle)->first();
+        }
+        //dd($cycle,$overrideCycle);
         if ($cycle) {
             if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
                 $rows = Consolidate3::where('cycle_id', $cycle->id)
@@ -73,15 +82,17 @@ class ReportController extends Controller
 
             $html = "";
             foreach ($rows as $row) {
-                $result = FileUploads::generateReport($row->id);
+                $result = FileUploads::generateReport($row->id,$overrideCycle);
                 if (!$result) {
                     continue;
                 }
+                //dd($result);
                 extract($result[0]);
                 $consolidate = $result[1];
                 $isConsolidated = "Y";
                 $html .= view(
-                    'reports/_individual-report',
+                    //'reports/_individual-report',
+                    'reports/_individual-report-v2',
                     compact(
                         'isConsolidated',
                         'isPDF',
@@ -119,6 +130,8 @@ class ReportController extends Controller
                         'elstudents',
                         'sst_reports',
                         'brainpops',
+                        'tutor',
+                        'student_accounts',
                     )
                 )->render();
             }
@@ -207,6 +220,7 @@ class ReportController extends Controller
                     ->where('teacher_id', \Auth::user()->getTeacherId())
                     ->first();
             }
+
             if (!$consolidated) {
                 return view('reports.reports-list');
             }
@@ -228,9 +242,10 @@ class ReportController extends Controller
             if (request()->has('to-pdf')) {
                 $isPDF = 'Y';
             }
-            //dd($rows);
+
             foreach ($rows as $row) {
                 $result = FileUploads::generateReport($row->id);
+
                 if (!$result) {
                     continue;
                 }
@@ -239,6 +254,7 @@ class ReportController extends Controller
                 $consolidate = $result[1];
                 //dd($result);
                 //dd($student);
+                //dd($student_accounts);
                 //dd($sst_reports);
                 //dd($caaspps);
                 //dd($consolidate);
@@ -253,7 +269,8 @@ class ReportController extends Controller
                 //dd($caaspps,$caasppsMath,$caasppsReading);
                 //dd($i_ready_math_eoy_s);
                 $html .= view(
-                    'reports/_individual-report',
+                    //'reports/_individual-report',
+                    'reports/_individual-report-v2',
                     compact(
                         'isConsolidated',
                         'isPDF',
@@ -291,6 +308,8 @@ class ReportController extends Controller
                         'elstudents',
                         'sst_reports',
                         'brainpops',
+                        'tutor',
+                        'student_accounts',
                     )
                 )->render();
                 //dd($consolidate);
@@ -313,9 +332,14 @@ class ReportController extends Controller
 
     public function ListStudents(Request $request)
     {
-
+        $cycle =  Cycle::getCurrentCycle();
         $teacherId = TeacherStudent::getIdFromEmail();
         $myStudents = TeacherStudent::getAllTeacherStudents($teacherId,$request);
-        return view('reports/list-my-students', compact('myStudents'));
+        $teachersAvailable = TeacherStudent::select('teacher_id','first_name','last_name')
+                                ->where('cycle_id',$cycle->id)
+                                ->groupBy('teacher_id','first_name','last_name')
+                                ->orderBy('last_name')
+                                ->get();
+        return view('reports/list-my-students', compact('myStudents','teachersAvailable'));
     }
 }

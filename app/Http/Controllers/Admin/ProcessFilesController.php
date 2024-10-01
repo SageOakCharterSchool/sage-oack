@@ -11,7 +11,8 @@ use Illuminate\Support\Facades\Auth;
 use App\Helpers\LogActivity;
 use Illuminate\Support\Facades\Validator;
 use App\Models\GlobalActions;
-
+use App\Models\StudentAccounts;
+use App\Models\TeacherStudent;
 
 class ProcessFilesController extends Controller
 {
@@ -22,8 +23,10 @@ class ProcessFilesController extends Controller
         }
         LogActivity::addToLog('Show screen to upload Files');
         $cycle = Cycle::getCurrentCycle();
+        //dd($cycle);
         if ($cycle) {
-            $haveRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            //$haveRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            $studentListhasRecords = StudentAccounts::checkIfStudentListHasRecordsOnCycle($cycle);
             $modelInfo = GlobalActions::getModelsExpectedFields();
             return view('admin/files/upload-files');
         } else {
@@ -97,6 +100,7 @@ class ProcessFilesController extends Controller
         return '';
     }
 
+
     public function processFiles() {
         if (!Auth::user()->isAdmin()) {
             return redirect('admin/dashboard');
@@ -104,7 +108,8 @@ class ProcessFilesController extends Controller
         LogActivity::addToLog('Process Files');
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
-            $studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            //$studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            $studentListhasRecords = StudentAccounts::checkIfStudentListHasRecordsOnCycle($cycle);
             return view('admin/files/process-files',compact('studentListhasRecords'));
         } else {
             return view('admin/files/no-cycle');
@@ -118,7 +123,8 @@ class ProcessFilesController extends Controller
         }
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
-            $studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            //$studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            $studentListhasRecords = StudentAccounts::checkIfStudentListHasRecordsOnCycle($cycle);
         }
         $uploadingErrorResults = [];
         $uploadingSuccessResults = [];
@@ -169,7 +175,8 @@ class ProcessFilesController extends Controller
         LogActivity::addToLog('Consolidate Files');
         $cycle = Cycle::getCurrentCycle();
         if ($cycle) {
-            $studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            //$studentListhasRecords = StudentList::checkIfStudentListHasRecordsOnCycle($cycle);
+            $studentListhasRecords = StudentAccounts::checkIfStudentListHasRecordsOnCycle($cycle);
             return view('admin/files/consolidate',compact('studentListhasRecords'));
         } else {
             return view('admin/files/no-cycle');
@@ -186,15 +193,39 @@ class ProcessFilesController extends Controller
             \Session::flash('error-message', 'Please confirm you want to run the process');
             return redirect('/admin/consolidate');
         }
-        $result = FileUploads::consolidateFiles();
-        if ($result) {
-            \Session::flash('success-message', 'Consolidation process finished successfully, records generated ' . $result);
+        // check if teacher_student has been uploaded for the current cycle
+        if (!TeacherStudent::checkIfTeacherStudentHasRecordsOnCycle()) {
+            \Session::flash('error-message', 'Consolidation process FAILED due no data on Teacher Student for this cycle ');
         } else {
-            \Session::flash('error-message', 'Consolidation process FAILED due wrong Cycle, records generated ' . $result);
+            $result = FileUploads::consolidateFiles();
+            if ($result) {
+                \Session::flash('success-message', 'Consolidation process finished successfully, records generated ' . $result);
+            } else {
+                \Session::flash('error-message', 'Consolidation process FAILED due wrong Cycle, records generated ' . $result);
+            }
         }
         return redirect('/admin/consolidate');
 
     }
 
+    public function exportFileInfoToCSV($table) {
+        $modelInfo = GlobalActions::fullMapping($table);
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => "attachment; filename=\"$table.csv\"",
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
+        ];
+        $callback = function() use ($table, $modelInfo)
+        {
+            $handle = fopen('php://output', 'w');
+            fputcsv($handle, array_keys($modelInfo));
+            fputcsv($handle, $modelInfo );
+            fclose(($handle));
+        };
+        //return Response::download($table, 'tweets.csv', $headers);
+        return response()->stream($callback, 200, $headers)->send();
+    }
 
 }

@@ -11,10 +11,12 @@
                 <div class="card-header">
                     <h4>
                         Users Management
-                        <button type="button" class="btn btn-primary float-end" data-bs-toggle="modal"
-                            data-bs-target="#user-add-modal">
-                            Add New User
-                        </button>
+                        @if (Auth::user()->isAdmin())
+                            <button type="button" class="btn btn-primary float-end" data-bs-toggle="modal"
+                                data-bs-target="#user-add-modal">
+                                Add New User
+                            </button>
+                        @endif
                     </h4>
                 </div>
                 <div class="card-body">
@@ -45,14 +47,14 @@
                                     <th>{{ $user->id }}</th>
                                     <th>{{ $user->name }}</th>
                                     <th>{{ $user->email }}</th>
-                                    <th>{{ $user->role_as == 0 ? 'Student' : ($user->role_as == 2 ? 'Teacher' : ($user->role_as == 3 ? 'Manager' :   'Admin')) }}
+                                    <th>{{ $user->role_as == 0 ? 'Student' : ($user->role_as == 2 ? 'Teacher' : ($user->role_as == 3 ? 'Manager' : 'Admin')) }}
                                     </th>
                                     <th>{{ $user->status == 0 ? 'Inactive' : 'Active' }}</th>
                                     <th>{{ $user->email_verified == 0 ? 'No' : 'Yes' }}</th>
                                     <th>{{ $user->created_at }}</th>
                                     <th>{{ $user->last_login }}</th>
                                     <th>
-                                        @if (\Auth::user()->role_as == 1)
+
                                         <div class="btn-group" role="group"
                                             aria-label="Button group with nested dropdown">
 
@@ -63,36 +65,71 @@
                                                     Options
                                                 </button>
                                                 <ul class="dropdown-menu" aria-labelledby="btnGroupDrop1">
-                                                    <li><a class="dropdown-item" wire:click="alertResendEmail({{ $user->id }})">Resend Email</a></li>
-                                                    <li>
+                                                    @if (Auth::user()->isAdmin())
+                                                        <li><a class="dropdown-item"
+                                                                wire:click="alertResendEmail({{ $user->id }})">Resend
+                                                                Email</a></li>
+                                                    @endif
+                                                    @if (Auth::user()->isAdmin())
+                                                        @if (!\App\Models\UsersEnabledToImpersonate::checkIfUserHasImpersonatePermissions($user->id))
+                                                        <li>
+                                                            <a class="dropdown-item"
+                                                                wire:click="enableImpersonation({{ $user->id }})">Enable Impersonation</a>
+                                                        </li>
+                                                        @else
+                                                        <li>
+                                                            <a class="dropdown-item"
+                                                                wire:click="disableImpersonation({{ $user->id }})">Disable Impersonation</a>
+                                                        </li>
+                                                        @endif
+                                                    @endif
+                                                    @if (Auth::user()->isAdmin())
                                                         @if ($user->email_verified != 0)
-                                                            <a class="dropdown-item"
-                                                                href="{{ url('/admin/impersonate/' . $user->id . '') }}">Impersonate
-                                                                User</a>
+                                                            <li>
+                                                                <a class="dropdown-item"
+                                                                    href="{{ url('/admin/impersonate/' . $user->id . '') }}">Impersonate
+                                                                    User</a>
+                                                            </li>
                                                         @endif
-                                                    </li>
-                                                    <li>
-                                                        @if ($user->email_verified != 0)
-                                                            <a class="dropdown-item"
-                                                                href="{{ url('/admin/user/' . $user->id . '/edit') }}">Edit
-                                                                User</a>
+                                                    @else
+                                                        @if (\App\Models\UsersEnabledToImpersonate::checkIfUserHasImpersonatePermissions(Auth::user()->id))
+                                                            @if ($user->email_verified != 0)
+                                                                <li>
+                                                                    <a class="dropdown-item"
+                                                                        href="{{ url('/admin/impersonate/' . $user->id . '') }}">Impersonate
+                                                                        User</a>
+                                                                </li>
+                                                            @endif
                                                         @endif
-                                                    </li>
-                                                    <li>
-                                                        @if ($user->email_verified != 0 and $user->role_as == 2)
-                                                            <a class="dropdown-item"
-                                                                href="{{ url('/admin/user/' . $user->id . '/show-students-feed') }}">Show sources</a>
-                                                        @endif
-                                                    </li>
-                                                    <li><a class="dropdown-item"
-                                                            wire:click="alertConfirm({{ $user->id }})">Delete
-                                                            User</a></li>
+                                                    @endif
+
+                                                    @if (Auth::user()->isAdmin())
+                                                        <li>
+                                                            @if ($user->email_verified != 0)
+                                                                <a class="dropdown-item"
+                                                                    href="{{ url('/admin/user/' . $user->id . '/edit') }}">Edit
+                                                                    User</a>
+                                                            @endif
+                                                        </li>
+                                                    @endif
+                                                    @if (Auth::user()->isAdmin())
+                                                        <li>
+                                                            @if ($user->email_verified != 0 and $user->role_as == 2)
+                                                                <a class="dropdown-item"
+                                                                    href="{{ url('/admin/user/' . $user->id . '/show-students-feed') }}">Show
+                                                                    sources</a>
+                                                            @endif
+                                                        </li>
+                                                    @endif
+                                                    @if (Auth::user()->isAdmin())
+                                                        <li><a class="dropdown-item"
+                                                                wire:click="alertConfirm({{ $user->id }})">Delete
+                                                                User</a></li>
+                                                    @endif
                                                 </ul>
                                             </div>
                                         </div>
-                                        @else
-                                            &nbsp;
-                                        @endif
+
 
                                     </th>
                                 </tr>
@@ -164,6 +201,21 @@
                         window.livewire.emit('resendRegistrationEmail', event.detail.id);
                     }
                 });
+        });
+        window.addEventListener('swal:enable-impersonation', event => {
+            swal({
+                    title: event.detail.message,
+                    text: event.detail.text,
+                    icon: event.detail.type,
+                })
+
+        });
+        window.addEventListener('swal:disable-impersonation', event => {
+            swal({
+                title: event.detail.message,
+                text: event.detail.text,
+                icon: event.detail.type,
+            });
         });
     </script>
 @endpush

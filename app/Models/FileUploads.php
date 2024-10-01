@@ -111,11 +111,16 @@ class FileUploads extends Model
         }
         $criticalError = 0;
         $fileToUploadInfo = FileUploads::returnFileToUploadInfo($table);
-        //dd($fileToUploadInfo);
+        //dd($fileToUploadInfo,$table);
         if ($fileToUploadInfo) {
             $tableColumnInfo = DB::select('SHOW FULL COLUMNS FROM '. $table);
             if ($table == "teacher_students") {
                 $numOfColumns = count($tableColumnInfo) - 9; // remove ids
+            } else if ($table == "student_accounts") {
+                $numOfColumns = count($tableColumnInfo) - 8; // remove ids
+            } else if ($table == "easy_cbm_falls") {
+                $numOfColumns = count($tableColumnInfo) - 13; // remove ids
+                //dd($fileToUploadInfo,$table,$numOfColumns,count($tableColumnInfo));
             } else {
                 $numOfColumns = count($tableColumnInfo) - 7; // remove ids
             }
@@ -146,7 +151,8 @@ class FileUploads extends Model
                                 }
                             }
                         }
-                        if ($numOfColumns < count($data)) {
+                        //dd($data);
+                        if ($numOfColumns > count($data)) {
                             $tmpMsg = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
                             $fileErrors[] = $tmpMsg;
                             if ($hasError==0) {
@@ -155,7 +161,7 @@ class FileUploads extends Model
                             }
                             $hasError = 1;
                         }
-                        if ($numOfColumns < count($data)) {
+                        if ($numOfColumns > count($data)) {
                             $fileErrors[] = 'Row ' . $row . ' has ' . count($data) . ' columns and we are expecting ' .  $numOfColumns;
                             //$hasError = 1;
                         }
@@ -235,67 +241,70 @@ class FileUploads extends Model
                 //$row[2] = encrypt($row[2]); //HIPPA & ERPA
             }
             $i = 0;
+
             $data = [
                 'created_by' => Auth::id(), //created_by
                 'student_id' => $row[2], //student_id
                 'cycle_id' => $cycle->id, //student_id
-                'column_a'  => $row[$i++], //last
-                'column_b'  => $row[$i++], //first
-                'column_c'  => $row[$i++], //student_id
-                'column_d'  => $row[$i++], //student_dob
-                'column_e'  => $row[$i++], //student_easycbmid
-                'column_f'  => $row[$i++], //student_gender
-                'column_g'  => $row[$i++], //student_grade
-                'column_h'  => $row[$i++], //student_sped
-                'column_i'  => $row[$i++], //student_ethnicity
-                'column_j'  => $row[$i++], //student_race
-                'column_k'  => $row[$i++], //student_ell
-                'column_l'  => $row[$i++], //student_active
-                'column_m'  => $row[$i++], //building_name
-                'column_n'  => $row[$i++], //district_data_1
-                'column_o'  => $row[$i++], //district_data_2
-                'column_p'  => $row[$i++], //district_data_3
-                'column_q'  => $row[$i++], //district_data_4
-                'column_r'  => $row[$i++], //district_data_5
-                'column_s'  => $row[$i++], //letter_names_score
-                'column_t'  => $row[$i++], //letter_names_percentile
-                'column_u'  => $row[$i++], //letter_names_accuracy
-                'column_v'  => $row[$i++], //letter_sounds_score
-                'column_w'  => $row[$i++], //letter_sounds_percentile
-                'column_x'  => $row[$i++], //letter_sounds_accuracy
-                'column_y'  => $row[$i++], //proficient_reading_score
-                'column_z'  => $row[$i++], //proficient_reading_percentile
-                'column_aa'  => $row[$i++], //proficient_reading_accuracy
-                'column_ab'  => $row[$i++], //Lexile Suggestion
-                'column_ac'  => $row[$i++], //passage_reading_fluency_score
-                'column_ad'  => $row[$i++], //passage_reading_fluency_percentile
-                'column_ae'  => $row[$i++], //passage_reading_fluency_accuracy
-                'column_af'  => $row[$i++], //phoneme_segmenting_score
-                'column_ag'  => $row[$i++], //phoneme_segmenting_percentile
-                'column_ah'  => $row[$i++], //phoneme_segmenting_accuracy
-                'column_ai'  => $row[$i++], //vocabulary_score
-                'column_aj'  => $row[$i++], //vocabulary_percentile
-                'column_ak'  => $row[$i++], //vocabulary_accuracy
-                'column_al'  => $row[$i++], //word_reading_fluency_score
-                'column_am'  => $row[$i++], //word_reading_fluency_percentile
-                'column_an'  => $row[$i++], //word_reading_fluency_accuracy
-                'column_ao'  => $row[$i++], //proficient_math_benchmark_score
-                'column_ap'  => $row[$i++], //proficient_math_benchmark_percentile
-                'column_aq'  => $row[$i++], //proficient_math_benchmark_accuracy
-                'column_ar'  => $row[$i++], //proficient_math_benchmark_sp_count
-                'column_as'  => $row[$i++], //reading_risk
-                'column_at'  => $row[$i++], //math_risk
-                'column_au'  => $row[$i++], //date_of_assessment
-                'column_av'  => $row[$i++], //academic_year
-                'column_aw'  => $row[$i++], //season
-                'column_ax'  => $row[$i++], //rows_for_this_student
-                'column_ay'  => $row[$i++],
-                'column_az'  => $row[$i++],
-                'column_ba'  => $row[$i++],
-                'column_bb'  => $row[$i++],
-                'column_bx'  => $row[$i++],
-                'column_bd'  => $row[$i++],
-                'column_be'  => $row[$i++],
+                'column_a'  =>  $row[0], //last
+                'column_b'  =>  $row[1], //first
+                'column_c'  =>  $row[2], //student_id
+                'column_d'  =>  $row[3], //student_dob
+                'column_e'  =>  $row[4], //student_easycbmid
+                'column_f'  =>  $row[5], //student_gender
+                'column_g'  =>  $row[6], //student_grade
+                'column_h'  =>  $row[7], //student_sped
+                'column_i'  =>  $row[8], //student_ethnicity
+                'column_j'  =>  $row[9], //student_race
+                'column_k'  =>  $row[10], //student_ell
+                'column_l'  =>  $row[11], //student_active
+                'column_m'  =>  $row[12], //building_name
+                'column_n'  =>  $row[13], //district_data_1
+                'column_o'  =>  $row[14], //district_data_2
+                'column_p'  =>  $row[15], //district_data_3
+                'column_q'  =>  $row[16], //district_data_4
+                'column_r'  =>  $row[17], //district_data_5
+                'column_s'  =>  $row[18], //letter_names_score
+                'column_t'  =>  $row[19], //letter_names_percentile
+                'column_u'  =>  $row[20], //letter_names_accuracy
+                'column_v'  =>  $row[21], //letter_sounds_score
+                'column_w'  =>  $row[22], //letter_sounds_percentile
+                'column_x'  =>  $row[23], //letter_sounds_accuracy
+                'column_y'  =>  $row[28], //proficient_reading_score
+                'column_z'  =>  $row[29], //proficient_reading_percentile
+                'column_aa'  => $row[30], //proficient_reading_accuracy
+                'column_ab'  => $row[31], //Lexile Suggestion
+                'column_ac'  => $row[32], //passage_reading_fluency_score
+                'column_ad'  => $row[33], //passage_reading_fluency_percentile
+                'column_ae'  => $row[34], //passage_reading_fluency_accuracy
+                'column_af'  => $row[35], //phoneme_segmenting_score
+                'column_ag'  => $row[36], //phoneme_segmenting_percentile
+                'column_ah'  => $row[37], //phoneme_segmenting_accuracy
+                'column_ai'  => $row[38], //vocabulary_score
+                'column_aj'  => $row[39], //vocabulary_percentile
+                'column_ak'  => '', //vocabulary_accuracy
+                'column_al'  => '', //word_reading_fluency_score
+                'column_am'  => '', //word_reading_fluency_percentile
+                'column_an'  => '', //word_reading_fluency_accuracy
+                'column_ao'  => $row[40], //proficient_math_benchmark_score
+                'column_ap'  => $row[41], //proficient_math_benchmark_percentile
+                'column_aq'  => $row[42], //proficient_math_benchmark_accuracy
+                'column_ar'  => $row[43], //proficient_math_benchmark_sp_count
+                'column_as'  => $row[44], //reading_risk
+                'column_at'  => $row[45], //math_risk
+                'column_au'  => $row[46], //date_of_assessment
+                'column_av'  => $row[47], //academic_year
+                'column_aw'  => $row[48], //season
+                'column_ax'  => $row[49], //rows_for_this_student
+                'column_ay'  => '',
+                'column_az'  => '',
+                'column_ba'  => '',
+                'column_bb'  => '',
+                'column_bx'  => '',
+                'column_bd'  => '',
+                'column_be'  => '',
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -357,6 +366,8 @@ class FileUploads extends Model
                 'column_w' => $row[$i++], //accuracy
                 'column_x' => $row[$i++], //date_given
                 'column_y' => $row[$i++], //academic_year
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -405,6 +416,8 @@ class FileUploads extends Model
                 'column_l' => $row[$i++], //MINS_SPENT_IN_SCIENCE
                 'column_m' => $row[$i++], //TEACHERS
                 'column_n' => $row[$i++], //SCHOOLS
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -502,6 +515,8 @@ class FileUploads extends Model
                 'column_bf' => $row[$i++], //Homeless Youth
                 'column_bg' => $row[$i++], //Student with Disabilities
                 // 'column_bh' => $row[$i++], //Transitional Kindergarten
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
 
             ];
             $bulkData[] = $data;
@@ -624,6 +639,8 @@ class FileUploads extends Model
                 // 'column_ce' => $row[$i++], //Instruction: Overall Lessons Completed
                 // 'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
                 // 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -745,6 +762,8 @@ class FileUploads extends Model
                 // 'column_ce' => $row[$i++], //Instruction: Overall Lessons Completed
                 // 'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
                 // 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -851,6 +870,8 @@ class FileUploads extends Model
                 'column_bp' => $row[$i++], //Homeless Youth
                 'column_bq' => $row[$i++], //Student with Disabilities
                 // 'column_br' => $row[$i++], //Transitional Kindergarten
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -972,7 +993,8 @@ class FileUploads extends Model
                 // 'column_ce' => $row[$i++], //Instruction: Overall Lessons Completed
                 // 'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
                 // 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
-
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1094,7 +1116,8 @@ class FileUploads extends Model
                 // 'column_ce' => $row[$i++], //Instruction: Overall Lessons Completed
                 // 'column_cf' => $row[$i++], //Instruction: Overall Pass Rate (%)
                 // 'column_cg' => $row[$i++], //Instruction: Overall Time on Task (min)
-
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
 
             $bulkData[] = $data;
@@ -1140,7 +1163,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //Qualifying Subject
                 'column_g' => $row[$i++], //Teacher Name
                 'column_h' => $row[$i++], //Read 180 Minutes
-
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1186,6 +1210,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //Qualifying Subject
                 'column_g' => $row[$i++], //Teacher Name
                 'column_h' => $row[$i++], //Read 180 Minutes
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1226,6 +1252,8 @@ class FileUploads extends Model
                 'column_b' => $row[$i++], //Student First Name
                 'column_c' => $row[$i++], //Teacher
                 'column_d' => $row[$i++], //Report
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
 
             $bulkData[] = $data;
@@ -1292,6 +1320,8 @@ class FileUploads extends Model
                 'column_ac' => $row[$i++], //Latest Change in NCE
                 'column_ad' => $row[$i], //student id
                 'student_id' => $row[$i], //student_id
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1358,6 +1388,8 @@ class FileUploads extends Model
                 'column_ad' => $row[$i++], //Latest Change in Est. ORF
                 'column_ae' => $row[$i], //student id
                 'student_id' => $row[$i], //student_id
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1440,6 +1472,8 @@ class FileUploads extends Model
                 'column_as' => $row[$i++], //Domain Group 11
                 'column_at' => $row[$i++], //Domain 11
                 'column_au' => $row[$i++], //Domain Score 11
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1515,6 +1549,8 @@ class FileUploads extends Model
                 'column_am' => $row[$i++], //Domain Group 8
                 'column_an' => $row[$i++], //Domain 8
                 'column_ao' => $row[$i++], //Domain Score 8
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1580,6 +1616,8 @@ class FileUploads extends Model
                 'column_ac' => $row[$i++], //Latest Change in NCE
                 'column_ad' => $row[$i], //student id
                 'student_id' => $row[$i], //student_id
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1646,6 +1684,8 @@ class FileUploads extends Model
                 'column_ad' => $row[$i++], //Latest Change in Est. ORF
                 'column_ae' => $row[$i], //Student id
                 'student_id' => $row[$i], //student_id
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1709,6 +1749,8 @@ class FileUploads extends Model
                 'column_y' => $row[$i++], //Growth Easycbm points/percent
                 'column_z' => $row[$i++], //Class info link
                 'column_aa' => $row[$i++], //Notes
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1753,6 +1795,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //Qualifying Subject
                 'column_g' => $row[$i++], //Teacher Name
                 'column_h' => $row[$i++], //VMATH Minutes
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1798,6 +1842,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //Qualifying Subject
                 'column_g' => $row[$i++], //Teacher Name
                 'column_h' => $row[$i++], //VMATH Minutes
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -1859,32 +1905,109 @@ class FileUploads extends Model
                 'column_v' => $row[$i++], //Year-to-Date Overall Time on Task (min)
                 'column_w' => $row[$i++], //Year-to-Date Overall Lessons Passed
                 'column_x' => $row[$i++], //Year-to-Date Overall Lessons Completed
-                // 'column_y' => $row[$i++], //Year-to-Date Overall % Lessons Passed
-                // 'column_z' => $row[$i++], //Year-to-Date Phonological Awareness Time on Task (min)
-                // 'column_aa' => $row[$i++], //Year-to-Date Phonological Awareness Lessons Passed
-                // 'column_ab' => $row[$i++], //Year-to-Date Phonological Awareness Lessons Completed
-                // 'column_ac' => $row[$i++], //Year-to-Date Phonological Awareness % Lessons Passed
-                // 'column_ad' => $row[$i++], //Year-to-Date Phonics Time on Task (min)
-                // 'column_ae' => $row[$i++], //Year-to-Date Phonics Lessons Passed
-                // 'column_af' => $row[$i++], //Year-to-Date Phonics Lessons Completed
-                // 'column_ag' => $row[$i++], //Year-to-Date Phonics % Lessons Passed
-                // 'column_ah' => $row[$i++], //Year-to-Date High-Frequency Words Time on Task (min)
-                // 'column_ai' => $row[$i++], //Year-to-Date High-Frequency Words Lessons Passed
-                // 'column_aj' => $row[$i++], //Year-to-Date High-Frequency Words Lessons Completed
-                // 'column_ak' => $row[$i++], //Year-to-Date High-Frequency Words % Lessons Passed
-                // 'column_al' => $row[$i++], //Year-to-Date Vocabulary Time on Task (min)
-                // 'column_am' => $row[$i++], //Year-to-Date Vocabulary Lessons Passed
-                // 'column_an' => $row[$i++], //Year-to-Date Vocabulary Lessons Completed
-                // 'column_ao' => $row[$i++], //Year-to-Date Vocabulary % Lessons Passed
-                // 'column_ap' => $row[$i++], //Year-to-Date Comprehension Time on Task (min)
-                // 'column_aq' => $row[$i++], //Year-to-Date Comprehension Lessons Passed
-                // 'column_ar' => $row[$i++], //Year-to-Date Comprehension Lessons Completed
-                // 'column_as' => $row[$i++], //Year-to-Date Comprehension % Lessons Passed
-                // 'column_at' => $row[$i++], //Year-to-Date Comprehension: Close Reading Time on Task (min)
-                // 'column_au' => $row[$i++], //Year-to-Date Comprehension: Close Reading Lessons Passed
-                // 'column_av' => $row[$i++], //Year-to-Date Comprehension: Close Reading Lessons Completed
-                // 'column_aw' => $row[$i++], //Year-to-Date Comprehension: Close Reading % Lessons Passed
-
+                'column_y' => $row[$i++], //Year-to-Date Overall % Lessons Passed
+                'column_z' => $row[$i++], //Year-to-Date Phonological Awareness Time on Task (min)
+                'column_aa' => $row[$i++], //Year-to-Date Phonological Awareness Lessons Passed
+                'column_ab' => $row[$i++], //Year-to-Date Phonological Awareness Lessons Completed
+                'column_ac' => $row[$i++], //Year-to-Date Phonological Awareness % Lessons Passed
+                'column_ad' => $row[$i++], //Year-to-Date Phonics Time on Task (min)
+                'column_ae' => $row[$i++], //Year-to-Date Phonics Lessons Passed
+                'column_af' => $row[$i++], //Year-to-Date Phonics Lessons Completed
+                'column_ag' => $row[$i++], //Year-to-Date Phonics % Lessons Passed
+                'column_ah' => $row[$i++], //Year-to-Date High-Frequency Words Time on Task (min)
+                'column_ai' => $row[$i++], //Year-to-Date High-Frequency Words Lessons Passed
+                'column_aj' => $row[$i++], //Year-to-Date High-Frequency Words Lessons Completed
+                'column_ak' => $row[$i++], //Year-to-Date High-Frequency Words % Lessons Passed
+                'column_al' => $row[$i++], //Year-to-Date Vocabulary Time on Task (min)
+                'column_am' => $row[$i++], //Year-to-Date Vocabulary Lessons Passed
+                'column_an' => $row[$i++], //Year-to-Date Vocabulary Lessons Completed
+                'column_ao' => $row[$i++], //Year-to-Date Vocabulary % Lessons Passed
+                'column_ap' => $row[$i++], //Year-to-Date Comprehension Time on Task (min)
+                'column_aq' => $row[$i++], //Year-to-Date Comprehension Lessons Passed
+                'column_ar' => $row[$i++], //Year-to-Date Comprehension Lessons Completed
+                'column_as' => $row[$i++], //Year-to-Date Comprehension % Lessons Passed
+                'column_at' => $row[$i++], //Year-to-Date Comprehension: Close Reading Time on Task (min)
+                'column_au' => $row[$i++], //Year-to-Date Comprehension: Close Reading Lessons Passed
+                'column_av' => $row[$i++], //Year-to-Date Comprehension: Close Reading Lessons Completed
+                'column_aw' => $row[$i++], //Year-to-Date Comprehension: Close Reading % Lessons Passed
+                'column_ax' => $row[$i++],
+                'column_ay' => $row[$i++],
+                'column_az' => $row[$i++],
+                'column_ba' => $row[$i++],
+                'column_bb' => $row[$i++],
+                'column_bc' => $row[$i++],
+                'column_bd' => $row[$i++],
+                'column_be' => $row[$i++],
+                'column_bf' => $row[$i++],
+                'column_bg' => $row[$i++],
+                'column_bh' => $row[$i++],
+                'column_bi' => $row[$i++],
+                'column_bj' => $row[$i++],
+                'column_bk' => $row[$i++],
+                'column_bl' => $row[$i++],
+                'column_bm' => $row[$i++],
+                'column_bn' => $row[$i++],
+                'column_bo' => $row[$i++],
+                'column_bp' => $row[$i++],
+                'column_bq' => $row[$i++],
+                'column_br' => $row[$i++],
+                'column_bs' => $row[$i++],
+                'column_bt' => $row[$i++],
+                'column_bu' => $row[$i++],
+                'column_bv' => $row[$i++],
+                'column_bw' => $row[$i++],
+                'column_bx' => $row[$i++],
+                'column_by' => $row[$i++],
+                'column_bz' => $row[$i++],
+                'column_ca' => $row[$i++],
+                'column_cb' => $row[$i++],
+                'column_cc' => $row[$i++],
+                'column_cd' => $row[$i++],
+                'column_ce' => $row[$i++],
+                'column_cf' => $row[$i++],
+                'column_cg' => $row[$i++],
+                'column_ch' => $row[$i++],
+                'column_ci' => $row[$i++],
+                'column_cj' => $row[$i++],
+                'column_ck' => $row[$i++],
+                'column_cl' => $row[$i++],
+                'column_cm' => $row[$i++],
+                'column_cn' => $row[$i++],
+                'column_co' => $row[$i++],
+                'column_cp' => $row[$i++],
+                'column_cq' => $row[$i++],
+                'column_cr' => $row[$i++],
+                'column_cs' => $row[$i++],
+                'column_ct' => $row[$i++],
+                'column_cu' => $row[$i++],
+                'column_cv' => $row[$i++],
+                'column_cw' => $row[$i++],
+                'column_cx' => $row[$i++],
+                'column_cy' => $row[$i++],
+                'column_cz' => $row[$i++],
+                'column_da' => $row[$i++],
+                'column_db' => $row[$i++],
+                'column_dc' => $row[$i++],
+                'column_dd' => $row[$i++],
+                'column_de' => $row[$i++],
+                'column_df' => $row[$i++],
+                'column_dg' => $row[$i++],
+                'column_dh' => $row[$i++],
+                'column_di' => $row[$i++],
+                'column_dj' => $row[$i++],
+                'column_dk' => $row[$i++],
+                'column_dl' => $row[$i++],
+                'column_dm' => $row[$i++],
+                'column_dn' => $row[$i++],
+                'column_do' => $row[$i++],
+                'column_dp' => $row[$i++],
+                'column_dq' => $row[$i++],
+                'column_dr' => $row[$i++],
+                'column_ds' => $row[$i++],
+                'column_dt' => $row[$i++],
+                'column_du' => $row[$i++],
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
 
             ];
             $bulkData[] = $data;
@@ -1945,25 +2068,102 @@ class FileUploads extends Model
                 'column_u' => $row[$i++], //Most Recent Lesson Completion Date
                 'column_v' => $row[$i++], //Year-to-Date Overall Time on Task (min)
                 'column_w' => $row[$i++], //Year-to-Date Overall Lessons Passed
-                // 'column_x' => $row[$i++], //Year-to-Date Overall Lessons Completed
-                // 'column_y' => $row[$i++], //Year-to-Date Overall % Lessons Passed
-                // 'column_z' => $row[$i++], //Year-to-Date Number and Operations Time on Task (min)
-                // 'column_aa' => $row[$i++], //Year-to-Date Number and Operations Lessons Passed
-                // 'column_ab' => $row[$i++], //Year-to-Date Number and Operations Lessons Completed
-                // 'column_ac' => $row[$i++], //Year-to-Date Number and Operations % Lessons Passed
-                // 'column_ad' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Time on Task (min)
-                // 'column_ae' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Lessons Passed
-                // 'column_af' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Lessons Completed
-                // 'column_ag' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking % Lessons Passed
-                // 'column_ah' => $row[$i++], //Year-to-Date Measurement and Data Time on Task (min)
-                // 'column_ai' => $row[$i++], //Year-to-Date Measurement and Data Lessons Passed
-                // 'column_aj' => $row[$i++], //Year-to-Date Measurement and Data Lessons Completed
-                // 'column_ak' => $row[$i++], //Year-to-Date Measurement and Data % Lessons Passed
-                // 'column_al' => $row[$i++], //Year-to-Date Geometry Time on Task (min)
-                // 'column_am' => $row[$i++], //Year-to-Date Geometry Lessons Passed
-                // 'column_an' => $row[$i++], //Year-to-Date Geometry Lessons Completed
-                // 'column_ao' => $row[$i++], //Year-to-Date Geometry % Lessons Passed
-
+                'column_x' => $row[$i++], //Year-to-Date Overall Lessons Completed
+                'column_y' => $row[$i++], //Year-to-Date Overall % Lessons Passed
+                'column_z' => $row[$i++], //Year-to-Date Number and Operations Time on Task (min)
+                'column_aa' => $row[$i++], //Year-to-Date Number and Operations Lessons Passed
+                'column_ab' => $row[$i++], //Year-to-Date Number and Operations Lessons Completed
+                'column_ac' => $row[$i++], //Year-to-Date Number and Operations % Lessons Passed
+                'column_ad' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Time on Task (min)
+                'column_ae' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Lessons Passed
+                'column_af' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking Lessons Completed
+                'column_ag' => $row[$i++], //Year-to-Date Algebra and Algebraic Thinking % Lessons Passed
+                'column_ah' => $row[$i++], //Year-to-Date Measurement and Data Time on Task (min)
+                'column_ai' => $row[$i++], //Year-to-Date Measurement and Data Lessons Passed
+                'column_aj' => $row[$i++], //Year-to-Date Measurement and Data Lessons Completed
+                'column_ak' => $row[$i++], //Year-to-Date Measurement and Data % Lessons Passed
+                'column_al' => $row[$i++], //Year-to-Date Geometry Time on Task (min)
+                'column_am' => $row[$i++], //Year-to-Date Geometry Lessons Passed
+                'column_an' => $row[$i++], //Year-to-Date Geometry Lessons Completed
+                'column_ao' => $row[$i++], //Year-to-Date Geometry % Lessons Passed
+                'column_ap' => $row[$i++],
+                'column_aq' => $row[$i++],
+                'column_ar' => $row[$i++],
+                'column_as' => $row[$i++],
+                'column_at' => $row[$i++],
+                'column_au' => $row[$i++],
+                'column_av' => $row[$i++],
+                'column_aw' => $row[$i++],
+                'column_ax' => $row[$i++],
+                'column_ay' => $row[$i++],
+                'column_az' => $row[$i++],
+                'column_ba' => $row[$i++],
+                'column_bb' => $row[$i++],
+                'column_bc' => $row[$i++],
+                'column_bd' => $row[$i++],
+                'column_be' => $row[$i++],
+                'column_bf' => $row[$i++],
+                'column_bg' => $row[$i++],
+                'column_bh' => $row[$i++],
+                'column_bi' => $row[$i++],
+                'column_bj' => $row[$i++],
+                'column_bk' => $row[$i++],
+                'column_bl' => $row[$i++],
+                'column_bm' => $row[$i++],
+                'column_bn' => $row[$i++],
+                'column_bo' => $row[$i++],
+                'column_bp' => $row[$i++],
+                'column_bq' => $row[$i++],
+                'column_br' => $row[$i++],
+                'column_bs' => $row[$i++],
+                'column_bt' => $row[$i++],
+                'column_bu' => $row[$i++],
+                'column_bv' => $row[$i++],
+                'column_bw' => $row[$i++],
+                'column_bx' => $row[$i++],
+                'column_by' => $row[$i++],
+                'column_bz' => $row[$i++],
+                'column_ca' => $row[$i++],
+                'column_cb' => $row[$i++],
+                'column_cc' => $row[$i++],
+                'column_cd' => $row[$i++],
+                'column_ce' => $row[$i++],
+                'column_cf' => $row[$i++],
+                'column_cg' => $row[$i++],
+                'column_ch' => $row[$i++],
+                'column_ci' => $row[$i++],
+                'column_cj' => $row[$i++],
+                'column_ck' => $row[$i++],
+                'column_cl' => $row[$i++],
+                'column_cm' => $row[$i++],
+                'column_cn' => $row[$i++],
+                'column_co' => $row[$i++],
+                'column_cp' => $row[$i++],
+                'column_cq' => $row[$i++],
+                'column_cr' => $row[$i++],
+                'column_cs' => $row[$i++],
+                'column_ct' => $row[$i++],
+                'column_cu' => $row[$i++],
+                'column_cv' => $row[$i++],
+                'column_cw' => $row[$i++],
+                'column_cx' => $row[$i++],
+                'column_cy' => $row[$i++],
+                'column_cz' => $row[$i++],
+                'column_ca' => $row[$i++],
+                'column_db' => $row[$i++],
+                'column_dc' => $row[$i++],
+                'column_dd' => $row[$i++],
+                'column_de' => $row[$i++],
+                'column_df' => $row[$i++],
+                'column_dg' => $row[$i++],
+                'column_dh' => $row[$i++],
+                'column_di' => $row[$i++],
+                'column_dj' => $row[$i++],
+                'column_dk' => $row[$i++],
+                'column_dl' => $row[$i++],
+                'column_dm' => $row[$i++],
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2028,6 +2228,8 @@ class FileUploads extends Model
                 'column_y' => $row[$i++], //Growth Easycbm points/percent
                 'column_z' => $row[$i++], //Class info link
                 'column_aa' => $row[$i++], //Notes
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2073,6 +2275,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //44995
                 'column_g' => $row[$i++], //44996
                 'column_h' => $row[$i++], //Percentage of attendance
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2118,6 +2322,8 @@ class FileUploads extends Model
                 'column_f' => $row[$i++], //44995
                 'column_g' => $row[$i++], //44996
                 'column_h' => $row[$i++], //Percentage of attendance
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2175,6 +2381,8 @@ class FileUploads extends Model
                 'column_h' => $row[7],
                 'column_i' => $row[8],
                 'column_j' => $row[9],
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             //TeacherStudent::create($data);
             $bulkData[] = $data;
@@ -2579,6 +2787,8 @@ class FileUploads extends Model
                 'column_mw' => $row[$i++], //UIN
                 'column_mx' => $row[$i++], //Blank50
                 'column_my' => $row[$i++], //EndofRecord
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2680,6 +2890,8 @@ class FileUploads extends Model
                 'column_bg' => $row[$i++], //Overall 22/23
                 'column_bh' => $row[$i++], //Overall 23/24
                 'column_bi' => $row[$i++], //General
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
 
             ];
             $bulkData[] = $data;
@@ -2730,6 +2942,8 @@ class FileUploads extends Model
                 'column_h' => $row[7], //Website
                 'column_i' => $row[8], //Score_(if_any)
                 'column_j' => $row[9], //How many lessons
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2768,6 +2982,8 @@ class FileUploads extends Model
                 'column_b' => $row[$i++], //SSID
                 'column_c' => $row[$i++], //Type of SST
                 'column_d' => $row[$i++], //Date of
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
             if (count($bulkData) == 500) {
@@ -2794,34 +3010,60 @@ class FileUploads extends Model
         $inserts = 0;
         $bulkData = [];
         foreach ($rows as $row) {
+
             $name = "";
             if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
                 $row[0] = encrypt($row[0]); //HIPPA & ERPA
                 $row[1] = encrypt($row[1]); //HIPPA & ERPA
-                $row[4] = encrypt($row[4]); //HIPPA & ERPA
+                $row[4] = encrypt($row[3]); //HIPPA & ERPA
             }
             $i = 0;
+            // special formula for password (column_f)
+            // Jun 08 2024
+            // Here is the password format.
+            // BB060824 FirstNameInital+LastNameInitial+DD+MM+YR
+            // (Six digit date of birth)
+            $tmp1 = substr(trim(strtoupper($row[0])),0,1); // FirstNameInital
+            $tmp2 = substr(trim(strtoupper($row[1])),0,1); // LastNameInitial
+            $tmp3 = date("d", strtotime($row[6]));
+            $tmp4 = date("m", strtotime($row[6]));
+            $tmp5 = date("y", strtotime($row[6]));
+            $pass = $tmp1 . $tmp2 . $tmp4 . $tmp3 . $tmp5;
             // All the other tables will be updates via
             // TeacheStudentObserver
             $data = [
                 'cycle_id' => $cycle->id, //cicly id
                 'created_by' => Auth::id(), //created_by
                 'teacher_id' => null,
-                'student_id' => $row[3],
-                'column_a' => $row[0],
-                'column_b' => $row[1],
-                'column_c' => $row[3],
-                'column_d' => $row[4],
-                'column_e' => $row[5],
-                'column_f' => $row[6],
-                'column_g' => $row[7],
-                'column_h' => $row[8],
+                'student_id' => $row[2],
+                'column_a' => $row[0], // first name
+                'column_b' => $row[1], // last name
+                'column_c' => $row[2], // student id
+                'column_d' => $row[3], // grade
+                'column_e' => $row[4], // email
+                'column_f' => $pass, // Password
+                'column_g' => $row[6], // Date of Birth
+                'column_h' => $row[7], // Program
+                'column_i' => $row[8], // SIS
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
             ];
             $bulkData[] = $data;
+            // if (count($bulkData) == 5) {
+            //     //dd($data);
+            // }
             if (count($bulkData) == 500) {
-                foreach (array_chunk($bulkData,100) as $t)
+                foreach (array_chunk($bulkData,100) as $k => $t)
                 {
-                    StudentAccounts::insert($t);
+                    foreach ($t as $t1) {
+                        if (StudentAccounts::checkIfStudentHasPasswordChangedOnCurrentCycle($cycle,$t1['student_id'])) {
+                            //dd($t1,$k,$t[$k]);
+                            //unset($t[$k]);
+                        } else {
+                            StudentAccounts::insert($t1);
+                        }
+                    }
+
                 };
                 $bulkData = [];
             }
@@ -2834,6 +3076,70 @@ class FileUploads extends Model
             StudentAccounts::insert($t);
         };
         $table = StudentAccounts::getTableName();
+        return $inserts;
+    }
+
+    protected function loadRecords_on_tutor($rows,Cycle $cycle) {
+        Tutor::removeRecordsOnCurrentCycle($cycle);
+        $inserts = 0;
+        $bulkData = [];
+        foreach ($rows as $row) {
+            if (getenv("APP_ENV") == "PROD" || getenv("IS_TESTING")=="Y") {
+                //$row[0] = encrypt($row[0]); //HIPPA & ERPA
+                $row[1] = encrypt($row[1]); //HIPPA & ERPA
+                $row[2] = encrypt($row[2]); //HIPPA & ERPA
+                $row[3] = encrypt($row[3]); //HIPPA & ERPA
+                $row[4] = encrypt($row[4]); //HIPPA & ERPA
+                $row[20] = encrypt($row[20]); //HIPPA & ERPA
+            }
+            $i = 0;
+            $data = [
+                'created_by' => Auth::id(), //created_by
+                'teacher_id' => null,
+                'student_id' => $row[20], //student_id
+                'cycle_id' => $cycle->id, //student_id
+                'column_a' => $row[$i++], //user id
+                'column_b' => $row[$i++], //first name
+                'column_c' => $row[$i++], //last name
+                'column_d' => $row[$i++], //First Name
+                'column_e' => $row[$i++], //Last Name
+                'column_f' => $row[$i++], //Email
+                'column_g' => $row[$i++], //Username
+                'column_h' => $row[$i++], //Access Point
+                'column_i' => $row[$i++], //Start Date
+                'column_j' => $row[$i++], //Total Minutes Used
+                'column_k' => $row[$i++], //Minutes Used this period
+                'column_l' => $row[$i++], //Total Sessions
+                'column_m' => $row[$i++], //Sessions this period
+                'column_n' => $row[$i++], //Total Early Alerts
+                'column_o' => $row[$i++], //Early Alerts this period
+                'column_p' => $row[$i++], //Subjects
+                'column_q' => $row[$i++], //Total Minutes Used
+                'column_r' => $row[$i++], //Minutes Used this period
+                'column_s' => $row[$i++], //Total Sessions
+                'column_t' => $row[$i++], //Sessions this period
+                'column_u' => $row[$i++], //Total Early Alerts
+                "created_at" =>  \Carbon\Carbon::now(), # new \Datetime()
+                "updated_at" => \Carbon\Carbon::now(),  # new \Datetime()
+            ];
+            $bulkData[] = $data;
+            if (count($bulkData) == 500) {
+                foreach (array_chunk($bulkData,100) as $t)
+                {
+                    Tutor::insert($t);
+                };
+                $bulkData = [];
+            }
+            //AttendanceMath::create($data);
+            $inserts++;
+        }
+        foreach (array_chunk($bulkData,100) as $t)
+        {
+            Tutor::insert($t);
+        };
+        //$table = EasyCBMFall::getTableName();
+        $table = Tutor::getTableName();
+        $this->reprocessTeacherStudentForATable($table,$cycle);
         return $inserts;
     }
 
@@ -2860,7 +3166,9 @@ class FileUploads extends Model
 
         Consolidate3::removeRecordsOnCurrentCycle($cycle); // remove all the records for that cycle
 
-        $students = StudentList::getAllRecordsOnCycle($cycle);
+        //$students = StudentList::getAllRecordsOnCycle($cycle);
+        $students = StudentAccounts::getAllRecordsOnCycle($cycle);
+
         //dd($students);
         $inserted = 0;
         if (!$students) {
@@ -2868,6 +3176,7 @@ class FileUploads extends Model
         }
         foreach ($students as $student) {
             $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
+            //dd($allTables);
             //$this->createConsolidatedRecord($student,$cycle,$allTables);
             $this->createConsolidatedV3Record($student,$cycle,$allTables);
 
@@ -2878,17 +3187,37 @@ class FileUploads extends Model
 
         $students = MathList::getAllRecordsOnCycle($cycle);
         if (!$students) {
-            return false;
-        }
-        foreach ($students as $student) {
-            if (!Consolidate3::checkIfStudentAlreadyExistsOnCycle($cycle,$student)) {
-                $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
-                //$this->createConsolidatedRecord($student,$cycle,$allTables);
-                $this->createConsolidatedV3Record($student,$cycle,$allTables);
-                $inserted++;
-            }
+            // now return false because the student_account is principal now
+            //return false;
+        } else {
+            foreach ($students as $student) {
+                if (!Consolidate3::checkIfStudentAlreadyExistsOnCycle($cycle,$student)) {
+                    $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
+                    //$this->createConsolidatedRecord($student,$cycle,$allTables);
+                    $this->createConsolidatedV3Record($student,$cycle,$allTables);
+                    $inserted++;
+                }
 
-            //dd($data);
+                //dd($data);
+            }
+        }
+        // step 3 find student Id for all student_accounts
+
+        $students = StudentList::getAllRecordsOnCycle($cycle);
+        if (!$students) {
+            // now return false because the student_account is principal now
+            // return false;
+        } else {
+
+            foreach ($students as $student) {
+                if (!Consolidate3::checkIfStudentAlreadyExistsOnCycle($cycle,$student)) {
+                    $allTables = $this->getAllRowsFromAllTabsByStudent($cycle,$student);
+                    //$this->createConsolidatedRecord($student,$cycle,$allTables);
+                    $this->createConsolidatedV3Record($student,$cycle,$allTables);
+                    $inserted++;
+                }
+                //dd($data);
+            }
         }
 
         TeacherStudent::reprocessTeacherStudentForAllTables2();
@@ -2904,31 +3233,39 @@ class FileUploads extends Model
         extract($allTables);
         $tmp = JMHelper::JMGetValues($i_ready_math_eoy_s,'column_ac','i_ready_math_eoy_s');
         //dd($allTables);
+        // if ($student->student_id != 9924616686) {
+        //     return;
+        // }
+        //dd($allTables,$teacherStudent);
         $data = [
             'created_by' => Auth::id(), //created_by
             'student_id' => $student->student_id, //student id
             'cycle_id' => $cycle->id,
             'column_a' => $student->student_id, //Student ID
-            'column_b' => JMHelper::JMEncrypt($student->column_a), //Student Last Name
-            'column_c' => JMHelper::JMEncrypt($student->column_b), //Student First Name
-            'column_d' => $student->column_d,
-            'column_e' => $student->column_e,
-            'column_f' => $student->column_f,
-            'column_g' => $student->column_g,
+            'column_b' => JMHelper::JMGetValues($student_accounts,'column_b','student_accounts'),
+            'column_c' => JMHelper::JMGetValues($student_accounts,'column_a','student_accounts'),
+            'column_d' => JMHelper::JMGetValues($student_accounts,'column_d','student_accounts'),
+            'column_e' => JMHelper::JMGetValues($student_accounts,'column_i','student_accounts'),
+            'column_f' => JMHelper::JMGetValues($student_list,'column_f','student_list'),
+            //'column_f' => $student->column_f,
+            //'column_g' => JMHelper::JMGetMultipleValues($teacherStudent,'first_name,last_name','teacher_student'),
+            'column_g' => JMHelper::getTeacherName($teacherStudent),
             'column_h' => JMHelper::JMGetValues($math_lists,'column_f','math_lists'),
-            'column_i' => $student->column_j,
+            'column_i' => JMHelper::JMGetValues($student_list,'column_j','student_list'),
+            //'column_i' => $student->column_j,
             'column_j' => JMHelper::JMGetValues($math_lists,'column_j','math_lists'),
-            'column_k' => $student->column_o,
+            'column_k' => JMHelper::JMGetValues($student_list,'column_o','student_list'),
+            //'column_k' => $student->column_o,
             'column_l' => JMHelper::JMGetValues($math_lists,'column_o','math_lists'),
             //
-            'column_m' => JMHelper::JMGetValues($i_ready_math_boys,'column_ac','i_ready_math_boys'), //IREADY POINTS MATH FALL
-            'column_n' => JMHelper::JMGetValues($i_ready_math_boys,'column_ae','i_ready_math_boys'), //IREADY POINTS MATH FALL
-            'column_o' => JMHelper::JMGetValues($i_ready_math_boys,'column_ad','i_ready_math_boys'), //IREADY POINTS MATH FALL
+            'column_m' => JMHelper::JMGetValues($i_ready_math_boys,'column_ae','i_ready_math_boys'), //IREADY POINTS MATH FALL
+            'column_n' => JMHelper::JMGetValues($i_ready_math_boys,'column_ag','i_ready_math_boys'), //IREADY POINTS MATH FALL
+            'column_o' => JMHelper::JMGetValues($i_ready_math_boys,'column_af','i_ready_math_boys'), //IREADY POINTS MATH FALL
             //
 
-            'column_p' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ac','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
-            'column_q' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ae','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
-            'column_r' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ad','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
+            'column_p' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ae','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
+            'column_q' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_ag','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
+            'column_r' => JMHelper::JMGetValues($i_ready_reading_boy_s,'column_af','i_ready_reading_boy_s'), //IREADY POINTS MATH FALL
             //
             'column_s' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ac','i_ready_math_mid_years'), //IREADY POINTS MATH FALL
             'column_t' => JMHelper::JMGetValues($i_ready_math_mid_years,'column_ae','i_ready_math_mid_years'), //IREADY POINTS MATH FALL
@@ -2962,9 +3299,9 @@ class FileUploads extends Model
             'column_aq' => JMHelper::JMGetValues($easy_cbm_falls,'column_z', 'easy_cbm_falls'), //FLUENCY Percentile
             'column_ar' => JMHelper::JMGetValues($easy_cbm_falls,'column_ap','easy_cbm_falls'), //FLUENCY Percentile
             'column_as' => JMHelper::JMGetValues($easy_cbm_falls,'column_aj','easy_cbm_falls'), //FLUENCY Percentile
-            'column_at' => JMHelper::JMGetValues($easy_cbm_falls,'column_az','easy_cbm_falls'), //FLUENCY Percentile
+            'column_at' => JMHelper::JMGetValues($easy_cbm_falls,'column_as','easy_cbm_falls'), //FLUENCY Percentile
             'column_au' => JMHelper::JMGetValues($easy_cbm_falls,'column_aw','easy_cbm_falls'), //FLUENCY Percentile
-            'column_av' => JMHelper::JMGetValues($easy_cbm_falls,'column_ba','easy_cbm_falls'), //FLUENCY Percentile
+            'column_av' => JMHelper::JMGetValues($easy_cbm_falls,'column_at','easy_cbm_falls'), //FLUENCY Percentile
             //
             'column_aw' => JMHelper::JMGetValues($easy_cbm_progmons,'column_s','easy_cbm_progmons'), //Progress Monitoring Test Given
             'column_ax' => JMHelper::JMGetValues($easy_cbm_progmons,'column_w','easy_cbm_progmons'), //Progress Monitoring Accuracy Percentile
@@ -2981,10 +3318,10 @@ class FileUploads extends Model
             'column_bg' => '',
             'column_bh' => '',
             //
-            'column_bi' => '',
+            'column_bi' => JMHelper::JMGetValues($attendance_elas,'column_h','attendance_elas') . ', ' . JMHelper::JMGetValues($attendance_maths,'column_h','attendance_elas'),
             //
-            'column_bj' => '',
-            'column_bk' => '',
+            'column_bj' => JMHelper::JMGetValues($i_ready_math_minutes ,'column_cn','i_ready_math_minutes'),
+            'column_bk' => JMHelper::JMGetValues($i_ready_reading_minutes ,'column_cn','i_ready_reading_minutes'),
             //
             'column_bl' => JMHelper::JMGetValues($freckle_minutes,'column_i','freckle_minutes'), //FRECKLE MINUTES MATH
             'column_bm' => JMHelper::JMGetValues($freckle_minutes,'column_j','freckle_minutes'), //FRECKLE MINUTES READING
@@ -3007,13 +3344,13 @@ class FileUploads extends Model
         ];
         $data['column_ae'] = JMHelper::JMCalculate($data,'column_s','column_m','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
         $data['column_af'] = JMHelper::JMCalculate($data,'column_u','column_o','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_ag'] = JMHelper::JMCalculate($data,'column_v','column_p','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_ah'] = JMHelper::JMCalculate($data,'column_x','column_r','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_ai'] = JMHelper::JMCalculate($data,'column_y','column_m','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_aj'] = JMHelper::JMCalculate($data,'column_aa','column_o','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_ak'] = JMHelper::JMCalculate($data,'column_ab','column_p','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        $data['column_al'] = JMHelper::JMCalculate($data,'column_ad','column_r','-',$i_ready_math_mid_years,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
-        //dd($data);
+        $data['column_ag'] = JMHelper::JMCalculate($data,'column_v','column_p','-',$i_ready_reading_mid_years,$i_ready_reading_boy_s); //IREADY GROWTH POINTS MATH MID YEAR,
+        $data['column_ah'] = JMHelper::JMCalculate($data,'column_x','column_r','-',$i_ready_reading_mid_years,$i_ready_reading_boy_s); //IREADY GROWTH POINTS MATH MID YEAR,
+        $data['column_ai'] = JMHelper::JMCalculate($data,'column_y','column_m','-',$i_ready_math_eoy_s,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
+        $data['column_aj'] = JMHelper::JMCalculate($data,'column_aa','column_o','-',$i_ready_math_eoy_s,$i_ready_math_boys); //IREADY GROWTH POINTS MATH MID YEAR,
+        $data['column_ak'] = JMHelper::JMCalculate($data,'column_ab','column_p','-',$i_ready_reading_eoy_s,$i_ready_reading_boy_s); //IREADY GROWTH POINTS MATH MID YEAR,
+        $data['column_al'] = JMHelper::JMCalculate($data,'column_ad','column_r','-',$i_ready_reading_eoy_s,$i_ready_reading_boy_s); //IREADY GROWTH POINTS MATH MID YEAR,
+        //dd($data,$allTables);
         Consolidate3::create($data);
     }
 
@@ -3024,6 +3361,7 @@ class FileUploads extends Model
 
         //$attendances = Attendance::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $student_list = StudentList::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $student_accounts = StudentAccounts::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $attendance_elas = AttendanceEla::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $attendance_maths = AttendanceMath::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $easy_cbm_falls = EasyCBMFall::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
@@ -3055,9 +3393,12 @@ class FileUploads extends Model
         $elstudents = Elstudent::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $sst_reports = Sstreports::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $brainpops = Brainpop::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $tutor = Tutor::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
+        $teacherStudent = TeacherStudent::getAllRecordsByStudentIDOnCycle($cycle,$student->student_id);
         $return = compact(
             'student',
             'student_list',
+            'student_accounts',
             //'attendances',
             'easy_cbm_falls',
             'easy_cbm_progmons',
@@ -3089,14 +3430,23 @@ class FileUploads extends Model
             'elstudents',
             'sst_reports',
             'brainpops',
+            'tutor',
+            'teacherStudent',
         );
         return $return;
     }
 
-    protected function generateReport($id) {
+    protected function generateReport($id,$overrideCycle=null) {
+        if (!\Auth::user()->isAdmin()) {
+            $overrideCycle=null;
+        }
         $consolidate = Consolidate3::find($id);
+        if (!$overrideCycle) {
+            $cycle = Cycle::getCurrentCycle();
+        } else {
+            $cycle = Cycle::where('id',$overrideCycle)->first();
+        }
 
-        $cycle = Cycle::getCurrentCycle();
 
         if (!$cycle || !$consolidate ) {
             return false;
@@ -3106,7 +3456,12 @@ class FileUploads extends Model
         if (!$student ) {
             $student = MathList::getAllRecordsByStudentIDOnCycle($cycle,$consolidate->student_id);
             if (!$student ) {
-                $isValid = 0;
+                $student = StudentAccounts::getAllRecordsByStudentIDOnCycle($cycle,$consolidate->student_id);
+                if (!$student ) {
+                    $isValid = 0;
+                } else {
+                    $isValid = 1;
+                }
             } else {
                 $isValid = 1;
             }
