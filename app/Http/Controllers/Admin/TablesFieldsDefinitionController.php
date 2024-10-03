@@ -108,4 +108,8 @@ class TablesFieldsDefinitionController extends Controller
         return redirect('admin/field-def/' . $request->tableId . '/fields')->with('message','Field deleted succesfully');
     }
 
+    public function consolidateMapping() {
+        return view('admin.consolidate-map.index');
+    }
+
 }

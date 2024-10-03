@@ -12,4 +12,9 @@
     background: #ffffff !important;
 }
 
+#student_id_cell_name {
+    text-transform: uppercase;
+}
+
+
 

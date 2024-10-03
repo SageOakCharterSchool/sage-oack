@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use App\Jobs\DeleteMultiTableFieldsRecords;
+use App\Jobs\MarkBatchUploadAsCompleted;
+use App\Jobs\ProcessUploadedFileInChunks;
+use App\Jobs\UploadRecordsIntoMultiTable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Cycle;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 
 class MultiTableFields extends Model
@@ -24,85 +29,91 @@ class MultiTableFields extends Model
         'action',
     ];
 
-    protected function removeRecordsForTableThisCycle($cycleId,$tableId) {
-        //dd($cycleId,$tableId);
-        $result = MultiTableFields::where("cycle_id",$cycleId)
-                    ->where("table_id",$tableId)
-                    ->delete();
+    public function __construct()
+    {
+        set_time_limit(0);
+        ini_set('memory_limit', '-1');
     }
 
-    protected function loadDataIntoFile($request) {
+    protected function removeRecordsForTableThisCycle($cycleId, $tableId)
+    {
+        //dd($cycleId,$tableId);
+        $result = MultiTableFields::where("cycle_id", $cycleId)
+            ->where("table_id", $tableId)
+            ->delete();
+    }
+
+    protected function loadDataIntoFile($request)
+    {
+        set_time_limit(0);
+        ini_set('memory_limit', '-1');
         $cycle = Cycle::getCurrentCycle();
         //dd($cycle);
+        //dd($request->all());
         if ($cycle) {
 
             $tableName = (int)$request->header('tablename');
             $tableId = (int)$request->table_id;
-            $this->removeRecordsForTableThisCycle($cycle->id,$tableId);
-            $fieldsForThisTable = TablesMapping::getFieldsForTable($cycle->id,$tableId);
-            //dd($fieldsForThisTable);
+            //$this->removeRecordsForTableThisCycle($cycle->id, $tableId);
+            DeleteMultiTableFieldsRecords::dispatch($cycle->id, $tableId);
+            //$fieldsForThisTable = TablesMapping::getFieldsForTable($cycle->id,$tableId);
+
             $data = [];
             $file = $request->file('file_to_upload');
             $fileName = $file->getclientOriginalName();
             $tmpFileName = \Auth::id() . DIRECTORY_SEPARATOR . uniqid() . '-' . now()->timestamp;
             if (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
                 $folder = 'uploads' . DIRECTORY_SEPARATOR . 'data-files' . DIRECTORY_SEPARATOR . $tmpFileName;
-            }else {
+            } else {
                 $folder = 'uploads' . DIRECTORY_SEPARATOR . 'data-files' . DIRECTORY_SEPARATOR . $tmpFileName;
             }
-            $file->storeAs( $folder , $fileName);
+            $file->storeAs($folder, $fileName);
             $path = storage_path('app/');
             $fileToProcess = $path . $folder . DIRECTORY_SEPARATOR . $fileName;
-
+            $bulkData = [];
+            $dataFinal = [];
+            $fp = file($fileToProcess, FILE_SKIP_EMPTY_LINES);
+            $csvTotLines = (count($fp));
+            $rowNumber = 0;
             if (($handle = fopen($fileToProcess, "r")) !== FALSE) {
-                $rowNumber = 0;
-                while (($data = fgetcsv($handle, 10000, ",")) !== FALSE) {
-                    if ($rowNumber==0) {
+                while (($data = fgetcsv($handle, 20000, ",")) !== FALSE) {
+                    //dd($data);
+                    if ($rowNumber == 0) {
+                        $dataFinal[] = array_map(function ($e) {
+                            return rtrim($e, "\n\r");
+                        }, $data);
+                        $fieldsForThisTable = TablesMapping::buildFieldsFromFirstRow($cycle->id, $tableId, $data, $request);
                         $rowNumber++;
+                        //dd($data,$fieldsForThisTable);
                         continue; // skip headers
                     }
-                    $data = array_map(function($e) { return rtrim($e, "\n\r"); }, $data);
-                    $dataFinal = [];
-                    foreach ($data as $k => $field) {
+                    $dataFinal[] = array_map(function ($e) {
+                        return rtrim($e, "\n\r");
+                    }, $data);
 
-                        $field = preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $field);
-                        $field = preg_replace('/\s+/S', " ", $field);
-                        $field = str_replace(array("\r\n", "\r", "\n", "\t"), ' ', $field);
-                        $field = trim(preg_replace("/(\s*[\r\n]+\s*|\s+)/", ' ', $field));
-                        $data[$k] = $field;
-
-                    }
-                    $dataFinal[] = $data;
-                    foreach ($fieldsForThisTable['fields'] as $field) {
-                        //dd($field,$fieldsForThisTable['isStudent']);
-                        $dataToSave = [
-                            'teacher_id' => null,
-                            'student_id' => $data[$fieldsForThisTable['isStudent']],
-                            'cycle_id' => $cycle->id,
-                            'table_id' => $tableId,
-                            'field_id' => $field['fieldId'],
-                            'row_number' => $rowNumber,
-                            'field_value' => $data[$field['colNumber']],
-                            'created_by' => Auth::id(),
-                            'action' => 'uploaded',
-                        ];
-                        $this->create($dataToSave);
-                    }
                     $rowNumber++;
-                    //var_dump($data);
+                }
+
+                for ($i = 0; $i <= ($csvTotLines/2000); $i++) {
+                    $from = $i * 2000;
+                    $to = $from + 1999;
+                    ProcessUploadedFileInChunks::dispatch($dataFinal,$cycle->id, $tableId,$i,$from,$to,$fieldsForThisTable,\Auth::user()->id);
                 }
                 $dataLog = [
                     'cycle_id' => $cycle->id,
                     'table_id' => $tableId,
-                    'total_records' => $rowNumber,
+                    'total_records' => $csvTotLines,
                     'file_name' => $folder . $fileName,
-                    'file_contents' => json_encode($dataFinal),
+                    'file_contents' => json_encode($bulkData),
                     'uploaded_by' => Auth::id(),
                 ];
+                //dd($dataLog);
                 UploadFilesLog::create($dataLog);
+                MarkBatchUploadAsCompleted::dispatch($cycle->id, $tableId);
+            } else {
+
             }
             unlink($fileToProcess);
-
         }
     }
 }

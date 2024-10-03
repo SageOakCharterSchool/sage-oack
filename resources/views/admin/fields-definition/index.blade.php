@@ -21,7 +21,7 @@
                 </div>
                 <div class="card-body">
                     <h4>Fields on Table {{$table->table_name}}
-                        <a  class="btn btn-success btn-sm float-end"  href="{{ url('admin/field-def/' . $table->id . '/create') }}">Add Field</a>
+                        {{-- <a  class="btn btn-success btn-sm float-end"  href="{{ url('admin/field-def/' . $table->id . '/create') }}">Add Field</a> --}}
                     </h4>
                     <table class="table table-bordered table-striped">
                         <thead>
@@ -30,7 +30,7 @@
                                 <th>Column</th>
                                 <th>Heading</th>
                                 <th>Stud Id</th>
-                                <th>Options</th>
+                                {{-- <th>Options</th> --}}
                             </tr>
                         </thead>
                         <tbody>
@@ -40,10 +40,10 @@
                                 <th>{{ $field->column}}</th>
                                 <th>{{ $field->column_title}}</th>
                                 <th>{{ ($field->is_student_id == 1) ? "Yes":"No"}}</th>
-                                <th>
+                                {{-- <th>
                                     <a class="btn btn-primary btn-sm" href="{{ url('/admin/field-def/' . $table->id . '/' . $field->id . '/edit') }}">Edit</a>
                                     <button class="btn btn-danger btn-sm deleteTableFieldButton" onclick="deleteTableField({{$table->id}},{{$field->id}},'{{$field->column}}')">Delete</button>
-                                </th>
+                                </th> --}}
                             </tr>
                             @endforeach
                         </tbody>

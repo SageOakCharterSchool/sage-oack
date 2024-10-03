@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ChrometrackingController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\BuildReportController;
 use App\Http\Controllers\Admin\TablesFieldsDefinitionController;
 use App\Http\Controllers\Admin\TablesDefinitionController;
 use App\Models\User;
@@ -14,6 +15,8 @@ use App\Http\Controllers\VerifyController;
 use App\Http\Controllers\LogoutController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\ImpersonateController;
+use App\Http\Controllers\ConsolidateMappingController;
+use App\Http\Controllers\FormulaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -76,7 +79,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     // Tables Definition
     Route::controller(TablesDefinitionController::class)->group(function() {
         Route::get('/table-def','index');
-        Route::get('/table-def/create','create');
+        // Route::get('/table-def/create','create');
         Route::get('/table-def/build-formulas/{tableId}','buildFormulas');
         Route::post('/table-def/build-formulas-store/{tableId}','buildFormulasStore');
         Route::get('/table-def/clone-tables','cloneTables');
@@ -89,11 +92,12 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     // Tables Fields Definition
     Route::controller(TablesFieldsDefinitionController::class)->group(function() {
         Route::get('/field-def/{table}/fields','index');
-        Route::get('/field-def/{table}/create','create');
+        // Route::get('/field-def/{table}/create','create');
         Route::post('/field-def/{table}/store','store');
         Route::get('/field-def/{table}/{tablefield}/edit','edit');
         Route::put('/field-def/{table}/{tablefield}/update','update');
-        Route::delete('/field-def/delete','delete');
+        Route::get('/table-def/consolidate-mapping','consolidateMapping');
+        // Route::delete('/field-def/delete','delete');
     });
     // Users Routes
     Route::controller(App\Http\Controllers\Admin\UserController::class)->group(function() {
@@ -120,6 +124,15 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::post('/consolidate-all-files','consolidateAllFiles');
     });
     //
+
+    // Consolidate Mapping
+    Route::resource('consolidate-mappings', ConsolidateMappingController::class);
+
+    // Formulas
+    Route::resource('formulas', FormulaController::class);
+
+    // Reports
+    Route::resource('build-reports', BuildReportController::class);
 
     //
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);

@@ -15,6 +15,7 @@ class TablesDefinitionController extends Controller
     public function index() {
         LogActivity::addToLog('index');
         $cycle =  Cycle::getCurrentCycle();
+        MasterTables::createMasterTables($cycle->id);
         $tables = MasterTables::where("cycle_id",$cycle->id)->get();
         return view('admin.tables-fields.index',compact('tables'));
     }
@@ -60,8 +61,10 @@ class TablesDefinitionController extends Controller
     }
 
     public function uploadFiles(Request $request) {
+        //dd($request->all());
         $this->validate($request, [
             'file_to_upload' => 'required|mimes:csv|max:10000',
+            'student_id_cell_name' => 'required|alpha',
         ]);
 
         ini_set('post_max_size', '128M');
@@ -87,6 +90,8 @@ class TablesDefinitionController extends Controller
             }
         }
         if ($request->hasFile('file_to_upload')) {
+            set_time_limit(0);
+            ini_set('memory_limit','-1');
             MultiTableFields::loadDataIntoFile($request);
         }
         return response()->json(['message' => 'File Upload Completed'], 200);

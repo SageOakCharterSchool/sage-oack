@@ -12,9 +12,11 @@ class MasterTables extends Model
     protected $fillable = [
         'cycle_id',
         'table_name',
+        'table_alias',
         'created_by',
         'is_system',
         'allow_upload',
+        'process_status', //0-created/1-Completed/2-In Process(1)/3-Uploading Records
     ];
 
     protected function cloneTablesIntoNewCycle($cycleFrom, $cycleTo) {
@@ -27,6 +29,25 @@ class MasterTables extends Model
             $newTable->cycle_id = $cycleTo;
             $newTable->save();
             TablesMapping::cloneFieldsIntoClonedTable($cycleFrom,$cycleTo,$table->id);
+        }
+    }
+
+    protected function createMasterTables($cycleId) {
+        foreach (config('constants.tablesAlias') as $tableToCreate => $tableAlias) {
+            $table = $this->where("cycle_id",$cycleId)
+                        ->where('table_name',$tableToCreate)
+                        ->first();
+            if (!$table) {
+                $data = [
+                    'cycle_id' =>$cycleId,
+                    'table_name' => $tableToCreate,
+                    'table_alias' => $tableAlias,
+                    'created_by' => \Auth::user()->id,
+                    'is_system' => 0,
+                    'allow_upload' => 1,
+                ];
+                $this->create($data);
+            }
         }
     }
 

@@ -57,6 +57,16 @@
         <li class="nav-item"> <a class="nav-link" href="/admin/table-def"> Define Tables </a></li>
       </ul>
       <ul class="nav flex-column sub-menu">
+        <li class="nav-item"> <a class="nav-link" href="/admin/formulas"> Define Formulas </a></li>
+      </ul>
+
+      <ul class="nav flex-column sub-menu">
+        <li class="nav-item"> <a class="nav-link" href="/admin/consolidate-mappings">Map Consolidate </a></li>
+      </ul>
+      <ul class="nav flex-column sub-menu">
+        <li class="nav-item"> <a class="nav-link" href="/admin/build-reports"> Build Reports </a></li>
+      </ul>
+      <ul class="nav flex-column sub-menu">
         <li class="nav-item"> <a class="nav-link" href="/admin/table-def/clone-tables"> Clone Tables </a></li>
       </ul>
     </div>

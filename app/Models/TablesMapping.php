@@ -19,6 +19,11 @@ class TablesMapping extends Model
         'created_by',
     ];
 
+    public function __construct()
+    {
+        set_time_limit(0);
+        ini_set('memory_limit', '-1');
+    }
 
     protected function getFieldsForTable($cycleId,$tableId) {
         $fields = [];
@@ -51,6 +56,42 @@ class TablesMapping extends Model
             $newField->cycle_id = (int)$cycleTo;
             $newField->save();
         }
+    }
+
+    protected function buildAlphaColumns():array {
+        $startColumn = 'A';
+        $endColumn = 'ZZ';
+        ++$endColumn;
+        $columnArray = [];
+        for($column = $startColumn; $column != $endColumn; ++$column) {
+            $columnArray[] = $column;
+        }
+        return $columnArray;
+    }
+
+    protected function buildFieldsFromFirstRow($cycleId,$tableId,$firstRow,$request) {
+        $this->where("cycle_id",$cycleId)
+                    ->where("table_id",$tableId)
+                    ->delete();
+        $alphaColName = $this->buildAlphaColumns();
+
+        $fieldsForThisTableFromUpload = [];
+        //dd($request->all(),$request->student_id_cell_nam);
+        foreach ($firstRow as $k => $row) {
+            $data = [
+                'cycle_id' => $cycleId,
+                'table_id' => $tableId,
+                'column' => "Column_".$alphaColName[$k],
+                'column_title' => $row,
+                'is_student_id' => ($alphaColName[$k]==strtoupper($request->student_id_cell_name))?1:0,
+                'created_by' => \Auth::user()->id,
+            ];
+            TablesMapping::create($data);
+        }
+        $fieldsForThisTableFromUpload = $this->getFieldsForTable($cycleId,$tableId);
+        return $fieldsForThisTableFromUpload;
+
+
     }
 
 }

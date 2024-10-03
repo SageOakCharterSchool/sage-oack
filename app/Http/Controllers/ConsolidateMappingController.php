@@ -1,0 +1,129 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\ConsolidateMapping;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use App\Http\Requests\ConsolidateMappingRequest;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\View\View;
+use App\Models\Cycle;
+use App\Models\Formula;
+use App\Models\TablesMapping;
+
+class ConsolidateMappingController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request): View
+    {
+        $cycle = Cycle::getCurrentCycle();
+        $consolidateMappings = ConsolidateMapping::where('cycle_id', $cycle->id)
+            ->paginate();
+
+        return view('consolidate-mapping.index', compact('consolidateMappings'))
+            ->with('i', ($request->input('page', 1) - 1) * $consolidateMappings->perPage());
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create(): View
+    {
+        $cycle = Cycle::getCurrentCycle();
+        $consolidateMapping = new ConsolidateMapping();
+        $sql = "SELECT tables_mappings.id, concat(master_tables.table_alias, '-> column_',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
+ORDER BY master_tables.table_name, tables_mappings.id";
+        $fieldsToSelect = \DB::select($sql);
+        $formulasToUse = Formula::getFormulasToSelect($cycle->id);
+        //dd($fieldsToSelect);
+        return view('consolidate-mapping.create', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(ConsolidateMappingRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
+        if ($request->field_source != "") {
+            $fieldInfo = TablesMapping::where('id', $request->field_source)->first();
+            if ($fieldInfo) {
+                $data['table_source'] = $fieldInfo->table_id;
+                $data['formula_id'] = null;
+            }
+        }
+        if ($request->formula_id != "") {
+            $data['table_source'] = null;
+            $data['field_source'] = null;
+        }
+        ConsolidateMapping::create($data);
+
+        return Redirect::route('consolidate-mappings.index')
+            ->with('success', 'ConsolidateMapping created successfully.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show($id): View
+    {
+        $cycle = Cycle::getCurrentCycle();
+        $consolidateMapping = ConsolidateMapping::where('id', $id)
+            ->where('cycle_id', $cycle->id)
+            ->first();
+
+        return view('consolidate-mapping.show', compact('consolidateMapping'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit($id): View
+    {
+        $cycle = Cycle::getCurrentCycle();
+        $consolidateMapping = ConsolidateMapping::where('id', $id)
+            ->where('cycle_id', $cycle->id)
+            ->first();
+        $sql = "SELECT tables_mappings.id, concat(master_tables.table_alias, '-> column_',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
+            ORDER BY master_tables.table_name, tables_mappings.id";
+        $fieldsToSelect = \DB::select($sql);
+        $formulasToUse = Formula::getFormulasToSelect($cycle->id);
+        //dd($formulasToUse);
+
+        return view('consolidate-mapping.edit', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(ConsolidateMappingRequest $request, ConsolidateMapping $consolidateMapping): RedirectResponse
+    {
+        $data = $request->validated();
+        if ($request->field_source != "") {
+            $fieldInfo = TablesMapping::where('id', $request->field_source)->first();
+            if ($fieldInfo) {
+                $data['table_source'] = $fieldInfo->table_id;
+                $data['formula_id'] = null;
+            }
+        }
+        if ($request->formula_id != "") {
+            $data['table_source'] = null;
+            $data['field_source'] = null;
+        }
+        $consolidateMapping->update($data);
+
+        return Redirect::route('consolidate-mappings.index')
+            ->with('success', 'ConsolidateMapping updated successfully');
+    }
+
+    public function destroy($id): RedirectResponse
+    {
+        ConsolidateMapping::find($id)->delete();
+
+        return Redirect::route('consolidate-mappings.index')
+            ->with('success', 'ConsolidateMapping deleted successfully');
+    }
+}
