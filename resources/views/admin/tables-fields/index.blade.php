@@ -51,6 +51,10 @@
                                         <span style="color:red;margin-left:20px;">
                                             2-In Process
                                         </span>
+                                        @elseif ($table->process_status==4)
+                                        <span style="color:blue;margin-left:20px;">
+                                            4 - Submitted
+                                        </span>
                                         @endif
                                     </th>
                                     <th>{{ $tableInfo->created_at ?? '' }}</th>
@@ -64,7 +68,7 @@
                                             href="{{ url('/admin/field-def/' . $table->id . '/fields') }}">Fields</a>
                                         @if ($table->allow_upload == 1)
                                             <button class="btn btn-success btn-sm uploadTableRecordsButton"
-                                                onclick="uploadTableRecordsButton({{ $table->id }},'{{ $table->table_name }}')">Upload</button>
+                                                onclick="uploadTableRecordsButton({{ $table->id }},'{{ $table->table_name }}','{{ $table->table_alias }}')">Upload</button>
                                         @else
                                             <a class="btn btn-info btn-sm "
                                                 href="/admin/table-def/build-formulas/{{ $table->id }}">Formulas</a>
@@ -138,19 +142,44 @@
             }
         }
 
-        function uploadTableRecordsButton(tableId, tableName) {
-            $("#tableName").html(tableName);
+        function uploadTableRecordsButton(tableId, tableName, tableAlias) {
+            $("#tableName").html(tableAlias);
             $("#tableId").val(tableId);
             $("#UploadTableRecords").modal('show');
+            $("#is_teacher_table").val(0);
+            $("#is_student_account_table").val(0);
+            $("#enter_teacher_id_block").hide();
+            $("#enter_first_name_id_block").hide();
+            $("#enter_last_name_id_block").hide();
+            $("#enter_dob_id_block").hide();
+            $("#enter_password_id_block").hide();
+            if (tableName==='teacher_students') {
+                $("#is_teacher_table").val(1);
+                $("#enter_teacher_id_block").show();
+            }
+            if (tableName==='student_accounts') {
+                $("#is_student_account_table").val(1);
+                $("#enter_first_name_id_block").show();
+                $("#enter_last_name_id_block").show();
+                $("#enter_dob_id_block").show();
+                $("#enter_password_id_block").show();
+            }
         }
 
         function processUpload() {
-
             var file_data = $('#fileToUpload').prop('files')[0];
             var form_data = new FormData();
             form_data.append('file_to_upload', file_data);
             form_data.append('table_id', $('#tableId').val());
+            form_data.append('table_name', $('#tableName').html());
             form_data.append('student_id_cell_name', $('#student_id_cell_name').val());
+            form_data.append('teacher_id_cell_name', $('#teacher_id_cell_name').val());
+            form_data.append('first_name_id_cell_name', $('#first_name_id_cell_name').val());
+            form_data.append('last_name_id_cell_name', $('#last_name_id_cell_name').val());
+            form_data.append('dob_id_cell_name', $('#dob_id_cell_name').val());
+            form_data.append('password_id_cell_name', $('#password_id_cell_name').val());
+            form_data.append('is_teacher_table', $('#is_teacher_table').val());
+            form_data.append('is_student_account_table', $('#is_student_account_table').val());
             form_data.append('_token', '{{ csrf_token() }}');
             $("#buttonsToProcess").hide();
             $("#waitMessage").show();
@@ -169,7 +198,7 @@
                     $("#UploadTableRecords").modal('hide');
                     swal({
                         title: "Upload Completed!",
-                        text: "Your file was processed successfully",
+                        text: "Upload file was submitted to a queue successfully and may take a few minues.",
                         icon: "success",
                         showCancelButton: false,
                         confirmButtonColor: "#3085d6",

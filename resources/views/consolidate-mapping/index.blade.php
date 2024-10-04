@@ -36,9 +36,10 @@
                                     <tr>
                                         <th>No</th>
 
+									<th style="width: 5%" >Screen Sort</th>
 									<th style="width: 5%" >Column Name</th>
 									<th style="width: 20%">Column Description</th>
-									<th style="width: 25%">Field Source</th>
+									<th style="width: 20%">Field Source</th>
 									<th style="width: 25%">Formula</th>
 
 
@@ -50,6 +51,7 @@
                                         <tr>
                                             <td>{{ ++$i }}</td>
 
+										<td >{{ $consolidateMapping->screen_sort }}</td>
 										<td >{{ $consolidateMapping->column_name }}</td>
 										<td >{{ $consolidateMapping->column_description }}</td>
 										<td >{{ \App\Models\ConsolidateMapping::getFieldSource($consolidateMapping->field_source) ?? "" }}</td>

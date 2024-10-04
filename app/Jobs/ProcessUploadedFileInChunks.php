@@ -13,17 +13,19 @@ use App\Jobs\UploadRecordsIntoMultiTable;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use App\Jobs\MarkBatchUploadAsCompleted;
 
 class ProcessUploadedFileInChunks implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-    public $dataCSV,$cycleId, $tableId,$i,$from,$to,$fieldsForThisTable,$userId;
+    public $dataCSV, $cycleId, $tableId, $i, $from, $to;
+    public $fieldsForThisTable, $userId, $csvTotLines, $tableName;
     /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct($dataCSV,$cycleId, $tableId,$i,$from,$to,$fieldsForThisTable,$userId)
+    public function __construct($dataCSV, $cycleId, $tableId, $i, $from, $to, $fieldsForThisTable, $userId, $csvTotLines, $tableName)
     {
         set_time_limit(0);
         ini_set('memory_limit', '-1');
@@ -35,6 +37,8 @@ class ProcessUploadedFileInChunks implements ShouldQueue
         $this->dataCSV = $dataCSV;
         $this->fieldsForThisTable = $fieldsForThisTable;
         $this->userId = $userId;
+        $this->csvTotLines = $csvTotLines;
+        $this->tableName = $tableName;
     }
 
     /**
@@ -44,10 +48,16 @@ class ProcessUploadedFileInChunks implements ShouldQueue
      */
     public function handle()
     {
+        //Log::info($this->fieldsForThisTable);
+        //dd($this->fieldsForThisTable);
         $rowNumber = $this->from + 1;
-        for ($j = $this->from;$j<=$this->to;$j++) {
+        Log::info($this->tableName);
+        for ($j = $this->from; $j <= $this->to; $j++) {
+            if ($j==0) {
+                continue;
+            }
             $data = $this->dataCSV[$j] ?? [];
-            //Log::info([$j,$this->from,$this->to,$data]);
+            //Log::info([$j,$this->from,$this->to,$data,$this->tableName]);
             foreach ($data as $k => $field) {
                 $field = preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $field);
                 $field = preg_replace('/\s+/S', " ", $field);
@@ -56,12 +66,13 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                 $data[$k] = $field;
             }
             $dataFinal[] = $data;
-            //dd($dataFinal,$fieldsForThisTable['fields']);
-            foreach ($this->fieldsForThisTable['fields'] as $field) {
-                //dd($field,$fieldsForThisTable['isStudent']);
+            //Log::info([$j,$this->from,$this->to,$data,$this->fieldsForThisTable]);
+            //dd($data,$dataFinal,$this->fieldsForThisTable);
+            foreach ($this->fieldsForThisTable['fields'] as $fieldKey => $field) {
+                //dd($field,$fieldKey,$this->fieldsForThisTable);
                 $tmpData = [
-                    'teacher_id' => null,
-                    'student_id' => $data[$this->fieldsForThisTable['isStudent']] ?? 0,
+                    'student_id' => 0,
+                    'teacher_id' => 0,
                     'cycle_id' => $this->cycleId,
                     'table_id' => $this->tableId,
                     'field_id' => $field['fieldId'],
@@ -72,8 +83,32 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                     'updated_at' => Carbon::now(),
                     'action' => 'uploaded',
                 ];
+                //$data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isFirstName']]['colNumber']])
+                if ($this->fieldsForThisTable['isStudent']) {
+                    if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isStudent']]['colNumber']])) {
+                        $tmpData['student_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isStudent']]['colNumber']];
+                    }
+                }
+                if ($this->fieldsForThisTable['isTeacher']) {
+                    if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacher']]['colNumber']])) {
+                        $tmpData['teacher_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacher']]['colNumber']];
+                    }
+                }
+
+                if ($this->tableName == "student_accounts") {
+                    if ($fieldKey == $this->fieldsForThisTable['isPassword']) {
+                        $calculatedValue = $this->calculateSpecialValues($data);
+                        if ($calculatedValue) {
+                            $tmpData['field_value'] = $calculatedValue;
+                        }
+                    }
+                } elseif ($this->tableName == "teacher_students") {
+                    //if ($fieldKey == $this->fieldsForThisTable['isPassword'])
+                }
                 $bulkData[] = $tmpData;
                 if (count($bulkData) >= 3000) {
+                    // $job = new UploadRecordsIntoMultiTable($bulkData);
+                    // $job->handle();
                     UploadRecordsIntoMultiTable::dispatch($bulkData);
                     $bulkData = [];
                 }
@@ -82,8 +117,55 @@ class ProcessUploadedFileInChunks implements ShouldQueue
             //$this->create($bulkData);
             //dd($bulkData);
             $rowNumber++;
+
             //var_dump($data);
         }
+        if ($this->to >= $this->csvTotLines) {
+            AssignTeacherIdToRecordsUploaded::dispatch($this->cycleId, $this->tableId);
+            MarkBatchUploadAsCompleted::dispatch($this->cycleId, $this->tableId);
+        }
+    }
 
+    /*
+        Used to calculate special values on fields like
+        student_accounts->password
+        // special formula for password
+        // Jun 08 2024
+        // Here is the password format.
+        // BB060824 FirstNameInital+LastNameInitial+DD+MM+YR
+        // (Six digit date of birth)
+        $tmp1 = substr(trim(strtoupper($row[0])),0,1); // FirstNameInital
+            $tmp2 = substr(trim(strtoupper($row[1])),0,1); // LastNameInitial
+            $tmp3 = date("d", strtotime($row[6]));
+            $tmp4 = date("m", strtotime($row[6]));
+            $tmp5 = date("y", strtotime($row[6]));
+            $pass = $tmp1 . $tmp2 . $tmp4 . $tmp3 . $tmp5;
+    */
+
+    private function calculateSpecialValues($data)
+    {
+
+        if (
+            $this->fieldsForThisTable['isFirstName'] &&
+            $this->fieldsForThisTable['isLastName'] &&
+            $this->fieldsForThisTable['isDOB'] &&
+            $this->fieldsForThisTable['isPassword']
+        ) {
+            if (
+                isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isFirstName']]['colNumber']]) &&
+                isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isLastName']]['colNumber']]) &&
+                isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isDOB']]['colNumber']])
+            ) {
+
+                $tmp1 = substr(trim(strtoupper($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isFirstName']]['colNumber']])), 0, 1); // FirstNameInital
+                $tmp2 = substr(trim(strtoupper($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isLastName']]['colNumber']])), 0, 1); // LastNameInitial
+                $tmp3 = date("d", strtotime($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isDOB']]['colNumber']]));
+                $tmp4 = date("m", strtotime($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isDOB']]['colNumber']]));
+                $tmp5 = date("y", strtotime($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isDOB']]['colNumber']]));
+                $pass = $tmp1 . $tmp2 . $tmp4 . $tmp3 . $tmp5;
+                return $pass;
+            }
+        }
+        return false;
     }
 }

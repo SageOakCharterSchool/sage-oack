@@ -51,11 +51,12 @@ class MultiTableFields extends Model
         //dd($cycle);
         //dd($request->all());
         if ($cycle) {
-
-            $tableName = (int)$request->header('tablename');
+            \Log::info($request->all());
+            $tableName = $request->table_name;
             $tableId = (int)$request->table_id;
-            //$this->removeRecordsForTableThisCycle($cycle->id, $tableId);
+            $this->removeRecordsForTableThisCycle($cycle->id, $tableId);
             DeleteMultiTableFieldsRecords::dispatch($cycle->id, $tableId);
+
             //$fieldsForThisTable = TablesMapping::getFieldsForTable($cycle->id,$tableId);
 
             $data = [];
@@ -97,7 +98,10 @@ class MultiTableFields extends Model
                 for ($i = 0; $i <= ($csvTotLines/2000); $i++) {
                     $from = $i * 2000;
                     $to = $from + 1999;
-                    ProcessUploadedFileInChunks::dispatch($dataFinal,$cycle->id, $tableId,$i,$from,$to,$fieldsForThisTable,\Auth::user()->id);
+                    // $job = new ProcessUploadedFileInChunks($dataFinal,$cycle->id, $tableId,$i,$from,$to,$fieldsForThisTable,\Auth::user()->id,$csvTotLines,$tableName);
+                    // $job->handle();
+
+                    ProcessUploadedFileInChunks::dispatch($dataFinal,$cycle->id, $tableId,$i,$from,$to,$fieldsForThisTable,\Auth::user()->id,$csvTotLines,$tableName);
                 }
                 $dataLog = [
                     'cycle_id' => $cycle->id,
@@ -109,7 +113,7 @@ class MultiTableFields extends Model
                 ];
                 //dd($dataLog);
                 UploadFilesLog::create($dataLog);
-                MarkBatchUploadAsCompleted::dispatch($cycle->id, $tableId);
+
             } else {
 
             }

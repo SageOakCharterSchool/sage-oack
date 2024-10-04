@@ -11,9 +11,10 @@ class ConsolidateMapping extends Model
 
     use HasFactory;
     protected $table = 'consolidate_mappings';
-    protected $perPage = 20;
+    protected $perPage = 200;
     protected $fillable = [
         'cycle_id',
+        'screen_sort',
         'column_name',
         'column_description',
         'table_source',

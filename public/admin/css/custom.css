@@ -15,6 +15,16 @@
 #student_id_cell_name {
     text-transform: uppercase;
 }
-
+#teacher_id_cell_name {
+    text-transform: uppercase;
+}
+.allInCaps {
+    text-transform: uppercase;
+}
+.btn-sm, .btn-group-sm > .btn {
+    padding: 0.3rem !important;
+    font-size: 0.675rem !important;
+    border-radius: 0.1875rem !important;
+}
 
 

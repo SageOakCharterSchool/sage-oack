@@ -16,6 +16,11 @@ class TablesMapping extends Model
         'column',
         'column_title',
         'is_student_id',
+        'is_teacher_id',
+        'is_first_name',
+        'is_last_name',
+        'is_dob',
+        'is_password',
         'created_by',
     ];
 
@@ -25,31 +30,53 @@ class TablesMapping extends Model
         ini_set('memory_limit', '-1');
     }
 
-    protected function getFieldsForTable($cycleId,$tableId) {
+    protected function getFieldsForTable($cycleId, $tableId)
+    {
         $fields = [];
-        $rows = $this->where("cycle_id",$cycleId)
-                    ->where("table_id",$tableId)
-                    ->orderBy("id")
-                    ->get();
+        $rows = $this->where("cycle_id", $cycleId)
+            ->where("table_id", $tableId)
+            ->orderBy("id")
+            ->get();
         $col = 0;
-        $isStudent = 0;
+        $isStudent = null;
+        $isTeacher = null;
+        $isFirstName = null;
+        $isLastName = null;
+        $isDOB = null;
+        $isPassword = null;
         foreach ($rows as $row) {
-            if ($row->is_student_id == 1) {
-                $isStudent = $col;
+            if ($isStudent == null) {
+                ($row->is_student_id == 1) ? $isStudent = $row->column : $isStudent = null;
+            }
+            if ($isTeacher == null) {
+                ($row->is_teacher_id == 1) ? $isTeacher = $row->column : $isTeacher = null;
+            }
+            if ($isFirstName == null) {
+                ($row->is_first_name == 1) ? $isFirstName = $row->column : $isFirstName = null;
+            }
+            if ($isLastName == null) {
+                ($row->is_last_name == 1) ? $isLastName = $row->column : $isLastName = null;
+            }
+            if ($isDOB == null) {
+                ($row->is_dob == 1) ? $isDOB = $row->column : $isDOB = null;
+            }
+            if ($isPassword == null) {
+                ($row->is_password == 1) ? $isPassword = $row->column : $isPassword = null;
             }
             $fields[$row->column] = [
                 'fieldId' => $row->id,
                 'colNumber' => $col++,
             ];
         }
-        return compact('fields','isStudent');
+        return compact('fields', 'isStudent', 'isTeacher', 'isFirstName', 'isLastName', 'isDOB', 'isPassword');
     }
 
-    protected function cloneFieldsIntoClonedTable($cycleFrom,$cycleTo,$tableId) {
-        $rows = $this->where("cycle_id",(int)$cycleFrom)
-                    ->where("table_id",(int)$tableId)
-                    ->orderBy("id")
-                    ->get();
+    protected function cloneFieldsIntoClonedTable($cycleFrom, $cycleTo, $tableId)
+    {
+        $rows = $this->where("cycle_id", (int)$cycleFrom)
+            ->where("table_id", (int)$tableId)
+            ->orderBy("id")
+            ->get();
         //dd($cycleFrom,$cycleTo,$tableId,$rows);
         foreach ($rows as $row) {
             $newField = $row->replicate();
@@ -58,21 +85,23 @@ class TablesMapping extends Model
         }
     }
 
-    protected function buildAlphaColumns():array {
+    protected function buildAlphaColumns(): array
+    {
         $startColumn = 'A';
         $endColumn = 'ZZ';
         ++$endColumn;
         $columnArray = [];
-        for($column = $startColumn; $column != $endColumn; ++$column) {
+        for ($column = $startColumn; $column != $endColumn; ++$column) {
             $columnArray[] = $column;
         }
         return $columnArray;
     }
 
-    protected function buildFieldsFromFirstRow($cycleId,$tableId,$firstRow,$request) {
-        $this->where("cycle_id",$cycleId)
-                    ->where("table_id",$tableId)
-                    ->delete();
+    protected function buildFieldsFromFirstRow($cycleId, $tableId, $firstRow, $request)
+    {
+        $this->where("cycle_id", $cycleId)
+            ->where("table_id", $tableId)
+            ->delete();
         $alphaColName = $this->buildAlphaColumns();
 
         $fieldsForThisTableFromUpload = [];
@@ -81,17 +110,19 @@ class TablesMapping extends Model
             $data = [
                 'cycle_id' => $cycleId,
                 'table_id' => $tableId,
-                'column' => "Column_".$alphaColName[$k],
+                'column' => "Column_" . $alphaColName[$k],
                 'column_title' => $row,
-                'is_student_id' => ($alphaColName[$k]==strtoupper($request->student_id_cell_name))?1:0,
+                'is_student_id' => ($alphaColName[$k] == strtoupper($request->student_id_cell_name)) ? 1 : 0,
+                'is_teacher_id' => ($alphaColName[$k] == strtoupper($request->teacher_id_cell_name)) ? 1 : 0,
+                'is_first_name' => ($alphaColName[$k] == strtoupper($request->first_name_id_cell_name)) ? 1 : 0,
+                'is_last_name' => ($alphaColName[$k] == strtoupper($request->last_name_id_cell_name)) ? 1 : 0,
+                'is_dob' => ($alphaColName[$k] == strtoupper($request->dob_id_cell_name)) ? 1 : 0,
+                'is_password' => ($alphaColName[$k] == strtoupper($request->password_id_cell_name)) ? 1 : 0,
                 'created_by' => \Auth::user()->id,
             ];
             TablesMapping::create($data);
         }
-        $fieldsForThisTableFromUpload = $this->getFieldsForTable($cycleId,$tableId);
+        $fieldsForThisTableFromUpload = $this->getFieldsForTable($cycleId, $tableId);
         return $fieldsForThisTableFromUpload;
-
-
     }
-
 }

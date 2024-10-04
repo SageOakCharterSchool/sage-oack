@@ -24,6 +24,7 @@ class ConsolidateMappingRequest extends FormRequest
         //dd(FormRequest::all());
         return [
 			'cycle_id' => 'required',
+			'screen_sort' => 'numeric',
 			'column_name' => 'string',
 			'column_description' => 'string',
 			'formula_id' => 'required_without:field_source',

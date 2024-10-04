@@ -65,6 +65,11 @@ class TablesDefinitionController extends Controller
         $this->validate($request, [
             'file_to_upload' => 'required|mimes:csv|max:10000',
             'student_id_cell_name' => 'required|alpha',
+            'teacher_id_cell_name' => 'required_if:is_teacher_table,1',
+            'first_name_id_cell_name' => 'required_if:is_student_account_table,1',
+            'last_name_id_cell_name' => 'required_if:is_student_account_table,1',
+            'dob_id_cell_name' => 'required_if:is_student_account_table,1',
+            'password_id_cell_name' => 'required_if:is_student_account_table,1',
         ]);
 
         ini_set('post_max_size', '128M');
@@ -92,6 +97,10 @@ class TablesDefinitionController extends Controller
         if ($request->hasFile('file_to_upload')) {
             set_time_limit(0);
             ini_set('memory_limit','-1');
+            $cycle =  Cycle::getCurrentCycle();
+            MasterTables::where('id',$request->table_id)
+                            ->where('cycle_id',$cycle->id)
+                            ->update(['process_status'=>4]);
             MultiTableFields::loadDataIntoFile($request);
         }
         return response()->json(['message' => 'File Upload Completed'], 200);

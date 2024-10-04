@@ -21,6 +21,7 @@ class ConsolidateMappingController extends Controller
     {
         $cycle = Cycle::getCurrentCycle();
         $consolidateMappings = ConsolidateMapping::where('cycle_id', $cycle->id)
+            ->orderBy('screen_sort')
             ->paginate();
 
         return view('consolidate-mapping.index', compact('consolidateMappings'))

@@ -53,7 +53,7 @@ class FormulaController extends Controller
             '{remove:"Independent Student - "}:{place column name to return here}',
             '{columnACADEquivalences}:{place column name to evaluate}',
             '{getCaasppMath01}:{place column name to return here}',
-            '{getCaasppMath02}:{place column name to return here}',
+            '{getCaasppReading02}:{place column name to return here}',
             '{getMultipleValues}:{place column name to return here}',
         ];
         //dd($siteVariables,$siteOperations);
@@ -106,7 +106,7 @@ class FormulaController extends Controller
             '{remove:"Independent Student - "}:{place column name to return here}',
             '{columnACADEquivalences}:{place column name to evaluate}',
             '{getCaasppMath01}:{place column name to return here}',
-            '{getCaasppMath02}:{place column name to return here}',
+            '{getCaasppReading02}:{place column name to return here}',
             '{getMultipleValues}:{place column name to return here}',
         ];
         $cycle = Cycle::getCurrentCycle();

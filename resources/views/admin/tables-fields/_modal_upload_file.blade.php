@@ -19,13 +19,39 @@
                     <label for="formFile" class="form-label">Enter Cell where Student Id is Located</label>
                     <input class="form-control" type="text" id="student_id_cell_name" name="student_id_cell_name" placeholder="column name: example A,B,C,AD,none" >
                     <small style="font-size: 9px;color:red">*If no student id just enter none</small>
+
                 </div>
+                {{-- teacher students block --}}
+                <div class="mb-3" style="display: none" id="enter_teacher_id_block">
+                    <label for="formFile" class="form-label">Enter Cell where Teacher Id is Located</label>
+                    <input class="form-control allInCaps" type="text" id="teacher_id_cell_name" name="teacher_id_cell_name" placeholder="column name: example A,B,C,AD,none" >
+                </div>
+                {{-- student account block --}}
+                <div class="mb-3" style="display: none" id="enter_first_name_id_block">
+                    <label for="formFile" class="form-label">Enter Cell where First Name is Located</label>
+                    <input class="form-control allInCaps" type="text" id="first_name_id_cell_name" name="first_name_id_cell_name" placeholder="column name: example A,B,C,AD,none" >
+                </div>
+                <div class="mb-3" style="display: none" id="enter_last_name_id_block">
+                    <label for="formFile" class="form-label">Enter Cell where Last Name is Located</label>
+                    <input class="form-control allInCaps" type="text" id="last_name_id_cell_name" name="last_name_id_cell_name" placeholder="column name: example A,B,C,AD,none" >
+                </div>
+                <div class="mb-3" style="display: none" id="enter_dob_id_block">
+                    <label for="formFile" class="form-label">Enter Cell where DOB is Located</label>
+                    <input class="form-control allInCaps" type="text" id="dob_id_cell_name" name="dob_id_cell_name" placeholder="column name: example A,B,C,AD,none" >
+                </div>
+                <div class="mb-3" style="display: none" id="enter_password_id_block">
+                    <label for="formFile" class="form-label">Enter Cell where Password is Located</label>
+                    <input class="form-control allInCaps" type="text" id="password_id_cell_name" name="password_id_cell_name" placeholder="column name: example A,B,C,AD,none" >
+                </div>
+
                 <div class="mb-3 " style="display: none" id="list_of_fields_0" >
                     <label for="formFile" class="form-label">List of Fields for this Table</label>
                     <div class="list_of_fields_1">
 
                     </div>
                 </div>
+                <input type="hidden" id="is_teacher_table" name="is_teacher_table" value="" >
+                <input type="hidden" id="is_student_account_table" name="is_student_account_table" value="" >
             </div>
             <div class="modal-footer" id="buttonsToProcess">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

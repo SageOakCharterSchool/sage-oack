@@ -1,5 +1,12 @@
 <div class="row padding-1 p-1">
     <div class="col-md-12">
+        @include("layouts.includes.admin._messages")
+            @if (session('message'))
+                <h2 class="alert alert-success"  >{{ session('message') }},</h2>
+            @endif
+            @if (session('error-message'))
+                <h2 class="alert alert-warning"  >{{ session('error-message') }},</h2>
+            @endif
 
         <div class="form-group mb-2 mb20">
             <label for="formula_name" class="form-label">{{ __('Formula Name') }}</label>

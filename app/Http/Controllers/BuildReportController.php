@@ -47,6 +47,7 @@ class BuildReportController extends Controller
      */
     public function store(ReportRequest $request): RedirectResponse
     {
+        dd($request->all());
         Report::create($request->validated());
 
         return Redirect::route('build-reports.index')
@@ -74,7 +75,7 @@ class BuildReportController extends Controller
         $report = Report::where('id', $id)
             ->where('cycle_id', $cycle->id)
             ->first();
-        $tmpVariables = ConsolidateMapping::getTableFields();
+        $tmpVariables = ConsolidateMapping::getOnlyConsolidatedTableFields();
         $siteVariables = [];
         foreach ($tmpVariables as $row) {
             $consolidatedVariables[] = "{" . $row->field_name . "}";
@@ -87,7 +88,11 @@ class BuildReportController extends Controller
      */
     public function update(ReportRequest $request, Report $report): RedirectResponse
     {
-        $report->update($request->validated());
+        //dd($request->all(),$report);
+        //dd($report);
+        //$report->update($request->validated());
+        $sql = "update reports set report = '" . addslashes($request->report) . "' where id = " . $request->rep_id;
+        \DB::select($sql);
 
         return Redirect::route('build-reports.index')
             ->with('success', 'Report updated successfully');

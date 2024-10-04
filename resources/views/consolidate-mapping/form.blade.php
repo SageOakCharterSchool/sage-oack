@@ -1,13 +1,20 @@
 <div class="row padding-1 p-1">
     <div class="col-md-12">
-        @include("layouts.includes.admin._messages")
-            @if (session('message'))
-                <h2 class="alert alert-success"  >{{ session('message') }},</h2>
-            @endif
-            @if (session('error-message'))
-                <h2 class="alert alert-warning"  >{{ session('error-message') }},</h2>
-            @endif
+        @include('layouts.includes.admin._messages')
+        @if (session('message'))
+            <h2 class="alert alert-success">{{ session('message') }},</h2>
+        @endif
+        @if (session('error-message'))
+            <h2 class="alert alert-warning">{{ session('error-message') }},</h2>
+        @endif
 
+        <div class="form-group mb-2 mb20">
+            <label for="screen_sort" class="form-label">{{ __('Column Sorting') }}</label>
+            <input type="text" name="screen_sort" class="form-control @error('screen_sort') is-invalid @enderror"
+                value="{{ old('screen_sort', $consolidateMapping?->screen_sort) }}" id="screen_sort"
+                placeholder="10,20,30..etc">
+            {!! $errors->first('screen_sort', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
+        </div>
         <div class="form-group mb-2 mb20">
             <label for="column_name" class="form-label">{{ __('Column Name') }}</label>
             <input type="text" name="column_name" class="form-control @error('column_name') is-invalid @enderror"
@@ -32,7 +39,9 @@
             <select class="form-select" name="field_source" id="field_source">
                 <option value="">Select Field to use</option>
                 @foreach ($fieldsToSelect as $row)
-                <option value="{{$row->id}}" {{ old('field_source', $consolidateMapping?->field_source) == $row->id ? ' selected ' : ''}} >{{$row->field_name}}</option>
+                    <option value="{{ $row->id }}"
+                        {{ old('field_source', $consolidateMapping?->field_source) == $row->id ? ' selected ' : '' }}>
+                        {{ $row->field_name }}</option>
                 @endforeach
             </select>
 
@@ -44,14 +53,16 @@
             <select class="form-select" name="formula_id" id="formula_id">
                 <option value="">Select Formula to use</option>
                 @foreach ($formulasToUse as $k => $row)
-                <option value="{{$k}}" {{ old('formula_id', $consolidateMapping?->formula_id) == $k ? ' selected ' : ''}} >{{$row}}</option>
+                    <option value="{{ $k }}"
+                        {{ old('formula_id', $consolidateMapping?->formula_id) == $k ? ' selected ' : '' }}>
+                        {{ $row }}</option>
                 @endforeach
             </select>
 
             {!! $errors->first('formula_id', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
         </div>
-        <input type="hidden" name="cycle_id" value="{{$cycle->id}}">
-        <input type="hidden" name="created_by" value="{{\Auth::user()->id}}">
+        <input type="hidden" name="cycle_id" value="{{ $cycle->id }}">
+        <input type="hidden" name="created_by" value="{{ \Auth::user()->id }}">
 
     </div>
     <div class="col-md-12 mt20 mt-2">
