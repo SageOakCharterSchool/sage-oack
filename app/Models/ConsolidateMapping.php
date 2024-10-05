@@ -4,6 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+use LaracraftTech\LaravelDynamicModel\DynamicModel;
+use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
 
 class ConsolidateMapping extends Model
 {
@@ -23,14 +27,16 @@ class ConsolidateMapping extends Model
         'formula_id',
         'created_by',
     ];
+    public $tablesUsed = [], $formulasUsed = [], $fieldsUsed = [];
 
-    static function getFieldSource($fieldId) {
+    static function getFieldSource($fieldId)
+    {
         $cycle = Cycle::getCurrentCycle();
 
         $sql = "SELECT tables_mappings.id, concat(master_tables.table_alias, '-> ',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
             where tables_mappings.id = ?
             ORDER BY master_tables.table_name, tables_mappings.id ";
-        $rows = \DB::select($sql,[$fieldId]);
+        $rows = \DB::select($sql, [$fieldId]);
         if (!empty($rows)) {
             //dd($rows);
         }
@@ -38,26 +44,111 @@ class ConsolidateMapping extends Model
         //dd($rows);
     }
 
-    protected function getTableFields() {
+    protected function getTableFields()
+    {
         $cycle = Cycle::getCurrentCycle();
-        $sql = "SELECT tables_mappings.id, concat(master_tables.table_alias, '-> ',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
+        $sql = "SELECT tables_mappings.id,tables_mappings.table_id, concat(master_tables.table_alias, '-> ',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
             where tables_mappings.cycle_id = ?
             ORDER BY master_tables.table_name, tables_mappings.id";
-        $fieldsToSelect = \DB::select($sql,[$cycle->id]);
+        $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         return $fieldsToSelect;
     }
 
-    protected function getOnlyConsolidatedTableFields() {
+    protected function getOnlyConsolidatedTableFields()
+    {
         $cycle = Cycle::getCurrentCycle();
-        $rows = $this->where("cycle_id",$cycle->id);
 
         $sql = "SELECT concat('Consolidated -> ', column_name, ' -> ', column_description) as field_name FROM
             consolidate_mappings
             where consolidate_mappings.cycle_id = ?
             ORDER BY consolidate_mappings.id";
-        $fieldsToSelect = \DB::select($sql,[$cycle->id]);
+        $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         return $fieldsToSelect;
     }
 
+    protected function buildConsolidated()
+    {
+        set_time_limit(0);
+        ini_set('memory_limit', '-1');
+        $cycle = Cycle::getCurrentCycle();
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        // step 1: create temporary table
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        $this->tablesUsed = [];
+        $this->formulasUsed = [];
+        Schema::dropIfExists($tempTableName);
 
+        $result = Schema::create($tempTableName, function (Blueprint $table) use ($fields) {
+            $table->id();
+            $table->integer('cycle_id')->index()->comment('cycle id');;
+            $table->integer('teacher_id')->index()->comment('teacher id');;
+            $table->string('student_id', 55)->index()->comment('student id');
+            foreach ($fields as $field) {
+                $table->mediumText($field->column_name)->comment($field->column_description)->nullable();
+                if ($field->table_source) {
+                    $this->tablesUsed[$field->table_source][] = $field->field_source;
+                    //dd($row,$tablesUsed);
+                } else if ($field->formula_id) {
+                    $this->formulasUsed[$field->formula_id] = $field->formula_id;
+                }
+            }
+            $table->timestamps();
+        });
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        $tablesInfo = [];
+        foreach ($this->tablesUsed as $tableId => $fieldId) {
+            $tablesInfo[$tableId] = MasterTables::where("id", $tableId)->first();
+        }
+        //
+        $formulasInfo = [];
+        foreach ($this->formulasUsed as $formulaId) {
+            $formulasInfo[$formulaId] = Formula::where("id", $formulaId)->first();
+        }
+        //dd($this->tablesUsed, $this->formulasUsed);
+        // step 3: cycle thru student_account table
+        $studentAccountRecords = MultiTableFields::select('teacher_id', 'student_id')
+            ->where("cycle_id", $cycle->id)
+            ->where('table_id', 2)
+            // ->where('student_id', 5377850897)
+            ->groupBy('teacher_id', 'student_id')
+            // ->take(50)
+            ->get();
+        foreach ($studentAccountRecords as $studentAccountRecord) {
+            $data = [];
+            $data['cycle_id'] = $cycle->id;
+            $data['teacher_id'] = $studentAccountRecord->teacher_id;
+            $data['student_id'] = $studentAccountRecord->student_id;
+            foreach ($fields as $field) {
+                $data[$field->column_name] = null;
+                if ($field->field_source) {
+                    $values = MultiTableFields::where("cycle_id", $cycle->id)
+                        ->where('student_id', $studentAccountRecord->student_id)
+                        ->where("table_id", $field->table_source)
+                        ->where("field_id", $field->field_source)
+                        ->get();
+                    foreach ($values as $value) {
+                        //dd($value);
+                        $data[$field->column_name] .= $value->field_value . "\r";
+                    }
+                }
+                if ($field->formula_id) {
+                    $result = Formula::formulaParsing($field->formula_id,$formulasInfo[$field->formula_id],$studentAccountRecord,$cycle,$data);
+                    $data[$field->column_name] .= $result . "\r";
+                }
+            }
+            $tempTableModel->create($data);
+            //$tempTableModel->save();
+        }
+        //dd($rows);
+    }
+
+    protected function updateColumnA() {
+        set_time_limit(0);
+        ini_set('memory_limit', '-1');
+        $cycle = Cycle::getCurrentCycle();
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        $fields = $tempTableModel->where("cycle_id", $cycle->id)
+                    ->update(['column_A' => \DB::raw('`id`') ]);
+    }
 }

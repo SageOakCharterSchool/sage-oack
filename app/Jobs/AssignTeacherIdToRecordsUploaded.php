@@ -45,8 +45,7 @@ class AssignTeacherIdToRecordsUploaded implements ShouldQueue
         $teacherRows = MultiTableFields::select('teacher_id', 'student_id')
             ->where('cycle_id', $this->cycleId)
             ->where("table_id", 1)
-            ->groupBy('teacher_id')
-            ->groupBy('student_id')
+            ->groupBy('teacher_id','student_id')
             ->get();
         foreach ($teacherRows as $teacherRow) {
             MultiTableFields::where('cycle_id', $this->cycleId)

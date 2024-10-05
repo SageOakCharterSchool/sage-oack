@@ -54,18 +54,18 @@
                 var items = [];
                 consolidatedVariables.forEach(function(myField) {
                     var obj = {
-                    type: 'menuitem',
-                    text: myField,
-                    onAction: function() {
-                        editor.insertContent(myField);
-                    }
+                        type: 'menuitem',
+                        text: myField,
+                        onAction: function() {
+                            editor.insertContent(myField);
+                        }
                     };
                     items.push(obj);
                 }),
                 editor.ui.registry.addMenuButton('mybutton', {
                     text: 'Consolidated Variables',
                     fetch: function(callback) {
-                    callback(items);
+                        callback(items);
                     }
                 });
             }

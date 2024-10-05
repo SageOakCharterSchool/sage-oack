@@ -1,0 +1,67 @@
+@extends('layouts.admin')
+
+@section('template_title')
+    View Consolidate Result
+@endsection
+
+@section('content')
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+
+                            <span id="card_title">
+                                {{ __('Consolidate Results') }}
+                            </span>
+
+                            <div class="float-right">
+                                <a class="btn btn-primary btn-sm" href="{{ route('consolidate-mappings.index') }}">
+                                    {{ __('Back') }}</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card-body bg-white">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead class="thead">
+                                    <tr>
+                                        <th style="width: 20%">Options</th>
+                                        @foreach ($consolidatedFields as $field)
+                                            <th style="">{{ $field[1] }}</th>
+                                        @endforeach
+                                        <th style="width: 20%">Options</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($rows as $row)
+                                        <tr>
+                                            <td>
+                                                <a class="btn btn-sm btn-warning " href="/admin/view-report/{{$row->id}}"><i
+                                                        class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
+                                            </td>
+                                            @foreach ($consolidatedFields as $field)
+                                                <td>{{ $row->{$field[0]} }}</td>
+                                            @endforeach
+                                            <td>
+                                                <a class="btn btn-sm btn-warning " href="/admin/view-report/{{$row->id}}"><i
+                                                        class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                {{ $rows->withQueryString()->links('pagination::simple-bootstrap-5') }}
+            </div>
+        </div>
+    </div>
+@endsection
+@push('script')
+    <script></script>
+@endpush

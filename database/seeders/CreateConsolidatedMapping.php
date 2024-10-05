@@ -17,6 +17,7 @@ class CreateConsolidatedMapping extends Seeder
     public function run()
     {
         $fields = [
+            'id',
             'teacher_id',
             'cycle_id',
             'Student ID',
@@ -133,12 +134,16 @@ class CreateConsolidatedMapping extends Seeder
             'column_BC',
             'column_BD',
             'column_BE',
+            'column_BF',
+
         ];
         $cycle = Cycle::getCurrentCycle();
         //dd($columns);
+        $sort = 10;
         foreach ($fields as $k => $field) {
             //dd($k,$field,$columns[$k]);
             $data = [
+                'screen_sort' => $sort,
                 'cycle_id' => $cycle->id,
                 'column_name' => $columns[$k] ,
                 'column_description' => $field,
@@ -149,6 +154,7 @@ class CreateConsolidatedMapping extends Seeder
                 'created_by' => 1,
             ];
             ConsolidateMapping::insert($data);
+            $sort += 10;
         }
     }
 }

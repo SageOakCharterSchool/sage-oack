@@ -16,11 +16,12 @@
                                 {{ __('Formulas') }}
                             </span>
 
-                             <div class="float-right">
-                                <a href="{{ route('formulas.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
-                                  {{ __('Create New') }}
+                            <div class="float-right">
+                                <a href="{{ route('formulas.create') }}" class="btn btn-primary btn-sm float-right"
+                                    data-placement="left">
+                                    {{ __('Create New') }}
                                 </a>
-                              </div>
+                            </div>
                         </div>
                     </div>
                     @if ($message = Session::get('success'))
@@ -36,28 +37,38 @@
                                     <tr>
                                         <th>No</th>
 
-									<th >Formula Name</th>
-									<th >Formula Description</th>
+                                        <th style="width: 30%">Formula Name</th>
+                                        <th>Formula Description</th>
 
-                                        <th></th>
+                                        <th style="width: 15%"></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($formulas as $formula)
                                         <tr>
-                                            <td>{{ ++$i }}</td>
+                                            <td>{{ $formula->id }}</td>
 
-										<td >{{ $formula->formula_name }}</td>
-										<td >{{ $formula->formula_description }}</td>
+                                            <td>{{ $formula->formula_name }}</td>
+                                            <td>{{ $formula->formula_description }}</td>
 
                                             <td>
+
                                                 <form action="{{ route('formulas.destroy', $formula->id) }}" method="POST">
-                                                    <a class="btn btn-sm btn-primary " href="{{ route('formulas.show', $formula->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
-                                                    <a class="btn btn-sm btn-success" href="{{ route('formulas.edit', $formula->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
+                                                    <a class="btn btn-sm btn-primary "
+                                                        href="{{ route('formulas.show', $formula->id) }}"><i
+                                                            class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
+                                                    <a class="btn btn-sm btn-success"
+                                                        href="{{ route('formulas.edit', $formula->id) }}"><i
+                                                            class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm" onclick="event.preventDefault(); confirm('Are you sure to delete?') ? this.closest('form').submit() : false;"><i class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
+                                                    @if ($formula->is_system == 0)
+                                                        <button type="submit" class="btn btn-danger btn-sm"
+                                                            onclick="event.preventDefault(); confirm('Are you sure to delete?') ? this.closest('form').submit() : false;"><i
+                                                                class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
+                                                    @endif
                                                 </form>
+
                                             </td>
                                         </tr>
                                     @endforeach

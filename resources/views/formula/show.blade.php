@@ -30,11 +30,11 @@
                                 </div>
                                 <div class="form-group mb-2 mb20">
                                     <strong>Formula Description:</strong>
-                                    {{ $formula->formula_description }}
+                                    {{ ($formula->formula_description) }}
                                 </div>
                                 <div class="form-group mb-2 mb20">
                                     <strong>Formula:</strong>
-                                    {{ $formula->formula }}
+                                    {{ \App\Models\Formula::replaceChars($formula->formula) }}
                                 </div>
                                 <div class="form-group mb-2 mb20">
                                     <strong>Created By:</strong>

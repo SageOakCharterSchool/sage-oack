@@ -20,6 +20,7 @@ class FormulaController extends Controller
     {
         $cycle = Cycle::getCurrentCycle();
         $formulas = Formula::where('cycle_id',$cycle->id)
+                        ->orderBy('id')
                         ->paginate();
 
         return view('formula.index', compact('formulas'))
@@ -32,30 +33,12 @@ class FormulaController extends Controller
     public function create(): View
     {
 
-        $string = '{remove:"Independent Study - "}:{select column name to return}';
-        $values = preg_split('/({[^}]*})/', $string, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
         //dd($values);
         //die();
         $formula = new Formula();
-        $tmpVariables = ConsolidateMapping::getTableFields();
-        $siteVariables = [];
-        foreach ($tmpVariables as $row) {
-            $siteVariables[] = "{" . $row->field_name . "}";
-        }
+        $siteVariables = Formula::buildSiteVariables();
 
-        $siteOperations = [
-            '{+}',
-            '{-}',
-            '{*}',
-            '{/}',
-            '{^}',
-            '{remove:"Independent Study - "}:{place column name to return here}',
-            '{remove:"Independent Student - "}:{place column name to return here}',
-            '{columnACADEquivalences}:{place column name to evaluate}',
-            '{getCaasppMath01}:{place column name to return here}',
-            '{getCaasppReading02}:{place column name to return here}',
-            '{getMultipleValues}:{place column name to return here}',
-        ];
+        $siteOperations = config('constants.siteOperations');
         //dd($siteVariables,$siteOperations);
         $cycle = Cycle::getCurrentCycle();
         return view('formula.create', compact('formula','cycle','siteOperations', 'siteVariables'));
@@ -66,7 +49,9 @@ class FormulaController extends Controller
      */
     public function store(FormulaRequest $request): RedirectResponse
     {
-        Formula::create($request->validated());
+        $formula = Formula::create($request->validated());
+        $sql = "update formulas set formula = '" . addslashes($request->formula) . "' where id = " . $formula->id;
+        \DB::select($sql);
 
         return Redirect::route('formulas.index')
             ->with('success', 'Formula created successfully.');
@@ -90,25 +75,10 @@ class FormulaController extends Controller
      */
     public function edit($id): View
     {
-        $tmpVariables = ConsolidateMapping::getTableFields();
-        $siteVariables = [];
-        foreach ($tmpVariables as $row) {
-            $siteVariables[] = "{" . $row->field_name . "}";
-        }
+        $siteVariables = Formula::buildSiteVariables();
 
-        $siteOperations = [
-            '{+}',
-            '{-}',
-            '{*}',
-            '{/}',
-            '{^}',
-            '{remove:"Independent Study - "}:{place column name to return here}',
-            '{remove:"Independent Student - "}:{place column name to return here}',
-            '{columnACADEquivalences}:{place column name to evaluate}',
-            '{getCaasppMath01}:{place column name to return here}',
-            '{getCaasppReading02}:{place column name to return here}',
-            '{getMultipleValues}:{place column name to return here}',
-        ];
+        $siteOperations = $siteOperations = config('constants.siteOperations');
+
         $cycle = Cycle::getCurrentCycle();
         $formula = Formula::where('id',$id)
                     ->where('cycle_id',$cycle->id)
@@ -124,6 +94,8 @@ class FormulaController extends Controller
     {
         $data = $request->validated();
         $formula->update($data);
+        $sql = "update formulas set formula = '" . addslashes($request->formula) . "' where id = " . $request->formula_id;
+        \DB::select($sql);
 
         return Redirect::route('formulas.index')
             ->with('success', 'Formula updated successfully');

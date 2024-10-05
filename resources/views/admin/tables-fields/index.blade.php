@@ -149,6 +149,7 @@
             $("#is_teacher_table").val(0);
             $("#is_student_account_table").val(0);
             $("#enter_teacher_id_block").hide();
+            $("#enter_teacher_email_block").hide();
             $("#enter_first_name_id_block").hide();
             $("#enter_last_name_id_block").hide();
             $("#enter_dob_id_block").hide();
@@ -156,6 +157,7 @@
             if (tableName==='teacher_students') {
                 $("#is_teacher_table").val(1);
                 $("#enter_teacher_id_block").show();
+                $("#enter_teacher_email_block").show();
             }
             if (tableName==='student_accounts') {
                 $("#is_student_account_table").val(1);
@@ -174,6 +176,7 @@
             form_data.append('table_name', $('#tableName').html());
             form_data.append('student_id_cell_name', $('#student_id_cell_name').val());
             form_data.append('teacher_id_cell_name', $('#teacher_id_cell_name').val());
+            form_data.append('teacher_email_cell_name', $('#teacher_email_cell_name').val());
             form_data.append('first_name_id_cell_name', $('#first_name_id_cell_name').val());
             form_data.append('last_name_id_cell_name', $('#last_name_id_cell_name').val());
             form_data.append('dob_id_cell_name', $('#dob_id_cell_name').val());

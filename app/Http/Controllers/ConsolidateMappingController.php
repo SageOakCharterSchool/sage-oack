@@ -6,11 +6,16 @@ use App\Models\ConsolidateMapping;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\ConsolidateMappingRequest;
+use App\Jobs\GenerateConsolidatedRecords;
+use App\Models\ConsolidateGeneration;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 use App\Models\Cycle;
 use App\Models\Formula;
 use App\Models\TablesMapping;
+use LaracraftTech\LaravelDynamicModel\DynamicModel;
+use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
+
 
 class ConsolidateMappingController extends Controller
 {
@@ -23,9 +28,23 @@ class ConsolidateMappingController extends Controller
         $consolidateMappings = ConsolidateMapping::where('cycle_id', $cycle->id)
             ->orderBy('screen_sort')
             ->paginate();
-
-        return view('consolidate-mapping.index', compact('consolidateMappings'))
+        $consolidateGeneration = ConsolidateGeneration::checkstatus();
+        return view('consolidate-mapping.index', compact('consolidateMappings','consolidateGeneration'))
             ->with('i', ($request->input('page', 1) - 1) * $consolidateMappings->perPage());
+    }
+
+    public function consolidatedGeneration() {
+
+        $consolidateGeneration = ConsolidateGeneration::checkstatus();
+        if ($consolidateGeneration->status <= 1) {
+            ConsolidateGeneration::markGenerationAsInProcess(2);
+            GenerateConsolidatedRecords::dispatch();
+            return Redirect::route('consolidate-mappings.index')
+            ->with('success', 'Consolidated Generation submitted to queue and will be processes in a moment.');
+        } else {
+            return Redirect::route('consolidate-mappings.index')
+            ->with('error', 'Consolidated Generation is in process, you can not submitted until is completed');
+        }
     }
 
     /**
@@ -126,5 +145,21 @@ ORDER BY master_tables.table_name, tables_mappings.id";
 
         return Redirect::route('consolidate-mappings.index')
             ->with('success', 'ConsolidateMapping deleted successfully');
+    }
+
+    public function consolidatedView() {
+        $consolidateGeneration = ConsolidateGeneration::checkstatus();
+        if ($consolidateGeneration->status > 1) {
+            return Redirect::route('consolidate-mappings.index')
+            ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
+        }
+        $cycle = Cycle::getCurrentCycle();
+        $consolidatedFields = Formula::getConsolidatedFieldsWithDescription($cycle);
+        //dd($consolidatedFields);
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        $rows = $tempTableModel->paginate(50);
+        //dd($rows);
+        return view('consolidate-mapping.view-consolidated', compact('consolidatedFields','rows'));
     }
 }

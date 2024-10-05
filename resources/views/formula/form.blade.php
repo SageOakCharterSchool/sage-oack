@@ -10,8 +10,13 @@
 
         <div class="form-group mb-2 mb20">
             <label for="formula_name" class="form-label">{{ __('Formula Name') }}</label>
+            @if ($formula->is_system == 0)
             <input type="text" name="formula_name" class="form-control @error('formula_name') is-invalid @enderror"
                 value="{{ old('formula_name', $formula?->formula_name) }}" id="formula_name" placeholder="Formula Name">
+            @else
+            <input type="text" name="formula_name" class="form-control @error('formula_name') is-invalid @enderror"
+                readonly value="{{ old('formula_name', $formula?->formula_name) }}" id="formula_name" placeholder="Formula Name">
+            @endif
             {!! $errors->first('formula_name', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
         </div>
         <div class="form-group mb-2 mb20">
@@ -64,6 +69,7 @@
                 </small>
             </div>
         </div>
+        <input type="hidden" name="formula_id" value="{{ $formula?->id }}">
         <input type="hidden" name="cycle_id" value="{{ $cycle->id }}">
         <input type="hidden" name="created_by" value="{{ \Auth::user()->id }}">
     </div>
@@ -89,6 +95,7 @@
             remove_script_host: false,
             convert_urls: true,
             paste_retain_style_properties: "all",
+            text_patterns: false,
             toolbar2: "mybutton1|mybutton2 ",
             // extended_valid_elements: 'inline[class="blueTitles|fontSize48Weight200|fontSize60Weight700"]',
             setup: function(editor) {

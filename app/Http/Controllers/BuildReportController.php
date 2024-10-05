@@ -29,10 +29,16 @@ class BuildReportController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(): View
+    public function create()
     {
         $report = new Report();
         $cycle = Cycle::getCurrentCycle();
+        $report = Report::where('cycle_id', $cycle->id)
+                    ->first();
+        if ($report) {
+            return Redirect::route('build-reports.index')
+                ->with('error', 'Already have a report for this cycle');
+        }
         $tmpVariables = ConsolidateMapping::getOnlyConsolidatedTableFields();
         $siteVariables = [];
         foreach ($tmpVariables as $row) {
@@ -47,8 +53,10 @@ class BuildReportController extends Controller
      */
     public function store(ReportRequest $request): RedirectResponse
     {
-        dd($request->all());
-        Report::create($request->validated());
+        //dd($request->all());
+        $rep = Report::create($request->validated());
+        $sql = "update reports set report = '" . addslashes($request->report) . "' where id = " . $rep->id;
+        \DB::select($sql);
 
         return Redirect::route('build-reports.index')
             ->with('success', 'Report created successfully.');
@@ -75,6 +83,7 @@ class BuildReportController extends Controller
         $report = Report::where('id', $id)
             ->where('cycle_id', $cycle->id)
             ->first();
+
         $tmpVariables = ConsolidateMapping::getOnlyConsolidatedTableFields();
         $siteVariables = [];
         foreach ($tmpVariables as $row) {
@@ -90,8 +99,12 @@ class BuildReportController extends Controller
     {
         //dd($request->all(),$report);
         //dd($report);
-        //$report->update($request->validated());
-        $sql = "update reports set report = '" . addslashes($request->report) . "' where id = " . $request->rep_id;
+        $report->update($request->validated());
+        $sql = "update reports set
+        report_name = '" . addslashes($request->report_name) . "'
+        ,report_description = '" . addslashes($request->report_description) . "'
+        ,report = '" . addslashes($request->report) . "' where id = " . $request->rep_id;
+        //dd($sql);
         \DB::select($sql);
 
         return Redirect::route('build-reports.index')

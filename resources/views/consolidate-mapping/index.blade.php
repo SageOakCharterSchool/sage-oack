@@ -20,11 +20,19 @@
                                 <a href="{{ route('consolidate-mappings.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
                                   {{ __('Create New') }}
                                 </a>
+                                <a href="{{ route('consolidate-view') }}" class="btn btn-success btn-sm float-right"  data-placement="left">
+                                  {{ __('View Consolidated') }}
+                                </a>
                               </div>
                         </div>
                     </div>
                     @if ($message = Session::get('success'))
                         <div class="alert alert-success m-4">
+                            <p>{{ $message }}</p>
+                        </div>
+                    @endif
+                    @if ($message = Session::get('error'))
+                        <div class="alert alert-danger m-4">
                             <p>{{ $message }}</p>
                         </div>
                     @endif
@@ -55,7 +63,7 @@
 										<td >{{ $consolidateMapping->column_name }}</td>
 										<td >{{ $consolidateMapping->column_description }}</td>
 										<td >{{ \App\Models\ConsolidateMapping::getFieldSource($consolidateMapping->field_source) ?? "" }}</td>
-										<td >{{ \App\Models\Formula::getFormulaName($consolidateMapping->formula_id)->formula_name ?? "" }}</td>
+										<td ><a href="/admin/formulas/{{$consolidateMapping->formula_id}}">{{ \App\Models\Formula::getFormulaName($consolidateMapping->formula_id)->formula_name ?? "" }}</a> </td>
 
 
                                             <td>
@@ -71,6 +79,18 @@
                                     @endforeach
                                 </tbody>
                             </table>
+                            <div class="text-end p-3 ">
+                                <div >
+                                    @if ($consolidateGeneration->status == 1)
+                                    <span style="color:green;margin:20px;padding-top:20px">Completed on {{$consolidateGeneration->updated_at}}</span>
+                                    @elseif ($consolidateGeneration->status == 2)
+                                    <span style="color:red;margin:20px;padding-top:20px">Submitted on on {{$consolidateGeneration->updated_at}}</span>
+                                    @elseif ($consolidateGeneration->status == 3)
+                                    <span style="color:blue;margin:20px;padding-top:20px">In Process since {{$consolidateGeneration->updated_at}}</span>
+                                    @endif
+                                    <a class="btn btn-success float-end mt-2" href="/admin/submit-consolidated-generation">Generate Consolidate</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

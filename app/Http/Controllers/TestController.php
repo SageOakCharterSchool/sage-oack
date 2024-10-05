@@ -13,7 +13,9 @@ use App\Models\Cycle;
 use App\Models\StudentList;
 use Illuminate\Http\Request;
 use App\Models\Consolidate3;
+use App\Models\ConsolidateMapping;
 use App\Models\FileUploads;
+use App\Models\MultiTableFields;
 use App\Models\StudentAccounts;
 
 class TestController extends Controller
@@ -26,8 +28,10 @@ class TestController extends Controller
     }
 
     public function testMe(Request $request) {
-
-
+        //ConsolidateMapping::updateColumnA();
+        exit;
+        ConsolidateMapping::buildConsolidated();
+        exit;
         $cycle = Cycle::getCurrentCycle();
         if (!$cycle) {
             die("No cycle");

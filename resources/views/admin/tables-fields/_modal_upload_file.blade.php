@@ -26,6 +26,10 @@
                     <label for="formFile" class="form-label">Enter Cell where Teacher Id is Located</label>
                     <input class="form-control allInCaps" type="text" id="teacher_id_cell_name" name="teacher_id_cell_name" placeholder="column name: example A,B,C,AD,none" >
                 </div>
+                <div class="mb-3" style="display: none" id="enter_teacher_email_block">
+                    <label for="formFile" class="form-label">Enter Cell where Teacher Email is Located</label>
+                    <input class="form-control allInCaps" type="text" id="teacher_email_cell_name" name="teacher_email_cell_name" placeholder="column name: example A,B,C,AD,none" >
+                </div>
                 {{-- student account block --}}
                 <div class="mb-3" style="display: none" id="enter_first_name_id_block">
                     <label for="formFile" class="form-label">Enter Cell where First Name is Located</label>

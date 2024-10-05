@@ -3,6 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Log;
+
+use function PHPUnit\Framework\isEmpty;
 
 /**
  * Class Formula
@@ -22,7 +26,7 @@ use Illuminate\Database\Eloquent\Model;
 class Formula extends Model
 {
 
-    protected $perPage = 20;
+    protected $perPage = 200;
 
     /**
      * The attributes that are mass assignable.
@@ -35,22 +39,263 @@ class Formula extends Model
         'formula_name',
         'formula_description',
         'formula',
+        'is_system',
         'created_by'
     ];
 
-    protected function getFormulasToSelect($cycleId) {
-        return $this->where('cycle_id',$cycleId)->pluck('formula_name','id');
+    protected function getFormulasToSelect($cycleId)
+    {
+        return $this->where('cycle_id', $cycleId)->pluck('formula_name', 'id');
     }
 
-    protected function getFormulaName($formulaId) {
+    protected function getFormulaName($formulaId)
+    {
         $cycle = Cycle::getCurrentCycle();
 
-        return $this->where('cycle_id',$cycle->id)
-                    ->where('id',$formulaId)
-                    ->first();
+        return $this->where('cycle_id', $cycle->id)
+            ->where('id', $formulaId)
+            ->first();
 
         //dd($rows);
     }
 
+    protected function formulaParsing($formulaId, $formulaInfo, $row, $cycle,$currentRow)
+    {
+        if ($formulaInfo->formula == "{self:cycle_id}") {
+            return $cycle->id;
+        }
+        if ($formulaInfo->formula == "{self:teacher_id}") {
+            return $row->teacher_id;
+        }
+        if ($formulaInfo->formula == "{self:student_id}") {
+            return $row->student_id;
+        }
+        if ($formulaInfo->formula_name == "Teacher Name") {
+            $formula = self::replaceChars($formulaInfo->formula);
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/(~)/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp3 = preg_split('/(~)/', $values[3], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            //dd($formula,$values,$tmp0[2],$tmp3[2]);
+            $keys0 = explode("|", $tmp0[2]);
+            $keys3 = explode("|", $tmp3[2]);
+            $firstName = "";
+            $lastName = "";
+            $result = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('table_id', $keys0[1])
+                ->where('field_id', $keys0[0])
+                ->where('student_id', $row->student_id)
+                ->first();
+            if ($result) {
+                $firstName = $result->field_value;
+            }
+            $result = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('table_id', $keys3[1])
+                ->where('field_id', $keys3[0])
+                ->where('student_id', $row->student_id)
+                ->first();
+            if ($result) {
+                $lastName = $result->field_value;
+            }
 
+            return $firstName . " " . $lastName;
+        }
+        if ($formulaInfo->formula_name == "Get Program Name") {
+            /**
+             * {remove:"Independent Study - "}:[~18|2~]{Student Accounts-> Column_H -> (Enrollments1) Program}
+             *      array:3 [▼ // app\Models\Formula.php:100
+             *          0 => "{remove:"Independent Study - "}"
+             *          1 => ":[~18|2~]"
+             *          2 => "{Student Accounts-> Column_H -> (Enrollments1) Program}"
+             *
+             */
+            //
+            //$formula = '{remove:"Independent Study - "}:[~18|2~]{Student Accounts-> Column_H -> (Enrollments1) Program}';
+            $formula = self::replaceChars($formulaInfo->formula);
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            //
+            $matches = [];
+            preg_match('/~(.*?)\~/s', $values[1], $matches);
+            $keys1 = explode("|", $matches[1]); // this is the field id|table id
+            preg_match('/"(.*?)\"/s', $tmp0[0], $matches1);
+            $value = "";
+            $result = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('table_id', $keys1[1])
+                ->where('field_id', $keys1[0])
+                ->where('student_id', $row->student_id)
+                ->first();
+            if ($result) {
+                $value = str_replace($matches1[1], "", $result->field_value);
+            }
+            return $value;
+        }
+        if ($formulaInfo->formula_name == "Get CAASPP Math") {
+            //{getCaasppMath01}:[~74|18~]{CAASPP-> Column_A -> RecordType}:[~225|18~]{CAASPP-> Column_EV -> AchievementLevels}
+            $formula = self::replaceChars($formulaInfo->formula);
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo,trim($values[1]), $cycle, $row,$currentRow);
+            $value3 = $this->resolveTwoPartsFormula($formulaInfo,trim($values[3]), $cycle, $row,$currentRow);
+            //dd($values,$value1, $value3,$row->student_id);
+            if ($value1 == "01" || $value1 == "1") {
+                return $value3;
+            }
+            return null;
+        }
+        if ($formulaInfo->formula_name == "Get CAASPP Reading") {
+            //{getCaasppMath01}:[~74|18~]{CAASPP-> Column_A -> RecordType}:[~225|18~]{CAASPP-> Column_EV -> AchievementLevels}
+            $formula = self::replaceChars($formulaInfo->formula);
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo,trim($values[1]), $cycle, $row,$currentRow);
+            $value3 = $this->resolveTwoPartsFormula($formulaInfo,trim($values[3]), $cycle, $row,$currentRow);
+            //dd($values,$value1, $value3,$row->student_id);
+            if ($value1 == "02" || $value1 == "2") {
+                return $value3;
+            }
+            return null;
+        }
+
+        if (
+            $formulaInfo->formula_name == "Get iReady Math BOY Growth Equivalence" ||
+            $formulaInfo->formula_name == "Get iReady Reading BOY Growth Equivalence" ||
+            $formulaInfo->formula_name == "Get easyCBM Fall Growth Equivalence" ||
+            $formulaInfo->formula_name == "Get iReady Math Mid Year Growth Equivalence" ||
+            $formulaInfo->formula_name == "Get iReady Reading Mid Year Growth Equivalence" ||
+            $formulaInfo->formula_name == "Get iReady Math EOY Growth Equivalence" ||
+            $formulaInfo->formula_name == "Get iReady Reading EOY Growth Equivalence"
+        ) {
+            //{getEquivalences}:[~556|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+            $formula = self::replaceChars($formulaInfo->formula);
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo,trim($values[1]), $cycle, $row,$currentRow);
+            $equivalences = Consolidate3::columnACADEquivalences();
+
+            $return = 0;
+            if (isset($equivalences[$value1])) {
+                $return = $equivalences[$value1];
+            }
+            //dd($values,$value1,$equivalences, $row->student_id,$return);
+            return $return;
+        }
+        if (
+            Str::contains(strtolower($formulaInfo->formula_name),'substract') ||
+            Str::contains(strtolower($formulaInfo->formula_name),'add') ||
+            Str::contains(strtolower($formulaInfo->formula_name),'multiply') ||
+            Str::contains(strtolower($formulaInfo->formula_name),'dividedby')
+        ) {
+            //{getEquivalences}:[~556|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+            $formula = self::replaceChars($formulaInfo->formula);
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo,trim($values[0]), $cycle, $row,$currentRow);
+            $value3 = $this->resolveTwoPartsFormula($formulaInfo,trim($values[3]), $cycle, $row,$currentRow);
+            //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
+
+            $return = 0;
+            if (isset($equivalences[$value1]) && isset($equivalences[$value1])) {
+                $return = $this->performFormulaOperation($values,$value1,$value2,$currentRow,$formulaInfo);
+            }
+            //dd($values,$value1,$equivalences, $row->student_id,$return);
+            return $return;
+        }
+    }
+
+    protected function performFormulaOperation($values,$value1,$value2,$currentRow,$formulaInfo) {
+        if (!(is_numeric($value1) && is_numeric($value2))) {
+            Log::info($formulaInfo->formula_name + ' Studemt id: ' + $currentRow['student_id'] . " -> No numeric values for operation ");
+            return -999;
+        }
+        if (trim($values[2]) == "{+}") {
+            return $value1 + $value2;
+        } else if (trim($values[2]) == "{-}") {
+            return $value1 - $value2;
+        } else if (trim($values[2]) == "{*}") {
+            return $value1 * $value2;
+        } else if (trim($values[2]) == "{/}") {
+            if ($value2 != 0) {
+                return $value1 / $value2;
+            } else {
+                return 0;
+            }
+        } else {
+            Log::info($formulaInfo->formula_name + ' Studemt id: ' + $currentRow['student_id'] . " -> No valid operation ");
+            return -998;
+        }
+    }
+
+    static public function replaceChars($string)
+    {
+        $string = str_replace("&lt;", "<", $string);
+        $string = str_replace("&gt;", ">", $string);
+        return $string;
+    }
+
+    /**
+     * getting :[~74|18~]
+     * returning: value
+     */
+    protected function resolveTwoPartsFormula($formulaInfo, $valueToResolve, $cycle, $row,$currentRow)
+    {
+        $matches = [];
+        preg_match('/~(.*?)\~/s', $valueToResolve, $matches);
+        if (empty($matches)) {
+            Log::info('Error in formula... ' . $formulaInfo . " Student Id:" . $currentRow['student_id']);
+            return -997;
+        }
+        $keys1 = explode("|", $matches[1]); // this is the field id|table id
+
+        //dd($keys1,$row->student_id); //here the values we need
+        if ($keys1[1]==999) {
+            $consolidatedFields = $this->getConsolidatedFields($cycle);
+            if (isset($currentRow[$consolidatedFields[$keys1[0]]])) {
+                return $currentRow[$consolidatedFields[$keys1[0]]];
+            }
+            return null;
+        } else {
+            $result = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('table_id', $keys1[1])
+                ->where('field_id', $keys1[0])
+                ->where('student_id', $row->student_id)
+                ->first();
+            if ($result) {
+                //var_dump($result);
+                return $result->field_value;
+            }
+        }
+    }
+
+    protected function buildSiteVariables(): array
+    {
+        $cycle = Cycle::getCurrentCycle();
+        $tmpVariables = ConsolidateMapping::getTableFields();
+        $siteVariables = [];
+        foreach ($tmpVariables as $row) {
+            $siteVariables[] = "[~" . $row->id . "|" . $row->table_id . "~]{" . $row->field_name . "}";
+        }
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        foreach ($fields as $row) {
+            $siteVariables[] = "[~" . $row->id . "|999~]{Consolidated -> " . $row->column_name . " -> " . $row->column_description .  "}";
+        }
+        return $siteVariables;
+    }
+
+    protected function getConsolidatedFields($cycle) {
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        dd($fields);
+        foreach ($fields as $row) {
+            $siteVariables[$row->id] = $row->column_name;
+        }
+        return $siteVariables;
+    }
+
+    protected function getConsolidatedFieldsWithDescription($cycle) {
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        foreach ($fields as $row) {
+            $siteVariables[$row->id] = [$row->column_name,$row->column_description];
+        }
+        return $siteVariables;
+    }
 }
