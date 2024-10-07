@@ -50,10 +50,13 @@ class ProcessUploadedFileInChunks implements ShouldQueue
     {
         //Log::info($this->fieldsForThisTable);
         //dd($this->fieldsForThisTable);
+        $bulkData = [];
+        $bulkDataStudents = [];
+        $bulkDataTeachers = [];
         $rowNumber = $this->from + 1;
         Log::info($this->tableName);
         for ($j = $this->from; $j <= $this->to; $j++) {
-            if ($j==0) {
+            if ($j == 0) {
                 continue;
             }
             $data = $this->dataCSV[$j] ?? [];
@@ -66,6 +69,7 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                 $data[$k] = $field;
             }
             $dataFinal[] = $data;
+
             //Log::info([$j,$this->from,$this->to,$data,$this->fieldsForThisTable]);
             //dd($data,$dataFinal,$this->fieldsForThisTable);
             foreach ($this->fieldsForThisTable['fields'] as $fieldKey => $field) {
@@ -83,33 +87,109 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                     'updated_at' => Carbon::now(),
                     'action' => 'uploaded',
                 ];
+                if ($this->tableId == 1) { // Teacher Students Table
+                    $tmpTeacherStudentData = [
+                        'student_id' => 0,
+                        'teacher_id' => 0,
+                        'email' => null,
+                        'name' => null,
+                        'students_list',
+                        'cycle_id' => $this->cycleId,
+                        'created_by' => $this->userId,
+                        'created_at' => Carbon::now(),
+                        'updated_at' => Carbon::now(),
+                        'action' => 'uploaded',
+                    ];
+                }
+                if ($this->tableId == 2) { // Student accouts Table
+                    $tmpStudentAccountsData = [
+                        'student_id' => 0,
+                        'teacher_id' => 0,
+                        'cycle_id' => $this->cycleId,
+                        'email' => null,
+                        'name' => null,
+                        'column_a' => null, // First Name
+                        'column_b' => null, // Last Name
+                        'column_c' => null, // Student Id
+                        'column_e' => null, // email
+                        'column_f' => null, // Password
+                        'created_by' => $this->userId,
+                        'created_at' => Carbon::now(),
+                        'updated_at' => Carbon::now(),
+                    ];
+                }
+
                 //$data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isFirstName']]['colNumber']])
                 if ($this->fieldsForThisTable['isStudent']) {
                     if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isStudent']]['colNumber']])) {
                         $tmpData['student_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isStudent']]['colNumber']];
+                        $tmpStudentAccountsData['student_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isStudent']]['colNumber']];
+                        $tmpStudentAccountsData['column_c'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isStudent']]['colNumber']];
                     }
                 }
                 if ($this->fieldsForThisTable['isTeacher']) {
                     if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacher']]['colNumber']])) {
                         $tmpData['teacher_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacher']]['colNumber']];
+                        $tmpTeacherStudentData['teacher_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacher']]['colNumber']];
+                        $tmpStudentAccountsData['teacher_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacher']]['colNumber']];
                     }
                 }
+
 
                 if ($this->tableName == "student_accounts") {
                     if ($fieldKey == $this->fieldsForThisTable['isPassword']) {
                         $calculatedValue = $this->calculateSpecialValues($data);
                         if ($calculatedValue) {
                             $tmpData['field_value'] = $calculatedValue;
+                            $tmpStudentAccountsData['column_f'] = $calculatedValue;
                         }
                     }
                 } elseif ($this->tableName == "teacher_students") {
-                    //if ($fieldKey == $this->fieldsForThisTable['isPassword'])
+                    if ($this->fieldsForThisTable['isTeacherName']) {
+                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherName']]['colNumber']])) {
+                            $tmpTeacherStudentData['name'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherName']]['colNumber']];
+                        }
+                    }
+                    if ($this->fieldsForThisTable['isTeacherEmail']) {
+                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherEmail']]['colNumber']])) {
+                            $tmpTeacherStudentData['email'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherEmail']]['colNumber']];
+                        }
+                    }
+                    if ($this->fieldsForThisTable['isStudentEmail']) {
+                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherEmail']]['colNumber']])) {
+                            $tmpStudentAccountsData['email'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherEmail']]['colNumber']];
+                        }
+                    }
+                    if ($this->fieldsForThisTable['isTeacherStudentId']) {
+                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherStudentId']]['colNumber']])) {
+                            $tmpTeacherStudentData['student_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherStudentId']]['colNumber']];
+                        }
+                    }
+                    if ($this->fieldsForThisTable['isFirstName']) {
+                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isFirstName']]['colNumber']])) {
+                            $tmpTeacherStudentData['column_a'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isFirstName']]['colNumber']];
+                        }
+                    }
+                    if ($this->fieldsForThisTable['isLastName']) {
+                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isLastName']]['colNumber']])) {
+                            $tmpTeacherStudentData['column_b'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isLastName']]['colNumber']];
+                        }
+                    }
                 }
                 $bulkData[] = $tmpData;
+                $bulkDataStudents[] = $tmpStudentAccountsData;
+                $bulkDataTeachers[] = $tmpTeacherStudentData;
                 if (count($bulkData) >= 3000) {
                     // $job = new UploadRecordsIntoMultiTable($bulkData);
                     // $job->handle();
                     UploadRecordsIntoMultiTable::dispatch($bulkData);
+                    if ($this->tableName == "student_accounts") {
+                        UploadRecordsStudentAccounts::dispatch($bulkDataStudents);
+                        $bulkDataStudents = [];
+                    } else if ($this->tableName == "teacher_students") {
+                        UploadRecordsTeacherStudents::dispatch($bulkDataTeachers);
+                        $bulkDataTeachers = [];
+                    }
                     $bulkData = [];
                 }
             }

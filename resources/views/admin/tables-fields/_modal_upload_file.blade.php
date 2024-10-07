@@ -30,6 +30,14 @@
                     <label for="formFile" class="form-label">Enter Cell where Teacher Email is Located</label>
                     <input class="form-control allInCaps" type="text" id="teacher_email_cell_name" name="teacher_email_cell_name" placeholder="column name: example A,B,C,AD,none" >
                 </div>
+                <div class="mb-3" style="display: none" id="enter_teacher_name_block">
+                    <label for="formFile" class="form-label">Enter Cell where Teacher Student_id is located</label>
+                    <input class="form-control allInCaps" type="text" id="teacher_name_cell_name" name="teacher_name_cell_name" placeholder="column name: example A,B,C,AD,none" >
+                </div>
+                <div class="mb-3" style="display: none" id="enter_teacher_student_id_block">
+                    <label for="formFile" class="form-label">Enter Cell where Teacher Email is Located</label>
+                    <input class="form-control allInCaps" type="text" id="teacher_student_id_cell_name" name="teacher_student_id_cell_name" placeholder="column name: example A,B,C,AD,none" >
+                </div>
                 {{-- student account block --}}
                 <div class="mb-3" style="display: none" id="enter_first_name_id_block">
                     <label for="formFile" class="form-label">Enter Cell where First Name is Located</label>
@@ -38,6 +46,10 @@
                 <div class="mb-3" style="display: none" id="enter_last_name_id_block">
                     <label for="formFile" class="form-label">Enter Cell where Last Name is Located</label>
                     <input class="form-control allInCaps" type="text" id="last_name_id_cell_name" name="last_name_id_cell_name" placeholder="column name: example A,B,C,AD,none" >
+                </div>
+                <div class="mb-3" style="display: none" id="enter_student_email_block">
+                    <label for="formFile" class="form-label">Enter Cell where Email is Located</label>
+                    <input class="form-control allInCaps" type="text" id="email_id_cell_name" name="email_id_cell_name" placeholder="column name: example A,B,C,AD,none" >
                 </div>
                 <div class="mb-3" style="display: none" id="enter_dob_id_block">
                     <label for="formFile" class="form-label">Enter Cell where DOB is Located</label>

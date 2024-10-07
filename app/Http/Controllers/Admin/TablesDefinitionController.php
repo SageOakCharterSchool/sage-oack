@@ -66,8 +66,12 @@ class TablesDefinitionController extends Controller
             'file_to_upload' => 'required|mimes:csv|max:10000',
             'student_id_cell_name' => 'required|alpha',
             'teacher_id_cell_name' => 'required_if:is_teacher_table,1',
+            'teacher_email_cell_name' => 'required_if:is_teacher_table,1',
+            'teacher_name_cell_name' => 'required_if:is_teacher_table,1',
+            'teacher_student_id_cell_name' => 'required_if:is_teacher_table,1',
             'first_name_id_cell_name' => 'required_if:is_student_account_table,1',
             'last_name_id_cell_name' => 'required_if:is_student_account_table,1',
+            'email_id_cell_name' => 'required_if:is_student_account_table,1',
             'dob_id_cell_name' => 'required_if:is_student_account_table,1',
             'password_id_cell_name' => 'required_if:is_student_account_table,1',
         ]);

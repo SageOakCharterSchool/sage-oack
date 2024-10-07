@@ -18,6 +18,8 @@ class TablesMapping extends Model
         'is_student_id',
         'is_teacher_id',
         'is_teacher_email',
+        'is_teacher_name',
+        'is_teacher_student_id',
         'is_first_name',
         'is_last_name',
         'is_dob',
@@ -41,6 +43,10 @@ class TablesMapping extends Model
         $col = 0;
         $isStudent = null;
         $isTeacher = null;
+        $isTeacherName = null;
+        $isTeacherEmail = null;
+        $isStudentEmail = null;
+        $isTeacherStudentId = null;
         $isFirstName = null;
         $isLastName = null;
         $isDOB = null;
@@ -51,6 +57,18 @@ class TablesMapping extends Model
             }
             if ($isTeacher == null) {
                 ($row->is_teacher_id == 1) ? $isTeacher = $row->column : $isTeacher = null;
+            }
+            if ($isTeacherName == null) {
+                ($row->is_teacher_name == 1) ? $isTeacherName = $row->column : $isTeacherName = null;
+            }
+            if ($isTeacherEmail == null) {
+                ($row->is_teacher_email == 1) ? $isTeacherEmail = $row->column : $isTeacherEmail = null;
+            }
+            if ($isStudentEmail == null) {
+                ($row->is_student_email == 1) ? $isStudentEmail = $row->column : $isStudentEmail = null;
+            }
+            if ($isTeacherStudentId == null) {
+                ($row->is_teacher_student_id == 1) ? $isTeacherStudentId = $row->column : $isTeacherStudentId = null;
             }
             if ($isFirstName == null) {
                 ($row->is_first_name == 1) ? $isFirstName = $row->column : $isFirstName = null;
@@ -69,7 +87,19 @@ class TablesMapping extends Model
                 'colNumber' => $col++,
             ];
         }
-        return compact('fields', 'isStudent', 'isTeacher', 'isFirstName', 'isLastName', 'isDOB', 'isPassword');
+        return compact(
+            'fields',
+            'isStudent',
+            'isTeacher',
+            'isFirstName',
+            'isLastName',
+            'isDOB',
+            'isPassword',
+            'isTeacherName',
+            'isTeacherEmail',
+            'isStudentEmail',
+            'isTeacherStudentId'
+        );
     }
 
     protected function cloneFieldsIntoClonedTable($cycleFrom, $cycleTo, $tableId)
@@ -116,6 +146,9 @@ class TablesMapping extends Model
                 'is_student_id' => ($alphaColName[$k] == strtoupper($request->student_id_cell_name)) ? 1 : 0,
                 'is_teacher_email' => ($alphaColName[$k] == strtoupper($request->teacher_email_cell_name)) ? 1 : 0,
                 'is_teacher_id' => ($alphaColName[$k] == strtoupper($request->teacher_id_cell_name)) ? 1 : 0,
+                'is_teacher_name' => ($alphaColName[$k] == strtoupper($request->teacher_name_cell_name)) ? 1 : 0,
+                'is_teacher_student_id' => ($alphaColName[$k] == strtoupper($request->teacher_student_id_cell_name)) ? 1 : 0,
+                'is_student_email' => ($alphaColName[$k] == strtoupper($request->email_id_cell_name)) ? 1 : 0,
                 'is_first_name' => ($alphaColName[$k] == strtoupper($request->first_name_id_cell_name)) ? 1 : 0,
                 'is_last_name' => ($alphaColName[$k] == strtoupper($request->last_name_id_cell_name)) ? 1 : 0,
                 'is_dob' => ($alphaColName[$k] == strtoupper($request->dob_id_cell_name)) ? 1 : 0,

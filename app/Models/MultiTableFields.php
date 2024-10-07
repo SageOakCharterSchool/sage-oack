@@ -56,6 +56,12 @@ class MultiTableFields extends Model
             $tableId = (int)$request->table_id;
             $this->removeRecordsForTableThisCycle($cycle->id, $tableId);
             DeleteMultiTableFieldsRecords::dispatch($cycle->id, $tableId);
+            if ($tableId == 1) { // Table Teacher_Student
+                TeacherStudent::removeRecordsOnCurrentCycle($cycle);
+            }
+            if ($tableId == 2) { // Table Student accounts
+                StudentAccounts::removeRecordsOnCurrentCycle($cycle);
+            }
 
             //$fieldsForThisTable = TablesMapping::getFieldsForTable($cycle->id,$tableId);
 

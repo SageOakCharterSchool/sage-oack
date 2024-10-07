@@ -113,16 +113,16 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::post('/user/reassign-student-teacher', 'reassignStudentTeacher');
     });
     // ProcessFiles Routes
-    Route::controller(App\Http\Controllers\Admin\ProcessFilesController::class)->group(function() {
-        Route::get('/upload','index');
-        Route::post('/uploadfile','uploadfile');
-        Route::get('/process-files','processFiles');
-        Route::post('/start-process-file','startProcessFile');
-        Route::post('/start-process-all-file','startProcessAllFile');
-        Route::get('/consolidate','consolidate');
-        Route::get('/export-file-info/{table}','exportFileInfoToCSV');
-        Route::post('/consolidate-all-files','consolidateAllFiles');
-    });
+    // Route::controller(App\Http\Controllers\Admin\ProcessFilesController::class)->group(function() {
+    //     Route::get('/upload','index');
+    //     Route::post('/uploadfile','uploadfile');
+    //     Route::get('/process-files','processFiles');
+    //     Route::post('/start-process-file','startProcessFile');
+    //     Route::post('/start-process-all-file','startProcessAllFile');
+    //     Route::get('/consolidate','consolidate');
+    //     Route::get('/export-file-info/{table}','exportFileInfoToCSV');
+    //     Route::post('/consolidate-all-files','consolidateAllFiles');
+    // });
     //
 
     // Consolidate Mapping

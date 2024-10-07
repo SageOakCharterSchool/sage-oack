@@ -48,8 +48,8 @@
 {{-- Define Structues --}}
 <li class="nav-item">
     <a class="nav-link" data-bs-toggle="collapse" href="#auth3" aria-expanded="false" aria-controls="auth">
-      <i class="mdi mdi-file-cabinet menu-icon"></i>
-      <span class="menu-title">Tables Definition</span>
+      <i class="mdi mdi-file-document-box-search menu-icon"></i>
+      <span class="menu-title">Dynamic Uploads</span>
       <i class="menu-arrow"></i>
     </a>
     <div class="collapse" id="auth3">
@@ -73,7 +73,7 @@
   </li>
 {{-- End Define Structures --}}
 
-      <li class="nav-item">
+      {{-- <li class="nav-item">
         <a class="nav-link" data-bs-toggle="collapse" href="#auth1" aria-expanded="false" aria-controls="auth">
           <i class="mdi mdi-file-cabinet menu-icon"></i>
           <span class="menu-title">Student Reports</span>
@@ -87,13 +87,13 @@
             <li class="nav-item protectMe"> <a class="nav-link" href="/admin/view-consolidated"> View Reports </a></li>
           </ul>
         </div>
-      </li>
-      <li class="nav-item">
+      </li> --}}
+      {{-- <li class="nav-item">
         <a class="nav-link" href="/admin/reports">
           <i class="mdi mdi-view-headline menu-icon"></i>
           <span class="menu-title">Reports</span>
         </a>
-      </li>
+      </li> --}}
 
     </ul>
   </nav>

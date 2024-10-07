@@ -52,11 +52,11 @@
                         <div class="card border border-warning" style="height:230px">
 
                             <div class="card-body">
-                                <h5 class="card-title">Student Reports</h5>
+                                <h5 class="card-title">Dynamic Uploads</h5>
                                 <p class="card-text">Here you can upload files, consolidate and review students information
                                 </p>
                                 <div class="text-center mt-5">
-                                    <a href="/admin/upload" class="btn btn-warning text ">
+                                    <a href="/admin/table-def" class="btn btn-warning text ">
                                         Files
                                     </a>
                                 </div>

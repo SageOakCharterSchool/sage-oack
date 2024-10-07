@@ -39,22 +39,22 @@
 
                                     <th>{{ $table->id }}</th>
                                     <th>{{ $table->table_alias }}
-                                        @if ($table->process_status==1)
-                                        <span style="color:green;margin-left:20px;">
-                                            1-Completed
-                                        </span>
-                                        @elseif ($table->process_status==3)
-                                        <span style="color:yellow;margin-left:20px;">
-                                            3-Uploading Records
-                                        </span>
-                                        @elseif ($table->process_status==2)
-                                        <span style="color:red;margin-left:20px;">
-                                            2-In Process
-                                        </span>
-                                        @elseif ($table->process_status==4)
-                                        <span style="color:blue;margin-left:20px;">
-                                            4 - Submitted
-                                        </span>
+                                        @if ($table->process_status == 1)
+                                            <span style="color:green;margin-left:20px;">
+                                                1-Completed
+                                            </span>
+                                        @elseif ($table->process_status == 3)
+                                            <span style="color:yellow;margin-left:20px;">
+                                                3-Uploading Records
+                                            </span>
+                                        @elseif ($table->process_status == 2)
+                                            <span style="color:red;margin-left:20px;">
+                                                2-In Process
+                                            </span>
+                                        @elseif ($table->process_status == 4)
+                                            <span style="color:blue;margin-left:20px;">
+                                                4 - Submitted
+                                            </span>
                                         @endif
                                     </th>
                                     <th>{{ $tableInfo->created_at ?? '' }}</th>
@@ -66,12 +66,14 @@
                                         @endif --}}
                                         <a class="btn btn-warning btn-sm"
                                             href="{{ url('/admin/field-def/' . $table->id . '/fields') }}">Fields</a>
-                                        @if ($table->allow_upload == 1)
-                                            <button class="btn btn-success btn-sm uploadTableRecordsButton"
-                                                onclick="uploadTableRecordsButton({{ $table->id }},'{{ $table->table_name }}','{{ $table->table_alias }}')">Upload</button>
-                                        @else
-                                            <a class="btn btn-info btn-sm "
-                                                href="/admin/table-def/build-formulas/{{ $table->id }}">Formulas</a>
+                                        @if ($table->process_status <= 1)
+                                            @if ($table->allow_upload == 1)
+                                                <button class="btn btn-success btn-sm uploadTableRecordsButton"
+                                                    onclick="uploadTableRecordsButton({{ $table->id }},'{{ $table->table_name }}','{{ $table->table_alias }}')">Upload</button>
+                                            @else
+                                                <a class="btn btn-info btn-sm "
+                                                    href="/admin/table-def/build-formulas/{{ $table->id }}">Formulas</a>
+                                            @endif
                                         @endif
                                     </th>
                                 </tr>
@@ -152,15 +154,19 @@
             $("#enter_teacher_email_block").hide();
             $("#enter_first_name_id_block").hide();
             $("#enter_last_name_id_block").hide();
+            $("#enter_student_email_block").hide();
             $("#enter_dob_id_block").hide();
             $("#enter_password_id_block").hide();
-            if (tableName==='teacher_students') {
+            if (tableName === 'teacher_students') {
                 $("#is_teacher_table").val(1);
                 $("#enter_teacher_id_block").show();
                 $("#enter_teacher_email_block").show();
+                $("#enter_teacher_name_block").show();
+                $("#enter_teacher_student_id_block").show();
             }
-            if (tableName==='student_accounts') {
+            if (tableName === 'student_accounts') {
                 $("#is_student_account_table").val(1);
+                $("#enter_student_email_block").show();
                 $("#enter_first_name_id_block").show();
                 $("#enter_last_name_id_block").show();
                 $("#enter_dob_id_block").show();
@@ -177,6 +183,9 @@
             form_data.append('student_id_cell_name', $('#student_id_cell_name').val());
             form_data.append('teacher_id_cell_name', $('#teacher_id_cell_name').val());
             form_data.append('teacher_email_cell_name', $('#teacher_email_cell_name').val());
+            form_data.append('teacher_name_cell_name', $('#teacher_name_cell_name').val());
+            form_data.append('teacher_student_id_cell_name', $('#teacher_student_id_cell_name').val());
+            form_data.append('email_id_cell_name', $('#email_id_cell_name').val());
             form_data.append('first_name_id_cell_name', $('#first_name_id_cell_name').val());
             form_data.append('last_name_id_cell_name', $('#last_name_id_cell_name').val());
             form_data.append('dob_id_cell_name', $('#dob_id_cell_name').val());
