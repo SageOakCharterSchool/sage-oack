@@ -87,51 +87,17 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                     'updated_at' => Carbon::now(),
                     'action' => 'uploaded',
                 ];
-                if ($this->tableId == 1) { // Teacher Students Table
-                    $tmpTeacherStudentData = [
-                        'student_id' => 0,
-                        'teacher_id' => 0,
-                        'email' => null,
-                        'name' => null,
-                        'students_list',
-                        'cycle_id' => $this->cycleId,
-                        'created_by' => $this->userId,
-                        'created_at' => Carbon::now(),
-                        'updated_at' => Carbon::now(),
-                        'action' => 'uploaded',
-                    ];
-                }
-                if ($this->tableId == 2) { // Student accouts Table
-                    $tmpStudentAccountsData = [
-                        'student_id' => 0,
-                        'teacher_id' => 0,
-                        'cycle_id' => $this->cycleId,
-                        'email' => null,
-                        'name' => null,
-                        'column_a' => null, // First Name
-                        'column_b' => null, // Last Name
-                        'column_c' => null, // Student Id
-                        'column_e' => null, // email
-                        'column_f' => null, // Password
-                        'created_by' => $this->userId,
-                        'created_at' => Carbon::now(),
-                        'updated_at' => Carbon::now(),
-                    ];
-                }
+                //dd($this->fieldsForThisTable);
 
                 //$data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isFirstName']]['colNumber']])
                 if ($this->fieldsForThisTable['isStudent']) {
                     if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isStudent']]['colNumber']])) {
                         $tmpData['student_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isStudent']]['colNumber']];
-                        $tmpStudentAccountsData['student_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isStudent']]['colNumber']];
-                        $tmpStudentAccountsData['column_c'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isStudent']]['colNumber']];
                     }
                 }
                 if ($this->fieldsForThisTable['isTeacher']) {
                     if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacher']]['colNumber']])) {
                         $tmpData['teacher_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacher']]['colNumber']];
-                        $tmpTeacherStudentData['teacher_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacher']]['colNumber']];
-                        $tmpStudentAccountsData['teacher_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacher']]['colNumber']];
                     }
                 }
 
@@ -141,55 +107,19 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                         $calculatedValue = $this->calculateSpecialValues($data);
                         if ($calculatedValue) {
                             $tmpData['field_value'] = $calculatedValue;
-                            $tmpStudentAccountsData['column_f'] = $calculatedValue;
-                        }
-                    }
-                } elseif ($this->tableName == "teacher_students") {
-                    if ($this->fieldsForThisTable['isTeacherName']) {
-                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherName']]['colNumber']])) {
-                            $tmpTeacherStudentData['name'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherName']]['colNumber']];
-                        }
-                    }
-                    if ($this->fieldsForThisTable['isTeacherEmail']) {
-                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherEmail']]['colNumber']])) {
-                            $tmpTeacherStudentData['email'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherEmail']]['colNumber']];
-                        }
-                    }
-                    if ($this->fieldsForThisTable['isStudentEmail']) {
-                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherEmail']]['colNumber']])) {
-                            $tmpStudentAccountsData['email'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherEmail']]['colNumber']];
-                        }
-                    }
-                    if ($this->fieldsForThisTable['isTeacherStudentId']) {
-                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherStudentId']]['colNumber']])) {
-                            $tmpTeacherStudentData['student_id'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isTeacherStudentId']]['colNumber']];
-                        }
-                    }
-                    if ($this->fieldsForThisTable['isFirstName']) {
-                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isFirstName']]['colNumber']])) {
-                            $tmpTeacherStudentData['column_a'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isFirstName']]['colNumber']];
-                        }
-                    }
-                    if ($this->fieldsForThisTable['isLastName']) {
-                        if (isset($data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isLastName']]['colNumber']])) {
-                            $tmpTeacherStudentData['column_b'] = $data[$this->fieldsForThisTable['fields'][$this->fieldsForThisTable['isLastName']]['colNumber']];
                         }
                     }
                 }
                 $bulkData[] = $tmpData;
-                $bulkDataStudents[] = $tmpStudentAccountsData;
-                $bulkDataTeachers[] = $tmpTeacherStudentData;
+
                 if (count($bulkData) >= 3000) {
-                    // $job = new UploadRecordsIntoMultiTable($bulkData);
-                    // $job->handle();
-                    UploadRecordsIntoMultiTable::dispatch($bulkData);
-                    if ($this->tableName == "student_accounts") {
-                        UploadRecordsStudentAccounts::dispatch($bulkDataStudents);
-                        $bulkDataStudents = [];
-                    } else if ($this->tableName == "teacher_students") {
-                        UploadRecordsTeacherStudents::dispatch($bulkDataTeachers);
-                        $bulkDataTeachers = [];
+                    if (getenv("DISPATCH_JOBS") == 0) {
+                        $job = new UploadRecordsIntoMultiTable($bulkData);
+                        $job->handle();
+                    } else {
+                        UploadRecordsIntoMultiTable::dispatch($bulkData);
                     }
+
                     $bulkData = [];
                 }
             }
@@ -197,12 +127,33 @@ class ProcessUploadedFileInChunks implements ShouldQueue
             //$this->create($bulkData);
             //dd($bulkData);
             $rowNumber++;
-
             //var_dump($data);
         }
         if ($this->to >= $this->csvTotLines) {
-            AssignTeacherIdToRecordsUploaded::dispatch($this->cycleId, $this->tableId);
-            MarkBatchUploadAsCompleted::dispatch($this->cycleId, $this->tableId);
+            if (getenv("DISPATCH_JOBS") == 0) {
+                if ($this->tableName == "Teacher Student") {
+                    $job = new UploadRecordsTeacherStudents($this->dataCSV, $this->cycleId, $this->tableId, $this->fieldsForThisTable, $this->userId, $this->csvTotLines, $this->tableName);
+                    $job->handle();
+                }
+                if ($this->tableName == "Student Accounts") {
+                    $job = new UploadRecordsStudentAccounts($this->dataCSV, $this->cycleId, $this->tableId, $this->fieldsForThisTable, $this->userId, $this->csvTotLines, $this->tableName);
+                    $job->handle();
+                }
+                $job = new AssignTeacherIdToRecordsUploaded($this->cycleId, $this->tableId);
+                $job->handle();
+                $job = new MarkBatchUploadAsCompleted($this->cycleId, $this->tableId);
+                $job->handle();
+            } else {
+                if ($this->tableName == "teacher_students") {
+                    $job = new UploadRecordsTeacherStudents($this->dataCSV, $this->cycleId, $this->tableId, $this->fieldsForThisTable, $this->userId, $this->csvTotLines, $this->tableName);
+                }
+                if ($this->tableName == "student_accounts") {
+                    $job = new UploadRecordsStudentAccounts($this->dataCSV, $this->cycleId, $this->tableId, $this->fieldsForThisTable, $this->userId, $this->csvTotLines, $this->tableName);
+
+                }
+                AssignTeacherIdToRecordsUploaded::dispatch($this->cycleId, $this->tableId);
+                MarkBatchUploadAsCompleted::dispatch($this->cycleId, $this->tableId);
+            }
         }
     }
 

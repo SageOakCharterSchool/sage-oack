@@ -62,8 +62,8 @@ class StudentAccounts extends Model
                 ->delete();
     }
 
-    protected function checkIfStudentHasPasswordChangedOnCurrentCycle($cycle,$studentID) {
-        $row = $this->where('cycle_id',$cycle->id)
+    protected function checkIfStudentHasPasswordChangedOnCurrentCycle($cycleId,$studentID) {
+        $row = $this->where('cycle_id',$cycleId)
                     ->where('password_changed',1)
                     ->where('student_id',$studentID)
                     ->first();

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 
 class TablesMapping extends Model
@@ -16,12 +17,17 @@ class TablesMapping extends Model
         'column',
         'column_title',
         'is_student_id',
+        'is_student_email',
         'is_teacher_id',
         'is_teacher_email',
-        'is_teacher_name',
+        'is_teacher_first_name',
+        'is_teacher_last_name',
         'is_teacher_student_id',
         'is_first_name',
         'is_last_name',
+        'is_program_id',
+        'is_grade_id',
+        'is_sis_id',
         'is_dob',
         'is_password',
         'created_by',
@@ -43,23 +49,31 @@ class TablesMapping extends Model
         $col = 0;
         $isStudent = null;
         $isTeacher = null;
-        $isTeacherName = null;
+        $isTeacherFirstName = null;
+        $isTeacherLastName = null;
         $isTeacherEmail = null;
         $isStudentEmail = null;
         $isTeacherStudentId = null;
         $isFirstName = null;
+        $isProgram = null;
+        $isGrade = null;
+        $isSIS = null;
         $isLastName = null;
         $isDOB = null;
         $isPassword = null;
         foreach ($rows as $row) {
+            Log::info($row);
             if ($isStudent == null) {
                 ($row->is_student_id == 1) ? $isStudent = $row->column : $isStudent = null;
             }
             if ($isTeacher == null) {
                 ($row->is_teacher_id == 1) ? $isTeacher = $row->column : $isTeacher = null;
             }
-            if ($isTeacherName == null) {
-                ($row->is_teacher_name == 1) ? $isTeacherName = $row->column : $isTeacherName = null;
+            if ($isTeacherFirstName == null) {
+                ($row->is_teacher_first_name == 1) ? $isTeacherFirstName = $row->column : $isTeacherFirstName = null;
+            }
+            if ($isTeacherLastName == null) {
+                ($row->is_teacher_last_name == 1) ? $isTeacherLastName = $row->column : $isTeacherLastName = null;
             }
             if ($isTeacherEmail == null) {
                 ($row->is_teacher_email == 1) ? $isTeacherEmail = $row->column : $isTeacherEmail = null;
@@ -79,6 +93,15 @@ class TablesMapping extends Model
             if ($isDOB == null) {
                 ($row->is_dob == 1) ? $isDOB = $row->column : $isDOB = null;
             }
+            if ($isGrade == null) {
+                ($row->is_grade_id == 1) ? $isGrade = $row->column : $isGrade = null;
+            }
+            if ($isProgram == null) {
+                ($row->is_program_id == 1) ? $isProgram = $row->column : $isProgram = null;
+            }
+            if ($isSIS == null) {
+                ($row->is_sis_id == 1) ? $isSIS = $row->column : $isSIS = null;
+            }
             if ($isPassword == null) {
                 ($row->is_password == 1) ? $isPassword = $row->column : $isPassword = null;
             }
@@ -95,7 +118,11 @@ class TablesMapping extends Model
             'isLastName',
             'isDOB',
             'isPassword',
-            'isTeacherName',
+            'isGrade',
+            'isProgram',
+            'isSIS',
+            'isTeacherFirstName',
+            'isTeacherLastName',
             'isTeacherEmail',
             'isStudentEmail',
             'isTeacherStudentId'
@@ -135,6 +162,7 @@ class TablesMapping extends Model
             ->delete();
         $alphaColName = $this->buildAlphaColumns();
 
+        //dd($alphaColName);
         $fieldsForThisTableFromUpload = [];
         //dd($request->all(),$request->student_id_cell_nam);
         foreach ($firstRow as $k => $row) {
@@ -146,17 +174,23 @@ class TablesMapping extends Model
                 'is_student_id' => ($alphaColName[$k] == strtoupper($request->student_id_cell_name)) ? 1 : 0,
                 'is_teacher_email' => ($alphaColName[$k] == strtoupper($request->teacher_email_cell_name)) ? 1 : 0,
                 'is_teacher_id' => ($alphaColName[$k] == strtoupper($request->teacher_id_cell_name)) ? 1 : 0,
-                'is_teacher_name' => ($alphaColName[$k] == strtoupper($request->teacher_name_cell_name)) ? 1 : 0,
+                'is_teacher_first_name' => ($alphaColName[$k] == strtoupper($request->teacher_first_name_cell_name)) ? 1 : 0,
+                'is_teacher_last_name' => ($alphaColName[$k] == strtoupper($request->teacher_last_name_cell_name)) ? 1 : 0,
                 'is_teacher_student_id' => ($alphaColName[$k] == strtoupper($request->teacher_student_id_cell_name)) ? 1 : 0,
                 'is_student_email' => ($alphaColName[$k] == strtoupper($request->email_id_cell_name)) ? 1 : 0,
                 'is_first_name' => ($alphaColName[$k] == strtoupper($request->first_name_id_cell_name)) ? 1 : 0,
                 'is_last_name' => ($alphaColName[$k] == strtoupper($request->last_name_id_cell_name)) ? 1 : 0,
                 'is_dob' => ($alphaColName[$k] == strtoupper($request->dob_id_cell_name)) ? 1 : 0,
                 'is_password' => ($alphaColName[$k] == strtoupper($request->password_id_cell_name)) ? 1 : 0,
+                'is_grade_id' => ($alphaColName[$k] == strtoupper($request->grade_id_cell_name)) ? 1 : 0,
+                'is_sis_id' => ($alphaColName[$k] == strtoupper($request->sis_id_cell_name)) ? 1 : 0,
+                'is_program_id' => ($alphaColName[$k] == strtoupper($request->program_id_cell_name)) ? 1 : 0,
                 'created_by' => \Auth::user()->id,
             ];
+            Log::info($data);
             TablesMapping::create($data);
         }
+        //dd($request->all());
         $fieldsForThisTableFromUpload = $this->getFieldsForTable($cycleId, $tableId);
         return $fieldsForThisTableFromUpload;
     }

@@ -88,6 +88,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::post('/table-def/upload','uploadFiles');
         Route::get('/table-def/{tablefield}/edit','edit');
         Route::put('/table-def/{tablefield}','update');
+        Route::post('/table-def/get-last-mapping','getLastMapping');
     });
     // Tables Fields Definition
     Route::controller(TablesFieldsDefinitionController::class)->group(function() {

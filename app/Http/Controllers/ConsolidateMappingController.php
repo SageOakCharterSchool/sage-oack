@@ -38,7 +38,12 @@ class ConsolidateMappingController extends Controller
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
         if ($consolidateGeneration->status <= 1) {
             ConsolidateGeneration::markGenerationAsInProcess(2);
-            GenerateConsolidatedRecords::dispatch();
+            if (getenv("DISPATCH_JOBS") == 0) {
+                $job = new GenerateConsolidatedRecords();
+                $job->handle();
+            } else {
+                GenerateConsolidatedRecords::dispatch();
+            }
             return Redirect::route('consolidate-mappings.index')
             ->with('success', 'Consolidated Generation submitted to queue and will be processes in a moment.');
         } else {

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Helpers\LogActivity;
 use App\Models\Cycle;
+use App\Models\LastMapping;
 use App\Models\MasterTables;
 use App\Models\MultiTableFields;
 use App\Models\TablesMapping;
@@ -67,7 +68,8 @@ class TablesDefinitionController extends Controller
             'student_id_cell_name' => 'required|alpha',
             'teacher_id_cell_name' => 'required_if:is_teacher_table,1',
             'teacher_email_cell_name' => 'required_if:is_teacher_table,1',
-            'teacher_name_cell_name' => 'required_if:is_teacher_table,1',
+            'teacher_first_name_cell_name' => 'required_if:is_teacher_table,1',
+            'teacher_last_name_cell_name' => 'required_if:is_teacher_table,1',
             'teacher_student_id_cell_name' => 'required_if:is_teacher_table,1',
             'first_name_id_cell_name' => 'required_if:is_student_account_table,1',
             'last_name_id_cell_name' => 'required_if:is_student_account_table,1',
@@ -99,6 +101,8 @@ class TablesDefinitionController extends Controller
             }
         }
         if ($request->hasFile('file_to_upload')) {
+            //dd($request->all());
+            LastMapping::createLastMapping($request);
             set_time_limit(0);
             ini_set('memory_limit','-1');
             $cycle =  Cycle::getCurrentCycle();
@@ -106,6 +110,7 @@ class TablesDefinitionController extends Controller
                             ->where('cycle_id',$cycle->id)
                             ->update(['process_status'=>4]);
             MultiTableFields::loadDataIntoFile($request);
+
         }
         return response()->json(['message' => 'File Upload Completed'], 200);
 
@@ -133,6 +138,11 @@ class TablesDefinitionController extends Controller
         MasterTables::where("id",$id)->update($data);
         LogActivity::addToLog('update');
         return redirect('/admin/table-def')->with('message','Table updated succesfully');
+    }
+
+    public function getLastMapping(Request $request) {
+        $lastMapping = LastMapping::getLastMapping($request->tableId);
+        return response()->json($lastMapping, 200);
     }
 
 }

@@ -89,6 +89,7 @@
 @endsection
 @push('script')
     <script>
+
         function convert(n) {
             var result = '';
             do {
@@ -125,7 +126,7 @@
                     for (let i = 0; i < 1000; i++) {
                         alpha.push(convert(i));
                     }
-                    //console.log(alpha)
+
                     var reader = new FileReader();
                     reader.readAsText(file, "UTF-8");
                     reader.onload = function(evt) {
@@ -133,48 +134,91 @@
                         const objHeaders = header.split(',')
                         var fieldsToShow = "<ul>";
                         var i = 0;
+                        $("#student_id_cell_name").append(new Option('Please select a value',''));
+                        $("#teacher_id_cell_name").append(new Option('Please select a value',''));
+                        $("#teacher_email_cell_name").append(new Option('Please select a value',''));
+                        $("#teacher_first_name_cell_name").append(new Option('Please select a value',''));
+                        $("#teacher_last_name_cell_name").append(new Option('Please select a value',''));
+                        $("#teacher_student_id_cell_name").append(new Option('Please select a value',''));
+                        $("#first_name_id_cell_name").append(new Option('Please select a value',''));
+                        $("#last_name_id_cell_name").append(new Option('Please select a value',''));
+                        $("#email_id_cell_name").append(new Option('Please select a value',''));
+                        $("#dob_id_cell_name").append(new Option('Please select a value',''));
+                        $("#password_id_cell_name").append(new Option('Please select a value',''));
+                        $("#grade_id_cell_name").append(new Option('Please select a value',''));
+                        $("#program_id_cell_name").append(new Option('Please select a value',''));
+                        $("#sis_id_cell_name").append(new Option('Please select a value',''));
                         for (field of objHeaders) {
+                            $("#student_id_cell_name").append(new Option(field, alpha[i]));
+                            $("#teacher_id_cell_name").append(new Option(field, alpha[i]));
+                            $("#teacher_email_cell_name").append(new Option(field, alpha[i]));
+                            $("#teacher_first_name_cell_name").append(new Option(field, alpha[i]));
+                            $("#teacher_last_name_cell_name").append(new Option(field, alpha[i]));
+                            $("#teacher_student_id_cell_name").append(new Option(field, alpha[i]));
+                            $("#first_name_id_cell_name").append(new Option(field, alpha[i]));
+                            $("#last_name_id_cell_name").append(new Option(field, alpha[i]));
+                            $("#email_id_cell_name").append(new Option(field, alpha[i]));
+                            $("#dob_id_cell_name").append(new Option(field, alpha[i]));
+                            $("#password_id_cell_name").append(new Option(field, alpha[i]));
+                            $("#program_id_cell_name").append(new Option(field, alpha[i]));
+                            $("#grade_id_cell_name").append(new Option(field, alpha[i]));
+                            $("#sis_id_cell_name").append(new Option(field, alpha[i]));
                             fieldsToShow += "<li>" + alpha[i++] + '  ->  ' + field + "</li>";
                         }
                         fieldsToShow += "</ul>";
+                        $("#fieldsInfo").show();
                         $("#list_of_fields_0").show();
                         $(".list_of_fields_1").html(fieldsToShow);
+                        $.ajax({
+                            type: 'post',
+                            url: '/admin/table-def/get-last-mapping',
+                            dataType: 'json',
+                            data: {
+                                "_token": "{{ csrf_token() }}",
+                                "tableId": $("#tableId").val(),
+                            },
+                            success: function(res) {
+                                this.lastMapping = $.parseJSON(res);
+                                $.each(this.lastMapping, function(i, val)
+                                {
+                                    $("#" + i).val(val);
+                                });
+                            },
+
+                        });
+
+
                     }
                 }
             }
         }
 
         function uploadTableRecordsButton(tableId, tableName, tableAlias) {
+
             $("#tableName").html(tableAlias);
             $("#tableId").val(tableId);
             $("#UploadTableRecords").modal('show');
-            $("#is_teacher_table").val(0);
-            $("#is_student_account_table").val(0);
-            $("#enter_teacher_id_block").hide();
-            $("#enter_teacher_email_block").hide();
-            $("#enter_first_name_id_block").hide();
-            $("#enter_last_name_id_block").hide();
-            $("#enter_student_email_block").hide();
-            $("#enter_dob_id_block").hide();
-            $("#enter_password_id_block").hide();
+
             if (tableName === 'teacher_students') {
                 $("#is_teacher_table").val(1);
-                $("#enter_teacher_id_block").show();
-                $("#enter_teacher_email_block").show();
-                $("#enter_teacher_name_block").show();
-                $("#enter_teacher_student_id_block").show();
+                if ($("#fileToUpload").val() !== "") {
+                    $(".teacherBlock").show();
+                }
             }
+
             if (tableName === 'student_accounts') {
                 $("#is_student_account_table").val(1);
-                $("#enter_student_email_block").show();
-                $("#enter_first_name_id_block").show();
-                $("#enter_last_name_id_block").show();
-                $("#enter_dob_id_block").show();
-                $("#enter_password_id_block").show();
+                if ($("#fileToUpload").val() !== "") {
+                    $(".studentBlock").show();
+                }
             }
         }
 
         function processUpload() {
+
+            if (!validateFieldsEntered()) {
+                return;
+            }
             var file_data = $('#fileToUpload').prop('files')[0];
             var form_data = new FormData();
             form_data.append('file_to_upload', file_data);
@@ -183,13 +227,17 @@
             form_data.append('student_id_cell_name', $('#student_id_cell_name').val());
             form_data.append('teacher_id_cell_name', $('#teacher_id_cell_name').val());
             form_data.append('teacher_email_cell_name', $('#teacher_email_cell_name').val());
-            form_data.append('teacher_name_cell_name', $('#teacher_name_cell_name').val());
+            form_data.append('teacher_first_name_cell_name', $('#teacher_first_name_cell_name').val());
+            form_data.append('teacher_last_name_cell_name', $('#teacher_last_name_cell_name').val());
             form_data.append('teacher_student_id_cell_name', $('#teacher_student_id_cell_name').val());
             form_data.append('email_id_cell_name', $('#email_id_cell_name').val());
             form_data.append('first_name_id_cell_name', $('#first_name_id_cell_name').val());
             form_data.append('last_name_id_cell_name', $('#last_name_id_cell_name').val());
             form_data.append('dob_id_cell_name', $('#dob_id_cell_name').val());
             form_data.append('password_id_cell_name', $('#password_id_cell_name').val());
+            form_data.append('program_id_cell_name', $('#program_id_cell_name').val());
+            form_data.append('grade_id_cell_name', $('#grade_id_cell_name').val());
+            form_data.append('sis_id_cell_name', $('#sis_id_cell_name').val());
             form_data.append('is_teacher_table', $('#is_teacher_table').val());
             form_data.append('is_student_account_table', $('#is_student_account_table').val());
             form_data.append('_token', '{{ csrf_token() }}');
@@ -204,7 +252,7 @@
                 processData: false,
                 data: form_data,
                 success: function(res) {
-                    $('#fileToUpload').val('');
+                    $('#fileToUpload').val(null);
                     $("#buttonsToProcess").show();
                     $("#waitMessage").hide();
                     $("#UploadTableRecords").modal('hide');
@@ -218,7 +266,6 @@
                         confirmButtonText: "Ok",
                     }).then((result) => {
                         if (result) {
-                            console.log("here");
                             window.location.href = "/admin/table-def"
                         }
                     });
@@ -234,6 +281,124 @@
                     });
                 }
             });
+        }
+
+        function validateFieldsEntered() {
+            $(".allInCaps").removeClass("is-invalid");
+            var field1 = null;
+            var field2 = null;
+            var field3 = null;
+            var field4 = null;
+            var field5 = null;
+            var field6 = null;
+            var field7 = null;
+            var tableIdToCheck = $('#tableId').val();
+
+            if (tableIdToCheck === "1") {
+
+                field1 = $("#student_id_cell_name").val();
+                field5 = $("#teacher_id_cell_name").val();
+                field2 = $("#teacher_email_cell_name").val();
+                field3 = $("#teacher_first_name_cell_name").val();
+                field4 = $("#teacher_last_name_cell_name").val();
+
+                if (field1 && field2 && field3 && field4 && field5 ) {
+                    return true;
+                } else {
+                    $(".allInCaps").addClass("is-invalid");
+                    swal({
+                        title: "Upload Error!",
+                        text: "Please define all the columns requested",
+                        icon: "error"
+                    });
+                    return false;
+                }
+            } else if (tableIdToCheck === "2") {
+                var field1 = $("#student_id_cell_name").val();
+                var field2 = $("#first_name_id_cell_name").val();
+                var field3 = $("#last_name_id_cell_name").val();
+                var field4 = $("#email_id_cell_name").val();
+                var field5 = $("#dob_id_cell_name").val();
+                var field6 = $("#password_id_cell_name").val();
+                var field7 = $("#program_id_cell_name").val();
+                var field8 = $("#grade_id_cell_name").val();
+                var field9 = $("#sis_id_cell_name").val();
+                if (field1 && field2 && field3 && field4 && field5 && field6 && field7 && field8 && field9) {
+                    return true;
+                } else {
+                    $(".allInCaps").addClass("is-invalid");
+                    swal({
+                        title: "Upload Error!",
+                        text: "Please define all the columns requested",
+                        icon: "error"
+                    });
+                    return false;
+                }
+            } else {
+                var field1 = $("#student_id_cell_name").val();
+                if (field1) {
+                    return true;
+                } else {
+                    $(".allInCaps").addClass("is-invalid");
+                    swal({
+                        title: "Upload Error!",
+                        text: "Please define all the columns requested",
+                        icon: "error"
+                    });
+                    return false;
+                }
+            }
+        }
+
+        function closeUploadModal() {
+
+            $("#list_of_fields_0").hide();
+            $(".list_of_fields_1").html(null);
+            $("#fileToUpload").val(null);
+            // $("#tableName").html(null);
+            // $("#tableId").val(null);
+            $("#is_teacher_table").val(0);
+            $("#is_student_account_table").val(0);
+            $(".studentBlock").hide();
+            $(".teacherBlock").hide();
+            removeSelectOptions();
+
+        }
+
+        function removeSelectOptions() {
+            $("#student_id_cell_name").empty();
+            $("#teacher_id_cell_name").empty();
+            $("#teacher_email_cell_name").empty();
+            $("#teacher_first_name_cell_name").empty();
+            $("#teacher_last_name_cell_name").empty();
+            $("#teacher_student_id_cell_name").empty();
+            $("#first_name_id_cell_name").empty();
+            $("#last_name_id_cell_name").empty();
+            $("#email_id_cell_name").empty();
+            $("#dob_id_cell_name").empty();
+            $("#program_id_cell_name").empty();
+            $("#grade_id_cell_name").empty();
+            $("#sis_id_cell_name").empty();
+            $("#password_id_cell_name").empty();
+        }
+        function changeFileToUpload() {
+            if ($("#is_teacher_table").val() == 1) {
+                if ($("#fileToUpload").val() !== "") {
+                    $(".teacherBlock").show();
+                    removeSelectOptions();
+                    getColumnsToUpload()
+                }
+            } else if ($("#is_student_account_table").val() == 1) {
+                if ($("#fileToUpload").val() !== "") {
+                    $(".studentBlock").show();
+                    removeSelectOptions();
+                    getColumnsToUpload()
+                }
+            } else {
+                removeSelectOptions();
+                getColumnsToUpload()
+            }
+
         }
     </script>
 @endpush

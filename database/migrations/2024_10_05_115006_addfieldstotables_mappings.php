@@ -16,8 +16,9 @@ return new class extends Migration
         Schema::table('tables_mappings', function (Blueprint $table) {
             $table->tinyInteger("is_student_email")->default(0)->after('is_teacher_id');
             $table->tinyInteger("is_teacher_email")->default(0)->after('is_student_email');
-            $table->tinyInteger("is_teacher_name")->default(0)->after('is_teacher_email');
-            $table->tinyInteger("is_teacher_student_id")->default(0)->after('is_teacher_name');
+            $table->tinyInteger("is_teacher_first_name")->default(0)->after('is_teacher_email');
+            $table->tinyInteger("is_teacher_last_name")->default(0)->after('is_teacher_first_name');
+            $table->tinyInteger("is_teacher_student_id")->default(0)->after('is_teacher_first_name');
         });
     }
 

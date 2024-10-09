@@ -1,3 +1,4 @@
+var lastMapping = null;
 $(".protectMe").click(function() {
     $.blockUI({ message: "<h1>Please Wait!</h1>" });
  });

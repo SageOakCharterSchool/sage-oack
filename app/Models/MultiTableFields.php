@@ -51,11 +51,15 @@ class MultiTableFields extends Model
         //dd($cycle);
         //dd($request->all());
         if ($cycle) {
-            \Log::info($request->all());
             $tableName = $request->table_name;
             $tableId = (int)$request->table_id;
             $this->removeRecordsForTableThisCycle($cycle->id, $tableId);
-            DeleteMultiTableFieldsRecords::dispatch($cycle->id, $tableId);
+            if (getenv("DISPATCH_JOBS") == 0) {
+                $job = new DeleteMultiTableFieldsRecords($cycle->id, $tableId);
+                $job->handle();
+            } else {
+                DeleteMultiTableFieldsRecords::dispatch($cycle->id, $tableId);
+            }
             if ($tableId == 1) { // Table Teacher_Student
                 TeacherStudent::removeRecordsOnCurrentCycle($cycle);
             }
@@ -101,13 +105,15 @@ class MultiTableFields extends Model
                     $rowNumber++;
                 }
 
-                for ($i = 0; $i <= ($csvTotLines/2000); $i++) {
+                for ($i = 0; $i <= ($csvTotLines / 2000); $i++) {
                     $from = $i * 2000;
                     $to = $from + 1999;
-                    // $job = new ProcessUploadedFileInChunks($dataFinal,$cycle->id, $tableId,$i,$from,$to,$fieldsForThisTable,\Auth::user()->id,$csvTotLines,$tableName);
-                    // $job->handle();
-
-                    ProcessUploadedFileInChunks::dispatch($dataFinal,$cycle->id, $tableId,$i,$from,$to,$fieldsForThisTable,\Auth::user()->id,$csvTotLines,$tableName);
+                    if (getenv("DISPATCH_JOBS") == 0) {
+                        $job = new ProcessUploadedFileInChunks($dataFinal, $cycle->id, $tableId, $i, $from, $to, $fieldsForThisTable, \Auth::user()->id, $csvTotLines, $tableName);
+                        $job->handle();
+                    } else {
+                        ProcessUploadedFileInChunks::dispatch($dataFinal, $cycle->id, $tableId, $i, $from, $to, $fieldsForThisTable, \Auth::user()->id, $csvTotLines, $tableName);
+                    }
                 }
                 $dataLog = [
                     'cycle_id' => $cycle->id,
@@ -119,9 +125,7 @@ class MultiTableFields extends Model
                 ];
                 //dd($dataLog);
                 UploadFilesLog::create($dataLog);
-
             } else {
-
             }
             unlink($fileToProcess);
         }
