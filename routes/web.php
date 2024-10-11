@@ -164,6 +164,7 @@ Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
     Route::get("/reports", [ReportController::class,'index']);
     Route::match(['GET','POST'],"/view-students", [ReportController::class,'ListStudents']);
     Route::get("/view-students", [ReportController::class,'ListStudents']);
+    Route::get("/view-report/{id}", [ReportController::class,'ViewReport']);
     Route::get("/chrome-tracking", [ChrometrackingController::class,'index']);
 
 

@@ -158,11 +158,13 @@ ORDER BY master_tables.table_name, tables_mappings.id";
             return Redirect::route('consolidate-mappings.index')
             ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
         }
+
         $cycle = Cycle::getCurrentCycle();
         $consolidatedFields = Formula::getConsolidatedFieldsWithDescription($cycle);
         //dd($consolidatedFields);
         $tempTableName = "consolidated_cycle_" . $cycle->id;
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        $tempTableModel->where("student_id",0)->delete();
         $rows = $tempTableModel->paginate(50);
         //dd($rows);
         return view('consolidate-mapping.view-consolidated', compact('consolidatedFields','rows'));

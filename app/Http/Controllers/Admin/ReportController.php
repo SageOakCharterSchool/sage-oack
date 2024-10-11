@@ -6,12 +6,17 @@ use App\Http\Controllers\Controller;
 use App\Models\Consolidate3;
 use Illuminate\Http\Request;
 use App\Helpers\LogActivity;
+use App\Models\ConsolidateMapping;
 use App\Models\Cycle;
 use App\Models\FileUploads;
 use App\Models\GlobalActions;
+use App\Models\Report;
 use App\Models\StudentList;
 use App\Models\TeacherStudent;
 use PDF;
+use LaracraftTech\LaravelDynamicModel\DynamicModel;
+use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
+
 
 class ReportController extends Controller
 {
@@ -19,7 +24,7 @@ class ReportController extends Controller
     public function index()
     {
         $cycles = Cycle::getAllCycles();
-        return view('reports.reports-list',compact('cycles'));
+        return view('reports.reports-list', compact('cycles'));
     }
 
 
@@ -52,17 +57,17 @@ class ReportController extends Controller
         }
     }
 
-    public function generateConsolidatedReport($overrideCycle=null)
+    public function generateConsolidatedReport($overrideCycle = null)
     {
         if (!\Auth::user()->isAdmin()) {
-            $overrideCycle=null;
+            $overrideCycle = null;
         }
         LogActivity::addToLog('Generate Consolidated Report');
         $allTablesPerStudent = [];
         if (!$overrideCycle) {
             $cycle = Cycle::getCurrentCycle();
         } else {
-            $cycle = Cycle::where('id',$overrideCycle)->first();
+            $cycle = Cycle::where('id', $overrideCycle)->first();
         }
         //dd($cycle,$overrideCycle);
         if ($cycle) {
@@ -82,7 +87,7 @@ class ReportController extends Controller
 
             $html = "";
             foreach ($rows as $row) {
-                $result = FileUploads::generateReport($row->id,$overrideCycle);
+                $result = FileUploads::generateReport($row->id, $overrideCycle);
                 if (!$result) {
                     continue;
                 }
@@ -195,10 +200,10 @@ class ReportController extends Controller
             header('Content-Disposition: attachment; filename=consolidated_report_' . date("Y_m_d") . '.csv');
             $output = fopen('php://output', 'w');
             // Write headers to CSV file.
-            foreach( $csvLine as $data_item ){
-                fputcsv( $output, $data_item );
+            foreach ($csvLine as $data_item) {
+                fputcsv($output, $data_item);
             }
-            fclose( $output );
+            fclose($output);
         }
     }
     public function generateIndividualReport($id)
@@ -334,12 +339,44 @@ class ReportController extends Controller
     {
         $cycle =  Cycle::getCurrentCycle();
         $teacherId = TeacherStudent::getIdFromEmail();
-        $myStudents = TeacherStudent::getAllTeacherStudents($teacherId,$request);
-        $teachersAvailable = TeacherStudent::select('teacher_id','first_name','last_name')
-                                ->where('cycle_id',$cycle->id)
-                                ->groupBy('teacher_id','first_name','last_name')
-                                ->orderBy('last_name')
-                                ->get();
-        return view('reports/list-my-students', compact('myStudents','teachersAvailable'));
+        $myStudents = TeacherStudent::getAllTeacherStudents($teacherId, $request);
+        $teachersAvailable = TeacherStudent::select('teacher_id', 'first_name', 'last_name')
+            ->where('cycle_id', $cycle->id)
+            ->groupBy('teacher_id', 'first_name', 'last_name')
+            ->orderBy('last_name')
+            ->get();
+        return view('reports/list-my-students', compact('myStudents', 'teachersAvailable'));
+    }
+
+    public function ViewReport($id)
+    {
+        $cycle =  Cycle::getCurrentCycle();
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        $consolidatedRow = $tempTableModel->where("id", $id)->first();
+        $report = Report::where('cycle_id', $cycle->id)->first();
+        $tmpVariables = ConsolidateMapping::getOnlyConsolidatedTableFields();
+        $siteVariables = [];
+        foreach ($tmpVariables as $row) {
+            $consolidatedVariables[] = "{" . $row->field_name . "}";
+        }
+        $html = "";
+        if ($report) {
+            if ($consolidatedRow) {
+                $html = $report->report;
+            }
+            foreach ($consolidatedVariables as $varToParse) {
+                $tmpVar = explode("->", trim($varToParse));
+                $varToReplace = trim($tmpVar[1] ?? '');
+                $varToParse = str_replace('>', '&gt;', $varToParse);
+                //dd($varToParse,$tmpHtml);
+                $html = str_replace($varToParse, $consolidatedRow->{$varToReplace}, $html);
+            }
+        }
+        //dd($consolidatedVariables,$report->report,$tmpHtml);
+        $url = url()->full() . '?to-pdf=Y';
+        $isPDF = 'N';
+        $isConsolidated = "N";
+        return view('reports/individual-report', compact('html','isConsolidated', 'url', 'isPDF'));
     }
 }

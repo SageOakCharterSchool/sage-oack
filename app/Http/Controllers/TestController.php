@@ -15,8 +15,12 @@ use Illuminate\Http\Request;
 use App\Models\Consolidate3;
 use App\Models\ConsolidateMapping;
 use App\Models\FileUploads;
+use App\Models\Formula;
 use App\Models\MultiTableFields;
 use App\Models\StudentAccounts;
+use LaracraftTech\LaravelDynamicModel\DynamicModel;
+use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
+
 
 class TestController extends Controller
 {
@@ -28,6 +32,29 @@ class TestController extends Controller
     }
 
     public function testMe(Request $request) {
+        exit;
+        $id = 3;
+        $formulasUsed = [];
+        $cycle = Cycle::getCurrentCycle();
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        $consolidatedRow = $tempTableModel->where("id", $id)->first();
+        //dd($consolidatedRow);
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        foreach ($fields as $field) {
+            if ($field->formula_id) {
+                $formulasUsed[$field->formula_id] = $field->formula_id;
+            }
+        }
+        $formulasInfo = [];
+        foreach ($formulasUsed as $formulaId) {
+            $formulasInfo[$formulaId] = Formula::where("id", $formulaId)->first();
+        }
+        $formula = $formulasInfo[8];
+        //dd($formulasUsed,$formula);
+
+        $result = Formula::formulaParsing($formula->id, $formula, $consolidatedRow, $cycle,[]);
+        dd($result);
         //ConsolidateMapping::updateColumnA();
         exit;
         ConsolidateMapping::buildConsolidated();

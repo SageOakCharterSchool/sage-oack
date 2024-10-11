@@ -24,6 +24,7 @@ class TablesFieldsDefinitionController extends Controller
         }
         $tableFields = TablesMapping::where("cycle_id",$cycle->id)
                     ->where('table_id',$tableId)
+                    ->orderBy('id')
                     ->get();
         return view('admin.fields-definition.index',compact('tableFields','table'));
     }
