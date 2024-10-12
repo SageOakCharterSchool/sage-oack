@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\ConsolidateMapping;
 use App\Models\Formula;
 use App\Models\MultiTableFields;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -39,9 +40,8 @@ class CreateFormulas extends Seeder
          MultiTableFields::truncate();
         Formula::truncate();
     $result = \DB::statement($sql);
-
+        ConsolidateMapping::truncate();
     $sql = "
-DELETE FROM `consolidate_mappings`;
 INSERT INTO `consolidate_mappings` (`id`, `cycle_id`, `screen_sort`, `column_name`, `column_description`, `table_source`, `field_source`, `is_formulated`, `formula_id`, `created_by`, `created_at`, `updated_at`) VALUES
 	(1, 9, 10, 'column_A', 'id', 999, '999->None', 0, NULL, 1, NULL, '2024-10-12 20:00:52'),
 	(2, 9, 20, 'column_B', 'teacher_id', NULL, NULL, 0, 5, 1, NULL, '2024-10-04 15:39:47'),
