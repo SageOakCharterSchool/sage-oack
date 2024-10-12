@@ -160,5 +160,6 @@ INSERT INTO `consolidate_mappings` (`id`, `cycle_id`, `screen_sort`, `column_nam
 	(206, 10, 570, 'column_BE', 'sped', 0, '0', 0, NULL, 1, '2024-10-12 20:47:19', '2024-10-12 20:47:19'),
 	(207, 10, 580, 'column_BF', 'ELD', 0, '0', 0, NULL, 1, '2024-10-12 20:47:19', '2024-10-12 20:47:19');
 ";
+$result = \DB::statement($sql);
     }
 }
