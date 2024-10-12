@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Formula;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -14,6 +15,7 @@ class CreateFormulas extends Seeder
      */
     public function run()
     {
+
         $sql = "
         INSERT INTO `formulas` (`id`, `cycle_id`, `formula_name`, `formula_description`, `formula`, `created_by`, `created_at`, `updated_at`, `is_system`) VALUES
 	(1, 9, 'Get Program Name', 'student accounts Column H-- Please omit \"independent study -\"', '{remove:\"Independent Study - \"}:[~999|2~]{Student Accounts-&gt; Column_H -&gt; (Enrollments1) Program}', 1, '2024-10-02 12:10:54', '2024-10-04 15:08:41', 1),
@@ -33,6 +35,7 @@ class CreateFormulas extends Seeder
 	(14, 9, 'Get iReady Reading EOY Growth Equivalence', 'Get iReady Reading EOY Growth Equivalence', '{getEquivalences}:{place column name to evaluate}', 1, '2024-10-04 19:16:14', '2024-10-05 10:26:15', 1);
 
         ";
+        Formula::truncate();
     $result = \DB::statement($sql);
     }
 }
