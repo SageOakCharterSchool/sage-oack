@@ -12,6 +12,9 @@
                     </h4>
                 </div>
                 <div class="card-body">
+                    <div class="alert alert-warning" role="alert">
+                        This process will clone Tables, Formulas, Consolidated and Reports from one cycle to another
+                      </div>
                     <form action="{{ url('admin/table-def/clone-tables-store') }}" method="post" enctype="multipart/form-data" >
                         @csrf
                         <div class="row">
@@ -46,7 +49,7 @@
                             </div>
                         </div>
                         <div class="col-12">
-                            <button class="btn btn-primary float-end" type="submit">Save</button>
+                            <button class="btn btn-primary float-end" type="submit">Clone</button>
                         </div>
                     </form>
                 </div>

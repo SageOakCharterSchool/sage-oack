@@ -81,6 +81,7 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                     'table_id' => $this->tableId,
                     'field_id' => $field['fieldId'],
                     'row_number' => $rowNumber,
+                    'column' => $fieldKey,
                     'field_value' => $data[$field['colNumber']] ?? 0,
                     'created_by' => $this->userId,
                     'created_at' => Carbon::now(),

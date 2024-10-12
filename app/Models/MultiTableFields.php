@@ -24,6 +24,7 @@ class MultiTableFields extends Model
         'table_id',
         'field_id',
         'row_number',
+        'column',
         'field_value',
         'created_by',
         'action',

@@ -59,9 +59,10 @@ class ConsolidateMappingController extends Controller
     {
         $cycle = Cycle::getCurrentCycle();
         $consolidateMapping = new ConsolidateMapping();
-        $sql = "SELECT tables_mappings.id, concat(master_tables.table_alias, '-> column_',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
-ORDER BY master_tables.table_name, tables_mappings.id";
-        $fieldsToSelect = \DB::select($sql);
+        $sql = "SELECT concat(master_tables.id,'->',tables_mappings.column) as map_id , concat(master_tables.table_alias, '-> ',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
+            where master_tables.cycle_id = ?
+            ORDER BY master_tables.table_name, tables_mappings.id ";
+        $fieldsToSelect = \DB::select($sql,[$cycle->id]);
         $formulasToUse = Formula::getFormulasToSelect($cycle->id);
         //dd($fieldsToSelect);
         return view('consolidate-mapping.create', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse'));
@@ -74,9 +75,9 @@ ORDER BY master_tables.table_name, tables_mappings.id";
     {
         $data = $request->validated();
         if ($request->field_source != "") {
-            $fieldInfo = TablesMapping::where('id', $request->field_source)->first();
+            $fieldInfo = explode("->",$request->field_source);
             if ($fieldInfo) {
-                $data['table_source'] = $fieldInfo->table_id;
+                $data['table_source'] = $fieldInfo[0];
                 $data['formula_id'] = null;
             }
         }
@@ -112,10 +113,12 @@ ORDER BY master_tables.table_name, tables_mappings.id";
         $consolidateMapping = ConsolidateMapping::where('id', $id)
             ->where('cycle_id', $cycle->id)
             ->first();
-        $sql = "SELECT tables_mappings.id, concat(master_tables.table_alias, '-> column_',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
-            ORDER BY master_tables.table_name, tables_mappings.id";
-        $fieldsToSelect = \DB::select($sql);
+        $sql = "SELECT  concat(master_tables.id,'->',tables_mappings.column) as map_id , tables_mappings.id, concat(master_tables.table_alias, '-> ',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
+            where master_tables.cycle_id = ?
+            ORDER BY master_tables.table_name, tables_mappings.id ";
+        $fieldsToSelect = \DB::select($sql,[$cycle->id]);
         $formulasToUse = Formula::getFormulasToSelect($cycle->id);
+        //dd($fieldsToSelect);
         //dd($formulasToUse);
 
         return view('consolidate-mapping.edit', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse'));
@@ -127,10 +130,11 @@ ORDER BY master_tables.table_name, tables_mappings.id";
     public function update(ConsolidateMappingRequest $request, ConsolidateMapping $consolidateMapping): RedirectResponse
     {
         $data = $request->validated();
+        //dd($request->all());
         if ($request->field_source != "") {
-            $fieldInfo = TablesMapping::where('id', $request->field_source)->first();
+            $fieldInfo = explode("->",$request->field_source);
             if ($fieldInfo) {
-                $data['table_source'] = $fieldInfo->table_id;
+                $data['table_source'] = $fieldInfo[0];
                 $data['formula_id'] = null;
             }
         }
@@ -138,6 +142,7 @@ ORDER BY master_tables.table_name, tables_mappings.id";
             $data['table_source'] = null;
             $data['field_source'] = null;
         }
+
         $consolidateMapping->update($data);
 
         return Redirect::route('consolidate-mappings.index')

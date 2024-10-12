@@ -127,15 +127,15 @@ class Formula extends Model
         }
         if ($formulaInfo->formula_name == "Get Program Name") {
             /**
-             * {remove:"Independent Study - "}:[~18|2~]{Student Accounts-> Column_H -> (Enrollments1) Program}
+             * {remove:"Independent Study - "}:999|2~]{Student Accounts-> Column_H -> (Enrollments1) Program}
              *      array:3 [▼ // app\Models\Formula.php:100
              *          0 => "{remove:"Independent Study - "}"
-             *          1 => ":[~18|2~]"
+             *          1 => ":[~999|2~]"
              *          2 => "{Student Accounts-> Column_H -> (Enrollments1) Program}"
              *
              */
             //
-            //$formula = '{remove:"Independent Study - "}:[~18|2~]{Student Accounts-> Column_H -> (Enrollments1) Program}';
+            //$formula = '{remove:"Independent Study - "}:999|2~]{Student Accounts-> Column_H -> (Enrollments1) Program}';
             $formula = self::replaceChars($formulaInfo->formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
 
@@ -172,7 +172,7 @@ class Formula extends Model
             return $value;
         }
         if ($formulaInfo->formula_name == "Get CAASPP Math") {
-            //{getCaasppMath01}:[~74|18~]{CAASPP-> Column_A -> RecordType}:[~225|18~]{CAASPP-> Column_EV -> AchievementLevels}
+            //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
@@ -186,7 +186,7 @@ class Formula extends Model
             return null;
         }
         if ($formulaInfo->formula_name == "Get CAASPP Reading") {
-            //{getCaasppMath01}:[~74|18~]{CAASPP-> Column_A -> RecordType}:[~225|18~]{CAASPP-> Column_EV -> AchievementLevels}
+            //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
@@ -208,7 +208,7 @@ class Formula extends Model
             $formulaInfo->formula_name == "Get iReady Math EOY Growth Equivalence" ||
             $formulaInfo->formula_name == "Get iReady Reading EOY Growth Equivalence"
         ) {
-            //{getEquivalences}:[~556|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+            //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
             $formula = self::replaceChars($formulaInfo->formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
@@ -228,7 +228,7 @@ class Formula extends Model
             Str::contains(strtolower($formulaInfo->formula_name), 'multiply') ||
             Str::contains(strtolower($formulaInfo->formula_name), 'dividedby')
         ) {
-            //{getEquivalences}:[~556|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+            //{getEquivalences}:[~999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
             $formula = self::replaceChars($formulaInfo->formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
@@ -278,7 +278,7 @@ class Formula extends Model
     }
 
     /**
-     * getting :[~74|18~]
+     * getting :[~999|18~]
      * returning: value
      */
     protected function resolveTwoPartsFormula($formulaInfo, $value1, $value2, $cycle, $row, $currentRow)
@@ -349,11 +349,13 @@ class Formula extends Model
         $tmpVariables = ConsolidateMapping::getTableFields();
         $siteVariables = [];
         foreach ($tmpVariables as $row) {
-            $siteVariables[] = "[~" . $row->id . "|" . $row->table_id . "~]{" . $row->field_name . "}";
+            //$siteVariables[] = "[~" . $row->id . "|" . $row->table_id . "~]{" . $row->field_name . "}";
+            $siteVariables[] = "[~999|" . $row->table_id . "~]{" . $row->field_name . "}";
         }
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
         foreach ($fields as $row) {
-            $siteVariables[] = "[~" . $row->id . "|999~]{Consolidated -> " . $row->column_name . " -> " . $row->column_description .  "}";
+            //$siteVariables[] = "[~" . $row->id . "|999~]{Consolidated -> " . $row->column_name . " -> " . $row->column_description .  "}";
+            $siteVariables[] = "[~999|999~]{Consolidated -> " . $row->column_name . " -> " . $row->column_description .  "}";
         }
         return $siteVariables;
     }
@@ -375,5 +377,24 @@ class Formula extends Model
             $siteVariables[$row->id] = [$row->column_name, $row->column_description];
         }
         return $siteVariables;
+    }
+
+    protected function cloneFormulaIntoNewCycle($cycleFrom, $cycleTo,$clonedTables) {
+        $clonedFormulas = [];
+        $this->where("cycle_id",$cycleTo)->delete(); // remove all formulas for new cycle
+        $formulas = $this->where("cycle_id",$cycleFrom)
+                        ->get();
+        foreach ($formulas as $formula) {
+            $newFormula = $formula->replicate();
+            $newFormula->cycle_id = $cycleTo;
+            $tmpFormula = $formula->formula;
+            foreach ($clonedTables as $oldTable => $newTable) {
+                $tmpFormula = str_replace("[~999|" . $oldTable . "~]" ,"[~999|" . $newTable . "~]",$tmpFormula);
+            }
+            $newFormula->formula = $tmpFormula;
+            $newFormula->save();
+            $clonedFormulas[$formula->id] = $newFormula->id;
+        }
+        return $clonedFormulas;
     }
 }

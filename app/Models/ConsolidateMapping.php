@@ -8,6 +8,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
+use Illuminate\Support\Facades\Log;
 
 class ConsolidateMapping extends Model
 {
@@ -31,12 +32,18 @@ class ConsolidateMapping extends Model
 
     static function getFieldSource($fieldId)
     {
+        //dd($fieldId);
         $cycle = Cycle::getCurrentCycle();
-
+        $tmp = explode("->",$fieldId);
+        $tableId = $tmp[0] ?? 0;
+        $column = $tmp[1] ?? '';
+        if ($column == "None") {
+            return $column;
+        }
         $sql = "SELECT tables_mappings.id, concat(master_tables.table_alias, '-> ',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
-            where tables_mappings.id = ?
+            where tables_mappings.table_id = ? and tables_mappings.column = ? and tables_mappings.cycle_id = ?
             ORDER BY master_tables.table_name, tables_mappings.id ";
-        $rows = \DB::select($sql, [$fieldId]);
+        $rows = \DB::select($sql, [$tableId,$column,$cycle->id]);
         if (!empty($rows)) {
             //dd($rows);
         }
@@ -86,7 +93,8 @@ class ConsolidateMapping extends Model
             foreach ($fields as $field) {
                 $table->mediumText($field->column_name)->comment($field->column_description)->nullable();
                 if ($field->table_source) {
-                    $this->tablesUsed[$field->table_source][] = $field->field_source;
+                    $fieldInfo = explode("->",$field->field_source);
+                    $this->tablesUsed[$field->table_source][] = $fieldInfo[1];
                     //dd($row,$tablesUsed);
                 } else if ($field->formula_id) {
                     $this->formulasUsed[$field->formula_id] = $field->formula_id;
@@ -120,11 +128,16 @@ class ConsolidateMapping extends Model
             $data['student_id'] = $studentAccountRecord->student_id;
             foreach ($fields as $field) {
                 $data[$field->column_name] = null;
-                if ($field->field_source) {
+                if ($field->field_source && $field->field_source != 0) {
+                    $fieldInfo = explode("->",$field->field_source);
+                    $column = "";
+                    if (isset($fieldInfo[1])) {
+                        $column = $fieldInfo[1];
+                    }
                     $values = MultiTableFields::where("cycle_id", $cycle->id)
                         ->where('student_id', $studentAccountRecord->student_id)
                         ->where("table_id", $field->table_source)
-                        ->where("field_id", $field->field_source)
+                        ->where("column", $column)
                         ->get();
                     foreach ($values as $value) {
                         //dd($value);
@@ -150,5 +163,32 @@ class ConsolidateMapping extends Model
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $fields = $tempTableModel->where("cycle_id", $cycle->id)
                     ->update(['column_A' => \DB::raw('`id`') ]);
+    }
+
+    protected function cloneConsolidateMappingIntoNewCycle($cycleFrom, $cycleTo,$clonedTables,$clonedFormulas) {
+        $this->where("cycle_id",$cycleTo)->delete(); // remove all formulas for new cycle
+        $consolidateMappings = $this->where("cycle_id",$cycleFrom)
+                        ->get();
+        foreach ($consolidateMappings as $consolidateMapping) {
+            $newConsolidateMapping = $consolidateMapping->replicate();
+            $newConsolidateMapping->cycle_id = $cycleTo;
+            if ($consolidateMapping->table_source && $consolidateMapping->table_source > 0 && $consolidateMapping->table_source != 999 ) {
+                $newConsolidateMapping->table_source = $clonedTables[$consolidateMapping->table_source];
+                $tmp = explode("->",$consolidateMapping->field_source);
+                $fieldSource = "";
+                if (!isset($tmp[1])) {
+                    Log::info("field source -> " . $consolidateMapping);
+                    $fieldSource = "Error in clone";
+                } else {
+                    $fieldSource = $tmp[1];
+                }
+                $newConsolidateMapping->table_source = $clonedTables[$consolidateMapping->table_source];
+                $newConsolidateMapping->field_source = $clonedTables[$consolidateMapping->table_source] . "->" . $fieldSource;
+            }
+            if ($consolidateMapping->formula_id) {
+                $newConsolidateMapping->formula_id = $clonedFormulas[$consolidateMapping->formula_id];
+            }
+            $newConsolidateMapping->save();
+        }
     }
 }

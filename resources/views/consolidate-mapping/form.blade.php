@@ -38,9 +38,10 @@
             <label for="field_source" class="form-label">{{ __('Field Source') }}</label>
             <select class="form-select" name="field_source" id="field_source">
                 <option value="">Select Field to use</option>
+                <option value="999->None" {{ old('field_source', $consolidateMapping?->field_source) == "999->None" ? ' selected ' : '' }}>None</option>
                 @foreach ($fieldsToSelect as $row)
-                    <option value="{{ $row->id }}"
-                        {{ old('field_source', $consolidateMapping?->field_source) == $row->id ? ' selected ' : '' }}>
+                    <option value="{{ $row->map_id }}"
+                        {{ old('field_source', $consolidateMapping?->field_source) == $row->map_id ? ' selected ' : '' }}>
                         {{ $row->field_name }}</option>
                 @endforeach
             </select>

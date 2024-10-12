@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Helpers\LogActivity;
+use App\Models\ConsolidateMapping;
 use App\Models\Cycle;
+use App\Models\Formula;
 use App\Models\LastMapping;
 use App\Models\MasterTables;
 use App\Models\MultiTableFields;
@@ -32,11 +34,15 @@ class TablesDefinitionController extends Controller
     }
 
     public function cloneTablesStore(Request $request) {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
         $this->validate($request, [
             'cycle_from' => 'required',
             'cycle_to' => 'required|different:cycle_from',
         ]);
-        MasterTables::cloneTablesIntoNewCycle($request->cycle_from, $request->cycle_to);
+        $clonedTables = MasterTables::cloneTablesIntoNewCycle($request->cycle_from, $request->cycle_to);
+        $clonedFormulas = Formula::cloneFormulaIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables);
+        ConsolidateMapping::cloneConsolidateMappingIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables, $clonedFormulas);
         return redirect('/admin/table-def')->with('message','Tables clonned succesfully');
     }
 

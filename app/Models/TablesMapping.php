@@ -107,6 +107,7 @@ class TablesMapping extends Model
             }
             $fields[$row->column] = [
                 'fieldId' => $row->id,
+                'column' => $row->column,
                 'colNumber' => $col++,
             ];
         }
@@ -129,8 +130,9 @@ class TablesMapping extends Model
         );
     }
 
-    protected function cloneFieldsIntoClonedTable($cycleFrom, $cycleTo, $tableId)
+    protected function cloneFieldsIntoClonedTable($cycleFrom, $cycleTo, $tableId, $newTableId)
     {
+        $clonedFields = [];
         $rows = $this->where("cycle_id", (int)$cycleFrom)
             ->where("table_id", (int)$tableId)
             ->orderBy("id")
@@ -139,9 +141,12 @@ class TablesMapping extends Model
         foreach ($rows as $row) {
             $newField = $row->replicate();
             $newField->cycle_id = (int)$cycleTo;
+            $newField->table_id = (int)$newTableId;
+            $newField->created_by = \Auth::user()->id;
             $newField->save();
         }
     }
+
 
     protected function buildAlphaColumns(): array
     {

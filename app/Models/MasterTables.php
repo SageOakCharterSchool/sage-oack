@@ -20,6 +20,7 @@ class MasterTables extends Model
     ];
 
     protected function cloneTablesIntoNewCycle($cycleFrom, $cycleTo) {
+        $clonedTables = [];
         $this->where("cycle_id",$cycleTo)->delete(); // remove all tables for new cycle
         TablesMapping::where("cycle_id",$cycleTo)->delete(); // remove all fields for new cycle
         $tables = $this->where("cycle_id",$cycleFrom)
@@ -28,8 +29,10 @@ class MasterTables extends Model
             $newTable = $table->replicate();
             $newTable->cycle_id = $cycleTo;
             $newTable->save();
-            TablesMapping::cloneFieldsIntoClonedTable($cycleFrom,$cycleTo,$table->id);
+            $clonedTables[$table->id] = $newTable->id;
+            TablesMapping::cloneFieldsIntoClonedTable($cycleFrom,$cycleTo,$table->id,$newTable->id);
         }
+        return $clonedTables;
     }
 
     protected function createMasterTables($cycleId) {
