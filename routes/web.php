@@ -130,6 +130,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     Route::resource('consolidate-mappings', ConsolidateMappingController::class);
     Route::get('/submit-consolidated-generation',[ConsolidateMappingController::class, 'consolidatedGeneration']);
     Route::get('/consolidate-view',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-view');
+    Route::post('/consolidate-view',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-search');
 
     // Formulas
     Route::resource('formulas', FormulaController::class);

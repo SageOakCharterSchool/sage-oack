@@ -29,11 +29,12 @@ class ConsolidateMappingController extends Controller
             ->orderBy('screen_sort')
             ->paginate();
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
-        return view('consolidate-mapping.index', compact('consolidateMappings','consolidateGeneration'))
+        return view('consolidate-mapping.index', compact('consolidateMappings', 'consolidateGeneration'))
             ->with('i', ($request->input('page', 1) - 1) * $consolidateMappings->perPage());
     }
 
-    public function consolidatedGeneration() {
+    public function consolidatedGeneration()
+    {
 
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
         if ($consolidateGeneration->status <= 1) {
@@ -45,10 +46,10 @@ class ConsolidateMappingController extends Controller
                 GenerateConsolidatedRecords::dispatch();
             }
             return Redirect::route('consolidate-mappings.index')
-            ->with('success', 'Consolidated Generation submitted to queue and will be processes in a moment.');
+                ->with('success', 'Consolidated Generation submitted to queue and will be processes in a moment.');
         } else {
             return Redirect::route('consolidate-mappings.index')
-            ->with('error', 'Consolidated Generation is in process, you can not submitted until is completed');
+                ->with('error', 'Consolidated Generation is in process, you can not submitted until is completed');
         }
     }
 
@@ -62,7 +63,7 @@ class ConsolidateMappingController extends Controller
         $sql = "SELECT concat(master_tables.id,'->',tables_mappings.column) as map_id , concat(master_tables.table_alias, '-> ',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
             where master_tables.cycle_id = ?
             ORDER BY master_tables.table_name, tables_mappings.id ";
-        $fieldsToSelect = \DB::select($sql,[$cycle->id]);
+        $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         $formulasToUse = Formula::getFormulasToSelect($cycle->id);
         //dd($fieldsToSelect);
         return view('consolidate-mapping.create', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse'));
@@ -75,7 +76,7 @@ class ConsolidateMappingController extends Controller
     {
         $data = $request->validated();
         if ($request->field_source != "") {
-            $fieldInfo = explode("->",$request->field_source);
+            $fieldInfo = explode("->", $request->field_source);
             if ($fieldInfo) {
                 $data['table_source'] = $fieldInfo[0];
                 $data['formula_id'] = null;
@@ -85,6 +86,8 @@ class ConsolidateMappingController extends Controller
             $data['table_source'] = null;
             $data['field_source'] = null;
         }
+        $data["created_at"] =  \Carbon\Carbon::now(); # new \Datetime()
+        $data["updated_at"] = \Carbon\Carbon::now(); # new \Datetime()
         ConsolidateMapping::create($data);
 
         return Redirect::route('consolidate-mappings.index')
@@ -116,7 +119,7 @@ class ConsolidateMappingController extends Controller
         $sql = "SELECT  concat(master_tables.id,'->',tables_mappings.column) as map_id , tables_mappings.id, concat(master_tables.table_alias, '-> ',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
             where master_tables.cycle_id = ?
             ORDER BY master_tables.table_name, tables_mappings.id ";
-        $fieldsToSelect = \DB::select($sql,[$cycle->id]);
+        $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         $formulasToUse = Formula::getFormulasToSelect($cycle->id);
         //dd($fieldsToSelect);
         //dd($formulasToUse);
@@ -132,7 +135,7 @@ class ConsolidateMappingController extends Controller
         $data = $request->validated();
         //dd($request->all());
         if ($request->field_source != "") {
-            $fieldInfo = explode("->",$request->field_source);
+            $fieldInfo = explode("->", $request->field_source);
             if ($fieldInfo) {
                 $data['table_source'] = $fieldInfo[0];
                 $data['formula_id'] = null;
@@ -157,21 +160,46 @@ class ConsolidateMappingController extends Controller
             ->with('success', 'ConsolidateMapping deleted successfully');
     }
 
-    public function consolidatedView() {
+    public function consolidatedView(Request $request)
+    {
+
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
         if ($consolidateGeneration->status > 1) {
             return Redirect::route('consolidate-mappings.index')
-            ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
+                ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
         }
 
         $cycle = Cycle::getCurrentCycle();
         $consolidatedFields = Formula::getConsolidatedFieldsWithDescription($cycle);
         //dd($consolidatedFields);
+
         $tempTableName = "consolidated_cycle_" . $cycle->id;
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
-        $tempTableModel->where("student_id",0)->delete();
-        $rows = $tempTableModel->paginate(50);
+        $tempTableModel->where("student_id", 0)->delete();
+        if ($request->has('search')) {
+            $rows = $tempTableModel::where('cycle_id', $cycle->id)
+                ->whereNotNull('student_id')
+                ->where(function($query) use($request)
+                {
+                        $query->where('teacher_id', 'like', '%' . $request->search . '%')
+                        ->orWhere('student_id', 'like', '%' . $request->search . '%')
+                        ->orWhere('Column_A', 'like', '%' . $request->search . '%')
+                        ->orWhere('Column_B', 'like', '%' . $request->search . '%')
+                        ->orWhere('Column_C', 'like', '%' . $request->search . '%')
+                        ->orWhere('Column_D', 'like', '%' . $request->search . '%')
+                        ->orWhere('Column_E', 'like', '%' . $request->search . '%')
+                        ->orWhere('Column_F', 'like', '%' . $request->search . '%')
+                        ->orWhere('Column_G', 'like', '%' . $request->search . '%')
+                        ->orWhere('Column_H', 'like', '%' . $request->search . '%')
+                        ->orWhere('Column_I', 'like', '%' . $request->search . '%')
+                        ->orWhere('Column_J', 'like', '%' . $request->search . '%');
+                })
+                ->orderBy('student_id')
+                ->paginate(50);
+        } else {
+            $rows = $tempTableModel->paginate(50);
+        }
         //dd($rows);
-        return view('consolidate-mapping.view-consolidated', compact('consolidatedFields','rows'));
+        return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows'));
     }
 }

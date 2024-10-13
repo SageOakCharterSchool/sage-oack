@@ -21,11 +21,21 @@
                                     {{ __('Back') }}</a>
                             </div>
                         </div>
+
                     </div>
 
 
                     <div class="card-body bg-white">
                         <div class="table-responsive">
+                            <form action="{{ route('consolidate-search') }}" method="POST">
+                                @csrf
+                                <div class="input-group mb-3">
+
+                                    <input type="search" class="form-control" placeholder="Find user here" name="search"
+                                        value="{{ request('search') }}">
+                                    <button class="btn btn-outline-secondary" type="submit" id="button-addon2">Search</button>
+                                </div>
+                            </form>
                             <table class="table table-striped table-hover">
                                 <thead class="thead">
                                     <tr>
