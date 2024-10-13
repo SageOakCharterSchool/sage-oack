@@ -363,7 +363,6 @@ class Formula extends Model
     protected function getConsolidatedFields($cycle)
     {
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
-        dd($fields);
         foreach ($fields as $row) {
             $siteVariables[$row->id] = $row->column_name;
         }
@@ -373,6 +372,10 @@ class Formula extends Model
     protected function getConsolidatedFieldsWithDescription($cycle)
     {
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+
+        if ($fields->isEmpty()) {
+            return [];
+        }
         foreach ($fields as $row) {
             $siteVariables[$row->id] = [$row->column_name, $row->column_description];
         }

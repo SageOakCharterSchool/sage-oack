@@ -129,8 +129,8 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     // Consolidate Mapping
     Route::resource('consolidate-mappings', ConsolidateMappingController::class);
     Route::get('/submit-consolidated-generation',[ConsolidateMappingController::class, 'consolidatedGeneration']);
-    Route::get('/consolidate-view',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-view');
-    Route::post('/consolidate-view',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-search');
+    Route::get('/consolidate-view/{cycle_id?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-view');
+    Route::post('/consolidate-view/{cycle_id?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-search');
 
     // Formulas
     Route::resource('formulas', FormulaController::class);
@@ -162,7 +162,7 @@ Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
     Route::get("/generate-consolidated-report-csv", [ReportController::class,'generateConsolidatedReportCSV']);
     Route::get("/generate-analysis-report/{id}", [ReportController::class,'generateAnalysisReport']);
     Route::get("/email-individual-report/{id?}", [ReportController::class,'emailIndividualReport']);
-    Route::get("/reports", [ReportController::class,'index']);
+    //Route::get("/reports", [ReportController::class,'index']);
     Route::match(['GET','POST'],"/view-students", [ReportController::class,'ListStudents']);
     Route::get("/view-students", [ReportController::class,'ListStudents']);
     Route::get("/view-report/{id}", [ReportController::class,'ViewReport']);

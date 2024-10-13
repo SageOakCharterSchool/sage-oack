@@ -348,12 +348,13 @@ class ReportController extends Controller
         return view('reports/list-my-students', compact('myStudents', 'teachersAvailable'));
     }
 
-    public function ViewReport($id)
+    public function ViewReport($studentId)
     {
+        $cycles = Cycle::getAllCycles();
         $cycle =  Cycle::getCurrentCycle();
         $tempTableName = "consolidated_cycle_" . $cycle->id;
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
-        $consolidatedRow = $tempTableModel->where("id", $id)->first();
+        $consolidatedRow = $tempTableModel->where("student_id", $studentId)->first();
         $report = Report::where('cycle_id', $cycle->id)->first();
         $tmpVariables = ConsolidateMapping::getOnlyConsolidatedTableFields();
         $siteVariables = [];
@@ -377,6 +378,6 @@ class ReportController extends Controller
         $url = url()->full() . '?to-pdf=Y';
         $isPDF = 'N';
         $isConsolidated = "N";
-        return view('reports/individual-report', compact('html','isConsolidated', 'url', 'isPDF'));
+        return view('reports/individual-report', compact('html','isConsolidated', 'url', 'isPDF','cycles'));
     }
 }

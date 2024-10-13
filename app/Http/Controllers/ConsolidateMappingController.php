@@ -15,6 +15,7 @@ use App\Models\Formula;
 use App\Models\TablesMapping;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
+use Illuminate\Support\Facades\Schema;
 
 
 class ConsolidateMappingController extends Controller
@@ -160,20 +161,36 @@ class ConsolidateMappingController extends Controller
             ->with('success', 'ConsolidateMapping deleted successfully');
     }
 
-    public function consolidatedView(Request $request)
+    public function consolidatedView(Request $request, $overrideCycle = null)
     {
+        if (!\Auth::user()->isAdmin()) {
+            $overrideCycle = null;
+        }
 
+        $cycles = Cycle::getAllCycles();
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
         if ($consolidateGeneration->status > 1) {
             return Redirect::route('consolidate-mappings.index')
                 ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
         }
+        if (!$overrideCycle) {
+            $cycle = Cycle::getCurrentCycle();
+        } else {
+            $cycle = Cycle::where('id', $overrideCycle)->first();
+        }
 
-        $cycle = Cycle::getCurrentCycle();
+        if (!$cycle) {
+            session()->flash('error-message', 'This cycle doesnt exists');
+            return redirect("/admin/consolidate-view");
+        }
         $consolidatedFields = Formula::getConsolidatedFieldsWithDescription($cycle);
         //dd($consolidatedFields);
 
         $tempTableName = "consolidated_cycle_" . $cycle->id;
+        if (!Schema::hasTable($tempTableName)) {
+            session()->flash('error-message', 'No Data for that cycle ');
+            return redirect("/admin/consolidate-view");
+        }
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $tempTableModel->where("student_id", 0)->delete();
         if ($request->has('search')) {
@@ -200,6 +217,6 @@ class ConsolidateMappingController extends Controller
             $rows = $tempTableModel->paginate(50);
         }
         //dd($rows);
-        return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows'));
+        return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows','cycles'));
     }
 }
