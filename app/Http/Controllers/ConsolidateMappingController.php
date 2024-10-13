@@ -23,8 +23,12 @@ class ConsolidateMappingController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): View
+    public function index(Request $request)
     {
+        if (!\Auth::user()->isAdmin()) {
+            session()->flash('error-message', 'Wrong options');
+            return redirect("/home");
+        }
         $cycle = Cycle::getCurrentCycle();
         $consolidateMappings = ConsolidateMapping::where('cycle_id', $cycle->id)
             ->orderBy('screen_sort')
@@ -193,13 +197,18 @@ class ConsolidateMappingController extends Controller
         }
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $tempTableModel->where("student_id", 0)->delete();
-        if ($request->has('search')) {
+        if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
             $rows = $tempTableModel::where('cycle_id', $cycle->id)
-                ->whereNotNull('student_id')
-                ->where(function($query) use($request)
+                ->where('student_id', '<>', '');
+        } else {
+            $rows = $tempTableModel::where('cycle_id', $cycle->id)
+                ->where('student_id', '<>', '')
+                ->where('teacher_id', \Auth::user()->getTeacherId());
+        }
+        if ($request->has('search')) {
+            $rows = $rows->where(function($query) use($request)
                 {
-                        $query->where('teacher_id', 'like', '%' . $request->search . '%')
-                        ->orWhere('student_id', 'like', '%' . $request->search . '%')
+                        $query->Where('student_id', 'like', '%' . $request->search . '%')
                         ->orWhere('Column_A', 'like', '%' . $request->search . '%')
                         ->orWhere('Column_B', 'like', '%' . $request->search . '%')
                         ->orWhere('Column_C', 'like', '%' . $request->search . '%')
@@ -214,7 +223,7 @@ class ConsolidateMappingController extends Controller
                 ->orderBy('student_id')
                 ->paginate(50);
         } else {
-            $rows = $tempTableModel->paginate(50);
+            $rows = $rows->paginate(50);
         }
         //dd($rows);
         return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows','cycles'));

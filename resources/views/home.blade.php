@@ -26,7 +26,7 @@
                     Will hold a reports repository that will show all the information uploaded based on predefined templates.
                   </p>
                   <div class="text-center mt-5">
-                    <a href="/admin/reports"  class="btn btn-danger text " >
+                    <a href="/admin/consolidate-view"  class="btn btn-danger text " >
                         View all students as csv
                     </a>
                 </div>
