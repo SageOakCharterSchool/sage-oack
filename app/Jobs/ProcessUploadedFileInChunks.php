@@ -145,10 +145,10 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                 $job = new MarkBatchUploadAsCompleted($this->cycleId, $this->tableId);
                 $job->handle();
             } else {
-                if ($this->tableName == "teacher_students") {
+                if ($this->tableName == "Teacher Student") {
                     $job = new UploadRecordsTeacherStudents($this->dataCSV, $this->cycleId, $this->tableId, $this->fieldsForThisTable, $this->userId, $this->csvTotLines, $this->tableName);
                 }
-                if ($this->tableName == "student_accounts") {
+                if ($this->tableName == "Student Accounts") {
                     $job = new UploadRecordsStudentAccounts($this->dataCSV, $this->cycleId, $this->tableId, $this->fieldsForThisTable, $this->userId, $this->csvTotLines, $this->tableName);
 
                 }

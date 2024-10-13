@@ -149,8 +149,8 @@ class UploadRecordsStudentAccounts implements ShouldQueue
                     'column_h' => $tmpData['isProgram'] ?? null, // Program
                     'column_i' => $tmpData['isSIS'] ?? null, // SIS
                     'created_by' => $this->userId,
-                    //'created_at' => Carbon::now(),
-                    //'updated_at' => Carbon::now(),
+                    'created_at' => Carbon::now(),
+                    'updated_at' => Carbon::now(),
                 ];
                 $bulkData[] = $tmpData;
             }
@@ -158,7 +158,6 @@ class UploadRecordsStudentAccounts implements ShouldQueue
 
             if (count($bulkData) >= 300) {
                 foreach (array_chunk($bulkData, 100) as $t) {
-                    Log::info(["here", $t]);
                     StudentAccounts::insert($t);
                 };
                 $bulkData = [];

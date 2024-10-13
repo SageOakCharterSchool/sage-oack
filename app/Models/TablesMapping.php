@@ -62,7 +62,7 @@ class TablesMapping extends Model
         $isDOB = null;
         $isPassword = null;
         foreach ($rows as $row) {
-            Log::info($row);
+            //Log::info($row);
             if ($isStudent == null) {
                 ($row->is_student_id == 1) ? $isStudent = $row->column : $isStudent = null;
             }
@@ -192,7 +192,7 @@ class TablesMapping extends Model
                 'is_program_id' => ($alphaColName[$k] == strtoupper($request->program_id_cell_name)) ? 1 : 0,
                 'created_by' => \Auth::user()->id,
             ];
-            Log::info($data);
+            //Log::info($data);
             TablesMapping::create($data);
         }
         //dd($request->all());
