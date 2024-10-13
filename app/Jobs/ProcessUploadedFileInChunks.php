@@ -103,7 +103,7 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                 }
 
 
-                if ($this->tableName == "student_accounts") {
+                if ($this->tableName == "Student Accounts") {
                     if ($fieldKey == $this->fieldsForThisTable['isPassword']) {
                         $calculatedValue = $this->calculateSpecialValues($data);
                         if ($calculatedValue) {

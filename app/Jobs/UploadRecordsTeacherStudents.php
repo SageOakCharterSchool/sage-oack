@@ -49,7 +49,6 @@ class UploadRecordsTeacherStudents implements ShouldQueue
         $bulkDataTeachers = [];
 
         $row = 0;
-
         foreach ($this->dataCSV as $data) {
             if ($row == 0) {
                 $row++;

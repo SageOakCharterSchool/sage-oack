@@ -47,7 +47,7 @@ class UploadRecordsStudentAccounts implements ShouldQueue
         $bulkData = [];
         $bulkDataTeachers = [];
 
-
+        Log::info("In URSA " . $this->tableName);
         $rows = TeacherStudent::orderBy('teacher_id')
             ->where('cycle_id', $this->cycleId)
             ->orderBy('student_id')
@@ -153,11 +153,13 @@ class UploadRecordsStudentAccounts implements ShouldQueue
                     'updated_at' => Carbon::now(),
                 ];
                 $bulkData[] = $tmpData;
+                Log::info($tmpData);
             }
 
 
             if (count($bulkData) >= 300) {
                 foreach (array_chunk($bulkData, 100) as $t) {
+                    Log::info($t);
                     StudentAccounts::insert($t);
                 };
                 $bulkData = [];
