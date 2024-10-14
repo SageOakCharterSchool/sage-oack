@@ -96,84 +96,75 @@ class Consolidate3 extends Model
     ];
 
     protected function getHeaders() {
-        $headr['column_a'] = 'id';
-        $headr['column_b'] = 'teacher_id';
-        $headr['column_c'] = 'cycle_id';
-        $headr['column_d'] = 'Student ID';
-        $headr['column_e'] = 'Student Last Name';
-        $headr['column_f'] = 'Student First Name';
-        $headr['column_g'] = 'Grade';
-        $headr['column_h'] = 'SIS';
-        $headr['column_i'] = 'Qualifying Subject 1';
-        $headr['column_j'] = 'Teacher Name';
-        $headr['column_k'] = 'Qualifying Subject 2';
-        $headr['column_l'] = 'INTERVENTION PROGRAM RECOMMENDED';
-        $headr['column_m'] = 'INTERVENTION PROGRAM RECOMMENDED';
-        $headr['column_n'] = 'INTERVENTION PROGRAM SELECTED';
-        $headr['column_o'] = 'INTERVENTION PROGRAM SELECTED';
-        $headr['column_p'] = 'IREADY POINTS MATH FALL';
-        $headr['column_q'] = 'IREADY RELATIVE PLACEMENT MATH FALL';
-        $headr['column_r'] = 'IREADY LEVEL MATH FALL';
-        $headr['column_s'] = 'IREADY POINTS READING FALL';
-        $headr['column_t'] = 'IREADY RELATIVE PLACEMENT READING FALL';
-        $headr['column_u'] = 'IREADY LEVEL READING FALL';
-        $headr['column_v'] = 'IREADY POINTS MATH MID YEAR';
-        $headr['column_w'] = 'IREADY RELATIVE PLACEMENT MATH MID YEAR';
-        $headr['column_x'] = 'IREADY LEVEL MATH MID YEAR';
-        $headr['column_y'] = 'IREADY POINTS READING MID YEAR';
-        $headr['column_z'] = 'IREADY RELATIVE PLACEMENT READING MID YEAR';
-        $headr['column_aa'] = 'IREADY LEVEL READING MID YEAR';
-        $headr['column_ab'] = 'IREADY POINTS MATH END OF YEAR';
-        $headr['column_ac'] = 'IREADY RELATIVE PLACEMENT MATH END OF YEAR';
-        $headr['column_ad'] = 'IREADY LEVEL MATH END OF YEAR';
-        $headr['column_ae'] = 'IREADY POINTS READING END OF YEAR';
-        $headr['column_af'] = 'IREADY RELATIVE PLACEMENT READING END OF YAER';
-        $headr['column_ag'] = 'IREADY LEVEL READING END OF YEAR';
-        $headr['column_ah'] = 'IREADY GROWTH POINTS MATH MID YEAR';
-        $headr['column_ai'] = 'IREADY LEVELS MATH GROWTH MID YEAR';
-        $headr['column_aj'] = 'IREADY GROWTH POINTS READING MID YEAR';
-        $headr['column_ak'] = 'IREADY LEVELS READING GROWTH MID YEAR';
-        $headr['column_al'] = 'IREADY GROWTH POINTS MATH END OF YEAR';
-        $headr['column_am'] = 'IREADY LEVELS MATH GROWTH END OF YEAR';
-        $headr['column_an'] = 'IREADY GROWTH POINTS READING END OF YEAR';
-        $headr['column_ao'] = 'IREADY LEVELS READING GROWTH END OF YEAR';
-        $headr['column_ap'] = 'FLUENCY Percentile';
-        $headr['column_aq'] = 'VOCAB Percentile';
-        $headr['column_ar'] = 'PROF Passage Reading';
-        $headr['column_as'] = 'letter name accuracy';
-        $headr['column_at'] = 'letter sound accuracy';
-        $headr['column_au'] = 'word accuracy';
-        $headr['column_av'] = 'phoneme accuracy';
-        $headr['column_aw'] = 'READING RISK';
-        $headr['column_ax'] = 'PROF MATH PERCENTILE';
-        $headr['column_ay'] = 'MATH RISK';
-        $headr['column_az'] = 'Progress Monitoring Test Given';
-        $headr['column_ba'] = 'Progress Monitoring Accuracy Percentile';
-        $headr['column_bb'] = 'STAR Assessment Math Fall';
-        $headr['column_bc'] = 'STAR Assessment Reading Fall';
-        $headr['column_bd'] = 'STAR Assessment Math Mid Year';
-        $headr['column_be'] = 'STAR Assessment Reading Mid Year';
-        $headr['column_bf'] = 'STAR Assessment Math End of Year';
-        $headr['column_bg'] = 'STAR Assessment Reading End of Year';
-        $headr['column_bh'] = 'STAR Assessment GROWTH Math Mid Year';
-        $headr['column_bi'] = 'STAR Assessment GROWTH Reading Mid Year';
-        $headr['column_bj'] = 'STAR Assessment GROWTH Math End of Year';
-        $headr['column_bk'] = 'STAR Assessment GROWTH Reading End of Year';
-        $headr['column_bl'] = 'Intervention class attendance';
-        $headr['column_bm'] = 'IREADY MINUTES MATH';
-        $headr['column_bn'] = 'IREADY MINUTES READING';
-        $headr['column_bo'] = 'FRECKLE MINUTES MATH';
-        $headr['column_bp'] = 'FRECKLE MINUTES READING';
-        $headr['column_bq'] = 'Read 180 Minutes';
-        $headr['column_br'] = 'Vmath Minutes';
-        $headr['column_bs'] = 'Math 180 Minutes';
-        $headr['column_bt'] = 'CLASS INFO';
-        $headr['column_bu'] = 'Notes';
-        $headr['column_bv'] = 'transmath minutes';
-        $headr['column_bw'] = 'SST';
-        $headr['column_bx'] = 'sped';
-        $headr['column_by'] = 'ELD';
-        $headr['column_bz'] = 'Options';
+        $headers= [
+            ['header' => 'id','field'=>'id'],
+            ['header' => 'teacher_id','field'=>'teacher_id'],
+            ['header' => 'cycle_id','field'=>'cycle_id'],
+            ['header' => 'Student ID','field'=>'student_id'],
+            ['header' => 'Student Last Name','field'=>'column_b'],
+            ['header' => 'Student First Name','field'=>'column_c'],
+            ['header' => 'Grade','field'=>'column_d'],
+            ['header' => 'SIS','field'=>'column_e'],
+            ['header' => 'Program','field'=>'program'],
+            ['header' => 'Teacher Name','table' => 'teacher_students','field'=>'column_g'],
+            ['header' => 'Qualifying Subject 1','field'=>'column_f'],
+            ['header' => 'Qualifying Subject 2','field'=>'column_h'],
+            ['header' => 'ELA Intervention Recommendation','field'=>'column_i'],
+            ['header' => 'ELA Intervention Selected','field'=>'column_k'],
+            ['header' => 'Math Intervention Recommendation','field'=>'column_j'],
+            ['header' => 'MATH Intervention Selected','field'=>'column_l'],
+            ['header' => 'CAASPP Math','field'=>'caaspp_math'],
+            ['header' => 'CAASPP Reading','field'=>'caaspp_reading'],
+            ['header' => 'iReady Math Points Fall','field'=>'column_m'],
+            ['header' => 'iReady Relative Placement Math Fall','field'=>'column_n'],
+            ['header' => 'iReady Level Math Fall','field'=>'column_o'],
+            ['header' => 'iReady Reading Points Fall','field'=>'column_p'],
+            ['header' => 'iReady Relative Placement Reading Fall','field'=>'column_q'],
+            ['header' => 'iReady Level Reading Fall','field'=>'column_r'],
+            ['header' => 'iReady Math Points Mid Year','field'=>'column_s'],
+            ['header' => 'iReady Relative Placement Math Mid Year','field'=>'column_t'],
+            ['header' => 'iReady Level Math Mid Year','field'=>'column_u'],
+            ['header' => 'iReady Reading Points Mid Year','field'=>'column_v'],
+            ['header' => 'iReady Relative Placement Reading Mid Year','field'=>'column_w'],
+            ['header' => 'iReady Level Reading Mid Year','field'=>'column_x'],
+            ['header' => 'iReady Math Points End of Year','field'=>'column_y'],
+            ['header' => 'iReady Relative Placement Math End of Year','field'=>'column_z'],
+            ['header' => 'iReady Level Math End of Year','field'=>'column_aa'],
+            ['header' => 'iReady Reading Points End of Year','field'=>'column_ab'],
+            ['header' => 'iReady Relative Placement Reading End of Year','field'=>'column_ac'],
+            ['header' => 'iReady Level Reading End of Year','field'=>'column_ad'],
+            ['header' => 'iReady Growth Points Math Mid Year','field'=>'column_ae'],
+            ['header' => 'iReady Levels Math Growth Mid Year','field'=>'column_af'],
+            ['header' => 'iReady Growth Points Reading Mid Year','field'=>'column_ag'],
+            ['header' => 'iReady Levels Reading Growth Mid Year','field'=>'column_ah'],
+            ['header' => 'iReady Growth Points Math End of Year','field'=>'column_ai'],
+            ['header' => 'IReady Levels Math Growth End of Year','field'=>'column_aj'],
+            ['header' => 'iReady Growth Points Reading End of Year','field'=>'column_ak'],
+            ['header' => 'IReady Levels Reading Growth End of Year','field'=>'column_al'],
+            ['header' => 'Reading Risk','field'=>'column_at'],
+            ['header' => 'Math Risk','field'=>'column_av'],
+            ['header' => 'Intervention Class Attendance','field'=>'column_bi'],
+            ['header' => 'iReady Minutes Math','field'=>'column_bj'],
+            ['header' => 'iReady Minutes Reading','field'=>'column_bk'],
+            ['header' => 'Reading Class Minutes','field'=>'column_bn'],
+            ['header' => 'Math Class Minutes','field'=>'column_bp'],
+            ['header' => 'Tutor.com Sessions','field'=>'tutorcom'],
+            ['header' => 'Class Info','field'=>'column_bq'],
+            ['header' => 'Notes','field'=>'column_br'],
+            ['header' => 'SST','field'=>'column_bt'],
+            ['header' => 'sped','field'=>'column_bu'],
+            ['header' => 'ELD','field'=>'column_bv'],
+        ];
+
+        $headr = [];
+
+        foreach ($headers as $field) {
+            $headr[$field['header']] = $field['field'];
+        }
+
+
+
+
         return $headr;
 
     }
