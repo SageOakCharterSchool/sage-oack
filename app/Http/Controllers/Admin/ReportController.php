@@ -169,7 +169,7 @@ class ReportController extends Controller
             $table = "Consolidate3";
             $fields = GlobalActions::getModelExpectedFields($table);
             $fields['consolidate3s']['fields'] = Consolidate3::getHeaders();
-            //dd($fields);
+            //dd($fields['consolidate3s']['fields']);
             // generate header
             $header = [];
             $fieldsToPrint = [];
@@ -181,15 +181,26 @@ class ReportController extends Controller
                 $fieldsToPrint[] = $key;
             }
             $i++;
-
+            //dd($csvLine,$fieldsToPrint);
             foreach ($rows as $row) {
-
-                foreach ($fieldsToPrint as $field) {
-                    $csvLine[$i][] = $row[$field];
+                foreach ($fieldsToPrint as $k => $field) {
+                     if ($fieldsToPrint[$k] =='Program') {
+                        $csvLine[$i][] = \App\Models\Consolidate3::getProgramName($cycle,$row->student_id);
+                     } elseif ($fieldsToPrint[$k]=='CAASPP Math') {
+                        $csvLine[$i][] = \App\Models\Consolidate3::getCaasppMath($cycle,$row->student_id);
+                     } elseif ($fieldsToPrint[$k]=='CAASPP Reading') {
+                        $csvLine[$i][] = \App\Models\Consolidate3::getCaasppReading($cycle,$row->student_id);
+                     } elseif ($fieldsToPrint[$k]=='Tutor.com Sessions') {
+                        $csvLine[$i][] = \App\Models\Consolidate3::getTutorSessions($cycle,$row->student_id);
+                     } else {
+                          $csvLine[$i][] = trim($row->{$csvLine[1][$k]});
+                     }
                 }
                 $i++;
                 //dd($row,$csvLine);
             }
+            $csvLine[1] = $fieldsToPrint;
+            //dd($csvLine);
             // Set PHP headers for CSV output.
             header('Content-Type: text/csv; charset=utf-8');
             header('Content-Disposition: attachment; filename=consolidated_report_' . date("Y_m_d") . '.csv');
