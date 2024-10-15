@@ -165,8 +165,16 @@ class ConsolidateMappingController extends Controller
             ->with('success', 'ConsolidateMapping deleted successfully');
     }
 
-    public function consolidatedView(Request $request, $overrideCycle = null)
+
+
+    public function consolidatedViewCSV(Request $request, $overrideCycle = null)
     {
+        $this->consolidatedView($request, $overrideCycle = null, 'Y');
+    }
+    public function consolidatedView(Request $request, $overrideCycle = null, $isCSV = null)
+    {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
         if (!\Auth::user()->isAdmin()) {
             $overrideCycle = null;
         }
@@ -206,26 +214,64 @@ class ConsolidateMappingController extends Controller
                 ->where('teacher_id', \Auth::user()->getTeacherId());
         }
         if ($request->has('search')) {
-            $rows = $rows->where(function($query) use($request)
-                {
-                        $query->Where('student_id', 'like', '%' . $request->search . '%')
-                        ->orWhere('Column_A', 'like', '%' . $request->search . '%')
-                        ->orWhere('Column_B', 'like', '%' . $request->search . '%')
-                        ->orWhere('Column_C', 'like', '%' . $request->search . '%')
-                        ->orWhere('Column_D', 'like', '%' . $request->search . '%')
-                        ->orWhere('Column_E', 'like', '%' . $request->search . '%')
-                        ->orWhere('Column_F', 'like', '%' . $request->search . '%')
-                        ->orWhere('Column_G', 'like', '%' . $request->search . '%')
-                        ->orWhere('Column_H', 'like', '%' . $request->search . '%')
-                        ->orWhere('Column_I', 'like', '%' . $request->search . '%')
-                        ->orWhere('Column_J', 'like', '%' . $request->search . '%');
-                })
+            $rows = $rows->where(function ($query) use ($request) {
+                $query->Where('student_id', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_A', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_B', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_C', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_D', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_E', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_F', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_G', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_H', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_I', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_J', 'like', '%' . $request->search . '%');
+            })
                 ->orderBy('student_id')
                 ->paginate(50);
         } else {
-            $rows = $rows->paginate(50);
+            if ($isCSV != 'Y') {
+                $rows = $rows->paginate(50);
+            } else {
+                //$rows = $rows->take(10)->get();
+                $rows = $rows->get();
+            }
         }
         //dd($rows);
-        return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows','cycles'));
+        //dd($consolidatedFields);
+        if ($isCSV != 'Y') {
+            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows', 'cycles'));
+        } else {
+            $fielMapping = [];
+            $csvRows = [];
+            $i = 1;
+            foreach ($consolidatedFields as $consolidatedField) {
+                $fielMapping[$consolidatedField[1]] = $consolidatedField[0];
+                $csvRows[$i][] = $consolidatedField[1];
+            }
+            $i++;
+            foreach ($rows as $row) {
+                //dd($consolidatedFields);
+                foreach ($consolidatedFields as $consolidatedField) {
+                    $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
+                    $tmp = str_replace("\n","",$tmp);
+                    $csvRows[$i][] = $tmp;
+                }
+                $i++;
+            }
+
+            // Set PHP headers for CSV output.
+            header('Content-Type: text/csv; charset=utf-8');
+            header('Content-Disposition: attachment; filename=consolidated_report_' . date("Y_m_d") . '.csv');
+            $output = fopen('php://output', 'w');
+            // Write headers to CSV file.
+            //dd($csvRows);
+            foreach ($csvRows as $data_item) {
+                //dd($data_item);
+                fputcsv($output, $data_item);
+            }
+            fclose($output);
+
+        }
     }
 }

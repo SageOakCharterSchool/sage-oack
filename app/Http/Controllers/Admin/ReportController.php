@@ -378,6 +378,15 @@ class ReportController extends Controller
         $url = url()->full() . '?to-pdf=Y';
         $isPDF = 'N';
         $isConsolidated = "N";
+        if (request()->has('to-pdf')) {
+            $isPDF = 'Y';
+        }
+
+        if ($isPDF == 'Y') {
+            view()->share('reports/consolidated-report');
+            $pdf = PDF::loadView('reports/consolidated-report',compact('html'));
+            return $pdf->download('pdf_file_' . time() . '.pdf');
+        }
         return view('reports/individual-report', compact('html','isConsolidated', 'url', 'isPDF','cycles'));
     }
 }
