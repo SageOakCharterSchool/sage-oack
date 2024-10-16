@@ -103,6 +103,8 @@ class UploadRecordsTeacherStudents implements ShouldQueue
                 'teacher_id' => $tmpData['teacher_id'],
                 'email' => $tmpData['isTeacherEmail'],
                 'name' => $tmpData['isTeacherFirstName'] . " " . $tmpData['isTeacherLastName'],
+                'first_name' => $tmpData['isTeacherFirstName'],
+                'last_name' => $tmpData['isTeacherLastName'],
                 'students_list' => null,
                 'created_by' => $this->userId,
                 'created_at' => Carbon::now(),
