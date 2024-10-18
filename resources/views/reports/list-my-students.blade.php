@@ -14,43 +14,41 @@
         <button class="btn btn-primary btn-sm float-end p-2" onclick="javascript:createStudentForm()">Create
             Students</button>
     @endif
-    <div class="div1">
-        <table class="table ">
-            <tr>
-                <td style="width:10%">
-                    Student Id
-                </td>
-                <td>
-                    Student Name
-                </td>
-                <td>
-                    Student Email
-                </td>
-                <td>
-                    Grade
-                </td>
-                <td>
-                    Student Password
-                </td>
-                <td>
-                    Student DOB
-                </td>
-                <td>
-                    @if (Auth::user()->isAdmin())
-                        Options
-                    @endif
-                </td>
+    <table class="table ">
+        <tr>
+            <td style="width:10%">
+                Student Id
+            </td>
+            <td>
+                Student Name
+            </td>
+            <td>
+                Student Email
+            </td>
+            <td>
+                Grade
+            </td>
+            <td>
+                Student Password
+            </td>
+            <td>
+                Student DOB
+            </td>
+            <td>
+                @if (Auth::user()->isAdmin())
+                    Options
+                @endif
+            </td>
 
-            </tr>
-            @if (Auth::user()->isTeacher())
-                @include('reports._list-my-students-teacher')
-            @elseif (Auth::user()->isAdmin())
-                @include('reports._list-my-students-teacher')
-            @elseif (Auth::user()->isSpecialist())
-                @include('reports._list-my-students-specialist')
-            @endif
-        </table>
-    </div>
+        </tr>
+        @if (Auth::user()->isTeacher())
+            @include('reports._list-my-students-teacher')
+        @elseif (Auth::user()->isAdmin())
+            @include('reports._list-my-students-teacher')
+        @elseif (Auth::user()->isSpecialist())
+            @include('reports._list-my-students-specialist')
+        @endif
+    </table>
     {{ $myStudents->links('pagination::simple-bootstrap-5') }}
     @include('reports._change_student_password_modal')
     @include('reports._create_students_modal')
