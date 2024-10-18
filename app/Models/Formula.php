@@ -377,6 +377,9 @@ class Formula extends Model
             return [];
         }
         foreach ($fields as $row) {
+            if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id' ) {
+                continue;
+            }
             $siteVariables[$row->id] = [$row->column_name, $row->column_description];
         }
         return $siteVariables;

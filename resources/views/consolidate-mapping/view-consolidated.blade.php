@@ -66,36 +66,39 @@
                                 </div>
 
                             </form>
-                            <table class="table table-striped table-hover">
-                                <thead class="thead">
-                                    <tr>
-                                        <th style="width: 20%">Options</th>
-                                        @foreach ($consolidatedFields as $field)
-                                            <th style="">{{ $field[1] }}</th>
-                                        @endforeach
-                                        <th style="width: 20%">Options</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($rows as $row)
+                            <div class="div1">
+
+                                <table class="table table-striped table-hover">
+                                    <thead class="thead">
                                         <tr>
-                                            <td>
-                                                <a class="btn btn-sm btn-warning "
-                                                    href="/admin/view-report/{{ $row->student_id }}"><i
-                                                        class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
-                                            </td>
+                                            <th >Options</th>
                                             @foreach ($consolidatedFields as $field)
-                                                <td>{{ $row->{$field[0]} }}</td>
+                                                <th style="">{{ $field[1] }}</th>
                                             @endforeach
-                                            <td>
-                                                <a class="btn btn-sm btn-warning "
-                                                    href="/admin/view-report/{{ $row->student_id }}"><i
-                                                        class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
-                                            </td>
+                                            <th >Options</th>
                                         </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($rows as $row)
+                                            <tr>
+                                                <td>
+                                                    <a class="btn btn-sm btn-warning "
+                                                        href="/admin/view-report/{{ $row->student_id }}"><i
+                                                            class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
+                                                </td>
+                                                @foreach ($consolidatedFields as $field)
+                                                    <td>{{ $row->{$field[0]} }}</td>
+                                                @endforeach
+                                                <td>
+                                                    <a class="btn btn-sm btn-warning "
+                                                        href="/admin/view-report/{{ $row->student_id }}"><i
+                                                            class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -104,6 +107,7 @@
         </div>
     </div>
 @endsection
+
 @push('script')
     <script></script>
 @endpush

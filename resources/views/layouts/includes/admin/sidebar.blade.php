@@ -30,8 +30,15 @@
       </li>
 
       <li class="nav-item">
+        <a class="nav-link" href="/admin/specialist-students">
+            <i class="mdi mdi-card-bulleted menu-icon"></i>
+            <span class="menu-title">Specialist</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
         <a class="nav-link" data-bs-toggle="collapse" href="#auth0" aria-expanded="false" aria-controls="auth">
-          <i class="mdi mdi-file-cabinet menu-icon"></i>
+          <i class="mdi mdi-teach menu-icon"></i>
           <span class="menu-title">Students</span>
           <i class="menu-arrow"></i>
         </a>

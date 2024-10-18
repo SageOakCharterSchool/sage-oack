@@ -47,7 +47,7 @@
                                     <th>{{ $user->id }}</th>
                                     <th>{{ $user->name }}</th>
                                     <th>{{ $user->email }}</th>
-                                    <th>{{ $user->role_as == 0 ? 'Student' : ($user->role_as == 2 ? 'Teacher' : ($user->role_as == 3 ? 'Manager' : 'Admin')) }}
+                                    <th>{{ $user->role_as == 0 ? 'Student' : ($user->role_as == 2 ? 'Teacher' : ($user->role_as == 3 ? 'Manager' : ($user->role_as == 4 ? 'Specialist':'Admin'))) }}
                                     </th>
                                     <th>{{ $user->status == 0 ? 'Inactive' : 'Active' }}</th>
                                     <th>{{ $user->email_verified == 0 ? 'No' : 'Yes' }}</th>

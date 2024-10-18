@@ -73,6 +73,7 @@
     <script src="{{ asset('assets/js/custom.js') }}"></script>
     @include('layouts.includes._google_analytics')
     @livewireScripts
+    @stack('myStyles')
     @stack('script')
     @yield('custom_script')
 

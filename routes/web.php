@@ -17,6 +17,7 @@ use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\ImpersonateController;
 use App\Http\Controllers\ConsolidateMappingController;
 use App\Http\Controllers\FormulaController;
+use App\Http\Controllers\SpecialistStudentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -111,7 +112,9 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::post('/user/delete-student-account', 'deleteStudentAccount');
         Route::post('/user/create-student-account', 'createStudentAccount');
         Route::post('/user/get-students-teacher-info', 'getStudentsTeacherInfo');
+        Route::post('/user/get-students-specialist-info', 'getStudentsSpecialistInfo');
         Route::post('/user/reassign-student-teacher', 'reassignStudentTeacher');
+        Route::post('/user/reassign-student-specialist', 'reassignStudentSpecialist');
     });
     // ProcessFiles Routes
     // Route::controller(App\Http\Controllers\Admin\ProcessFilesController::class)->group(function() {
@@ -139,6 +142,8 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     // Reports
     Route::resource('build-reports', BuildReportController::class);
 
+    // Specialists
+    Route::resource('specialist-students', SpecialistStudentController::class);
     //
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
     // Route::get("/no-reports", [ReportController::class,'showErrors']);

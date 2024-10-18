@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Helpers\LogActivity;
 use App\Models\Cycle;
 use App\Models\MathList;
+use App\Models\SpecialistStudent;
 use App\Models\StudentAccounts;
 use App\Models\StudentList;
 use App\Models\TeacherStudent;
@@ -19,19 +20,17 @@ use App\Rules\validStudentEmailUnique;
 
 class UserController extends Controller
 {
-    public function __construct()
-    {
-
-    }
+    public function __construct() {}
     public function index()
     {
+        $cycle =  Cycle::getCurrentCycle();
         if (!\Auth::user()->isAdmin()) {
             if (!UsersEnabledToImpersonate::checkIfUserHasImpersonatePermissions(\Auth::user()->id)) {
                 return redirect('/home');
             }
         }
         LogActivity::addToLog('index');
-        return view('admin.users.index');
+        return view('admin.users.index', compact('cycle'));
     }
 
     public function impersonateList()
@@ -159,6 +158,36 @@ class UserController extends Controller
             'currentTeacherAssigned' => $currentTeacherAssigned,
         ], 200);
     }
+    public function getStudentsSpecialistInfo(Request $request)
+    {
+        LogActivity::addToLog('get student specialist Info ' . $request->studentId);
+        $cycle =  Cycle::getCurrentCycle();
+        $studAccount = StudentAccounts::where('student_id', $request->studentId)
+            ->where('cycle_id', $cycle->id)
+            ->first();
+        if (!$studAccount) {
+            $data = 'Wrong Student Id';
+            return response()->json(['msg' => $data], 401);
+        }
+        $currentSpecialistAssigned = SpecialistStudent::select('specialist_id', 'first_name', 'last_name')
+            ->where('student_id', $request->studentId)
+            ->where('cycle_id', $cycle->id)
+            ->first();
+        // if (!$currentSpecialistAssigned) {
+        //     $data = 'Wrong Specialist Id';
+        //     return response()->json(['msg' => $data], 401);
+        // }
+        if ($currentSpecialistAssigned) {
+            return response()->json([
+                'studAccount' => $studAccount,
+                'currentSpecialistAssigned' => $currentSpecialistAssigned,
+            ], 200);
+        } else {
+            return response()->json([
+                'studAccount' => $studAccount,
+            ], 200);
+        }
+    }
 
     public function reassignStudentTeacher(Request $request)
     {
@@ -192,6 +221,55 @@ class UserController extends Controller
             ->where('cycle_id', $cycle->id)
             ->update(['teacher_id' => $request->newTeacherId]);
         TeacherStudent::reprocessTeacherStudentForAllTables2();
+        return response()->json(['msg' => 'Reassign Completed'], 200);
+    }
+
+    public function reassignStudentSpecialist(Request $request)
+    {
+        LogActivity::addToLog('reassign student specialist  ' . $request->studentId);
+        $cycle =  Cycle::getCurrentCycle();
+        $user = User::where('id', $request->newSpecialistId)
+            ->where('role_as', 4) // specialist
+            ->first();
+        if (!$user) {
+            $data = 'Invalid User Selected';
+            return response()->json(['msg' => $data], 401);
+        }
+        if (!$request->newSpecialistId || $request->newSpecialistId == "") {
+            $data = 'Wrong Specialist Id';
+            return response()->json(['msg' => $data], 401);
+        }
+        if (!$request->studentId || $request->studentId == "") {
+            $data = 'Wrong Student Id';
+            return response()->json(['msg' => $data], 401);
+        }
+
+
+        $studAccount = StudentAccounts::where('student_id', $request->studentId)
+            ->where('cycle_id', $cycle->id)
+            ->first();
+        if (!$studAccount) {
+            $data = 'Wrong Student Id';
+            return response()->json(['msg' => $data], 401);
+        }
+        $currentSpecialistAssigned = SpecialistStudent::where('student_id', $request->studentId)
+            ->where('specialist_id', $request->newSpecialistId)
+            ->where('cycle_id', $cycle->id)
+            ->first();
+        if ($currentSpecialistAssigned) {
+            $data = 'This student is already assigned to that Specialist';
+            return response()->json(['msg' => $data], 401);
+        }
+        $currentSpecialistAssigned = SpecialistStudent::where('student_id', $request->studentId)
+            ->where('cycle_id', $cycle->id)
+            ->first();
+        if ($currentSpecialistAssigned) {
+            SpecialistStudent::where('student_id', $request->studentId)
+                ->where('cycle_id', $cycle->id)
+                ->update(['specialist_id' => $request->newSpecialistId]);
+        } else {
+            SpecialistStudent::createSpecialist($request,$user);
+        }
         return response()->json(['msg' => 'Reassign Completed'], 200);
     }
 

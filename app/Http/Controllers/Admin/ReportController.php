@@ -11,6 +11,7 @@ use App\Models\Cycle;
 use App\Models\FileUploads;
 use App\Models\GlobalActions;
 use App\Models\Report;
+use App\Models\SpecialistStudent;
 use App\Models\StudentList;
 use App\Models\TeacherStudent;
 use PDF;
@@ -340,12 +341,23 @@ class ReportController extends Controller
         $cycle =  Cycle::getCurrentCycle();
         $teacherId = TeacherStudent::getIdFromEmail();
         $myStudents = TeacherStudent::getAllTeacherStudents($teacherId, $request);
+        $mySpecialistStudents = [];
+        if (\Auth::user()->isSpecialist()) {
+            $specialistId = SpecialistStudent::getIdFromEmail();
+            $mySpecialistStudents = SpecialistStudent::getAllSpecialistStudents($specialistId, $request);
+
+        }
         $teachersAvailable = TeacherStudent::select('teacher_id', 'first_name', 'last_name')
             ->where('cycle_id', $cycle->id)
             ->groupBy('teacher_id', 'first_name', 'last_name')
             ->orderBy('last_name')
             ->get();
-        return view('reports/list-my-students', compact('myStudents', 'teachersAvailable'));
+        $specialistAvailable = SpecialistStudent::select('specialist_id', 'first_name', 'last_name')
+            ->where('cycle_id', $cycle->id)
+            ->groupBy('specialist_id', 'first_name', 'last_name')
+            ->orderBy('last_name')
+            ->get();
+        return view('reports/list-my-students', compact('myStudents', 'mySpecialistStudents', 'teachersAvailable','specialistAvailable','cycle'));
     }
 
     public function ViewReport($studentId)

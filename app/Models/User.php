@@ -78,6 +78,15 @@ class User extends Authenticatable
         return false;
     }
 
+    public function isSpecialist()
+    {
+        if ($this->role_as == 4 && $this->status == 1) {
+            return true;
+        }
+        return false;
+    }
+
+
     public function isUser()
     {
         if ($this->role_as == 0 && $this->status == 1) {
@@ -93,10 +102,22 @@ class User extends Authenticatable
      */
     public function cycle(): HasOne
     {
-        return $this->hasOne(User::class,'created_by','id');
+        return $this->hasOne(User::class, 'created_by', 'id');
     }
 
-    public function getTeacherId() {
+    protected function verifyUserIsSpecialist($email)
+    {
+        $user = User::where('email', $email)
+            ->where('role_as', 4) // specialist
+            ->first();
+        if ($user) {
+            return true;
+        }
+        return false;
+    }
+
+    public function getTeacherId()
+    {
         $getTeacherId =  TeacherStudent::getIdFromEmail();
         if (!$getTeacherId) {
             return -2; // to make sure no records will be retrieved
