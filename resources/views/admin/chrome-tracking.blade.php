@@ -8,7 +8,7 @@
                 24/25 Chromebook Shipping
             </div>
             <div class="card-body">
-                <iframe src="https://scribehow.com/embed/How_to_view_shipping_information_for_student_devices__C5txBS3BSu6sPcxLBMO49w" width="100%" height="640" allowfullscreen frameborder="0"></iframe>
+                <iframe src="https://scribehow.com/embed/How_to_view_shipping_information_for_student_devices__C5txBS3BSu6sPcxLBMO49w?as=scrollable" width="100%" height="640" allowfullscreen frameborder="0"></iframe>
             </div>
         </div>
     </div>
