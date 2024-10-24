@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Request;
 
 class FormulaRequest extends FormRequest
 {
@@ -21,9 +22,12 @@ class FormulaRequest extends FormRequest
      */
     public function rules(): array
     {
+        //dd(Request['formula_id']);
+        $request = Request::capture();
+        //dd($request->formula_id);
         return [
 			'cycle_id' => 'required',
-			'formula_name' => 'string',
+			'formula_name' => 'string|unique:formulas,formula_name,'.$request->formula_id,
 			'formula_description' => 'string',
 			'created_by' => 'required',
 			'formula' => 'required',
