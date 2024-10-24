@@ -14,8 +14,8 @@ return new class extends Migration
     public function up()
     {
         Schema::table('multi_table_fields', function (Blueprint $table) {
-            $table->index(['cycle_id', 'table_id', 'student_id', 'teacher_id']);
-            $table->index(['cycle_id', 'table_id', 'column', 'student_id','teacher_id']);
+            $table->index(['cycle_id', 'table_id', 'student_id', 'teacher_id'],'multi_index_1');
+            $table->index(['cycle_id', 'table_id', 'column', 'student_id','teacher_id'],'multi_index_2');
         });
     }
 
