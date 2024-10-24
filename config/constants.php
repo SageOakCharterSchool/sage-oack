@@ -207,6 +207,7 @@ $myValues['siteOperations'] = [
     '{self:teacher_id}',
     '{self:student_id}',
     '{self:cycle_id}',
+    '{checkStudent}:{place student_id from the table you want to check}',
     '{remove:"Independent Study - "}:{place column name to return here}',
     '{remove:"Independent Student - "}:{place column name to return here}',
     '{columnACADEquivalences}:{place column name to evaluate}',

@@ -244,6 +244,22 @@ class Formula extends Model
             //dd($values,$value1,$equivalences, $row->student_id,$return);
             return $return;
         }
+        // check if the student exists on any table
+        //if ($formulaInfo->formula == "{self:student_id}") {
+        if ($formulaInfo->formula_name == "check if student exists") {
+            //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
+            $formula = self::replaceChars($formulaInfo->formula);
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $value1 = $this->resolveGetStudent($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row);
+            //$value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow);
+            //dd($values,$tmp0,$value1);
+            //dd($values,$value1, $value3,$row->student_id);
+            if ($value1 == "Y" || $value1 == "") {
+                return $value1;
+            }
+            return null;
+        }
     }
 
     protected function performFormulaOperation($values, $value1, $value2, $currentRow, $formulaInfo)
@@ -333,13 +349,69 @@ class Formula extends Model
 
         $result = MultiTableFields::where("cycle_id", $cycle->id)
             ->where('table_id', $table1Field1[1])
-            ->where('field_id', $field1Id)
+            ->where('column', $column1)
             ->where('student_id', $studId)
             ->first();
         if ($result) {
             $value = $result->field_value;
         }
         return $value;
+
+    }
+
+    protected function resolveGetStudent($formulaInfo, $value1, $value2, $cycle, $row) {
+        //dd($row);
+        $values = preg_split('/({[^}]*})/', $value2, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $side1 = preg_split('/(~)/', $value1, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        if (!isset($side1[2])) {
+            Log::info('Error in formula... ' . $formulaInfo . " Student Id:" . $currentRow['student_id']);
+            return -992;
+        }
+        $table1Field1 = explode("|", $side1[2]); // field/table
+
+        //var_dump($formulaInfo->formula_name,$values,$side1,$currentRow['student_id']);
+        if ($table1Field1[1] == 999) {
+            $consolidatedFields = $this->getConsolidatedFields($cycle);
+            if (isset($currentRow[$consolidatedFields[$keys1[0]]])) {
+                return $currentRow[$consolidatedFields[$keys1[0]]];
+            }
+            return null;
+        }
+        $tmp = explode('->', $values[0]);
+        //dd($tmp);
+        //dd($values,$side1,$table1Field1,$tmp[1]);
+        if (!isset($tmp[1])) {
+            Log::info('Error in formula... ' . $formulaInfo . " Student Id:" . $currentRow['student_id']);
+            return -993;
+        }
+        $column1 = trim($tmp[1]);
+
+        $tablesMappings = TablesMapping::where("cycle_id", $cycle->id)
+            ->where('table_id', $table1Field1[1])
+            ->where('column', $column1)
+            ->first();
+        $field1Id = 0;
+        if ($tablesMappings) {
+            $field1Id = $tablesMappings->id;
+        } else {
+            if (empty($matches)) {
+                Log::info('Error in formula... ' . $formulaInfo . " Student Id:" . $currentRow['student_id']);
+                return -997;
+            }
+        }
+        $value = "";
+        $result = MultiTableFields::where("cycle_id", $cycle->id)
+            ->where('table_id', $table1Field1[1])
+            ->where('column', $column1)
+            ->where('student_id', $row->student_id)
+            ->first();
+            //dd($result,$column1,$row->student_id);
+        if ($result) {
+            $value = "Y";
+        }
+
+        return $value;
+        dd($value1,$value2,$values,$side1,$table1Field1,$tmp,$column1,$field1Id,$row,$value);
 
     }
 
