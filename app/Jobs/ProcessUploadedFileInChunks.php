@@ -49,6 +49,8 @@ class ProcessUploadedFileInChunks implements ShouldQueue
     public function handle()
     {
         //Log::info($this->fieldsForThisTable);
+        //Log::info("From " . $this->from);
+        //Log::info("To " . $this->to);
         //dd($this->fieldsForThisTable);
         $bulkData = [];
         $bulkDataStudents = [];
@@ -112,9 +114,13 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                     }
                 }
                 $bulkData[] = $tmpData;
-
+                if ($tmpData['student_id'] == 0) {
+                    continue;
+                }
                 if (count($bulkData) >= 3000) {
                     if (getenv("DISPATCH_JOBS") == 0) {
+                        //dd($bulkData);
+                        //Log::info($bulkData);
                         $job = new UploadRecordsIntoMultiTable($bulkData);
                         $job->handle();
                     } else {
@@ -124,6 +130,15 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                     $bulkData = [];
                 }
             }
+            if (getenv("DISPATCH_JOBS") == 0) {
+                //dd($bulkData);
+                //Log::info($bulkData);
+                $job = new UploadRecordsIntoMultiTable($bulkData);
+                $job->handle();
+            } else {
+                UploadRecordsIntoMultiTable::dispatch($bulkData);
+            }
+            $bulkData = [];
             //dd($dataFinal,$fieldsForThisTable['fields'],$bulkData);
             //$this->create($bulkData);
             //dd($bulkData);

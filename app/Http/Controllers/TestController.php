@@ -35,23 +35,26 @@ class TestController extends Controller
 
         // verify formula
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 121;
-        $studentId = 5377850897;
+        $formulaId = 3;
+        $studentId = 1330820627;
         $formulaInfo = Formula::where("id", $formulaId)->first();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
         $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
             ->where("cycle_id", $cycle->id)
-            ->where('table_id', 2)
+            ->where('table_id', 18)
             ->where('student_id', $studentId)
             ->groupBy('teacher_id', 'student_id')
             // ->take(50)
             ->first();
+        if (!$studentAccountRecord)  {
+            die("No records");
+        }
         $data = [];
         $data['cycle_id'] = $cycle->id;
         $data['teacher_id'] = $studentAccountRecord->teacher_id;
         $data['student_id'] = $studentAccountRecord->student_id;
-
-        Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, null);
+//dd($data);
+        Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data);
         exit;
         $id = 3;
         $formulasUsed = [];

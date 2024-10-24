@@ -61,7 +61,7 @@ class Formula extends Model
 
     protected function formulaParsing($formulaId, $formulaInfo, $row, $cycle, $currentRow)
     {
-
+        //dd($formulaInfo);
         if ($formulaInfo->formula == "{self:cycle_id}") {
             return $cycle->id;
         }
@@ -108,7 +108,7 @@ class Formula extends Model
             $lastName = "";
             $result = MultiTableFields::where("cycle_id", $cycle->id)
                 ->where('table_id', $table1Field1[1])
-                ->where('field_id', $field1Id)
+                ->where('column', $column1)
                 ->where('student_id', $row->student_id)
                 ->first();
             if ($result) {
@@ -116,7 +116,7 @@ class Formula extends Model
             }
             $result = MultiTableFields::where("cycle_id", $cycle->id)
                 ->where('table_id', $table2Field2[1])
-                ->where('field_id', $field2Id)
+                ->where('column', $column2)
                 ->where('student_id', $row->student_id)
                 ->first();
             if ($result) {
@@ -159,7 +159,7 @@ class Formula extends Model
             }
             $result = MultiTableFields::where("cycle_id", $cycle->id)
                 ->where('table_id', $table1Field1[1])
-                ->where('field_id', $field1Id)
+                ->where('column', $column1)
                 ->where('student_id', $row->student_id)
                 ->first();
             //dd($result);
@@ -176,7 +176,7 @@ class Formula extends Model
             $formula = self::replaceChars($formulaInfo->formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
-
+            //dd($formula,$values,$tmp0,$currentRow);
             $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow);
             $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow);
             //dd($values, $value1, $value3, $row->student_id);

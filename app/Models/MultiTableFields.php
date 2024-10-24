@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\Cycle;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
-
+use Illuminate\Support\Facades\Log;
 
 class MultiTableFields extends Model
 {
@@ -108,7 +108,14 @@ class MultiTableFields extends Model
 
                 for ($i = 0; $i <= ($csvTotLines / 2000); $i++) {
                     $from = $i * 2000;
-                    $to = $from + 1999;
+                    if (($from + 1999) > $csvTotLines) {
+                        $to = $csvTotLines;
+                    } else {
+                        $to = $from + 1999;
+                        if ($to > $csvTotLines) {
+                            $to = $csvTotLines;
+                        }
+                    }
                     if (getenv("DISPATCH_JOBS") == 0) {
                         $job = new ProcessUploadedFileInChunks($dataFinal, $cycle->id, $tableId, $i, $from, $to, $fieldsForThisTable, \Auth::user()->id, $csvTotLines, $tableName);
                         $job->handle();
