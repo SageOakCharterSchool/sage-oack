@@ -35,13 +35,14 @@ class TestController extends Controller
 
         // verify formula
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 3;
-        $studentId = 1005195734;
+        $formulaId = 9;
+        //$studentId = 1005195734;
+        $studentId = 3828430956;
         $formulaInfo = Formula::where("id", $formulaId)->first();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
         $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
             ->where("cycle_id", $cycle->id)
-            ->where('table_id', 18)
+            ->where('table_id', 6)
             ->where('student_id', $studentId)
             ->groupBy('teacher_id', 'student_id')
             // ->take(50)
