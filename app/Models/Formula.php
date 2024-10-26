@@ -223,10 +223,12 @@ class Formula extends Model
         ) {
             //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
             $formula = self::replaceChars($formulaInfo->formula);
+
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow);
             $equivalences = Consolidate3::columnACADEquivalences();
+            //dd($values,$equivalences,$value1);
 
             $return = 0;
             if (isset($equivalences[$value1])) {
