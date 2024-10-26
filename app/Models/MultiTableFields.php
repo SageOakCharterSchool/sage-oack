@@ -138,4 +138,18 @@ class MultiTableFields extends Model
             unlink($fileToProcess);
         }
     }
+
+    protected function getAllTheRowsForRecordThatHasMultipleRecords($cycleId,$tableId,$studentId,$column) {
+        //\DB::enableQueryLog();
+        $rows = MultiTableFields::select('student_id','row_number' )
+            ->where("cycle_id", $cycleId)
+            ->where("table_id", $tableId)
+            ->where("student_id", $studentId)
+            ->where("column", $column)
+            ->groupBy('student_id','row_number')
+            ->get();
+            //dd(\DB::getQueryLog());
+            //dd($rows);
+        return $rows;
+    }
 }

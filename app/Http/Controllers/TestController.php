@@ -36,7 +36,7 @@ class TestController extends Controller
         // verify formula
         $cycle = Cycle::getCurrentCycle();
         $formulaId = 3;
-        $studentId = 1330820627;
+        $studentId = 1005195734;
         $formulaInfo = Formula::where("id", $formulaId)->first();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
         $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
@@ -53,8 +53,10 @@ class TestController extends Controller
         $data['cycle_id'] = $cycle->id;
         $data['teacher_id'] = $studentAccountRecord->teacher_id;
         $data['student_id'] = $studentAccountRecord->student_id;
-//dd($data);
-        Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data);
+        //dd($data);
+        //dd($formulaInfo);
+        $result = Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data);
+        dd($result);
         exit;
         $id = 3;
         $formulasUsed = [];

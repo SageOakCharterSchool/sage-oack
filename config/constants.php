@@ -197,6 +197,7 @@ $encryptedFields['brainpops'] = [
     'column_c',
 ];
 $myValues['encryptedFields'] = $encryptedFields;
+$myValues['multi_table_fields'] = 18;
 
 $myValues['siteOperations'] = [
     '{+}',

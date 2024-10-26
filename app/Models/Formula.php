@@ -172,29 +172,42 @@ class Formula extends Model
             return $value;
         }
         if ($formulaInfo->formula_name == "Get CAASPP Math") {
+            // this formula is based on multiple records
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
+            $tableId = config('constants.multi_table_fields');
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp = explode('->', $values[2]);
+            $column = trim($tmp[1]);
+            $multipleRowNumbers = MultiTableFields::getAllTheRowsForRecordThatHasMultipleRecords($cycle->id, $tableId, $row->student_id, $column);
+            //dd($multipleRowNumbers);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
-            //dd($formula,$values,$tmp0,$currentRow);
-            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow);
-            $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow);
-            //dd($values, $value1, $value3, $row->student_id);
-            if ($value1 == "01" || $value1 == "1") {
-                return $value3;
+            foreach ($multipleRowNumbers as $multipleRowNumber) {
+                $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
+                $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
+                //dd($values, $value1, $value3, $row->student_id);
+                if ($value1 == "01" || $value1 == "1") {
+                    return $value3;
+                }
             }
             return null;
         }
         if ($formulaInfo->formula_name == "Get CAASPP Reading") {
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
+            $tableId = config('constants.multi_table_fields');
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp = explode('->', $values[2]);
+            $column = trim($tmp[1]);
+            $multipleRowNumbers = MultiTableFields::getAllTheRowsForRecordThatHasMultipleRecords($cycle->id, $tableId, $row->student_id, $column);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
-            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow);
-            $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow);
-            //dd($values,$value1, $value3,$row->student_id);
-            if ($value1 == "02" || $value1 == "2") {
-                return $value3;
+            foreach ($multipleRowNumbers as $multipleRowNumber) {
+                $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
+                $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
+                //dd($values,$value1, $value3,$row->student_id,$tmp);
+                if ($value1 == "02" || $value1 == "2") {
+                    return $value3;
+                }
             }
             return null;
         }
@@ -297,10 +310,10 @@ class Formula extends Model
      * getting :[~999|18~]
      * returning: value
      */
-    protected function resolveTwoPartsFormula($formulaInfo, $value1, $value2, $cycle, $row, $currentRow)
+    protected function resolveTwoPartsFormula($formulaInfo, $value1, $value2, $cycle, $row, $currentRow, $rowNumber = false)
     {
         if (!$currentRow) {
-            Log::info('Error in formula... ' . $formulaInfo . " Student Id:----" );
+            Log::info('Error in formula... ' . $formulaInfo . " Student Id:----");
             return -996;
         }
         if ($currentRow['student_id'] == 0) {
@@ -347,19 +360,22 @@ class Formula extends Model
         $studId = $row->student_id;
         //$studId = 1351902554;
 
-        $result = MultiTableFields::where("cycle_id", $cycle->id)
+        $query = MultiTableFields::where("cycle_id", $cycle->id)
             ->where('table_id', $table1Field1[1])
             ->where('column', $column1)
-            ->where('student_id', $studId)
-            ->first();
+            ->where('student_id', $studId);
+        if ($rowNumber) {
+            $query->where('row_number', $rowNumber);
+        }
+        $result = $query->first();
         if ($result) {
             $value = $result->field_value;
         }
         return $value;
-
     }
 
-    protected function resolveGetStudent($formulaInfo, $value1, $value2, $cycle, $row) {
+    protected function resolveGetStudent($formulaInfo, $value1, $value2, $cycle, $row)
+    {
         //dd($row);
         $values = preg_split('/({[^}]*})/', $value2, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
         $side1 = preg_split('/(~)/', $value1, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
@@ -405,14 +421,13 @@ class Formula extends Model
             ->where('column', $column1)
             ->where('student_id', $row->student_id)
             ->first();
-            //dd($result,$column1,$row->student_id);
+        //dd($result,$column1,$row->student_id);
         if ($result) {
             $value = "Y";
         }
 
         return $value;
-        dd($value1,$value2,$values,$side1,$table1Field1,$tmp,$column1,$field1Id,$row,$value);
-
+        dd($value1, $value2, $values, $side1, $table1Field1, $tmp, $column1, $field1Id, $row, $value);
     }
 
     protected function buildSiteVariables(): array
@@ -449,7 +464,7 @@ class Formula extends Model
             return [];
         }
         foreach ($fields as $row) {
-            if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id' ) {
+            if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id') {
                 continue;
             }
             $siteVariables[$row->id] = [$row->column_name, $row->column_description];
@@ -457,17 +472,18 @@ class Formula extends Model
         return $siteVariables;
     }
 
-    protected function cloneFormulaIntoNewCycle($cycleFrom, $cycleTo,$clonedTables) {
+    protected function cloneFormulaIntoNewCycle($cycleFrom, $cycleTo, $clonedTables)
+    {
         $clonedFormulas = [];
-        $this->where("cycle_id",$cycleTo)->delete(); // remove all formulas for new cycle
-        $formulas = $this->where("cycle_id",$cycleFrom)
-                        ->get();
+        $this->where("cycle_id", $cycleTo)->delete(); // remove all formulas for new cycle
+        $formulas = $this->where("cycle_id", $cycleFrom)
+            ->get();
         foreach ($formulas as $formula) {
             $newFormula = $formula->replicate();
             $newFormula->cycle_id = $cycleTo;
             $tmpFormula = $formula->formula;
             foreach ($clonedTables as $oldTable => $newTable) {
-                $tmpFormula = str_replace("[~999|" . $oldTable . "~]" ,"[~999|" . $newTable . "~]",$tmpFormula);
+                $tmpFormula = str_replace("[~999|" . $oldTable . "~]", "[~999|" . $newTable . "~]", $tmpFormula);
             }
             $newFormula->formula = $tmpFormula;
             $newFormula->save();
