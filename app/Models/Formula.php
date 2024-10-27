@@ -266,10 +266,11 @@ class Formula extends Model
             $formula = self::replaceChars($formulaInfo->formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
-            $value1 = $this->resolveGetStudent($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row);
+            //dd($values,$tmp0);
+            $value1 = $this->resolveGetStudent($formulaInfo, trim($values[2]), $cycle, $row);
             //$value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow);
             //dd($values,$tmp0,$value1);
-            //dd($values,$value1, $value3,$row->student_id);
+            //dd($values,$value1, $formulaInfo,$row->student_id);
             if ($value1 == "Y" || $value1 == "") {
                 return $value1;
             }
@@ -376,25 +377,27 @@ class Formula extends Model
         return $value;
     }
 
-    protected function resolveGetStudent($formulaInfo, $value1, $value2, $cycle, $row)
+    protected function resolveGetStudent($formulaInfo, $value1,  $cycle, $row)
     {
         //dd($row);
-        $values = preg_split('/({[^}]*})/', $value2, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        //dd($formulaInfo,$value1, );
+        $values = preg_split('/({[^}]*})/', $value1, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
         $side1 = preg_split('/(~)/', $value1, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        //dd($values,$side1);
         if (!isset($side1[2])) {
             Log::info('Error in formula... ' . $formulaInfo . " Student Id:" . $currentRow['student_id']);
             return -992;
         }
         $table1Field1 = explode("|", $side1[2]); // field/table
-
+        //dd($formulaInfo,$table1Field1);
         //var_dump($formulaInfo->formula_name,$values,$side1,$currentRow['student_id']);
-        if ($table1Field1[1] == 999) {
-            $consolidatedFields = $this->getConsolidatedFields($cycle);
-            if (isset($currentRow[$consolidatedFields[$keys1[0]]])) {
-                return $currentRow[$consolidatedFields[$keys1[0]]];
-            }
-            return null;
-        }
+        // if ($table1Field1[1] == 999) {
+        //     $consolidatedFields = $this->getConsolidatedFields($cycle);
+        //     if (isset($currentRow[$consolidatedFields[$keys1[0]]])) {
+        //         return $currentRow[$consolidatedFields[$keys1[0]]];
+        //     }
+        //     return null;
+        // }
         $tmp = explode('->', $values[0]);
         //dd($tmp);
         //dd($values,$side1,$table1Field1,$tmp[1]);

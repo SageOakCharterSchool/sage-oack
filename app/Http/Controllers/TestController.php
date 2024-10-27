@@ -32,12 +32,15 @@ class TestController extends Controller
     }
 
     public function testMe(Request $request) {
-
+        exit();
         // verify formula
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 9;
+        $formulaId = 121;
         //$studentId = 1005195734;
-        $studentId = 3828430956;
+        //$studentId = 3828430956;
+        //$studentId = 1005195734;
+        $studentId = 8470039263;
+
         $formulaInfo = Formula::where("id", $formulaId)->first();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
         $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
