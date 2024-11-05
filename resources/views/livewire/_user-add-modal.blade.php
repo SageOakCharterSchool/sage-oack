@@ -47,6 +47,13 @@
                                 Teacher
                             </label>
                         </div>
+                        <div class="mt-1">
+                            <input class="form-check-input" wire:model.defer="role_as" type="radio" value='4'
+                                name="role_as" id="role_as4" checked>
+                            <label class="form-check-label" for="role_as4">
+                                Specialist
+                            </label>
+                        </div>
                         @error('role_as')
                             <span class="error text-danger">{{ $message }}</span>
                         @enderror

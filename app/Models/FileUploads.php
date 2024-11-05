@@ -3056,7 +3056,7 @@ class FileUploads extends Model
                 foreach (array_chunk($bulkData,100) as $k => $t)
                 {
                     foreach ($t as $t1) {
-                        if (StudentAccounts::checkIfStudentHasPasswordChangedOnCurrentCycle($cycle,$t1['student_id'])) {
+                        if (StudentAccounts::checkIfStudentHasPasswordChangedOnCurrentCycle($cycle->id,$t1['student_id'])) {
                             //dd($t1,$k,$t[$k]);
                             //unset($t[$k]);
                         } else {

@@ -41,65 +41,22 @@
             </td>
 
         </tr>
-        @forelse ($myStudents as $row)
-            <tr>
-                <td>
-                    {{ $row->student_id }}
-                </td>
-                <td>
-                    {{ $row->column_a }} {{ $row->column_b }}
-                </td>
-                <td>
-                    {{ $row->column_e }}
-                </td>
-                <td>
-                    {{ $row->column_d }}
-                </td>
-                <td>
-                    {{ $row->column_f }}
-                </td>
-                <td>
-                    {{ $row->column_g }}
-                </td>
-                <td>
-                    @if (Auth::user()->isAdmin())
-                        <div class="btn-group" role="group">
-                            <button id="btnGroupDrop1" type="button" class="btn btn-primary dropdown-toggle"
-                                data-bs-toggle="dropdown" aria-expanded="false">
-                                Options
-                            </button>
-                            <ul class="dropdown-menu" aria-labelledby="btnGroupDrop1">
-
-                                <li>
-                                    <a class="dropdown-item"
-                                        href="javascript:changeUserPassword({{ $row->student_id }},'{{ $row->column_a }} {{ $row->column_b }}','{{ $row->column_f }}')">Change
-                                        Password</a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item"
-                                        href="javascript:deleteUserAccount({{ $row->student_id }})">Delete
-                                        User</a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item"
-                                        href="javascript:reassignStudents({{ $row->student_id }})">Reassign User</a>
-                                </li>
-                            </ul>
-                        </div>
-                    @endif
-
-                </td>
-            </tr>
-        @empty
-            <td></td>
-            <td>No Students</td>
-        @endforelse
+        @if (Auth::user()->isTeacher())
+            @include('reports._list-my-students-teacher')
+        @elseif (Auth::user()->isAdmin())
+            @include('reports._list-my-students-teacher')
+        @elseif (Auth::user()->isSpecialist())
+            @include('reports._list-my-students-specialist')
+        @endif
     </table>
     {{ $myStudents->links('pagination::simple-bootstrap-5') }}
     @include('reports._change_student_password_modal')
     @include('reports._create_students_modal')
     @include('reports._reassign_students_modal')
+    @include('reports._assign_students_to_specialist_modal')
 @endsection
+
+
 @push('script')
     <script>
         $.ajaxSetup({
@@ -151,6 +108,45 @@
             });
         }
 
+        function assignStudentsToSpecialist(sId) {
+            var data = {
+                studentId: sId,
+            };
+            $.ajax({
+                type: "POST",
+                url: '/admin/user/get-students-specialist-info',
+                data: data,
+                success: function(response) {
+                    $("#assignSpecialistAvailable").val(0);
+                    $("#assignSpecialistStudentId").val(sId);
+                    var studInfo = "<p>" + 'Student Id: ' + response.studAccount.student_id + "<br>" +
+                        'Student Name: ' + response.studAccount.column_a + ' ' + response.studAccount.column_b +
+                        '<br>';
+                    console.log(response.currentSpecialistAssigned);
+                    if (response.currentSpecialistAssigned !== undefined) {
+                        studInfo +=
+                            'Current Specialist Id: ' + response.currentSpecialistAssigned.specialist_id +
+                            '<br>' +
+                            'Current Specialist: ' + response.currentSpecialistAssigned.first_name + ' ' +
+                            response
+                            .currentSpecialistAssigned.last_name + '<br>' +
+                            "</p>";
+                    }
+                    $('#assignStudentInfo').html(studInfo);
+                    var myModal = document.getElementById("studentAssignSpecialistsModal");
+                    var modal = new bootstrap.Modal(myModal);
+                    modal.show();
+                },
+                error: function(error) {
+                    Swal.fire({
+                        title: "Error!",
+                        text: error.responseJSON.msg,
+                        icon: "error"
+                    });
+                }
+            });
+        }
+
         function saveReassignStudent() {
             var data = {
                 studentId: $('#reassignStudentId').val(),
@@ -182,9 +178,40 @@
             closeReassignStudents();
         }
 
+        function saveAssignSpecialist() {
+            var data = {
+                studentId: $('#assignSpecialistStudentId').val(),
+                newSpecialistId: $('#assignSpecialistAvailable').val(),
+            };
+            $.blockUI({
+                message: '<h1>Please Wait</h1>',
+            });
+            $.ajax({
+                type: "POST",
+                url: '/admin/user/reassign-student-specialist',
+                data: data,
+                success: function(response) {
+                    $.unblockUI();
+                    Swal.fire({
+                        title: "Assigning Completed!",
+                        text: response.msg,
+                        icon: "success"
+                    });
+                },
+                error: function(error) {
+                    Swal.fire({
+                        title: "Error!",
+                        text: error.responseJSON.msg,
+                        icon: "error"
+                    });
+                }
+            });
+            closeAssignStudentsToSpecialist();
+        }
+
         function changeStudentPassword() {
             var passChanged = 0;
-            if($("#password_changed").is(':checked')) {
+            if ($("#password_changed").is(':checked')) {
                 passChanged = 1;
             }
             var data = {
@@ -265,6 +292,11 @@
 
         function closeReassignStudents() {
             $("#studentReassginModal").modal('hide');
+            $('.modal-backdrop').remove();
+        }
+
+        function closeAssignStudentsToSpecialist() {
+            $("#studentAssignSpecialistsModal").modal('hide');
             $('.modal-backdrop').remove();
         }
 

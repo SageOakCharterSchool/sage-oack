@@ -233,6 +233,21 @@ class Consolidate3 extends Model
         $equivalences['Mid CCR Math'] = 9;
         $equivalences['Late CCR Math'] = 9;
         $equivalences['CCR Math'] = 9;
+        //New Equivalences
+        $equivalences['Grade K'] = 0;
+        $equivalences['Grade 1'] = 1;
+        $equivalences['Grade 2'] = 2;
+        $equivalences['Grade 3'] = 3;
+        $equivalences['Grade 4'] = 4;
+        $equivalences['Grade 5'] = 5;
+        $equivalences['Grade 6'] = 6;
+        $equivalences['Grade 7'] = 7;
+        $equivalences['Grade 8'] = 8;
+        $equivalences['Grade 9'] = 9;
+        $equivalences['Grade 10'] = 10;
+        $equivalences['Grade 11'] = 11;
+        $equivalences['Grade 12'] = 12;
+
         return $equivalences;
     }
 

@@ -11,6 +11,8 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\VerificationEmail;
 use App\Mail\AdminNofiticationNewRegistrationEmail;
+use App\Models\Cycle;
+use App\Models\SpecialistStudent;
 use App\Models\UsersEnabledToImpersonate;
 
 class Index extends Component
@@ -32,6 +34,7 @@ class Index extends Component
 
     public function render()
     {
+        $cycle =  Cycle::getCurrentCycle();
         $keyWord = '%' . $this->keyWord . '%';
         $this->users = User::latest()
             ->orWhere('name', 'LIKE', $keyWord)
@@ -40,7 +43,7 @@ class Index extends Component
             ->paginate(10);
         //$users = User::orderBy('id','DESC')->paginate(10);
         //dd($users);
-        return view('livewire.admin.users.index');
+        return view('livewire.admin.users.index',compact('cycle'));
     }
 
     public function saveUser()

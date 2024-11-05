@@ -30,8 +30,15 @@
       </li>
 
       <li class="nav-item">
+        <a class="nav-link" href="/admin/specialist-students">
+            <i class="mdi mdi-card-bulleted menu-icon"></i>
+            <span class="menu-title">Specialist</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
         <a class="nav-link" data-bs-toggle="collapse" href="#auth0" aria-expanded="false" aria-controls="auth">
-          <i class="mdi mdi-file-cabinet menu-icon"></i>
+          <i class="mdi mdi-teach menu-icon"></i>
           <span class="menu-title">Students</span>
           <i class="menu-arrow"></i>
         </a>
@@ -45,7 +52,35 @@
 
         </div>
       </li>
-      <li class="nav-item">
+{{-- Define Structues --}}
+<li class="nav-item">
+    <a class="nav-link" data-bs-toggle="collapse" href="#auth3" aria-expanded="false" aria-controls="auth">
+      <i class="mdi mdi-file-document-box-search menu-icon"></i>
+      <span class="menu-title">Dynamic Uploads</span>
+      <i class="menu-arrow"></i>
+    </a>
+    <div class="collapse" id="auth3">
+      <ul class="nav flex-column sub-menu">
+        <li class="nav-item"> <a class="nav-link" href="/admin/table-def"> Define Tables </a></li>
+      </ul>
+      <ul class="nav flex-column sub-menu">
+        <li class="nav-item"> <a class="nav-link" href="/admin/formulas"> Define Formulas </a></li>
+      </ul>
+
+      <ul class="nav flex-column sub-menu">
+        <li class="nav-item"> <a class="nav-link" href="/admin/consolidate-mappings">Map Consolidate </a></li>
+      </ul>
+      <ul class="nav flex-column sub-menu">
+        <li class="nav-item"> <a class="nav-link" href="/admin/build-reports"> Build Reports </a></li>
+      </ul>
+      <ul class="nav flex-column sub-menu">
+        <li class="nav-item"> <a class="nav-link" href="/admin/table-def/clone-tables"> Clone Tables </a></li>
+      </ul>
+    </div>
+  </li>
+{{-- End Define Structures --}}
+
+      {{-- <li class="nav-item">
         <a class="nav-link" data-bs-toggle="collapse" href="#auth1" aria-expanded="false" aria-controls="auth">
           <i class="mdi mdi-file-cabinet menu-icon"></i>
           <span class="menu-title">Student Reports</span>
@@ -59,13 +94,13 @@
             <li class="nav-item protectMe"> <a class="nav-link" href="/admin/view-consolidated"> View Reports </a></li>
           </ul>
         </div>
-      </li>
-      <li class="nav-item">
+      </li> --}}
+      {{-- <li class="nav-item">
         <a class="nav-link" href="/admin/reports">
           <i class="mdi mdi-view-headline menu-icon"></i>
           <span class="menu-title">Reports</span>
         </a>
-      </li>
+      </li> --}}
 
     </ul>
   </nav>

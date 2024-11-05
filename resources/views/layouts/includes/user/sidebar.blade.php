@@ -48,17 +48,17 @@
             </a>
             <div class="collapse" id="auth2">
                 <ul class="nav flex-column sub-menu">
-                    <li class="nav-item protectMe"> <a class="nav-link" href="/admin/view-consolidated"> View Reports
+                    <li class="nav-item protectMe"> <a class="nav-link" href="/admin/consolidate-view"> View Reports
                         </a></li>
                 </ul>
             </div>
         </li>
-        <li class="nav-item">
+        {{-- <li class="nav-item">
             <a class="nav-link" href="/admin/reports">
                 <i class="mdi mdi-view-headline menu-icon"></i>
                 <span class="menu-title">Reports</span>
             </a>
-        </li>
+        </li> --}}
 
     </ul>
 </nav>
