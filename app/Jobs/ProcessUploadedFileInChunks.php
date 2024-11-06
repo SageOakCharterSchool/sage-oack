@@ -130,21 +130,22 @@ class ProcessUploadedFileInChunks implements ShouldQueue
                     $bulkData = [];
                 }
             }
-            if (getenv("DISPATCH_JOBS") == 0) {
-                //dd($bulkData);
-                //Log::info($bulkData);
-                $job = new UploadRecordsIntoMultiTable($bulkData);
-                $job->handle();
-            } else {
-                UploadRecordsIntoMultiTable::dispatch($bulkData);
-            }
-            $bulkData = [];
+
             //dd($dataFinal,$fieldsForThisTable['fields'],$bulkData);
             //$this->create($bulkData);
             //dd($bulkData);
             $rowNumber++;
             //var_dump($data);
         }
+        if (getenv("DISPATCH_JOBS") == 0) {
+            //dd($bulkData);
+            //Log::info($bulkData);
+            $job = new UploadRecordsIntoMultiTable($bulkData);
+            $job->handle();
+        } else {
+            UploadRecordsIntoMultiTable::dispatch($bulkData);
+        }
+        $bulkData = [];
         if ($this->to >= $this->csvTotLines) {
             if (getenv("DISPATCH_JOBS") == 0) {
                 if ($this->tableName == "Teacher Student") {
