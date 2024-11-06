@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Admin\ChrometrackingController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\BuildReportController;
+use App\Http\Controllers\Admin\TablesFieldsDefinitionController;
+use App\Http\Controllers\Admin\TablesDefinitionController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
@@ -12,6 +15,9 @@ use App\Http\Controllers\VerifyController;
 use App\Http\Controllers\LogoutController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\ImpersonateController;
+use App\Http\Controllers\ConsolidateMappingController;
+use App\Http\Controllers\FormulaController;
+use App\Http\Controllers\SpecialistStudentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -71,6 +77,30 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::get('/cycle/{cycle}/edit','edit');
         Route::put('/cycle/{cycle}','update');
     });
+    // Tables Definition
+    Route::controller(TablesDefinitionController::class)->group(function() {
+        Route::get('/table-def','index');
+        // Route::get('/table-def/create','create');
+        Route::get('/table-def/build-formulas/{tableId}','buildFormulas');
+        Route::post('/table-def/build-formulas-store/{tableId}','buildFormulasStore');
+        Route::get('/table-def/clone-tables','cloneTables');
+        Route::post('/table-def/clone-tables-store','cloneTablesStore');
+        Route::post('/table-def/store','store');
+        Route::post('/table-def/upload','uploadFiles');
+        Route::get('/table-def/{tablefield}/edit','edit');
+        Route::put('/table-def/{tablefield}','update');
+        Route::post('/table-def/get-last-mapping','getLastMapping');
+    });
+    // Tables Fields Definition
+    Route::controller(TablesFieldsDefinitionController::class)->group(function() {
+        Route::get('/field-def/{table}/fields','index');
+        // Route::get('/field-def/{table}/create','create');
+        Route::post('/field-def/{table}/store','store');
+        Route::get('/field-def/{table}/{tablefield}/edit','edit');
+        Route::put('/field-def/{table}/{tablefield}/update','update');
+        Route::get('/table-def/consolidate-mapping','consolidateMapping');
+        // Route::delete('/field-def/delete','delete');
+    });
     // Users Routes
     Route::controller(App\Http\Controllers\Admin\UserController::class)->group(function() {
         Route::get('/impersonate-list','impersonateList');
@@ -82,21 +112,38 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::post('/user/delete-student-account', 'deleteStudentAccount');
         Route::post('/user/create-student-account', 'createStudentAccount');
         Route::post('/user/get-students-teacher-info', 'getStudentsTeacherInfo');
+        Route::post('/user/get-students-specialist-info', 'getStudentsSpecialistInfo');
         Route::post('/user/reassign-student-teacher', 'reassignStudentTeacher');
+        Route::post('/user/reassign-student-specialist', 'reassignStudentSpecialist');
     });
     // ProcessFiles Routes
-    Route::controller(App\Http\Controllers\Admin\ProcessFilesController::class)->group(function() {
-        Route::get('/upload','index');
-        Route::post('/uploadfile','uploadfile');
-        Route::get('/process-files','processFiles');
-        Route::post('/start-process-file','startProcessFile');
-        Route::post('/start-process-all-file','startProcessAllFile');
-        Route::get('/consolidate','consolidate');
-        Route::get('/export-file-info/{table}','exportFileInfoToCSV');
-        Route::post('/consolidate-all-files','consolidateAllFiles');
-    });
+    // Route::controller(App\Http\Controllers\Admin\ProcessFilesController::class)->group(function() {
+    //     Route::get('/upload','index');
+    //     Route::post('/uploadfile','uploadfile');
+    //     Route::get('/process-files','processFiles');
+    //     Route::post('/start-process-file','startProcessFile');
+    //     Route::post('/start-process-all-file','startProcessAllFile');
+    //     Route::get('/consolidate','consolidate');
+    //     Route::get('/export-file-info/{table}','exportFileInfoToCSV');
+    //     Route::post('/consolidate-all-files','consolidateAllFiles');
+    // });
     //
 
+    // Consolidate Mapping
+    Route::resource('consolidate-mappings', ConsolidateMappingController::class);
+    Route::get('/submit-consolidated-generation',[ConsolidateMappingController::class, 'consolidatedGeneration']);
+    Route::get('/consolidate-view/{cycle_id?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-view');
+    Route::get('/consolidate-view-csv/{cycle_id?}',[ConsolidateMappingController::class, 'consolidatedViewCSV'])->name('consolidate-view-csv');
+    Route::post('/consolidate-view/{cycle_id?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-search');
+
+    // Formulas
+    Route::resource('formulas', FormulaController::class);
+
+    // Reports
+    Route::resource('build-reports', BuildReportController::class);
+
+    // Specialists
+    Route::resource('specialist-students', SpecialistStudentController::class);
     //
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
     // Route::get("/no-reports", [ReportController::class,'showErrors']);
@@ -121,9 +168,10 @@ Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
     Route::get("/generate-consolidated-report-csv", [ReportController::class,'generateConsolidatedReportCSV']);
     Route::get("/generate-analysis-report/{id}", [ReportController::class,'generateAnalysisReport']);
     Route::get("/email-individual-report/{id?}", [ReportController::class,'emailIndividualReport']);
-    Route::get("/reports", [ReportController::class,'index']);
+    //Route::get("/reports", [ReportController::class,'index']);
     Route::match(['GET','POST'],"/view-students", [ReportController::class,'ListStudents']);
     Route::get("/view-students", [ReportController::class,'ListStudents']);
+    Route::get("/view-report/{id}", [ReportController::class,'ViewReport']);
     Route::get("/chrome-tracking", [ChrometrackingController::class,'index']);
 
 

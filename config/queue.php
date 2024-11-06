@@ -40,6 +40,9 @@ return [
             'queue' => 'default',
             'retry_after' => 90,
             'after_commit' => false,
+            'maxConcurrentJobs' => 50,
+            'maxProcesses' => 100,
+            'numprocs'=> 100,
         ],
 
         'beanstalkd' => [

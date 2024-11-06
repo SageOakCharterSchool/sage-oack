@@ -13,8 +13,14 @@ use App\Models\Cycle;
 use App\Models\StudentList;
 use Illuminate\Http\Request;
 use App\Models\Consolidate3;
+use App\Models\ConsolidateMapping;
 use App\Models\FileUploads;
+use App\Models\Formula;
+use App\Models\MultiTableFields;
 use App\Models\StudentAccounts;
+use LaracraftTech\LaravelDynamicModel\DynamicModel;
+use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
+
 
 class TestController extends Controller
 {
@@ -26,8 +32,62 @@ class TestController extends Controller
     }
 
     public function testMe(Request $request) {
+        exit();
+        // verify formula
+        $cycle = Cycle::getCurrentCycle();
+        $formulaId = 121;
+        //$studentId = 1005195734;
+        //$studentId = 3828430956;
+        //$studentId = 1005195734;
+        $studentId = 8470039263;
 
+        $formulaInfo = Formula::where("id", $formulaId)->first();
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
+            ->where("cycle_id", $cycle->id)
+            ->where('table_id', 6)
+            ->where('student_id', $studentId)
+            ->groupBy('teacher_id', 'student_id')
+            // ->take(50)
+            ->first();
+        if (!$studentAccountRecord)  {
+            die("No records");
+        }
+        $data = [];
+        $data['cycle_id'] = $cycle->id;
+        $data['teacher_id'] = $studentAccountRecord->teacher_id;
+        $data['student_id'] = $studentAccountRecord->student_id;
+        //dd($data);
+        //dd($formulaInfo);
+        $result = Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data);
+        dd($result);
+        exit;
+        $id = 3;
+        $formulasUsed = [];
+        $cycle = Cycle::getCurrentCycle();
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        $consolidatedRow = $tempTableModel->where("id", $id)->first();
+        //dd($consolidatedRow);
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        foreach ($fields as $field) {
+            if ($field->formula_id) {
+                $formulasUsed[$field->formula_id] = $field->formula_id;
+            }
+        }
+        $formulasInfo = [];
+        foreach ($formulasUsed as $formulaId) {
+            $formulasInfo[$formulaId] = Formula::where("id", $formulaId)->first();
+        }
+        $formula = $formulasInfo[8];
+        //dd($formulasUsed,$formula);
 
+        $result = Formula::formulaParsing($formula->id, $formula, $consolidatedRow, $cycle,[]);
+        dd($result);
+        //ConsolidateMapping::updateColumnA();
+        exit;
+        ConsolidateMapping::buildConsolidated();
+        exit;
         $cycle = Cycle::getCurrentCycle();
         if (!$cycle) {
             die("No cycle");
