@@ -32,14 +32,22 @@ class TestController extends Controller
     }
 
     public function testMe(Request $request) {
-        exit();
+        //exit();
+        // get consolidated values based on formula
+        $cycle = Cycle::getCurrentCycle();
+        $studentId = 1005195734;
+        $formulaName = "Color CAASPP Math";
+        $result = Formula::getConsolidatedValues($formulaName, $studentId,$cycle);
+        dd($result);
+
+
         // verify formula
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 121;
-        //$studentId = 1005195734;
+        $formulaId = 122;
+        $studentId = 1005195734;
         //$studentId = 3828430956;
         //$studentId = 1005195734;
-        $studentId = 8470039263;
+        //$studentId = 8470039263;
 
         $formulaInfo = Formula::where("id", $formulaId)->first();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();

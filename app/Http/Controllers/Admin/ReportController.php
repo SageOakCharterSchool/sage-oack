@@ -9,6 +9,7 @@ use App\Helpers\LogActivity;
 use App\Models\ConsolidateMapping;
 use App\Models\Cycle;
 use App\Models\FileUploads;
+use App\Models\Formula;
 use App\Models\GlobalActions;
 use App\Models\Report;
 use App\Models\SpecialistStudent;
@@ -396,6 +397,8 @@ class ReportController extends Controller
                 //dd($varToParse,$tmpHtml);
                 $html = str_replace($varToParse, $consolidatedRow->{$varToReplace}, $html);
             }
+            $html = str_replace("{caasppmathcolor}", Formula::getConsolidatedValues("Color CAASPP Math", $studentId,$cycle), $html);
+            $html = str_replace("{caasppreadingcolor}", Formula::getConsolidatedValues("Color CAASPP Reading", $studentId,$cycle), $html);
         }
         //dd($consolidatedVariables,$report->report,$tmpHtml);
         $url = url()->full() . '?to-pdf=Y';

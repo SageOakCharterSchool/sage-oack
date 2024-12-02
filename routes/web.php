@@ -156,7 +156,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
 
 });
 
-
+Route::post('/bug', [App\Http\Controllers\HomeController::class, 'bug'])->name('bug');
 Route::get('/send-email', [TestController::class, 'sendEmail'])->middleware('auth');
 
 Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {

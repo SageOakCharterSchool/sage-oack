@@ -37,11 +37,12 @@ class FormulaController extends Controller
         //die();
         $formula = new Formula();
         $siteVariables = Formula::buildSiteVariables();
+        $siteFormulas = Formula::buildSiteFormulas();
 
         $siteOperations = config('constants.siteOperations');
         //dd($siteVariables,$siteOperations);
         $cycle = Cycle::getCurrentCycle();
-        return view('formula.create', compact('formula','cycle','siteOperations', 'siteVariables'));
+        return view('formula.create', compact('formula','cycle','siteOperations', 'siteVariables','siteFormulas'));
     }
 
     /**

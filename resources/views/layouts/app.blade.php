@@ -75,6 +75,9 @@
                                 </div>
                             </li>
                         @endguest
+                        <li class="nav-item">
+                            <a class="nav-link" href="javascript:open_bug_modal_feedback()"><i class="fa fa-bug" aria-hidden="true"></i></a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -84,11 +87,40 @@
             @yield('content')
         </main>
     </div>
+    @include('_modal_bug')
     <!-- Scripts -->
     <script src="{{ asset('assets/js/jquery-3.7.0.min.js') }}"></script>
     <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
     @include('layouts.includes._google_analytics')
     @livewireScripts
+    <script>
+       function open_bug_modal_feedback() {
+            $('#bugModal').modal({
+                keyboard: false
+            })
+            $('#bugModal').modal('show')
+        }
+        function closeModalAndCreateBug() {
+            $.ajax({
+                url: '/bug',
+                type: 'POST',
+                data: {
+                    feedback: $("#feedback").val(),
+                    _token: $("#_token").val(),
+                },
+                dataType: "text",
+                success: function (response) {
+                    $("#feedback").val('');
+                },
+                error: function () {
+                    alert("error");
+                }
+            });
+        }
+        function closeBugNotes() {
+            console.log('here2');
+        }
+    </script>
 </body>
 </html>
