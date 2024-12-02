@@ -35,12 +35,14 @@
             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                 @csrf
             </form>
-
-
-
           </div>
         </li>
-      </ul>
+    </ul>
+    <a class="nav-link" href="javascript:open_bug_modal_feedback()">
+        <i class="mdi mdi-bug-outline menu-icon"></i>
+    </a>
+
+
       <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
         <span class="mdi mdi-menu"></span>
       </button>

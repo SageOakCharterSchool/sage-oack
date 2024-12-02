@@ -45,6 +45,7 @@
             </div>
         </div>
     </div>
+    @include('_modal_bug')
     <!-- plugins:js -->
     <script src="{{ asset('admin/vendors/base/vendor.bundle.base.js') }}"></script>
     <!-- endinject -->

@@ -5,6 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
+use LaracraftTech\LaravelDynamicModel\DynamicModel;
+use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
+use Illuminate\Support\Facades\Schema;
+
 
 use function PHPUnit\Framework\isEmpty;
 
@@ -238,6 +242,37 @@ class Formula extends Model
             return $return;
         }
         if (
+            $formulaInfo->formula_name == "Color CAASPP Math" ||
+            $formulaInfo->formula_name == "Color CAASPP Reading"
+        ) {
+            //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+            $formula = self::replaceChars($formulaInfo->formula);
+            $formulaArray = explode(";",$formula);
+
+            // get the value of the formula base
+            $values = preg_split('/({[^}]*})/', $formulaArray[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $formulaId = preg_split('/(~)/', $tmp0[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE)[2];
+            $formulaInfo = Formula::where("id", $formulaId)->first();
+            $result = trim(Formula::formulaParsing($formulaId, $formulaInfo, $row, $cycle, $currentRow));
+
+            //dd($formulaInfo,$formulaArray,$result);
+            unset($formulaArray[0]);
+            foreach ($formulaArray as $formula) {
+                if (trim($formula)=="") {
+                    continue;
+                }
+                $formula = trim($formula);
+                preg_match('/==(.*?)then/', $formula, $matches);
+                if (isset($matches[1])) {
+                    if ($result == $matches[1]) {
+                        return trim(substr($formula, strpos($formula, 'then')+4));
+                    }
+                }
+            }
+            return null;
+        }
+        if (
             Str::contains(strtolower($formulaInfo->formula_name), 'substract') ||
             Str::contains(strtolower($formulaInfo->formula_name), 'add') ||
             Str::contains(strtolower($formulaInfo->formula_name), 'multiply') ||
@@ -259,6 +294,7 @@ class Formula extends Model
             //dd($values,$value1,$equivalences, $row->student_id,$return);
             return $return;
         }
+
         // check if the student exists on any table
         //if ($formulaInfo->formula == "{self:student_id}") {
         if ($formulaInfo->formula_name == "check if student exists") {
@@ -299,6 +335,62 @@ class Formula extends Model
         } else {
             Log::info($formulaInfo->formula_name + ' Studemt id: ' + $currentRow['student_id'] . " -> No valid operation ");
             return -998;
+        }
+    }
+
+    protected function getConsolidatedValues($formulaName, $studentId,$cycle) {
+        if (
+            $formulaName == "Color CAASPP Math" ||
+            $formulaName == "Color CAASPP Reading"
+        ) {
+            //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+
+            $formulaInfo = Formula::where("cycle_id", $cycle->id)
+                            ->where('formula_name',$formulaName)
+                            ->first();
+            if (!$formulaInfo) {
+                return null;
+            }
+            $formula = self::replaceChars($formulaInfo->formula);
+            $formulaArray = explode(";",$formula);
+
+            // get the value of the formula base
+            $values = preg_split('/({[^}]*})/', $formulaArray[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            preg_match('/->(.*?)->/', $formula, $matches);
+            if (isset($matches[1])) {
+                $tempTableName = "consolidated_cycle_" . $cycle->id;
+                if (!Schema::hasTable($tempTableName)) {
+                    session()->flash('error-message', 'No Data for that cycle ');
+                    return redirect("/admin/consolidate-view");
+                }
+                $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+                $consolidatedRow = $tempTableModel->where("student_id", $studentId)->first();
+                //dd($consolidatedRow,$matches[1]);
+                $result = null;
+                if ($consolidatedRow) {
+                    $result = $consolidatedRow->{trim($matches[1])};
+                    $result = preg_replace('/[^0-9a-zA-Z_]/',"",$result);
+
+                }
+            }
+            //dd($formulaArray);
+            unset($formulaArray[0]);
+            foreach ($formulaArray as $formula) {
+
+                if (trim($formula)=="") {
+                    continue;
+                }
+                $formula = trim($formula);
+                preg_match('/==(.*?)then/', $formula, $matches);
+                if (isset($matches[1])) {
+                    $valueToCompare = preg_replace('/[^0-9a-zA-Z_]/',"",$matches[1]);
+                    if ($result == $valueToCompare) {
+                        return trim(substr($formula, strpos($formula, 'then')+4));
+                    }
+                }
+            }
+            return null;
         }
     }
 
@@ -450,6 +542,18 @@ class Formula extends Model
             $siteVariables[] = "[~999|999~]{Consolidated -> " . $row->column_name . " -> " . $row->column_description .  "}";
         }
         return $siteVariables;
+    }
+
+    protected function buildSiteFormulas(): array
+    {
+        $cycle = Cycle::getCurrentCycle();
+        $tmpFormulas = Formula::where("cycle_id", $cycle->id)->get();
+        $siteFormulas = [];
+        foreach ($tmpFormulas as $row) {
+            //$siteVariables[] = "[~" . $row->id . "|" . $row->table_id . "~]{" . $row->field_name . "}";
+            $siteFormulas[] = "[formula|~" . $row->id . "~]{" . $row->formula_name . "}";
+        }
+        return $siteFormulas;
     }
 
     protected function getConsolidatedFields($cycle)
