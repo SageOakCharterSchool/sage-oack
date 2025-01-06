@@ -14,7 +14,7 @@
                         <div style="display: flex; justify-content: space-between; align-items: center;">
 
                             <span id="card_title">
-                                {{ __('Consolidate Results') }}
+                                {{ __('Consolidate Results')  }}
                             </span>
 
                             <div class="float-right">
@@ -24,8 +24,15 @@
                         </div>
 
                     </div>
-
-
+                    @if ($overrideCycle)
+                    <div class="alert alert-info m-3" role="alert">
+                        @foreach ($cycles as $cycle)
+                            @if ($cycle->id == $overrideCycle)
+                                Overriding current cycle with {{ $cycle->cycle_name }}
+                            @endif
+                        @endforeach
+                    </div>
+                    @endif
                     <div class="card-body bg-white">
                         <div class="table-responsive">
 
@@ -83,7 +90,7 @@
                                             <tr>
                                                 <td>
                                                     <a class="btn btn-sm btn-warning "
-                                                        href="/admin/view-report/{{ $row->student_id }}"><i
+                                                        href="/admin/view-report/{{ $row->student_id }}/{{$row->cycle_id}}"><i
                                                             class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
                                                 </td>
                                                 @foreach ($consolidatedFields as $field)
@@ -91,7 +98,7 @@
                                                 @endforeach
                                                 <td>
                                                     <a class="btn btn-sm btn-warning "
-                                                        href="/admin/view-report/{{ $row->student_id }}"><i
+                                                        href="/admin/view-report/{{ $row->student_id }}/{{$row->cycle_id}}"><i
                                                             class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
                                                 </td>
                                             </tr>
