@@ -199,11 +199,15 @@ class ConsolidateMappingController extends Controller
         $consolidatedFields = Formula::getConsolidatedFieldsWithDescription($cycle);
         //dd($consolidatedFields);
 
+
         $tempTableName = "consolidated_cycle_" . $cycle->id;
         //dd($tempTableName);
         if (!Schema::hasTable($tempTableName)) {
+            ConsolidateMapping::buildDynamicModel();
+            //$tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
             session()->flash('error-message', 'No Data for that cycle ');
-            return redirect("/admin/consolidate-mappings");
+            //return redirect("/admin/consolidate-mappings");
+            //return redirect("/admin/consolidate-view");
         }
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $tempTableModel->where("student_id", 0)->delete();
@@ -239,10 +243,13 @@ class ConsolidateMappingController extends Controller
                 $rows = $rows->get();
             }
         }
+        if ($rows->isEmpty()) {
+            session()->flash('error-message', 'No Data for that cycle ');
+        }
         //dd($rows);
         //dd($consolidatedFields);
         if ($isCSV != 'Y') {
-            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows', 'cycles'));
+            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows', 'cycles','overrideCycle'));
         } else {
             $fielMapping = [];
             $csvRows = [];

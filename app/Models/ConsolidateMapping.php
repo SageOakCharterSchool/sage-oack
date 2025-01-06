@@ -73,6 +73,36 @@ class ConsolidateMapping extends Model
         return $fieldsToSelect;
     }
 
+    protected function buildDynamicModel() {
+        $cycle = Cycle::getCurrentCycle();
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        // step 1: create temporary table
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        $this->tablesUsed = [];
+        $this->formulasUsed = [];
+        Schema::dropIfExists($tempTableName);
+
+        $result = Schema::create($tempTableName, function (Blueprint $table) use ($fields) {
+            $table->id();
+            $table->integer('cycle_id')->index()->comment('cycle id');;
+            $table->integer('teacher_id')->index()->comment('teacher id');;
+            $table->string('student_id', 55)->index()->comment('student id');
+            foreach ($fields as $field) {
+                $table->mediumText($field->column_name)->comment($field->column_description)->nullable();
+                if ($field->table_source) {
+                    $fieldInfo = explode("->",$field->field_source);
+                    $this->tablesUsed[$field->table_source][] = $fieldInfo[1];
+                    //dd($row,$tablesUsed);
+                } else if ($field->formula_id) {
+                    $this->formulasUsed[$field->formula_id] = $field->formula_id;
+                }
+            }
+            $table->timestamps();
+        });
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+    }
+
+
     protected function buildConsolidated()
     {
         set_time_limit(0);

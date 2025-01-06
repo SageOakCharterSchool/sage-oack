@@ -372,10 +372,17 @@ class ReportController extends Controller
         return view('reports/list-my-students', compact('myStudents', 'mySpecialistStudents', 'teachersAvailable','specialistAvailable','cycle'));
     }
 
-    public function ViewReport($studentId)
+    public function ViewReport($studentId,$overrideCycle)
     {
         $cycles = Cycle::getAllCycles();
-        $cycle =  Cycle::getCurrentCycle();
+        if (!\Auth::user()->isAdmin()) {
+            $overrideCycle = null;
+        }
+        if (!$overrideCycle) {
+            $cycle = Cycle::getCurrentCycle();
+        } else {
+            $cycle = Cycle::where('id', $overrideCycle)->first();
+        }
         $tempTableName = "consolidated_cycle_" . $cycle->id;
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $consolidatedRow = $tempTableModel->where("student_id", $studentId)->first();
