@@ -11,6 +11,7 @@ use App\Models\Formula;
 use App\Models\LastMapping;
 use App\Models\MasterTables;
 use App\Models\MultiTableFields;
+use App\Models\Report;
 use App\Models\TablesMapping;
 
 class TablesDefinitionController extends Controller
@@ -43,6 +44,7 @@ class TablesDefinitionController extends Controller
         $clonedTables = MasterTables::cloneTablesIntoNewCycle($request->cycle_from, $request->cycle_to);
         $clonedFormulas = Formula::cloneFormulaIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables);
         ConsolidateMapping::cloneConsolidateMappingIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables, $clonedFormulas);
+        Report::cloneReportsIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables, $clonedFormulas);
         return redirect('/admin/table-def')->with('message','Tables clonned succesfully');
     }
 
