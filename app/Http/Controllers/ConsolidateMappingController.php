@@ -181,6 +181,7 @@ class ConsolidateMappingController extends Controller
 
         $cycles = Cycle::getAllCycles();
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
+        //dd($consolidateGeneration);
         if ($consolidateGeneration->status > 1) {
             return Redirect::route('consolidate-mappings.index')
                 ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
@@ -199,9 +200,10 @@ class ConsolidateMappingController extends Controller
         //dd($consolidatedFields);
 
         $tempTableName = "consolidated_cycle_" . $cycle->id;
+        //dd($tempTableName);
         if (!Schema::hasTable($tempTableName)) {
             session()->flash('error-message', 'No Data for that cycle ');
-            return redirect("/admin/consolidate-view");
+            return redirect("/admin/consolidate-mappings");
         }
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $tempTableModel->where("student_id", 0)->delete();
