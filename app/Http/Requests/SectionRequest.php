@@ -24,6 +24,7 @@ class SectionRequest extends FormRequest
         return [
 			'section' => 'string',
 			'color' => 'string',
+			'font_color' => 'string',
 			'created_by' => 'required',
         ];
     }

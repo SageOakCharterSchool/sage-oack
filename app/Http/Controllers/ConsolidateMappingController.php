@@ -183,7 +183,7 @@ class ConsolidateMappingController extends Controller
         if (!\Auth::user()->isAdmin()) {
             $overrideCycle = null;
         }
-        $sections = Section::getSectionsToSelect();
+        $sections = Section::getSectionsKeyedById();
         $cycles = Cycle::getAllCycles();
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
         //dd($consolidateGeneration);
@@ -253,7 +253,12 @@ class ConsolidateMappingController extends Controller
         }
         //dd($rows);
         //dd($consolidatedFields);
+        // foreach ($consolidatedFields as $k => $field) {
+        //     var_dump($k,$field,$sections[$field[2]]->color??'');
+        // }
+        // dd($sections);
         if ($isCSV != 'Y') {
+            //dd($sections);
             return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows', 'cycles','overrideCycle','sections'));
         } else {
             $fielMapping = [];

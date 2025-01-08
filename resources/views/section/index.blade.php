@@ -43,6 +43,7 @@
 										<th>Color Code</th>
 										<th>Color</th>
 
+
                                         <th style="width: 10%"></th>
                                     </tr>
                                 </thead>
@@ -53,7 +54,7 @@
 
 											<td>{{ $section->section }}</td>
 											<td>{{ $section->color }}</td>
-											<td style="background-color: {{ $section->color }}">&nbsp;  </td>
+											<td style="background-color: {{ $section->color }}"><span style="color: {{$section->font_color}}">Name Here</span></td>
 
                                             <td>
                                                 <form action="{{ route('sections.destroy',$section->id) }}" method="POST">

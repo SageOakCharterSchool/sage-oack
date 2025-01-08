@@ -73,14 +73,30 @@
                                 </div>
 
                             </form>
+                            <div>
+                                <ul class="nav nav-pills m-1 ">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" aria-current="page" href="/admin/consolidate-view/0">General</a>
+                                    </li>
+                                    @foreach ($sections as $section)
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="/admin/consolidate-view/{{$section->id}}">{{$section->section}}</a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
                             <div class="div1">
 
                                 <table class="table table-striped table-hover">
                                     <thead class="thead">
                                         <tr>
                                             <th >Options</th>
-                                            @foreach ($consolidatedFields as $field)
-                                                <th style="">{{ $field[1] }}</th>
+                                            @foreach ($consolidatedFields as $k => $field)
+                                                @if (isset($sections[$field[2]]))
+                                                    <th style="background-color: {{$sections[$field[2]]->color}} !important"><span style="color:{{$sections[$field[2]]->font_color}}">{{ $field[1] }}</span></th>
+                                                @else
+                                                    <th style="">{{ $field[1] }}</th>
+                                                @endif
                                             @endforeach
                                             <th >Options</th>
                                         </tr>
@@ -94,8 +110,7 @@
                                                             class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
                                                 </td>
                                                 @foreach ($consolidatedFields as $field)
-                                                    <td>{{ $row->{$field[0]} }}</td>
-                                                @endforeach
+                                                        <td>{{ $row->{$field[0]} }}</td>                                                @endforeach
                                                 <td>
                                                     <a class="btn btn-sm btn-warning "
                                                         href="/admin/view-report/{{ $row->student_id }}/{{$row->cycle_id}}"><i

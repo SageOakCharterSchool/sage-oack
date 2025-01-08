@@ -179,7 +179,8 @@ class Formula extends Model
             // this formula is based on multiple records
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
-            $tableId = config('constants.multi_table_fields');
+            $tableId =  MasterTables::getTableId('caaspps')->id;
+
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp = explode('->', $values[2]);
             $column = trim($tmp[1]);
@@ -199,7 +200,8 @@ class Formula extends Model
         if ($formulaInfo->formula_name == "Get CAASPP Reading") {
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
-            $tableId = config('constants.multi_table_fields');
+
+            $tableId =  MasterTables::getTableId('caaspps')->id;
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp = explode('->', $values[2]);
             $column = trim($tmp[1]);
@@ -340,14 +342,15 @@ class Formula extends Model
 
     protected function getConsolidatedValues($formulaName, $studentId,$cycle) {
         if (
-            $formulaName == "Color CAASPP Math" ||
-            $formulaName == "Color CAASPP Reading"
+            $formulaName == "Get CAASPP Math" ||
+            $formulaName == "Get CAASPP Reading"
         ) {
             //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
 
             $formulaInfo = Formula::where("cycle_id", $cycle->id)
                             ->where('formula_name',$formulaName)
                             ->first();
+            dd($formulaInfo);
             if (!$formulaInfo) {
                 return null;
             }
@@ -576,7 +579,7 @@ class Formula extends Model
             if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id') {
                 continue;
             }
-            $siteVariables[$row->id] = [$row->column_name, $row->column_description];
+            $siteVariables[$row->id] = [$row->column_name, $row->column_description,$row->section_id];
         }
         return $siteVariables;
     }

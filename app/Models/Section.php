@@ -16,6 +16,7 @@ class Section extends Model
     protected $fillable = [
         'section',
         'color',
+        'font_color',
         'created_by'
     ];
 
@@ -28,5 +29,10 @@ class Section extends Model
     protected function getSectionsToSelect()
     {
         return $this->orderBy('section')->pluck('section', 'id');
+    }
+
+    protected function getSectionsKeyedById()
+    {
+        return Section::orderBy('section')->get()->keyBy('id');
     }
 }
