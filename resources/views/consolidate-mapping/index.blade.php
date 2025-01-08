@@ -23,6 +23,9 @@
                                 <a href="{{ route('consolidate-view') }}" class="btn btn-success btn-sm float-right"  data-placement="left">
                                   {{ __('View Consolidated') }}
                                 </a>
+                                <a href="{{ route('sections.index') }}" class="btn btn-info btn-sm float-right"  data-placement="left">
+                                  {{ __('View Sections') }}
+                                </a>
                               </div>
                         </div>
                     </div>
@@ -44,16 +47,17 @@
 
                     <div class="card-body bg-white">
                         <div class="table-responsive">
-                            <table class="table table-striped table-hover">
+                            <table class="table table-striped ">
                                 <thead class="thead">
                                     <tr>
                                         <th>No</th>
 
-									<th style="width: 5%" >Screen Sort</th>
-									<th style="width: 5%" >Column Name</th>
-									<th style="width: 20%">Column Description</th>
-									<th style="width: 20%">Field Source</th>
-									<th style="width: 25%">Formula</th>
+                                        <th style="width: 5%" >Screen Sort</th>
+                                        <th style="width: 5%" >Column Name</th>
+                                        <th style="width: 20%">Column Description</th>
+                                        <th style="width: 20%">Field Source</th>
+                                        <th style="width: 25%">Formula</th>
+                                        <th style="">Section</th>
 
 
                                         <th style="width: 20%"></th>
@@ -64,11 +68,16 @@
                                         <tr>
                                             <td>{{ ++$i }}</td>
 
-										<td >{{ $consolidateMapping->screen_sort }}</td>
-										<td >{{ $consolidateMapping->column_name }}</td>
-										<td >{{ $consolidateMapping->column_description }}</td>
-										<td >{{ \App\Models\ConsolidateMapping::getFieldSource($consolidateMapping->field_source) ?? "" }}</td>
-										<td ><a href="/admin/formulas/{{$consolidateMapping->formula_id}}">{{ \App\Models\Formula::getFormulaName($consolidateMapping->formula_id)->formula_name ?? "" }}</a> </td>
+                                                <td >{{ $consolidateMapping->screen_sort }}</td>
+                                                <td >{{ $consolidateMapping->column_name }}</td>
+                                                <td >{{ $consolidateMapping->column_description }}</td>
+                                                <td >{{ \App\Models\ConsolidateMapping::getFieldSource($consolidateMapping->field_source) ?? "" }}</td>
+                                                <td ><a href="/admin/formulas/{{$consolidateMapping->formula_id}}">{{ \App\Models\Formula::getFormulaName($consolidateMapping->formula_id)->formula_name ?? "" }}</a> </td>
+                                                @php
+                                                    $sectionInfo = \App\Models\Section::getSectionInfo($consolidateMapping->section_id);
+                                                @endphp
+                                                <td style="background-color: {{$sectionInfo->color ?? ''}}">{{$sectionInfo->section ?? ''}}</td>
+
 
 
                                             <td>

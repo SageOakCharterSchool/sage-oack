@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 use App\Models\Cycle;
 use App\Models\Formula;
+use App\Models\Section;
 use App\Models\TablesMapping;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
@@ -70,8 +71,9 @@ class ConsolidateMappingController extends Controller
             ORDER BY master_tables.table_name, tables_mappings.id ";
         $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         $formulasToUse = Formula::getFormulasToSelect($cycle->id);
+        $sectionsToUse = Section::getSectionsToSelect();
         //dd($fieldsToSelect);
-        return view('consolidate-mapping.create', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse'));
+        return view('consolidate-mapping.create', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse','sectionsToUse'));
     }
 
     /**
@@ -93,6 +95,7 @@ class ConsolidateMappingController extends Controller
         }
         $data["created_at"] =  \Carbon\Carbon::now(); # new \Datetime()
         $data["updated_at"] = \Carbon\Carbon::now(); # new \Datetime()
+        $data["section_id"] = $request->section_id;
         ConsolidateMapping::create($data);
 
         return Redirect::route('consolidate-mappings.index')
@@ -126,10 +129,11 @@ class ConsolidateMappingController extends Controller
             ORDER BY master_tables.table_name, tables_mappings.id ";
         $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         $formulasToUse = Formula::getFormulasToSelect($cycle->id);
+        $sectionsToUse = Section::getSectionsToSelect();
         //dd($fieldsToSelect);
         //dd($formulasToUse);
 
-        return view('consolidate-mapping.edit', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse'));
+        return view('consolidate-mapping.edit', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse','sectionsToUse'));
     }
 
     /**
@@ -151,6 +155,7 @@ class ConsolidateMappingController extends Controller
             $data['field_source'] = null;
         }
 
+        $data["section_id"] = $request->section_id;
         $consolidateMapping->update($data);
 
         return Redirect::route('consolidate-mappings.index')

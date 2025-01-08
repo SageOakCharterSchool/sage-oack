@@ -18,6 +18,7 @@ use App\Http\Controllers\ImpersonateController;
 use App\Http\Controllers\ConsolidateMappingController;
 use App\Http\Controllers\FormulaController;
 use App\Http\Controllers\SpecialistStudentController;
+use App\Http\Controllers\Admin\SectionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -144,6 +145,8 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
 
     // Specialists
     Route::resource('specialist-students', SpecialistStudentController::class);
+    // Sections
+    Route::resource('sections', SectionController::class);
     //
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
     // Route::get("/no-reports", [ReportController::class,'showErrors']);

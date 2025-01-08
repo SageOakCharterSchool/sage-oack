@@ -26,6 +26,7 @@ class ConsolidateMapping extends Model
         'field_source',
         'is_formulated',
         'formula_id',
+        'section_id',
         'created_by',
     ];
     public $tablesUsed = [], $formulasUsed = [], $fieldsUsed = [];
