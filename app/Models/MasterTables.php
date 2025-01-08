@@ -54,4 +54,15 @@ class MasterTables extends Model
         }
     }
 
+    protected function getTableId($tableName=null) {
+        $cycle = Cycle::getCurrentCycle();
+        if (!$tableName) {
+            $tableName = 'student_accounts';
+        }
+        $tableInfo = MasterTables::where('table_name',$tableName)
+            ->where("cycle_id", $cycle->id)
+            ->first();
+        return $tableInfo;
+    }
+
 }
