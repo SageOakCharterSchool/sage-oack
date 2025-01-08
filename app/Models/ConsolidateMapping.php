@@ -145,9 +145,13 @@ class ConsolidateMapping extends Model
         }
         //dd($this->tablesUsed, $this->formulasUsed);
         // step 3: cycle thru student_account table
+        $table = MasterTables::getTableId();
+        if (!$table) {
+            return;
+        }
         $studentAccountRecords = MultiTableFields::select('teacher_id', 'student_id')
             ->where("cycle_id", $cycle->id)
-            ->where('table_id', 2)
+            ->where('table_id', $table->id)
             // ->where('student_id', 5377850897)
             ->groupBy('teacher_id', 'student_id')
             // ->take(50)

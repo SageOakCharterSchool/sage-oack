@@ -17,7 +17,7 @@ use App\Models\TablesMapping;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
 use Illuminate\Support\Facades\Schema;
-
+use League\CommonMark\Extension\Table\TableSection;
 
 class ConsolidateMappingController extends Controller
 {
@@ -183,7 +183,7 @@ class ConsolidateMappingController extends Controller
         if (!\Auth::user()->isAdmin()) {
             $overrideCycle = null;
         }
-
+        $sections = Section::getSectionsToSelect();
         $cycles = Cycle::getAllCycles();
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
         //dd($consolidateGeneration);
@@ -254,7 +254,7 @@ class ConsolidateMappingController extends Controller
         //dd($rows);
         //dd($consolidatedFields);
         if ($isCSV != 'Y') {
-            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows', 'cycles','overrideCycle'));
+            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows', 'cycles','overrideCycle','sections'));
         } else {
             $fielMapping = [];
             $csvRows = [];
