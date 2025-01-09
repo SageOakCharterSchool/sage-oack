@@ -102,7 +102,7 @@ class FileUploads extends Model
     }
 
     protected function processUpload($request) {
-
+        die("here");
         $cycle = Cycle::getCurrentCycle();
         $table = $request->my_table_name;
         if (!$cycle) {

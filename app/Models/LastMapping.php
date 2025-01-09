@@ -28,7 +28,9 @@ class LastMapping extends Model
     }
 
     protected function createLastMapping($request) {
-        if ($request->table_id == 1) {
+        $table1 = MasterTables::getTableId('teacher_students');
+        $table2 = MasterTables::getTableId('student_accounts');
+        if ($request->table_id == $table1->id) {
             $tmp = [
                 "student_id_cell_name" => str_replace('"','',$request->student_id_cell_name),
                 "teacher_id_cell_name" => str_replace('"','',$request->teacher_id_cell_name),
@@ -36,7 +38,7 @@ class LastMapping extends Model
                 "teacher_first_name_cell_name" => str_replace('"','',$request->teacher_first_name_cell_name),
                 "teacher_last_name_cell_name" => str_replace('"','',$request->teacher_last_name_cell_name),
             ];
-        } else if ($request->table_id == 2) {
+        } else if ($request->table_id == $table2->id) {
             $tmp = [
                 "student_id_cell_name" => str_replace('"','',$request->student_id_cell_name),
                 "email_id_cell_name" => str_replace('"','',$request->email_id_cell_name),
