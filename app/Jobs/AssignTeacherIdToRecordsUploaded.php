@@ -58,6 +58,7 @@ class AssignTeacherIdToRecordsUploaded implements ShouldQueue
             MultiTableFields::where('cycle_id', $this->cycleId)
                 ->whereNotIn("table_id", $tablesToSkip)
                 ->where("student_id", $teacherRow->student_id)
+                ->where("teacher_id", 0)
                 ->update([
                     'teacher_id' => $teacherRow->teacher_id
                 ]);
