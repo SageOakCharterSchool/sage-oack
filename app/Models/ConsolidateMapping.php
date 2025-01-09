@@ -298,8 +298,11 @@ class ConsolidateMapping extends Model
             if (!$exportFormat) {
                 $rows = $rows->paginate(50);
             } else {
-                //$rows = $rows->take(10)->get();
-                $rows = $rows->get();
+                if (getenv("APP_ENV") == "PROD") {
+                    $rows = $rows->get();
+                } else {
+                    $rows = $rows->take(100)->get();
+                }
             }
         }
 
