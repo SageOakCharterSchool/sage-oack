@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Models\MasterTables;
 use App\Models\MultiTableFields;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
@@ -37,19 +38,25 @@ class AssignTeacherIdToRecordsUploaded implements ShouldQueue
      */
     public function handle()
     {
-        $tablesToSkip = [1, 22];
-        if (in_array($this->tableId, $tablesToSkip)) {
-            return;
-        }
+        $table = MasterTables::getTableId('teacher_students');
+        $id1 = $table->id;
+        $table = MasterTables::getTableId('tutor');
+        $id2 = $table->id;
+        $tablesToSkip = [$id1, $id2];
 
+        // if (in_array($this->tableId, $tablesToSkip)) {
+        //     return;
+        // }
+
+        //dd($table);
         $teacherRows = MultiTableFields::select('teacher_id', 'student_id')
             ->where('cycle_id', $this->cycleId)
-            ->where("table_id", 1)
+            ->where("table_id", $id1)
             ->groupBy('teacher_id','student_id')
             ->get();
         foreach ($teacherRows as $teacherRow) {
             MultiTableFields::where('cycle_id', $this->cycleId)
-                ->where("table_id", $this->tableId)
+                ->whereNotIn("table_id", $tablesToSkip)
                 ->where("student_id", $teacherRow->student_id)
                 ->update([
                     'teacher_id' => $teacherRow->teacher_id

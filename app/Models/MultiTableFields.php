@@ -61,10 +61,12 @@ class MultiTableFields extends Model
             } else {
                 DeleteMultiTableFieldsRecords::dispatch($cycle->id, $tableId);
             }
-            if ($tableId == 1) { // Table Teacher_Student
+            $table = MasterTables::getTableId('teacher_students');
+            if ($tableId == $table->id) { // Table Teacher_Student
                 TeacherStudent::removeRecordsOnCurrentCycle($cycle);
             }
-            if ($tableId == 2) { // Table Student accounts
+            $table = MasterTables::getTableId('student_accounts');
+            if ($tableId == $table->id) { // Table Student accounts
                 StudentAccounts::removeRecordsOnCurrentCycle($cycle);
             }
 
