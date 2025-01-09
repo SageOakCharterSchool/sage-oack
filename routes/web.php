@@ -133,9 +133,10 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     // Consolidate Mapping
     Route::resource('consolidate-mappings', ConsolidateMappingController::class);
     Route::get('/submit-consolidated-generation',[ConsolidateMappingController::class, 'consolidatedGeneration']);
-    Route::get('/consolidate-view/{cycle_id?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-view');
-    Route::get('/consolidate-view-csv/{cycle_id?}',[ConsolidateMappingController::class, 'consolidatedViewCSV'])->name('consolidate-view-csv');
-    Route::post('/consolidate-view/{cycle_id?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-search');
+    Route::get('/consolidate-view/{cycle_id?}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-view');
+    Route::get('/consolidate-view-csv/{cycle_id?}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedViewCSV'])->name('consolidate-view-csv');
+    Route::get('/consolidate-view-excel/{cycle_id?}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedViewCSV'])->name('consolidate-view-excel');
+    Route::post('/consolidate-view/{cycle_id?}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-search');
 
     // Formulas
     Route::resource('formulas', FormulaController::class);

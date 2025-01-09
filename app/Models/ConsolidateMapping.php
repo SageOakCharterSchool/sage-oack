@@ -226,4 +226,83 @@ class ConsolidateMapping extends Model
             $newConsolidateMapping->save();
         }
     }
+
+    protected function generateReport($request, $sectionId=null, $overrideCycle = null, $exportFormat = null) {
+        //dd($request, $sectionId, $overrideCycle, $exportFormat);
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
+        if (!\Auth::user()->isAdmin()) {
+            $overrideCycle = null;
+        }
+        $sections = Section::getSectionsKeyedById();
+        $cycles = Cycle::getAllCycles();
+        $consolidateGeneration = ConsolidateGeneration::checkstatus();
+        //dd($consolidateGeneration);
+        if ($consolidateGeneration->status > 1) {
+            return Redirect::route('consolidate-mappings.index')
+                ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
+        }
+        if (!$overrideCycle) {
+            $cycle = Cycle::getCurrentCycle();
+        } else {
+            $cycle = Cycle::where('id', $overrideCycle)->first();
+        }
+
+        if (!$cycle) {
+            session()->flash('error-message', 'This cycle doesnt exists');
+            return redirect("/admin/consolidate-view");
+        }
+        $consolidatedFields = Formula::getConsolidatedFieldsWithDescription($cycle);
+        $consolidatedBasicFields = Formula::getConsolidatedBasicFieldsWithDescription($cycle);
+
+        //dd($consolidatedBasicFields);
+
+
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        //dd($tempTableName);
+        if (!Schema::hasTable($tempTableName)) {
+            ConsolidateMapping::buildDynamicModel();
+            //$tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+            session()->flash('error-message', 'No Data for that cycle ');
+            //return redirect("/admin/consolidate-mappings");
+            //return redirect("/admin/consolidate-view");
+        }
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        $tempTableModel->where("student_id", 0)->delete();
+        if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
+            $rows = $tempTableModel::where('cycle_id', $cycle->id)
+                ->where('student_id', '<>', '');
+        } else {
+            $rows = $tempTableModel::where('cycle_id', $cycle->id)
+                ->where('student_id', '<>', '')
+                ->where('teacher_id', \Auth::user()->getTeacherId());
+        }
+        if ($request->has('search')) {
+            $rows = $rows->where(function ($query) use ($request) {
+                $query->Where('student_id', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_A', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_B', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_C', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_D', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_E', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_F', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_G', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_H', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_I', 'like', '%' . $request->search . '%')
+                    ->orWhere('Column_J', 'like', '%' . $request->search . '%');
+            })
+                ->orderBy('student_id')
+                ->paginate(50);
+        } else {
+            //dd($exportFormat);
+            if (!$exportFormat) {
+                $rows = $rows->paginate(50);
+            } else {
+                //$rows = $rows->take(10)->get();
+                $rows = $rows->get();
+            }
+        }
+
+        return compact('rows','consolidatedFields','consolidatedBasicFields','cycles','sections');
+    }
 }

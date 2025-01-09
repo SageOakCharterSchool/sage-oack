@@ -172,109 +172,79 @@ class ConsolidateMappingController extends Controller
 
 
 
-    public function consolidatedViewCSV(Request $request, $overrideCycle = null)
+    public function consolidatedViewCSV(Request $request, $sectionId=null, $overrideCycle = null)
     {
-        $this->consolidatedView($request, $overrideCycle = null, 'Y');
+
+        $this->consolidatedView($request, $sectionId,$overrideCycle = null, 'CSV');
     }
-    public function consolidatedView(Request $request, $overrideCycle = null, $isCSV = null)
+    public function consolidatedViewExcel(Request $request, $sectionId=null, $overrideCycle = null)
     {
-        set_time_limit(0);
-        ini_set('memory_limit','-1');
-        if (!\Auth::user()->isAdmin()) {
-            $overrideCycle = null;
-        }
-        $sections = Section::getSectionsKeyedById();
-        $cycles = Cycle::getAllCycles();
-        $consolidateGeneration = ConsolidateGeneration::checkstatus();
-        //dd($consolidateGeneration);
-        if ($consolidateGeneration->status > 1) {
-            return Redirect::route('consolidate-mappings.index')
-                ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
-        }
-        if (!$overrideCycle) {
-            $cycle = Cycle::getCurrentCycle();
-        } else {
-            $cycle = Cycle::where('id', $overrideCycle)->first();
-        }
+        $this->consolidatedView($request, $sectionId,$overrideCycle = null, 'EXCEL');
+    }
+    public function consolidatedView(Request $request, $sectionId=null, $overrideCycle = null, $exportFormat = null)
+    {
+        //dd($request, $sectionId, $overrideCycle, $exportFormat);
+        $return = ConsolidateMapping::generateReport($request, $sectionId, $overrideCycle, $exportFormat);
+        $rows = $return['rows'];
+        $consolidatedBasicFields = $return['consolidatedBasicFields'];
+        $consolidatedFields = $return['consolidatedFields'];
+        $cycles = $return['cycles'];
+        $sections = $return['sections'];
 
-        if (!$cycle) {
-            session()->flash('error-message', 'This cycle doesnt exists');
-            return redirect("/admin/consolidate-view");
-        }
-        $consolidatedFields = Formula::getConsolidatedFieldsWithDescription($cycle);
-        //dd($consolidatedFields);
-
-
-        $tempTableName = "consolidated_cycle_" . $cycle->id;
-        //dd($tempTableName);
-        if (!Schema::hasTable($tempTableName)) {
-            ConsolidateMapping::buildDynamicModel();
-            //$tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
-            session()->flash('error-message', 'No Data for that cycle ');
-            //return redirect("/admin/consolidate-mappings");
-            //return redirect("/admin/consolidate-view");
-        }
-        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
-        $tempTableModel->where("student_id", 0)->delete();
-        if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
-            $rows = $tempTableModel::where('cycle_id', $cycle->id)
-                ->where('student_id', '<>', '');
-        } else {
-            $rows = $tempTableModel::where('cycle_id', $cycle->id)
-                ->where('student_id', '<>', '')
-                ->where('teacher_id', \Auth::user()->getTeacherId());
-        }
-        if ($request->has('search')) {
-            $rows = $rows->where(function ($query) use ($request) {
-                $query->Where('student_id', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_A', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_B', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_C', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_D', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_E', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_F', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_G', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_H', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_I', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_J', 'like', '%' . $request->search . '%');
-            })
-                ->orderBy('student_id')
-                ->paginate(50);
-        } else {
-            if ($isCSV != 'Y') {
-                $rows = $rows->paginate(50);
-            } else {
-                //$rows = $rows->take(10)->get();
-                $rows = $rows->get();
-            }
-        }
         if ($rows->isEmpty()) {
             session()->flash('error-message', 'No Data for that cycle ');
         }
-        //dd($rows);
-        //dd($consolidatedFields);
-        // foreach ($consolidatedFields as $k => $field) {
-        //     var_dump($k,$field,$sections[$field[2]]->color??'');
-        // }
-        // dd($sections);
-        if ($isCSV != 'Y') {
+        if (!$exportFormat) {
             //dd($sections);
-            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows', 'cycles','overrideCycle','sections'));
-        } else {
+            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'consolidatedBasicFields','rows', 'cycles','overrideCycle','sections','sectionId','exportFormat'));
+        } elseif ($exportFormat == "CSV") {
+            //dd($exportFormat);
             $fielMapping = [];
             $csvRows = [];
             $i = 1;
-            foreach ($consolidatedFields as $consolidatedField) {
+            foreach ($consolidatedBasicFields as $consolidatedField) {
                 $fielMapping[$consolidatedField[1]] = $consolidatedField[0];
                 $csvRows[$i][] = $consolidatedField[1];
             }
+            foreach ($consolidatedFields as $k => $consolidatedField) {
+                if (!isset($consolidatedBasicFields[$k])) {
+                    if (!$sectionId || $sectionId == 0) {
+                        $fielMapping[$consolidatedField[1]] = $consolidatedField[0];
+                    } else {
+                        if (isset($sections[$consolidatedField[2]])) {
+                            if ($sectionId == $consolidatedField[2]) {
+                                $fielMapping[$consolidatedField[1]] = $consolidatedField[0];
+                            }
+                        }
+                    }
+                    $csvRows[$i][] = $consolidatedField[1];
+                }
+            }
             $i++;
             foreach ($rows as $row) {
-                //dd($consolidatedFields);
-                foreach ($consolidatedFields as $consolidatedField) {
+                foreach ($consolidatedBasicFields as $consolidatedField) {
                     $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
                     $tmp = str_replace("\n","",$tmp);
                     $csvRows[$i][] = $tmp;
+                }
+                //dd($consolidatedFields);
+                foreach ($consolidatedFields as $k => $consolidatedField) {
+                    if (!isset($consolidatedBasicFields[$k])) {
+                        if (!$sectionId || $sectionId == 0) {
+                            dd($k,$consolidatedField);
+                            $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
+                            $tmp = str_replace("\n","",$tmp);
+                            $csvRows[$i][] = $tmp;
+                        } else {
+                            if (isset($sections[$consolidatedField[2]])) {
+                                if ($sectionId == $consolidatedField[2]) {
+                                    $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
+                                    $tmp = str_replace("\n","",$tmp);
+                                    $csvRows[$i][] = $tmp;
+                                }
+                            }
+                        }
+                    }
                 }
                 $i++;
             }
@@ -290,7 +260,7 @@ class ConsolidateMappingController extends Controller
                 fputcsv($output, $data_item);
             }
             fclose($output);
-
+        } elseif ($exportFormat == "EXCEL") {
         }
     }
 }

@@ -40,22 +40,33 @@
                                 <button class="btn btn-primary dropdown-toggle float-end m-2" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">Consolidated Report</button>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="/admin/consolidate-view">Current
+                                    <li><a class="dropdown-item" href="/admin/consolidate-view/{{App\Models\Cycle::getCurrentCycle()->id}}/{{$sectionId??0}}">Current
                                             Cycle</a></li>
                                     @foreach ($cycles as $cycle)
                                         <li><a class="dropdown-item"
-                                                href="/admin/consolidate-view/{{ $cycle->id }}">{{ $cycle->cycle_name }}</a>
+                                                href="/admin/consolidate-view/{{ $cycle->id }}/{{$sectionId??0}}">{{ $cycle->cycle_name }}</a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                                <button class="btn btn-info dropdown-toggle float-end m-2" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">Export Excel</button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/admin/consolidate-view-excel/{{App\Models\Cycle::getCurrentCycle()->id}}/{{$sectionId??0}}">Current
+                                            Cycle</a></li>
+                                    @foreach ($cycles as $cycle)
+                                        <li><a class="dropdown-item"
+                                                href="/admin/consolidate-view-excel/{{$cycle->id}}/{{$sectionId??0}}">{{ $cycle->cycle_name }}</a>
                                         </li>
                                     @endforeach
                                 </ul>
                                 <button class="btn btn-warning dropdown-toggle float-end m-2" type="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">Export CSV</button>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="/admin/consolidate-view-csv">Current
+                                    <li><a class="dropdown-item" href="/admin/consolidate-view-csv/{{App\Models\Cycle::getCurrentCycle()->id}}/{{$sectionId??0}}">Current
                                             Cycle</a></li>
                                     @foreach ($cycles as $cycle)
                                         <li><a class="dropdown-item"
-                                                href="/admin/consolidate-view-csv/{{ $cycle->id }}">{{ $cycle->cycle_name }}</a>
+                                                href="/admin/consolidate-view-csv/{{ $cycle->id }}/{{$sectionId??0}}">{{ $cycle->cycle_name }}</a>
                                         </li>
                                     @endforeach
                                 </ul>
@@ -76,50 +87,27 @@
                             <div>
                                 <ul class="nav nav-pills m-1 ">
                                     <li class="nav-item">
-                                        <a class="nav-link active" aria-current="page" href="/admin/consolidate-view/0">General</a>
+                                        @if (!$sectionId || $sectionId==0 )
+                                            <a class="nav-link active " aria-current="page" href="/admin/consolidate-view/0">General</a>
+                                        @else
+                                            <a class="nav-link " aria-current="page" href="/admin/consolidate-view/0">General</a>
+                                        @endif
                                     </li>
-                                    @foreach ($sections as $section)
-                                        <li class="nav-item">
+                                    @foreach ($sections as $k => $section)
+                                        @if ($k == $sectionId)
+                                        <li class="nav-item" style="color: {{$section->font_color}} !important;background-color: {{$section->color}};!important">
+                                            <a class="nav-link " style="color: {{$section->font_color}} !important;" href="/admin/consolidate-view/{{$section->id}}">{{$section->section}}</a>
+                                        </li>
+                                        @else
+                                        <li class="nav-item" >
                                             <a class="nav-link" href="/admin/consolidate-view/{{$section->id}}">{{$section->section}}</a>
                                         </li>
+                                        @endif
                                     @endforeach
                                 </ul>
                             </div>
                             <div class="div1">
-
-                                <table class="table table-striped table-hover">
-                                    <thead class="thead">
-                                        <tr>
-                                            <th >Options</th>
-                                            @foreach ($consolidatedFields as $k => $field)
-                                                @if (isset($sections[$field[2]]))
-                                                    <th style="background-color: {{$sections[$field[2]]->color}} !important"><span style="color:{{$sections[$field[2]]->font_color}}">{{ $field[1] }}</span></th>
-                                                @else
-                                                    <th style="">{{ $field[1] }}</th>
-                                                @endif
-                                            @endforeach
-                                            <th >Options</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($rows as $row)
-                                            <tr>
-                                                <td>
-                                                    <a class="btn btn-sm btn-warning "
-                                                        href="/admin/view-report/{{ $row->student_id }}/{{$row->cycle_id}}"><i
-                                                            class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
-                                                </td>
-                                                @foreach ($consolidatedFields as $field)
-                                                        <td>{{ $row->{$field[0]} }}</td>                                                @endforeach
-                                                <td>
-                                                    <a class="btn btn-sm btn-warning "
-                                                        href="/admin/view-report/{{ $row->student_id }}/{{$row->cycle_id}}"><i
-                                                            class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
+                                @include("consolidate-mapping._view-consolidated-table")
                             </div>
                         </div>
                     </div>
