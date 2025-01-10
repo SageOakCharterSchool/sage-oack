@@ -11,13 +11,20 @@
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
+                        <label for="exampleFormControlTextarea1" class="form-label">URL</label>
+                        <input type="text" readonly class="form-control" name="url" id="url" value="{{Request::url()}}">
+                    </div>
+                    <div class="mb-3">
                         <label for="exampleFormControlTextarea1" class="form-label">Feedback</label>
-                        <textarea class="form-control" name="feedback" id="feedback" rows="10"></textarea>
+                        <textarea class="form-control" name="feedback" id="feedback" rows="10"
+                        placeholder="Please enter what issue you found and the steps to reproduce the issue"
+                        ></textarea>
                         @error('feedback')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
                     <input type="hidden" name="_token" id="_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="reporter_email" id="reporter_email" value="{{ Auth::user()->email ?? '' }}">
                 </div>
                 <div class="modal-footer">
                     <button type="button" id="myCloseModalButtonBug" wire:click="closeBugNotes"

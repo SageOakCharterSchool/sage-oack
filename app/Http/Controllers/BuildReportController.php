@@ -33,12 +33,12 @@ class BuildReportController extends Controller
     {
         $report = new Report();
         $cycle = Cycle::getCurrentCycle();
-        $report = Report::where('cycle_id', $cycle->id)
-                    ->first();
-        if ($report) {
-            return Redirect::route('build-reports.index')
-                ->with('error', 'Already have a report for this cycle');
-        }
+        // $report = Report::where('cycle_id', $cycle->id)
+        //             ->first();
+        // if ($report) {
+        //     return Redirect::route('build-reports.index')
+        //         ->with('error', 'Already have a report for this cycle');
+        // }
         $tmpVariables = ConsolidateMapping::getOnlyConsolidatedTableFields();
         $siteVariables = [];
         foreach ($tmpVariables as $row) {

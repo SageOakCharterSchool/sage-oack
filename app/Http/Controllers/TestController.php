@@ -16,6 +16,7 @@ use App\Models\Consolidate3;
 use App\Models\ConsolidateMapping;
 use App\Models\FileUploads;
 use App\Models\Formula;
+use App\Models\MasterTables;
 use App\Models\MultiTableFields;
 use App\Models\StudentAccounts;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
@@ -34,26 +35,28 @@ class TestController extends Controller
     public function testMe(Request $request) {
         //exit();
         // get consolidated values based on formula
-        $cycle = Cycle::getCurrentCycle();
-        $studentId = 1005195734;
-        $formulaName = "Color CAASPP Math";
-        $result = Formula::getConsolidatedValues($formulaName, $studentId,$cycle);
-        dd($result);
+        // $cycle = Cycle::getCurrentCycle();
+        // $studentId = 8973406438;
+        // $formulaName = "Get CAASPP Math";
+        // $result = Formula::getConsolidatedValues($formulaName, $studentId,$cycle);
+        // dd($result);
 
 
         // verify formula
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 122;
-        $studentId = 1005195734;
+        $formulaId = 150;
+        $studentId = 8973406438;
         //$studentId = 3828430956;
         //$studentId = 1005195734;
         //$studentId = 8470039263;
 
+        $table =  MasterTables::getTableId('i_ready_reading_boy_s');
         $formulaInfo = Formula::where("id", $formulaId)->first();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        //dd($table,$formulaInfo);
         $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
             ->where("cycle_id", $cycle->id)
-            ->where('table_id', 6)
+            ->where('table_id', $table->id)
             ->where('student_id', $studentId)
             ->groupBy('teacher_id', 'student_id')
             // ->take(50)

@@ -18,6 +18,8 @@ use App\Http\Controllers\ImpersonateController;
 use App\Http\Controllers\ConsolidateMappingController;
 use App\Http\Controllers\FormulaController;
 use App\Http\Controllers\SpecialistStudentController;
+use App\Http\Controllers\Admin\SectionController;
+use App\Http\Controllers\Admin\ResourceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -132,9 +134,10 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     // Consolidate Mapping
     Route::resource('consolidate-mappings', ConsolidateMappingController::class);
     Route::get('/submit-consolidated-generation',[ConsolidateMappingController::class, 'consolidatedGeneration']);
-    Route::get('/consolidate-view/{cycle_id?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-view');
-    Route::get('/consolidate-view-csv/{cycle_id?}',[ConsolidateMappingController::class, 'consolidatedViewCSV'])->name('consolidate-view-csv');
-    Route::post('/consolidate-view/{cycle_id?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-search');
+    Route::get('/consolidate-view/{cycle_id?}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-view');
+    Route::get('/consolidate-view-csv/{cycle_id}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedViewCSV'])->name('consolidate-view-csv');
+    Route::get('/consolidate-view-excel/{cycle_id}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedViewExcel'])->name('consolidate-view-excel');
+    Route::post('/consolidate-view/{cycle_id?}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-search');
 
     // Formulas
     Route::resource('formulas', FormulaController::class);
@@ -144,6 +147,10 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
 
     // Specialists
     Route::resource('specialist-students', SpecialistStudentController::class);
+    // Sections
+    Route::resource('sections', SectionController::class);
+    // Sections
+    Route::resource('resources', ResourceController::class);
     //
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
     // Route::get("/no-reports", [ReportController::class,'showErrors']);
@@ -171,7 +178,7 @@ Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
     //Route::get("/reports", [ReportController::class,'index']);
     Route::match(['GET','POST'],"/view-students", [ReportController::class,'ListStudents']);
     Route::get("/view-students", [ReportController::class,'ListStudents']);
-    Route::get("/view-report/{id}/{cycle?}", [ReportController::class,'ViewReport']);
+    Route::get("/view-report/{reportId}/{id}/{cycle?}", [ReportController::class,'ViewReport']);
     Route::get("/chrome-tracking", [ChrometrackingController::class,'index']);
 
 

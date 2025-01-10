@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Resource;
+use App\Http\Requests\ResourceRequest;
+
+/**
+ * Class ResourceController
+ * @package App\Http\Controllers
+ */
+class ResourceController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $resources = Resource::paginate();
+
+        return view('resource.index', compact('resources'))
+            ->with('i', (request()->input('page', 1) - 1) * $resources->perPage());
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        if (!Auth::user()->isAdmin()) {
+            return redirect('admin/dashboard');
+        }
+        $resource = new Resource();
+        return view('resource.create', compact('resource'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(ResourceRequest $request)
+    {
+        Resource::create($request->validated());
+
+        return redirect()->route('resources.index')
+            ->with('success', 'Resource created successfully.');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show($id)
+    {
+        if (!Auth::user()->isAdmin()) {
+            return redirect('admin/dashboard');
+        }
+        $resource = Resource::find($id);
+
+        return view('resource.show', compact('resource'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit($id)
+    {
+        if (!Auth::user()->isAdmin()) {
+            return redirect('admin/dashboard');
+        }
+        $resource = Resource::find($id);
+
+        return view('resource.edit', compact('resource'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(ResourceRequest $request, Resource $resource)
+    {
+        $resource->update($request->validated());
+
+        return redirect()->route('resources.index')
+            ->with('success', 'Resource updated successfully');
+    }
+
+    public function destroy($id)
+    {
+        if (!Auth::user()->isAdmin()) {
+            return redirect('admin/dashboard');
+        }
+        Resource::find($id)->delete();
+
+        return redirect()->route('resources.index')
+            ->with('success', 'Resource deleted successfully');
+    }
+}

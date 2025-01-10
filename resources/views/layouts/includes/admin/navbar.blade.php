@@ -38,6 +38,9 @@
           </div>
         </li>
     </ul>
+    <a class="nav-link" href="/admin/resources" >
+        <i  style="color:red !important"class="mdi mdi-account-question menu-icon"></i>
+    </a>
     <a class="nav-link" href="javascript:open_bug_modal_feedback()">
         <i class="mdi mdi-bug-outline menu-icon"></i>
     </a>

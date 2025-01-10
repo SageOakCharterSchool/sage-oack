@@ -340,14 +340,15 @@ class Formula extends Model
 
     protected function getConsolidatedValues($formulaName, $studentId,$cycle) {
         if (
-            $formulaName == "Color CAASPP Math" ||
-            $formulaName == "Color CAASPP Reading"
+            $formulaName == "Get CAASPP Math" ||
+            $formulaName == "Get CAASPP Reading"
         ) {
             //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
 
             $formulaInfo = Formula::where("cycle_id", $cycle->id)
                             ->where('formula_name',$formulaName)
                             ->first();
+            dd($formulaInfo);
             if (!$formulaInfo) {
                 return null;
             }
@@ -576,7 +577,31 @@ class Formula extends Model
             if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id') {
                 continue;
             }
-            $siteVariables[$row->id] = [$row->column_name, $row->column_description];
+            $siteVariables[$row->id] = [$row->column_name, $row->column_description,$row->section_id];
+        }
+        return $siteVariables;
+    }
+
+    protected function getConsolidatedBasicFieldsWithDescription($cycle)
+    {
+        $basicFields = [
+            'column_d',
+            'column_e',
+            'column_f',
+        ];
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)
+            ->whereIn('column_name',$basicFields)
+            ->orderBy('screen_sort')
+            ->get();
+
+        if ($fields->isEmpty()) {
+            return [];
+        }
+        foreach ($fields as $row) {
+            if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id') {
+                continue;
+            }
+            $siteVariables[$row->id] = [$row->column_name, $row->column_description,$row->section_id];
         }
         return $siteVariables;
     }

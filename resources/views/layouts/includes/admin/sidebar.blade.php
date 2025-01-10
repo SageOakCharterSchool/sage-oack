@@ -30,6 +30,13 @@
       </li>
 
       <li class="nav-item">
+        <a class="nav-link" href="/admin/resources">
+            <i class="mdi mdi-play-network menu-icon"></i>
+            <span class="menu-title">Resources</span>
+        </a>
+      </li>
+
+      <li class="nav-item">
         <a class="nav-link" href="/admin/specialist-students">
             <i class="mdi mdi-card-bulleted menu-icon"></i>
             <span class="menu-title">Specialist</span>

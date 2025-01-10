@@ -13,7 +13,9 @@
         "laravel/sanctum": "^3.0",
         "laravel/tinker": "^2.7",
         "laravel/ui": "^4.2",
+        "league/flysystem-sftp-v3": "^3.29",
         "livewire/livewire": "^2.12",
+        "phpoffice/phpspreadsheet": "^1.29",
         "power-components/livewire-powergrid": "^4.8",
         "symfony/http-client": "^6.3",
         "symfony/mailgun-mailer": "^6.3"

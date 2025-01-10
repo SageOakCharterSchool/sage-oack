@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ConsolidateExport;
 use App\Models\ConsolidateMapping;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -9,13 +10,17 @@ use App\Http\Requests\ConsolidateMappingRequest;
 use App\Jobs\GenerateConsolidatedRecords;
 use App\Models\ConsolidateGeneration;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\View\View;
+use Illuminate\Support\Facades\View;
 use App\Models\Cycle;
 use App\Models\Formula;
+use App\Models\Section;
 use App\Models\TablesMapping;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
 use Illuminate\Support\Facades\Schema;
+use League\CommonMark\Extension\Table\TableSection;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+
 
 
 class ConsolidateMappingController extends Controller
@@ -70,8 +75,9 @@ class ConsolidateMappingController extends Controller
             ORDER BY master_tables.table_name, tables_mappings.id ";
         $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         $formulasToUse = Formula::getFormulasToSelect($cycle->id);
+        $sectionsToUse = Section::getSectionsToSelect();
         //dd($fieldsToSelect);
-        return view('consolidate-mapping.create', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse'));
+        return view('consolidate-mapping.create', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse','sectionsToUse'));
     }
 
     /**
@@ -93,6 +99,7 @@ class ConsolidateMappingController extends Controller
         }
         $data["created_at"] =  \Carbon\Carbon::now(); # new \Datetime()
         $data["updated_at"] = \Carbon\Carbon::now(); # new \Datetime()
+        $data["section_id"] = $request->section_id;
         ConsolidateMapping::create($data);
 
         return Redirect::route('consolidate-mappings.index')
@@ -126,10 +133,11 @@ class ConsolidateMappingController extends Controller
             ORDER BY master_tables.table_name, tables_mappings.id ";
         $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         $formulasToUse = Formula::getFormulasToSelect($cycle->id);
+        $sectionsToUse = Section::getSectionsToSelect();
         //dd($fieldsToSelect);
         //dd($formulasToUse);
 
-        return view('consolidate-mapping.edit', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse'));
+        return view('consolidate-mapping.edit', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse','sectionsToUse'));
     }
 
     /**
@@ -151,6 +159,7 @@ class ConsolidateMappingController extends Controller
             $data['field_source'] = null;
         }
 
+        $data["section_id"] = $request->section_id;
         $consolidateMapping->update($data);
 
         return Redirect::route('consolidate-mappings.index')
@@ -167,119 +176,67 @@ class ConsolidateMappingController extends Controller
 
 
 
-    public function consolidatedViewCSV(Request $request, $overrideCycle = null)
+    public function consolidatedViewCSV(Request $request, $cycleId=null, $sectionId=null, $overrideCycle = null)
     {
-        $this->consolidatedView($request, $overrideCycle = null, 'Y');
+
+        $this->consolidatedView($request, $sectionId,$overrideCycle = null, 'CSV');
     }
-    public function consolidatedView(Request $request, $overrideCycle = null, $isCSV = null)
+    public function consolidatedViewExcel(Request $request, $cycleId=null, $sectionId=null, $overrideCycle = null)
     {
-        set_time_limit(0);
-        ini_set('memory_limit','-1');
-        if (!\Auth::user()->isAdmin()) {
-            $overrideCycle = null;
+        $this->consolidatedView($request, $sectionId,$overrideCycle = null, 'EXCEL');
+    }
+    public function consolidatedView(Request $request, $cycleId, $sectionId=null, $overrideCycle = null, $exportFormat = null)
+    {
+        //dd($request, $sectionId, $overrideCycle, $exportFormat);
+        if (!$sectionId) {
+            $sectionId = 0;
         }
-
-        $cycles = Cycle::getAllCycles();
-        $consolidateGeneration = ConsolidateGeneration::checkstatus();
-        //dd($consolidateGeneration);
-        if ($consolidateGeneration->status > 1) {
-            return Redirect::route('consolidate-mappings.index')
-                ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
-        }
-        if (!$overrideCycle) {
+        if (!$cycleId) {
             $cycle = Cycle::getCurrentCycle();
+            $cycleId = $cycle->id;
         } else {
-            $cycle = Cycle::where('id', $overrideCycle)->first();
+            $cycle = Cycle::getCurrentCycle();
         }
+        //dd($cycleId,$sectionId);
+        $return = ConsolidateMapping::generateReport($request,$sectionId, $cycleId,  $overrideCycle, $exportFormat);
+        //dd($return);
+        $rows = $return['rows'];
+        $consolidatedBasicFields = $return['consolidatedBasicFields'];
+        $consolidatedFields = $return['consolidatedFields'];
+        $cycles = $return['cycles'];
+        $sections = $return['sections'];
+        $reportsList = $return['reportsList'];
 
-        if (!$cycle) {
-            session()->flash('error-message', 'This cycle doesnt exists');
-            return redirect("/admin/consolidate-view");
-        }
-        $consolidatedFields = Formula::getConsolidatedFieldsWithDescription($cycle);
-        //dd($consolidatedFields);
 
-
-        $tempTableName = "consolidated_cycle_" . $cycle->id;
-        //dd($tempTableName);
-        if (!Schema::hasTable($tempTableName)) {
-            ConsolidateMapping::buildDynamicModel();
-            //$tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
-            session()->flash('error-message', 'No Data for that cycle ');
-            //return redirect("/admin/consolidate-mappings");
-            //return redirect("/admin/consolidate-view");
-        }
-        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
-        $tempTableModel->where("student_id", 0)->delete();
-        if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
-            $rows = $tempTableModel::where('cycle_id', $cycle->id)
-                ->where('student_id', '<>', '');
-        } else {
-            $rows = $tempTableModel::where('cycle_id', $cycle->id)
-                ->where('student_id', '<>', '')
-                ->where('teacher_id', \Auth::user()->getTeacherId());
-        }
-        if ($request->has('search')) {
-            $rows = $rows->where(function ($query) use ($request) {
-                $query->Where('student_id', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_A', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_B', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_C', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_D', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_E', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_F', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_G', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_H', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_I', 'like', '%' . $request->search . '%')
-                    ->orWhere('Column_J', 'like', '%' . $request->search . '%');
-            })
-                ->orderBy('student_id')
-                ->paginate(50);
-        } else {
-            if ($isCSV != 'Y') {
-                $rows = $rows->paginate(50);
-            } else {
-                //$rows = $rows->take(10)->get();
-                $rows = $rows->get();
-            }
-        }
         if ($rows->isEmpty()) {
             session()->flash('error-message', 'No Data for that cycle ');
         }
-        //dd($rows);
-        //dd($consolidatedFields);
-        if ($isCSV != 'Y') {
-            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'rows', 'cycles','overrideCycle'));
-        } else {
-            $fielMapping = [];
-            $csvRows = [];
-            $i = 1;
-            foreach ($consolidatedFields as $consolidatedField) {
-                $fielMapping[$consolidatedField[1]] = $consolidatedField[0];
-                $csvRows[$i][] = $consolidatedField[1];
-            }
-            $i++;
-            foreach ($rows as $row) {
-                //dd($consolidatedFields);
-                foreach ($consolidatedFields as $consolidatedField) {
-                    $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
-                    $tmp = str_replace("\n","",$tmp);
-                    $csvRows[$i][] = $tmp;
-                }
-                $i++;
-            }
+        if (!$exportFormat) {
+            //dd($sections);
+            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'consolidatedBasicFields','rows', 'cycles','overrideCycle','sections','sectionId','exportFormat','reportsList'));
+        } elseif ($exportFormat == "CSV") {
+            $csvRows = ConsolidateMapping::generateCSV($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId);
 
             // Set PHP headers for CSV output.
             header('Content-Type: text/csv; charset=utf-8');
             header('Content-Disposition: attachment; filename=consolidated_report_' . date("Y_m_d") . '.csv');
             $output = fopen('php://output', 'w');
-            // Write headers to CSV file.
-            //dd($csvRows);
+
             foreach ($csvRows as $data_item) {
-                //dd($data_item);
                 fputcsv($output, $data_item);
             }
             fclose($output);
+        } elseif ($exportFormat == "EXCEL") {
+
+            $spreadsheet = $csvRows = ConsolidateMapping::generateExcel($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId);
+
+            // Redirect output to a client’s web browser (Xlsx)
+            header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+            header('Content-Disposition: attachment;filename="consolidated_report_'. date("Y-m-d") . '.xlsx"');
+            header('Cache-Control: max-age=0');
+
+            $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
+            $writer->save('php://output');
 
         }
     }

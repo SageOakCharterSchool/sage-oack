@@ -64,5 +64,4 @@ class MasterTables extends Model
             ->first();
         return $tableInfo;
     }
-
 }

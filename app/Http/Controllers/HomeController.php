@@ -28,6 +28,8 @@ class HomeController extends Controller
             $data = [
                 'app' => env('APP_NAME'),
                 'feedback' => $request->feedback,
+                'url' => $request->url,
+                'created_by_email' => $request->reporter_email,
             ];
             $bugInfo = Bug::create($data);
 
