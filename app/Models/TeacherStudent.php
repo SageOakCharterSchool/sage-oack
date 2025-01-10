@@ -8,6 +8,9 @@ use App\Models\GlobalActions;
 use App\Models\AttendanceEla;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use LaracraftTech\LaravelDynamicModel\DynamicModel;
+use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
+use Illuminate\Support\Facades\Schema;
 
 
 class TeacherStudent extends Model
@@ -576,6 +579,8 @@ class TeacherStudent extends Model
     }
 
     protected function reassignTeacherIds($cycleId) {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
         $table = MasterTables::getTableId('teacher_students');
         $id1 = $table->id;
         $table = MasterTables::getTableId('tutor');
@@ -587,6 +592,9 @@ class TeacherStudent extends Model
         // }
 
         //dd($table);
+        $tempTableName = "consolidated_cycle_" . $cycleId;
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+
         $teacherRows = MultiTableFields::select('teacher_id', 'student_id')
             ->where('cycle_id', $cycleId)
             ->where("table_id", $id1)
@@ -600,6 +608,11 @@ class TeacherStudent extends Model
                 ->update([
                     'teacher_id' => $teacherRow->teacher_id
                 ]);
+            $tempTableModel->where("student_id", $teacherRow->student_id)
+                        ->where("teacher_id", 0)
+                            ->update([
+                                'teacher_id' => $teacherRow->teacher_id
+                            ]);
         }
     }
 
