@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Models\ConsolidateGeneration;
 use App\Models\ConsolidateMapping;
+use App\Models\TeacherStudent;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -35,6 +36,7 @@ class GenerateConsolidatedRecords implements ShouldQueue
         ConsolidateGeneration::markGenerationAsInProcess(3);
         ConsolidateMapping::buildConsolidated();
         ConsolidateMapping::updateColumnA();
+        TeacherStudent::reassignTeacherIds();
         ConsolidateGeneration::markGenerationAsInProcess(1);
     }
 }
