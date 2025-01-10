@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Schema;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
 use Illuminate\Support\Facades\Log;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+
 
 class ConsolidateMapping extends Model
 {
@@ -227,13 +229,17 @@ class ConsolidateMapping extends Model
         }
     }
 
-    protected function generateReport($request, $sectionId=null, $overrideCycle = null, $exportFormat = null) {
+    protected function generateReport($request, $sectionId=null,$cycleId, $overrideCycle = null, $exportFormat = null) {
         //dd($request, $sectionId, $overrideCycle, $exportFormat);
         set_time_limit(0);
         ini_set('memory_limit','-1');
         if (!\Auth::user()->isAdmin()) {
             $overrideCycle = null;
+            $cycle = Cycle::getCurrentCycle();
+        } else {
+            $cycle = Cycle::getCyclesById($cycleId);
         }
+
         $sections = Section::getSectionsKeyedById();
         $cycles = Cycle::getAllCycles();
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
@@ -241,11 +247,6 @@ class ConsolidateMapping extends Model
         if ($consolidateGeneration->status > 1) {
             return Redirect::route('consolidate-mappings.index')
                 ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
-        }
-        if (!$overrideCycle) {
-            $cycle = Cycle::getCurrentCycle();
-        } else {
-            $cycle = Cycle::where('id', $overrideCycle)->first();
         }
 
         if (!$cycle) {
@@ -269,6 +270,7 @@ class ConsolidateMapping extends Model
         }
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $tempTableModel->where("student_id", 0)->delete();
+
         if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
             $rows = $tempTableModel::where('cycle_id', $cycle->id)
                 ->where('student_id', '<>', '');
@@ -308,4 +310,151 @@ class ConsolidateMapping extends Model
 
         return compact('rows','consolidatedFields','consolidatedBasicFields','cycles','sections');
     }
+
+    protected function generateCSV($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId) {
+        $fielMapping = [];
+        $csvRows = [];
+        $i = 1;
+        foreach ($consolidatedBasicFields as $consolidatedField) {
+            $fielMapping[$consolidatedField[1]] = $consolidatedField[0];
+            $csvRows[$i][] = $consolidatedField[1];
+        }
+        foreach ($consolidatedFields as $k => $consolidatedField) {
+            if (!isset($consolidatedBasicFields[$k])) {
+                if (!$sectionId || $sectionId == 0) {
+                    $fielMapping[$consolidatedField[1]] = $consolidatedField[0];
+                    $csvRows[$i][] = $consolidatedField[1];
+                } else {
+                    if (isset($sections[$consolidatedField[2]])) {
+                        if ($sectionId == $consolidatedField[2]) {
+                            $fielMapping[$consolidatedField[1]] = $consolidatedField[0];
+                            $csvRows[$i][] = $consolidatedField[1];
+                        }
+                    }
+                }
+
+            }
+        }
+        $i++;
+        foreach ($rows as $row) {
+            foreach ($consolidatedBasicFields as $consolidatedField) {
+                $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
+                $tmp = str_replace("\n","",$tmp);
+                $csvRows[$i][] = $tmp;
+            }
+            //dd($consolidatedFields,$consolidatedBasicFields);
+            //dd($sectionId);
+            foreach ($consolidatedFields as $k => $consolidatedField) {
+                if (!isset($consolidatedBasicFields[$k])) {
+                    if (!$sectionId || $sectionId == 0) {
+                        //dd($k,$consolidatedField);
+                        $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
+                        $tmp = str_replace("\n","",$tmp);
+                        $csvRows[$i][] = $tmp;
+                    } else {
+                        if (isset($sections[$consolidatedField[2]])) {
+                            if ($sectionId == $consolidatedField[2]) {
+                                $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
+                                $tmp = str_replace("\n","",$tmp);
+                                $csvRows[$i][] = $tmp;
+                            }
+                        }
+                    }
+                }
+            }
+            $i++;
+        }
+        return $csvRows;
+    }
+
+    protected function generateExcel($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId) {
+        $spreadsheet = new Spreadsheet();
+
+        // Set document properties
+        $spreadsheet->getProperties()->setCreator('SageOak SIP')
+            ->setTitle('SIP Report Consolidated');
+
+        $i = "A";
+        $excelRow= 1;
+        foreach ($sections as $section) {
+            $spreadsheet->setActiveSheetIndex(0)
+                ->setCellValue($i.$excelRow, $section->section);
+            $spreadsheet->getActiveSheet()->getStyle($i.$excelRow)->getFill()
+            ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
+            ->getStartColor()->setARGB(str_replace("#",'',$section->color));
+            $i++;
+        }
+
+        $excelRow = 3;
+        $i = "A";
+        foreach ($consolidatedBasicFields as $consolidatedField) {
+            $spreadsheet->setActiveSheetIndex(0)
+                ->setCellValue($i.$excelRow, $consolidatedField[1]);
+            $i++;
+        }
+        foreach ($consolidatedFields as $k => $consolidatedField) {
+            if (!isset($consolidatedBasicFields[$k])) {
+                if (!$sectionId || $sectionId == 0) {
+                    $spreadsheet->setActiveSheetIndex(0)
+                        ->setCellValue($i.$excelRow, $consolidatedField[1]);
+                    if (isset($sections[$consolidatedField[2]])) {
+                        $spreadsheet->getActiveSheet()->getStyle($i.$excelRow)->getFill()
+                                ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
+                                ->getStartColor()->setARGB(str_replace("#",'',$sections[$consolidatedField[2]]->color));
+                    }
+                    $i++;
+                } else {
+                    if (isset($sections[$consolidatedField[2]])) {
+                        if ($sectionId == $consolidatedField[2]) {
+                            $spreadsheet->setActiveSheetIndex(0)
+                                ->setCellValue($i.$excelRow, $consolidatedField[1]);
+                            $spreadsheet->getActiveSheet()->getStyle($i.$excelRow)->getFill()
+                                ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
+                                ->getStartColor()->setARGB(str_replace("#",'',$sections[$consolidatedField[2]]->color));
+                            $i++;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        foreach ($rows as $row) {
+            $i = "A";
+            $excelRow++;
+            foreach ($consolidatedBasicFields as $consolidatedField) {
+                $spreadsheet->setActiveSheetIndex(0)
+                    ->setCellValue($i.$excelRow, $row[$consolidatedField[0]]);
+                $i++;
+            }
+            //dd($consolidatedFields,$consolidatedBasicFields);
+            //dd($sectionId);
+            foreach ($consolidatedFields as $k => $consolidatedField) {
+                if (!isset($consolidatedBasicFields[$k])) {
+                    if (!$sectionId || $sectionId == 0) {
+                        //dd($k,$consolidatedField);
+                        $spreadsheet->setActiveSheetIndex(0)
+                            ->setCellValue($i.$excelRow, $row[$consolidatedField[0]]);
+                        $i++;
+                    } else {
+                        if (isset($sections[$consolidatedField[2]])) {
+                            if ($sectionId == $consolidatedField[2]) {
+                                $spreadsheet->setActiveSheetIndex(0)
+                                    ->setCellValue($i.$excelRow, $row[$consolidatedField[0]]);
+                                $i++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Rename worksheet
+        $spreadsheet->getActiveSheet()->setTitle('Main Report');
+
+        // Set active sheet index to the first sheet, so Excel opens this as the first sheet
+        $spreadsheet->setActiveSheetIndex(0);
+        return $spreadsheet;
+    }
+
 }

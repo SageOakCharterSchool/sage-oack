@@ -19,6 +19,7 @@ use App\Http\Controllers\ConsolidateMappingController;
 use App\Http\Controllers\FormulaController;
 use App\Http\Controllers\SpecialistStudentController;
 use App\Http\Controllers\Admin\SectionController;
+use App\Http\Controllers\Admin\ResourceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -134,8 +135,8 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     Route::resource('consolidate-mappings', ConsolidateMappingController::class);
     Route::get('/submit-consolidated-generation',[ConsolidateMappingController::class, 'consolidatedGeneration']);
     Route::get('/consolidate-view/{cycle_id?}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-view');
-    Route::get('/consolidate-view-csv/{cycle_id?}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedViewCSV'])->name('consolidate-view-csv');
-    Route::get('/consolidate-view-excel/{cycle_id?}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedViewExcel'])->name('consolidate-view-excel');
+    Route::get('/consolidate-view-csv/{cycle_id}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedViewCSV'])->name('consolidate-view-csv');
+    Route::get('/consolidate-view-excel/{cycle_id}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedViewExcel'])->name('consolidate-view-excel');
     Route::post('/consolidate-view/{cycle_id?}/{sectionId?}',[ConsolidateMappingController::class, 'consolidatedView'])->name('consolidate-search');
 
     // Formulas
@@ -148,6 +149,8 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     Route::resource('specialist-students', SpecialistStudentController::class);
     // Sections
     Route::resource('sections', SectionController::class);
+    // Sections
+    Route::resource('resources', ResourceController::class);
     //
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
     // Route::get("/no-reports", [ReportController::class,'showErrors']);

@@ -19,14 +19,7 @@ use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
 use Illuminate\Support\Facades\Schema;
 use League\CommonMark\Extension\Table\TableSection;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\IOFactory;
-use PhpOffice\PhpSpreadsheet\Cell\DataType;
-use PhpOffice\PhpSpreadsheet\RichText\RichText;
-use PhpOffice\PhpSpreadsheet\Shared\Date;
-use PhpOffice\PhpSpreadsheet\Style\Color;
-use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
 
 
 
@@ -192,10 +185,21 @@ class ConsolidateMappingController extends Controller
     {
         $this->consolidatedView($request, $sectionId,$overrideCycle = null, 'EXCEL');
     }
-    public function consolidatedView(Request $request, $sectionId=null, $overrideCycle = null, $exportFormat = null)
+    public function consolidatedView(Request $request, $cycleId, $sectionId=null, $overrideCycle = null, $exportFormat = null)
     {
         //dd($request, $sectionId, $overrideCycle, $exportFormat);
-        $return = ConsolidateMapping::generateReport($request, $sectionId, $overrideCycle, $exportFormat);
+        if (!$sectionId) {
+            $sectionId = 0;
+        }
+        if (!$cycleId) {
+            $cycle = Cycle::getCurrentCycle();
+            $cycleId = $cycle->id;
+        } else {
+            $cycle = Cycle::getCurrentCycle();
+        }
+        //dd($cycleId,$sectionId);
+        $return = ConsolidateMapping::generateReport($request,$sectionId, $cycleId,  $overrideCycle, $exportFormat);
+        //dd($return);
         $rows = $return['rows'];
         $consolidatedBasicFields = $return['consolidatedBasicFields'];
         $consolidatedFields = $return['consolidatedFields'];
@@ -209,159 +213,20 @@ class ConsolidateMappingController extends Controller
             //dd($sections);
             return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'consolidatedBasicFields','rows', 'cycles','overrideCycle','sections','sectionId','exportFormat'));
         } elseif ($exportFormat == "CSV") {
-            //dd($exportFormat);
-            $fielMapping = [];
-            $csvRows = [];
-            $i = 1;
-            foreach ($consolidatedBasicFields as $consolidatedField) {
-                $fielMapping[$consolidatedField[1]] = $consolidatedField[0];
-                $csvRows[$i][] = $consolidatedField[1];
-            }
-            foreach ($consolidatedFields as $k => $consolidatedField) {
-                if (!isset($consolidatedBasicFields[$k])) {
-                    if (!$sectionId || $sectionId == 0) {
-                        $fielMapping[$consolidatedField[1]] = $consolidatedField[0];
-                        $csvRows[$i][] = $consolidatedField[1];
-                    } else {
-                        if (isset($sections[$consolidatedField[2]])) {
-                            if ($sectionId == $consolidatedField[2]) {
-                                $fielMapping[$consolidatedField[1]] = $consolidatedField[0];
-                                $csvRows[$i][] = $consolidatedField[1];
-                            }
-                        }
-                    }
-
-                }
-            }
-            $i++;
-            foreach ($rows as $row) {
-                foreach ($consolidatedBasicFields as $consolidatedField) {
-                    $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
-                    $tmp = str_replace("\n","",$tmp);
-                    $csvRows[$i][] = $tmp;
-                }
-                //dd($consolidatedFields,$consolidatedBasicFields);
-                //dd($sectionId);
-                foreach ($consolidatedFields as $k => $consolidatedField) {
-                    if (!isset($consolidatedBasicFields[$k])) {
-                        if (!$sectionId || $sectionId == 0) {
-                            //dd($k,$consolidatedField);
-                            $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
-                            $tmp = str_replace("\n","",$tmp);
-                            $csvRows[$i][] = $tmp;
-                        } else {
-                            if (isset($sections[$consolidatedField[2]])) {
-                                if ($sectionId == $consolidatedField[2]) {
-                                    $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
-                                    $tmp = str_replace("\n","",$tmp);
-                                    $csvRows[$i][] = $tmp;
-                                }
-                            }
-                        }
-                    }
-                }
-                $i++;
-            }
+            $csvRows = ConsolidateMapping::generateCSV($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId);
 
             // Set PHP headers for CSV output.
             header('Content-Type: text/csv; charset=utf-8');
             header('Content-Disposition: attachment; filename=consolidated_report_' . date("Y_m_d") . '.csv');
             $output = fopen('php://output', 'w');
-            // Write headers to CSV file.
-            //dd($csvRows);
+
             foreach ($csvRows as $data_item) {
-                //dd($data_item);
                 fputcsv($output, $data_item);
             }
             fclose($output);
         } elseif ($exportFormat == "EXCEL") {
 
-            $spreadsheet = new Spreadsheet();
-
-            // Set document properties
-            $spreadsheet->getProperties()->setCreator('SageOak SIP')
-                ->setTitle('SIP Report Consolidated');
-
-            $i = "A";
-            $excelRow= 1;
-            foreach ($sections as $section) {
-                $spreadsheet->setActiveSheetIndex(0)
-                    ->setCellValue($i.$excelRow, $section->section);
-                $spreadsheet->getActiveSheet()->getStyle($i.$excelRow)->getFill()
-                ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
-                ->getStartColor()->setARGB(str_replace("#",'',$section->color));
-                $i++;
-            }
-
-            $excelRow = 3;
-            $i = "A";
-            foreach ($consolidatedBasicFields as $consolidatedField) {
-                $spreadsheet->setActiveSheetIndex(0)
-                    ->setCellValue($i.$excelRow, $consolidatedField[1]);
-                $i++;
-            }
-            foreach ($consolidatedFields as $k => $consolidatedField) {
-                if (!isset($consolidatedBasicFields[$k])) {
-                    if (!$sectionId || $sectionId == 0) {
-                        $spreadsheet->setActiveSheetIndex(0)
-                            ->setCellValue($i.$excelRow, $consolidatedField[1]);
-                        if (isset($sections[$consolidatedField[2]])) {
-                            $spreadsheet->getActiveSheet()->getStyle($i.$excelRow)->getFill()
-                                    ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
-                                    ->getStartColor()->setARGB(str_replace("#",'',$sections[$consolidatedField[2]]->color));
-                        }
-                        $i++;
-                    } else {
-                        if (isset($sections[$consolidatedField[2]])) {
-                            if ($sectionId == $consolidatedField[2]) {
-                                $spreadsheet->setActiveSheetIndex(0)
-                                    ->setCellValue($i.$excelRow, $consolidatedField[1]);
-                                $spreadsheet->getActiveSheet()->getStyle($i.$excelRow)->getFill()
-                                    ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
-                                    ->getStartColor()->setARGB(str_replace("#",'',$sections[$consolidatedField[2]]->color));
-                                $i++;
-                            }
-                        }
-                    }
-                }
-            }
-
-
-            foreach ($rows as $row) {
-                $i = "A";
-                $excelRow++;
-                foreach ($consolidatedBasicFields as $consolidatedField) {
-                    $spreadsheet->setActiveSheetIndex(0)
-                        ->setCellValue($i.$excelRow, $row[$consolidatedField[0]]);
-                    $i++;
-                }
-                //dd($consolidatedFields,$consolidatedBasicFields);
-                //dd($sectionId);
-                foreach ($consolidatedFields as $k => $consolidatedField) {
-                    if (!isset($consolidatedBasicFields[$k])) {
-                        if (!$sectionId || $sectionId == 0) {
-                            //dd($k,$consolidatedField);
-                            $spreadsheet->setActiveSheetIndex(0)
-                                ->setCellValue($i.$excelRow, $row[$consolidatedField[0]]);
-                            $i++;
-                        } else {
-                            if (isset($sections[$consolidatedField[2]])) {
-                                if ($sectionId == $consolidatedField[2]) {
-                                    $spreadsheet->setActiveSheetIndex(0)
-                                        ->setCellValue($i.$excelRow, $row[$consolidatedField[0]]);
-                                    $i++;
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Rename worksheet
-            $spreadsheet->getActiveSheet()->setTitle('Main Report');
-
-            // Set active sheet index to the first sheet, so Excel opens this as the first sheet
-            $spreadsheet->setActiveSheetIndex(0);
+            $spreadsheet = $csvRows = ConsolidateMapping::generateExcel($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId);
 
             // Redirect output to a client’s web browser (Xlsx)
             header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -371,13 +236,6 @@ class ConsolidateMappingController extends Controller
             $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
             $writer->save('php://output');
 
-
-            // $html = View::make('consolidate-mapping._view-consolidated-table', compact('consolidatedFields', 'consolidatedBasicFields','rows', 'cycles','overrideCycle','sections','sectionId','exportFormat'))->render();
-            // return Excel::download(function($excel) use ($html) {
-            //     $excel->sheet('Sheet 1', function($sheet) use ($html) {
-            //         $sheet->fromHTML($html);
-            //     });
-            // }, 'my_file.xlsx');
         }
     }
 }
