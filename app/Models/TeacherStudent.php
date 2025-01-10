@@ -578,7 +578,11 @@ class TeacherStudent extends Model
         }
     }
 
-    protected function reassignTeacherIds($cycleId) {
+    protected function reassignTeacherIds($cycleId=null) {
+        if (!$cycleId) {
+            $cycle = Cycle::getCurrentCycle();
+            $cycleId = $cycle->id;
+        }
         set_time_limit(0);
         ini_set('memory_limit','-1');
         $table = MasterTables::getTableId('teacher_students');
