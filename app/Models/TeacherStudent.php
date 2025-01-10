@@ -575,6 +575,33 @@ class TeacherStudent extends Model
         }
     }
 
+    protected function reassignTeacherIds($cycleId) {
+        $table = MasterTables::getTableId('teacher_students');
+        $id1 = $table->id;
+        $table = MasterTables::getTableId('tutor');
+        $id2 = $table->id;
+        $tablesToSkip = [$id1, $id2];
+
+        // if (in_array($this->tableId, $tablesToSkip)) {
+        //     return;
+        // }
+
+        //dd($table);
+        $teacherRows = MultiTableFields::select('teacher_id', 'student_id')
+            ->where('cycle_id', $cycleId)
+            ->where("table_id", $id1)
+            ->groupBy('teacher_id','student_id')
+            ->get();
+        foreach ($teacherRows as $teacherRow) {
+            MultiTableFields::where('cycle_id', $cycleId)
+                ->whereNotIn("table_id", $tablesToSkip)
+                ->where("student_id", $teacherRow->student_id)
+                ->where("teacher_id", 0)
+                ->update([
+                    'teacher_id' => $teacherRow->teacher_id
+                ]);
+        }
+    }
 
 
 }
