@@ -39,7 +39,7 @@
     <script>
         var consolidatedVariables = @json($consolidatedVariables ?? '');
         tinymce.init({
-            content_css: "/assets/css/report.css?v=",
+            // content_css: "/assets/css/report.css?v=",
             // menubar: false,
             selector: 'textarea#report',
             height: 500,

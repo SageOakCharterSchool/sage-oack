@@ -119,5 +119,13 @@
 @endsection
 
 @push('script')
-    <script></script>
+    <script>
+        function generateReportForStudent(studentId,cycleId) {
+            var tmpId = "#selectReport_" + studentId;
+            reportId = $(tmpId).val();
+            console.log(studentId,cycleId,reportId);
+            window.location.href = "/admin/view-report/" + reportId + "/" + studentId + "/" + cycleId;
+        }
+
+    </script>
 @endpush

@@ -36,10 +36,8 @@
         @foreach ($rows as $row)
             <tr>
                 @if (!$exportFormat)
-                <td>
-                    <a class="btn btn-sm btn-warning "
-                        href="/admin/view-report/{{ $row->student_id }}/{{$row->cycle_id}}"><i
-                            class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
+                <td style="z-index: 10 !important;">
+                    @include("consolidate-mapping._view-report-button")
                 </td>
                 @endif
                 @foreach ($consolidatedBasicFields as $k => $field)
@@ -58,15 +56,7 @@
                         @endif
                     @endif
                 @endforeach
-                @if (!$exportFormat)
-                    @if (!$sectionId || $sectionId == 0)
-                    <td>
-                        <a class="btn btn-sm btn-warning "
-                            href="/admin/view-report/{{ $row->student_id }}/{{$row->cycle_id}}"><i
-                                class="fa fa-fw fa-eye"></i> {{ __('View Report') }}</a>
-                    </td>
-                    @endif
-                @endif
+
             </tr>
         @endforeach
     </tbody>

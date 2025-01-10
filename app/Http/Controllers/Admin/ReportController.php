@@ -372,7 +372,7 @@ class ReportController extends Controller
         return view('reports/list-my-students', compact('myStudents', 'mySpecialistStudents', 'teachersAvailable','specialistAvailable','cycle'));
     }
 
-    public function ViewReport($studentId,$overrideCycle)
+    public function ViewReport($reportId, $studentId,$overrideCycle)
     {
         $cycles = Cycle::getAllCycles();
         if (!\Auth::user()->isAdmin()) {
@@ -386,7 +386,12 @@ class ReportController extends Controller
         $tempTableName = "consolidated_cycle_" . $cycle->id;
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $consolidatedRow = $tempTableModel->where("student_id", $studentId)->first();
-        $report = Report::where('cycle_id', $cycle->id)->first();
+        $report = Report::where('cycle_id', $cycle->id)
+                        ->where('id',$reportId)
+                        ->first();
+        if (!$report) {
+            return redirect('admin/consolidate-view')->with('error_message','Seems the report selected does not exist');
+        }
         $tmpVariables = ConsolidateMapping::getOnlyConsolidatedTableFields();
         $siteVariables = [];
         foreach ($tmpVariables as $row) {

@@ -205,13 +205,15 @@ class ConsolidateMappingController extends Controller
         $consolidatedFields = $return['consolidatedFields'];
         $cycles = $return['cycles'];
         $sections = $return['sections'];
+        $reportsList = $return['reportsList'];
+
 
         if ($rows->isEmpty()) {
             session()->flash('error-message', 'No Data for that cycle ');
         }
         if (!$exportFormat) {
             //dd($sections);
-            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'consolidatedBasicFields','rows', 'cycles','overrideCycle','sections','sectionId','exportFormat'));
+            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'consolidatedBasicFields','rows', 'cycles','overrideCycle','sections','sectionId','exportFormat','reportsList'));
         } elseif ($exportFormat == "CSV") {
             $csvRows = ConsolidateMapping::generateCSV($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId);
 

@@ -243,6 +243,7 @@ class ConsolidateMapping extends Model
         $sections = Section::getSectionsKeyedById();
         $cycles = Cycle::getAllCycles();
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
+        $reportsList = Report::where('cycle_id',$cycle->id)->pluck('report_name','id')->all();
         //dd($consolidateGeneration);
         if ($consolidateGeneration->status > 1) {
             return Redirect::route('consolidate-mappings.index')
@@ -308,7 +309,7 @@ class ConsolidateMapping extends Model
             }
         }
 
-        return compact('rows','consolidatedFields','consolidatedBasicFields','cycles','sections');
+        return compact('rows','consolidatedFields','consolidatedBasicFields','cycles','sections','reportsList');
     }
 
     protected function generateCSV($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId) {
