@@ -7,12 +7,16 @@ use Illuminate\Http\Request;
 use App\Helpers\LogActivity;
 use App\Models\ConsolidateMapping;
 use App\Models\Cycle;
+use App\Models\FileUploads;
 use App\Models\Formula;
 use App\Models\LastMapping;
 use App\Models\MasterTables;
 use App\Models\MultiTableFields;
 use App\Models\Report;
+use App\Models\StudentAccounts;
 use App\Models\TablesMapping;
+use App\Models\TeacherStudent;
+
 
 class TablesDefinitionController extends Controller
 {
@@ -46,6 +50,17 @@ class TablesDefinitionController extends Controller
         ConsolidateMapping::cloneConsolidateMappingIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables, $clonedFormulas);
         Report::cloneReportsIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables, $clonedFormulas);
         return redirect('/admin/table-def')->with('message','Tables clonned succesfully');
+    }
+
+    public function resetTablesInfo(Request $request) {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
+        $this->validate($request, [
+            'reset_tables' => 'required',
+        ]);
+        MasterTables::resetTablesInfo();
+        return redirect('/admin/table-def/clone-tables')->with('message','Tables clonned succesfully');
+
     }
 
     public function create() {
