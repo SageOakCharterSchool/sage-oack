@@ -47,8 +47,8 @@
 
                                                 <div class="card mt-2">
                                                     <a href="{{ $resource->resource_url }}" target="_blank">
-                                                    <img src="/assets/images/video-player.avif" class="card-img-top"
-                                                        alt="Waterfall" />
+                                                    <img src="{{\App\Models\Resource::getImageByPath($resource->resource_thumbnail)}}" class="card-img-top"
+                                                        width="300px" height="200px"  alt="Waterfall" />
                                                     </a>
                                                     <div class="card-body">
                                                         <h5 class="card-title">{{ $resource->resource }}</h5>

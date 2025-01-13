@@ -23,8 +23,10 @@ class ResourceRequest extends FormRequest
     {
         return [
 			'resource' => 'string',
-			'resource_url' => 'string',
+			'resource_url' => 'required|url',
 			'description' => 'required',
+			'resource_thumbnail' => 'string',
+			'thumbnail' => 'nullable|image|mimes:jpeg,jpg,png,gif',
 			'status' => 'required',
 			'created_by' => 'required',
         ];

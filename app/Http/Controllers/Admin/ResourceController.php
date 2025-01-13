@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Resource;
 use App\Http\Requests\ResourceRequest;
+use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Laravel\Facades\Image;
+
 
 /**
  * Class ResourceController
@@ -28,9 +31,10 @@ class ResourceController extends Controller
      */
     public function create()
     {
-        if (!Auth::user()->isAdmin()) {
+        if (!\Auth::user()->isAdmin()) {
             return redirect('admin/dashboard');
         }
+
         $resource = new Resource();
         return view('resource.create', compact('resource'));
     }
@@ -40,7 +44,25 @@ class ResourceController extends Controller
      */
     public function store(ResourceRequest $request)
     {
-        Resource::create($request->validated());
+
+        $data = $request->validated();
+
+        if (!$request->hasFile('thumbnail')) {
+            $imageUrl = file_get_contents("https://picsum.photos/200/300");
+            $image = Image::read($imageUrl);
+            $imageName = $request->resource . ".jpg";
+        } else {
+            $file = $request->file('thumbnail');
+            //$filename = $file->getClientOriginalName();
+            $imageName = $request->resource . ".jpg";
+            $imageUrl = file_get_contents($file);
+        }
+
+        $path = Storage::disk('s3')->put('sip-resources/'. $imageName, $imageUrl);
+        $path = Storage::disk('s3')->url($path);
+
+        $data['resource_thumbnail'] = 'sip-resources/'. $imageName;
+        Resource::create($data);
 
         return redirect()->route('resources.index')
             ->with('success', 'Resource created successfully.');
@@ -51,7 +73,7 @@ class ResourceController extends Controller
      */
     public function show($id)
     {
-        if (!Auth::user()->isAdmin()) {
+        if (!\Auth::user()->isAdmin()) {
             return redirect('admin/dashboard');
         }
         $resource = Resource::find($id);
@@ -64,7 +86,7 @@ class ResourceController extends Controller
      */
     public function edit($id)
     {
-        if (!Auth::user()->isAdmin()) {
+        if (!\Auth::user()->isAdmin()) {
             return redirect('admin/dashboard');
         }
         $resource = Resource::find($id);
@@ -77,7 +99,21 @@ class ResourceController extends Controller
      */
     public function update(ResourceRequest $request, Resource $resource)
     {
-        $resource->update($request->validated());
+
+        $data = $request->validated();
+
+        if ($request->hasFile('thumbnail')) {
+            $file = $request->file('thumbnail');
+            //$filename = $file->getClientOriginalName();
+            $imageName = $request->resource . ".jpg";
+            $imageUrl = file_get_contents($file);
+            $path = Storage::disk('s3')->put('sip-resources/'. $imageName, $imageUrl);
+            $path = Storage::disk('s3')->url($path);
+
+            $data['resource_thumbnail'] = 'sip-resources/'. $imageName;
+        }
+
+        $resource->update($data);
 
         return redirect()->route('resources.index')
             ->with('success', 'Resource updated successfully');
@@ -85,7 +121,7 @@ class ResourceController extends Controller
 
     public function destroy($id)
     {
-        if (!Auth::user()->isAdmin()) {
+        if (!\Auth::user()->isAdmin()) {
             return redirect('admin/dashboard');
         }
         Resource::find($id)->delete();
