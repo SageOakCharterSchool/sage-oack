@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Helpers\LogActivity;
+use App\Models\ConsolidateGeneration;
 use App\Models\ConsolidateMapping;
 use App\Models\Cycle;
 use App\Models\FileUploads;
@@ -35,7 +36,8 @@ class TablesDefinitionController extends Controller
         $cyclesTo = Cycle::where('date_from','>',date("Y-m-d"))
                     ->get();
         $cycles = Cycle::get();
-        return view('admin.tables-fields.clone-tables',compact('cycles'));
+        $consolidateGeneration = ConsolidateGeneration::checkstatus();
+        return view('admin.tables-fields.clone-tables',compact('cycles','consolidateGeneration'));
     }
 
     public function cloneTablesStore(Request $request) {
@@ -59,6 +61,17 @@ class TablesDefinitionController extends Controller
             'reset_tables' => 'required',
         ]);
         MasterTables::resetTablesInfo();
+        return redirect('/admin/table-def/clone-tables')->with('message','Tables clonned succesfully');
+
+    }
+
+    public function resetConsolidated(Request $request) {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
+        $this->validate($request, [
+            'reset_consolidated' => 'required',
+        ]);
+        ConsolidateGeneration::resetTablesInfo();
         return redirect('/admin/table-def/clone-tables')->with('message','Tables clonned succesfully');
 
     }

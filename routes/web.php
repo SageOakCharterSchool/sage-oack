@@ -88,6 +88,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::get('/table-def/clone-tables','cloneTables');
         Route::post('/table-def/clone-tables-store','cloneTablesStore');
         Route::post('/table-def/reset-tables-info','resetTablesInfo');
+        Route::post('/table-def/reset-consolidated','resetConsolidated');
         Route::post('/table-def/store','store');
         Route::post('/table-def/upload','uploadFiles');
         Route::get('/table-def/{tablefield}/edit','edit');

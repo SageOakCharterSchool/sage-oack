@@ -7,6 +7,7 @@
             @include("layouts.includes.admin._messages")
             @include("admin.tables-fields._clone-tables")
             @include("admin.tables-fields._reset-tables")
+            @include("admin.tables-fields._reset-consolidate")
 
         </div>
     </div>
