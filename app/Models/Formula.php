@@ -446,9 +446,11 @@ class Formula extends Model
                 $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
                 //dd($currentRow);
                 $consolidatedRow = $tempTableModel->where("student_id", $currentRow['student_id'])->first();
+                if ($consolidatedRow) {
+                    return (float)$consolidatedRow->{trim($tmp[1])};
+                }
                 //var_dump($consolidatedRow->{trim($tmp[1])});
                 //dd($consolidatedRow[$consolidatedFieldsFlipped[trim($tmp[1])]]);
-                return (float)$consolidatedRow->{trim($tmp[1])};
             }
             return null;
         }
