@@ -16,6 +16,7 @@ use App\Models\Consolidate3;
 use App\Models\ConsolidateMapping;
 use App\Models\FileUploads;
 use App\Models\Formula;
+use App\Models\MasterTables;
 use App\Models\MultiTableFields;
 use App\Models\StudentAccounts;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
@@ -31,12 +32,47 @@ class TestController extends Controller
         }
     }
 
+
+    public function testFormulas() {
+        exit;
+        $cycle = Cycle::getCurrentCycle();
+        $formulaId = 162;
+        $studentId = 9732038591;
+
+        $formulaInfo = Formula::where("id", $formulaId)->first();
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        $table = MasterTables::getTableId('i_ready_reading_boy_s');
+        //dd($table->id,$cycle->id,$studentId);
+        $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
+            ->where("cycle_id", $cycle->id)
+            ->where('table_id', $table->id)
+            ->where('student_id', $studentId)
+            ->groupBy('teacher_id', 'student_id')
+            // ->take(50)
+            ->first();
+            //dd($studentAccountRecord);
+        if (!$studentAccountRecord)  {
+            die("No records");
+        }
+        $data = [];
+        $data['cycle_id'] = $cycle->id;
+        $data['teacher_id'] = $studentAccountRecord->teacher_id;
+        $data['student_id'] = $studentAccountRecord->student_id;
+        //dd($data);
+        //dd($formulaInfo);
+        $result = Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data);
+        dd($result);
+    }
     public function testMe(Request $request) {
         //exit();
+        //test formulas
+        $this->testFormulas();
+        exit;
+
         // get consolidated values based on formula
         $cycle = Cycle::getCurrentCycle();
         $studentId = 1005195734;
-        $formulaName = "Color CAASPP Math";
+        $formulaName = "Subtract column Y-S";
         $result = Formula::getConsolidatedValues($formulaName, $studentId,$cycle);
         dd($result);
 
