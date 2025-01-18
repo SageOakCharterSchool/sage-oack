@@ -35,6 +35,8 @@ class TestController extends Controller
 
     public function testFormulas() {
         exit;
+        ConsolidateMapping::buildConsolidated();
+        exit;
         $cycle = Cycle::getCurrentCycle();
         $formulaId = 162;
         $studentId = 9732038591;

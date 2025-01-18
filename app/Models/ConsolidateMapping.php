@@ -152,6 +152,7 @@ class ConsolidateMapping extends Model
             ->where("cycle_id", $cycle->id)
             ->where('table_id', $table->id)
             // ->where('student_id', 5377850897)
+            //->where('student_id', 9732038591)
             ->groupBy('teacher_id', 'student_id')
             // ->take(50)
             ->get();
@@ -160,6 +161,9 @@ class ConsolidateMapping extends Model
             $data['cycle_id'] = $cycle->id;
             $data['teacher_id'] = $studentAccountRecord->teacher_id;
             $data['student_id'] = $studentAccountRecord->student_id;
+            $consolidatedRow = $tempTableModel->where("cycle_id", $cycle->id)
+                    ->where('student_id', $studentAccountRecord->student_id)
+                    ->first();
             foreach ($fields as $field) {
                 $data[$field->column_name] = null;
                 if ($field->field_source && $field->field_source != 0) {
@@ -168,6 +172,7 @@ class ConsolidateMapping extends Model
                     if (isset($fieldInfo[1])) {
                         $column = $fieldInfo[1];
                     }
+                    //var_dump($fieldInfo,$column);
                     $values = MultiTableFields::where("cycle_id", $cycle->id)
                         ->where('student_id', $studentAccountRecord->student_id)
                         ->where("table_id", $field->table_source)
@@ -176,14 +181,25 @@ class ConsolidateMapping extends Model
                     foreach ($values as $value) {
                         //dd($value);
                         $data[$field->column_name] .= $value->field_value . "\r";
+                        if (!$consolidatedRow) {
+                            $consolidatedRow = $tempTableModel->create($data);
+                        } else {
+                            $consolidatedRow->{$field->column_name} .= $value->field_value . "\r";
+                            $consolidatedRow->save();
+                        }
                     }
                 }
                 if ($field->formula_id) {
+                    if (!$consolidatedRow) {
+                        $consolidatedRow = $tempTableModel->create($data);
+                    }
                     $result = Formula::formulaParsing($field->formula_id,$formulasInfo[$field->formula_id],$studentAccountRecord,$cycle,$data);
-                    $data[$field->column_name] .= $result . "\r";
+                    //$data[$field->column_name] .= $result . "\r";
+                    $consolidatedRow->{$field->column_name} .= $result . "\r";
+                    $consolidatedRow->save();
                 }
             }
-            $tempTableModel->create($data);
+
             //$tempTableModel->save();
         }
         //dd($rows);
