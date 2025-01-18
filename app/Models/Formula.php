@@ -272,8 +272,10 @@ class Formula extends Model
             }
             return null;
         }
+        //dd($formulaInfo);
         if (
             Str::contains(strtolower($formulaInfo->formula_name), 'substract') ||
+            Str::contains(strtolower($formulaInfo->formula_name), 'subtract') ||
             Str::contains(strtolower($formulaInfo->formula_name), 'add') ||
             Str::contains(strtolower($formulaInfo->formula_name), 'multiply') ||
             Str::contains(strtolower($formulaInfo->formula_name), 'dividedby')
@@ -282,15 +284,17 @@ class Formula extends Model
             $formula = self::replaceChars($formulaInfo->formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
-
+            //dd($values);
             $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow);
+            //var_dump($value1);
             $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow);
+            //var_dump($value3);
             //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
+            $equivalences = Consolidate3::columnACADEquivalences();
+            //dd($equivalences);
 
-            $return = 0;
-            if (isset($equivalences[$value1]) && isset($equivalences[$value1])) {
-                $return = $this->performFormulaOperation($values, $value1, $value3, $currentRow, $formulaInfo);
-            }
+            $return = $this->performFormulaOperation($values, $value1, $value3, $currentRow, $formulaInfo);
+            //dd($value1, $value3,$return);
             //dd($values,$value1,$equivalences, $row->student_id,$return);
             return $return;
         }
@@ -316,6 +320,7 @@ class Formula extends Model
 
     protected function performFormulaOperation($values, $value1, $value2, $currentRow, $formulaInfo)
     {
+        //dd($values,$value1,$value2);
         if (!(is_numeric($value1) && is_numeric($value2))) {
             Log::info($formulaInfo->formula_name + ' Studemt id: ' + $currentRow['student_id'] . " -> No numeric values for operation ");
             return -999;
@@ -423,16 +428,33 @@ class Formula extends Model
             return -992;
         }
         $table1Field1 = explode("|", $side1[2]); // field/table
+        $values[0] = str_replace("{","",$values[0]);
+        $values[0] = str_replace("}","",$values[0]);
+        $tmp = explode('->', $values[0]);
+        //var_dump($tmp);
+        //dd($table1Field1,$currentRow,$values,$side1);
         //var_dump($formulaInfo->formula_name,$values,$side1,$currentRow['student_id']);
         if ($table1Field1[1] == 999) {
             $consolidatedFields = $this->getConsolidatedFields($cycle);
-            if (isset($currentRow[$consolidatedFields[$keys1[0]]])) {
-                return $currentRow[$consolidatedFields[$keys1[0]]];
+            $consolidatedFieldsFlipped = array_flip($consolidatedFields);
+            //dd($consolidatedFieldsFlipped,$tmp);
+            if (isset($consolidatedFieldsFlipped[trim($tmp[1])])) {
+                $tempTableName = "consolidated_cycle_" . $cycle->id;
+                if (!Schema::hasTable($tempTableName)) {
+                    return 0;
+                }
+                $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+                //dd($currentRow);
+                $consolidatedRow = $tempTableModel->where("student_id", $currentRow['student_id'])->first();
+                //var_dump($consolidatedRow->{trim($tmp[1])});
+                //dd($consolidatedRow[$consolidatedFieldsFlipped[trim($tmp[1])]]);
+                return (float)$consolidatedRow->{trim($tmp[1])};
             }
             return null;
         }
-        $tmp = explode('->', $values[0]);
+
         //dd($values,$side1,$table1Field1,$tmp[1]);
+        //dd($tmp);
         if (!isset($tmp[1])) {
             Log::info('Error in formula... ' . $formulaInfo . " Student Id:" . $currentRow['student_id']);
             return -993;
