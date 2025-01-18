@@ -151,7 +151,7 @@ class ConsolidateMapping extends Model
         $studentAccountRecords = MultiTableFields::select('teacher_id', 'student_id')
             ->where("cycle_id", $cycle->id)
             ->where('table_id', $table->id)
-            // ->where('student_id', 5377850897)
+            ->where('student_id', '>', 0)
             //->where('student_id', 9732038591)
             ->groupBy('teacher_id', 'student_id')
             // ->take(50)
