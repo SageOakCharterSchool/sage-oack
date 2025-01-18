@@ -322,7 +322,7 @@ class Formula extends Model
     {
         //dd($values,$value1,$value2);
         if (!(is_numeric($value1) && is_numeric($value2))) {
-            Log::info($formulaInfo->formula_name + ' Studemt id: ' + $currentRow['student_id'] . " -> No numeric values for operation ");
+            Log::info($formulaInfo->formula_name . ' Studemt id: ' . $currentRow['student_id'] . " -> No numeric values for operation ");
             return -999;
         }
         if (trim($values[2]) == "{+}") {
