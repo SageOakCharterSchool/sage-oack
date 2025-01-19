@@ -66,7 +66,7 @@ class ConsolidateMappingController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create(): View
+    public function create()
     {
         $cycle = Cycle::getCurrentCycle();
         $consolidateMapping = new ConsolidateMapping();
@@ -109,7 +109,7 @@ class ConsolidateMappingController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show($id): View
+    public function show($id)
     {
         $cycle = Cycle::getCurrentCycle();
         $consolidateMapping = ConsolidateMapping::where('id', $id)
@@ -122,7 +122,7 @@ class ConsolidateMappingController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit($id): View
+    public function edit($id)
     {
         $cycle = Cycle::getCurrentCycle();
         $consolidateMapping = ConsolidateMapping::where('id', $id)
