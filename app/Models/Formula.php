@@ -191,6 +191,9 @@ class Formula extends Model
                 $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 //dd($values, $value1, $value3, $row->student_id);
+                if ($value1 = -876 ) {
+                    return "";
+                }
                 if ($value1 == "01" || $value1 == "1") {
                     return $value3;
                 }
@@ -210,6 +213,9 @@ class Formula extends Model
                 $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 //dd($values,$value1, $value3,$row->student_id,$tmp);
+                if ($value1 = -876 ) {
+                    return "";
+                }
                 if ($value1 == "02" || $value1 == "2") {
                     return $value3;
                 }
@@ -288,18 +294,16 @@ class Formula extends Model
             //dd($values,$tmp0);
             $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[0]), trim($values[1]), $cycle, $row, $currentRow);
             $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow);
-            //dd($value1, $value3);
+
             //var_dump($formulaInfo->id,$value1,$value3);
-            //die('');
             //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
-            if ($formulaInfo->id == 162) {
-                //dd($currentRow, $formulaInfo, $formula, $values, $value1, $value3);
-            }
 
             $equivalences = Consolidate3::columnACADEquivalences();
-            //dd($equivalences);
-
-            $return = $this->performFormulaOperation($values, $value1, $value3, $currentRow, $formulaInfo);
+            if ($value1 = -876 || $value3 = -876) {
+                $return = "";
+            } else {
+                $return = $this->performFormulaOperation($values, $value1, $value3, $currentRow, $formulaInfo);
+            }
             //dd($value1, $value3,$return);
             //dd($values,$value1,$equivalences, $row->student_id,$return);
             return $return;
@@ -450,7 +454,7 @@ class Formula extends Model
                 $query->where('row_number', $rowNumber);
             }
             $result = $query->first();
-            $value = 0;
+            $value = -876;
             if ($result) {
                 $value = $result->field_value;
             }
@@ -478,7 +482,7 @@ class Formula extends Model
                 if (isset($consolidatedFieldsFlipped[trim($tmp[1])])) {
                     $tempTableName = "consolidated_cycle_" . $cycle->id;
                     if (!Schema::hasTable($tempTableName)) {
-                        return 0;
+                        return -876;
                     }
                     $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
                     //var_dump($currentRow);
@@ -486,6 +490,10 @@ class Formula extends Model
                     $consolidatedRow = $tempTableModel->where("student_id", $currentRow['student_id'])->first();
                     //dd($consolidatedRow);
                     if ($consolidatedRow) {
+                        if (is_null($consolidatedRow->{trim($tmp[1])}))
+                        {
+                            return -876;
+                        }
                         return (float)$consolidatedRow->{trim($tmp[1])};
                     } else {
                         return -876;
