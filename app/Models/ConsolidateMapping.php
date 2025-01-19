@@ -253,13 +253,17 @@ class ConsolidateMapping extends Model
             $overrideCycle = null;
             $cycle = Cycle::getCurrentCycle();
         } else {
-            $cycle = Cycle::getCyclesById($cycleId);
+            if (!$cycleId) {
+                $cycle = Cycle::getCurrentCycle();
+            } else {
+                $cycle = Cycle::getCyclesById($cycleId);
+            }
         }
 
         $sections = Section::getSectionsKeyedById();
         $cycles = Cycle::getAllCycles();
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
-        dd($cycle);
+        //dd($cycle);
         $reportsList = Report::where('cycle_id',$cycle->id)->pluck('report_name','id')->all();
         //dd($consolidateGeneration);
         if ($consolidateGeneration->status > 1) {
