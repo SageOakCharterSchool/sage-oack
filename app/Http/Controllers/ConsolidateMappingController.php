@@ -179,14 +179,15 @@ class ConsolidateMappingController extends Controller
     public function consolidatedViewCSV(Request $request, $cycleId=null, $sectionId=null, $overrideCycle = null)
     {
 
-        $this->consolidatedView($request, $sectionId,$overrideCycle = null, 'CSV');
+        $this->consolidatedView($request, $cycleId, $sectionId,$overrideCycle = null, 'CSV');
     }
     public function consolidatedViewExcel(Request $request, $cycleId=null, $sectionId=null, $overrideCycle = null)
     {
-        $this->consolidatedView($request, $sectionId,$overrideCycle = null, 'EXCEL');
+        $this->consolidatedView($request, $cycleId, $sectionId,$overrideCycle = null, 'EXCEL');
     }
     public function consolidatedView(Request $request, $cycleId=null, $sectionId=null, $overrideCycle = null, $exportFormat = null)
     {
+
         //dd($request, $cycleId, $sectionId, $overrideCycle, $exportFormat);
         if (!$sectionId) {
             $sectionId = 0;
@@ -211,6 +212,7 @@ class ConsolidateMappingController extends Controller
         if ($rows->isEmpty()) {
             session()->flash('error-message', 'No Data for that cycle ');
         }
+
         if (!$exportFormat) {
             //dd($sections);
             return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'consolidatedBasicFields','rows', 'cycles','overrideCycle','sections','sectionId','exportFormat','reportsList','cycle'));
