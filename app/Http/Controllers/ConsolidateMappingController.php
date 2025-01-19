@@ -185,9 +185,9 @@ class ConsolidateMappingController extends Controller
     {
         $this->consolidatedView($request, $sectionId,$overrideCycle = null, 'EXCEL');
     }
-    public function consolidatedView(Request $request, $cycleId, $sectionId=null, $overrideCycle = null, $exportFormat = null)
+    public function consolidatedView(Request $request, $cycleId=null, $sectionId=null, $overrideCycle = null, $exportFormat = null)
     {
-        //dd($request, $sectionId, $overrideCycle, $exportFormat);
+        //dd($request, $cycleId, $sectionId, $overrideCycle, $exportFormat);
         if (!$sectionId) {
             $sectionId = 0;
         }
@@ -195,7 +195,7 @@ class ConsolidateMappingController extends Controller
             $cycle = Cycle::getCurrentCycle();
             $cycleId = $cycle->id;
         } else {
-            $cycle = Cycle::getCurrentCycle();
+            $cycle = Cycle::getCyclesById($cycleId);
         }
         //dd($cycleId,$sectionId);
         $return = ConsolidateMapping::generateReport($request,$sectionId, $cycleId,  $overrideCycle, $exportFormat);
@@ -213,7 +213,7 @@ class ConsolidateMappingController extends Controller
         }
         if (!$exportFormat) {
             //dd($sections);
-            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'consolidatedBasicFields','rows', 'cycles','overrideCycle','sections','sectionId','exportFormat','reportsList'));
+            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'consolidatedBasicFields','rows', 'cycles','overrideCycle','sections','sectionId','exportFormat','reportsList','cycle'));
         } elseif ($exportFormat == "CSV") {
             $csvRows = ConsolidateMapping::generateCSV($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId);
 

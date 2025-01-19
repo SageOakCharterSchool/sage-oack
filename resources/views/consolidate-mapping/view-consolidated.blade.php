@@ -26,9 +26,9 @@
                     </div>
                     @if ($overrideCycle)
                     <div class="alert alert-info m-3" role="alert">
-                        @foreach ($cycles as $cycle)
-                            @if ($cycle->id == $overrideCycle)
-                                Overriding current cycle with {{ $cycle->cycle_name }}
+                        @foreach ($cycles as $cycleRow)
+                            @if ($cycleRow->id == $overrideCycle)
+                                Overriding current cycle with {{ $cycleRow->cycle_name }}
                             @endif
                         @endforeach
                     </div>
@@ -42,9 +42,9 @@
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="/admin/consolidate-view/{{App\Models\Cycle::getCurrentCycle()->id}}/{{$sectionId??0}}">Current
                                             Cycle</a></li>
-                                    @foreach ($cycles as $cycle)
+                                    @foreach ($cycles as $cycleRow)
                                         <li><a class="dropdown-item"
-                                                href="/admin/consolidate-view/{{ $cycle->id }}/{{$sectionId??0}}">{{ $cycle->cycle_name }}</a>
+                                                href="/admin/consolidate-view/{{ $cycleRow->id }}/{{$sectionId??0}}">{{ $cycleRow->cycle_name }}</a>
                                         </li>
                                     @endforeach
                                 </ul>
@@ -53,9 +53,9 @@
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="/admin/consolidate-view-excel/{{App\Models\Cycle::getCurrentCycle()->id}}/{{$sectionId??0}}">Current
                                             Cycle</a></li>
-                                    @foreach ($cycles as $cycle)
+                                    @foreach ($cycles as $cycleRow)
                                         <li><a class="dropdown-item"
-                                                href="/admin/consolidate-view-excel/{{$cycle->id}}/{{$sectionId??0}}">{{ $cycle->cycle_name }}</a>
+                                                href="/admin/consolidate-view-excel/{{$cycleRow->id}}/{{$sectionId??0}}">{{ $cycleRow->cycle_name }}</a>
                                         </li>
                                     @endforeach
                                 </ul>
@@ -64,9 +64,9 @@
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="/admin/consolidate-view-csv/{{App\Models\Cycle::getCurrentCycle()->id}}/{{$sectionId??0}}">Current
                                             Cycle</a></li>
-                                    @foreach ($cycles as $cycle)
+                                    @foreach ($cycles as $cycleRow)
                                         <li><a class="dropdown-item"
-                                                href="/admin/consolidate-view-csv/{{ $cycle->id }}/{{$sectionId??0}}">{{ $cycle->cycle_name }}</a>
+                                                href="/admin/consolidate-view-csv/{{ $cycleRow->id }}/{{$sectionId??0}}">{{ $cycleRow->cycle_name }}</a>
                                         </li>
                                     @endforeach
                                 </ul>
@@ -88,19 +88,19 @@
                                 <ul class="nav nav-pills m-1 ">
                                     <li class="nav-item">
                                         @if (!$sectionId || $sectionId==0 )
-                                            <a class="nav-link active " aria-current="page" href="/admin/consolidate-view/0">General</a>
+                                            <a class="nav-link active " aria-current="page" href="/admin/consolidate-view/{{$cycle->id}}/0">General</a>
                                         @else
-                                            <a class="nav-link " aria-current="page" href="/admin/consolidate-view/0">General</a>
+                                            <a class="nav-link " aria-current="page" href="/admin/consolidate-view/{{$cycle->id}}/0">General</a>
                                         @endif
                                     </li>
                                     @foreach ($sections as $k => $section)
                                         @if ($k == $sectionId)
                                         <li class="nav-item" style="color: {{$section->font_color}} !important;background-color: {{$section->color}};!important">
-                                            <a class="nav-link " style="color: {{$section->font_color}} !important;" href="/admin/consolidate-view/{{$section->id}}">{{$section->section}}</a>
+                                            <a class="nav-link " style="color: {{$section->font_color}} !important;" href="/admin/consolidate-view/{{$cycle->id}}/{{$section->id}}">{{$section->section}}</a>
                                         </li>
                                         @else
                                         <li class="nav-item" >
-                                            <a class="nav-link" href="/admin/consolidate-view/{{$section->id}}">{{$section->section}}</a>
+                                            <a class="nav-link" href="/admin/consolidate-view/{{$cycle->id}}/{{$section->id}}">{{$section->section}}</a>
                                         </li>
                                         @endif
                                     @endforeach
