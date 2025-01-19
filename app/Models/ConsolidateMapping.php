@@ -259,6 +259,7 @@ class ConsolidateMapping extends Model
         $sections = Section::getSectionsKeyedById();
         $cycles = Cycle::getAllCycles();
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
+        dd($cycle);
         $reportsList = Report::where('cycle_id',$cycle->id)->pluck('report_name','id')->all();
         //dd($consolidateGeneration);
         if ($consolidateGeneration->status > 1) {
