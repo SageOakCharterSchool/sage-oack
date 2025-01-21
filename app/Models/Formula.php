@@ -191,7 +191,7 @@ class Formula extends Model
                 $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 //dd($values, $value1, $value3, $row->student_id);
-                if ($value1 = -876 ) {
+                if ($value1 == -876 ) {
                     return "";
                 }
                 if ($value1 == "01" || $value1 == "1") {
@@ -213,7 +213,7 @@ class Formula extends Model
                 $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 //dd($values,$value1, $value3,$row->student_id,$tmp);
-                if ($value1 = -876 ) {
+                if ($value1 == -876 ) {
                     return "";
                 }
                 if ($value1 == "02" || $value1 == "2") {
