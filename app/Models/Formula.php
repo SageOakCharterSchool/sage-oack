@@ -299,7 +299,7 @@ class Formula extends Model
             //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
 
             $equivalences = Consolidate3::columnACADEquivalences();
-            if ($value1 = -876 || $value3 = -876) {
+            if ($value1 == -876 || $value3 == -876) {
                 $return = "";
             } else {
                 $return = $this->performFormulaOperation($values, $value1, $value3, $currentRow, $formulaInfo);
