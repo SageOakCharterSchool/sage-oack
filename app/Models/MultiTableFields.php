@@ -179,7 +179,7 @@ class MultiTableFields extends Model
             Log::info($sql . " executed ");
             echo $sql . "\r\n";
             // Add addtional column if you watch
-            //$this->where('cycle_id', $oldCycle)->delete();
+            $this->where('cycle_id', $oldCycle)->delete();
             die("Duplicate Table $backupTableName completed");
         } else {
             die("Table $backupTableName already exists");
