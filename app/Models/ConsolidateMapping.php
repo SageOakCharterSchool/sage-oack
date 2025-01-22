@@ -59,7 +59,8 @@ class ConsolidateMapping extends Model
         $cycle = Cycle::getCurrentCycle();
         $sql = "SELECT tables_mappings.id,tables_mappings.table_id, concat(master_tables.table_alias, '-> ',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
             where tables_mappings.cycle_id = ?
-            ORDER BY master_tables.table_name, tables_mappings.id";
+            ORDER BY master_tables.table_name ";
+            //ORDER BY master_tables.table_name, tables_mappings.id";
         $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         return $fieldsToSelect;
     }

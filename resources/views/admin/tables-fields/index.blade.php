@@ -13,7 +13,7 @@
             <div class="card">
                 <div class="card-header">
                     <h4>Tables
-                        {{-- <a class="btn btn-warning btn-sm float-end" href="{{ url('admin/table-def/create') }}">Add Table</a> --}}
+                        <a class="btn btn-warning btn-sm float-end" href="{{ url('admin/table-def/create') }}">Add Table</a>
                     </h4>
                 </div>
                 <div class="card-body">

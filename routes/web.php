@@ -82,7 +82,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     // Tables Definition
     Route::controller(TablesDefinitionController::class)->group(function() {
         Route::get('/table-def','index');
-        // Route::get('/table-def/create','create');
+        Route::get('/table-def/create','create');
         Route::get('/table-def/build-formulas/{tableId}','buildFormulas');
         Route::post('/table-def/build-formulas-store/{tableId}','buildFormulasStore');
         Route::get('/table-def/clone-tables','cloneTables');

@@ -15,9 +15,10 @@ use App\Models\MasterTables;
 use App\Models\MultiTableFields;
 use App\Models\Report;
 use App\Models\StudentAccounts;
+use App\Models\TableAlias;
 use App\Models\TablesMapping;
 use App\Models\TeacherStudent;
-
+use App\Rules\UniqueTableAlias;
 
 class TablesDefinitionController extends Controller
 {
@@ -85,15 +86,21 @@ class TablesDefinitionController extends Controller
 
     public function store(Request $request) {
         $this->validate($request, [
-            'table_name' => 'required|max:55',
+            'table_name' => ['required','max:55',new UniqueTableAlias($request->table_name)],
         ]);
         $cycle =  Cycle::getCurrentCycle();
         $data = [
             'cycle_id' => $cycle->id,
             'table_name' => $request->table_name,
+            'table_alias' => $request->table_name,
             'created_by' => \Auth::user()->id,
         ];
         MasterTables::create($data);
+        TableAlias::create([
+            'table_name' => $request->table_name,
+            'table_alias' => $request->table_name,
+            'created_by' => \Auth::user()->id,
+        ]);
         LogActivity::addToLog('store');
         return redirect('/admin/table-def')->with('message','Table created succesfully');
     }
