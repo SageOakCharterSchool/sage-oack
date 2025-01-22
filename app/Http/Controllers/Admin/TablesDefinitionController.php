@@ -45,6 +45,7 @@ class TablesDefinitionController extends Controller
         $clonedFormulas = Formula::cloneFormulaIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables);
         ConsolidateMapping::cloneConsolidateMappingIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables, $clonedFormulas);
         Report::cloneReportsIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables, $clonedFormulas);
+        MultiTableFields::backupTableWithNewCycle($request->cycle_from, $request->cycle_to);
         return redirect('/admin/table-def')->with('message','Tables clonned succesfully');
     }
 
