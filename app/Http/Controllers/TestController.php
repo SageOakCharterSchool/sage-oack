@@ -35,11 +35,12 @@ class TestController extends Controller
 
     public function testFormulas() {
         exit;
-        ConsolidateMapping::buildConsolidated();
-        exit;
+        //ConsolidateMapping::buildConsolidated();
+        //exit;
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 162;
-        $studentId = 9732038591;
+        //$formulaId = 162;
+        $formulaId = 158;
+        $studentId = 9684891325;
 
         $formulaInfo = Formula::where("id", $formulaId)->first();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();

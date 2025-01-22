@@ -12,6 +12,7 @@ use App\Models\Cycle;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 
 class MultiTableFields extends Model
 {
@@ -153,5 +154,36 @@ class MultiTableFields extends Model
             //dd(\DB::getQueryLog());
             //dd($rows);
         return $rows;
+    }
+
+    protected function backupTableWithNewCycle($oldCycle=null, $newCycle=null) {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
+        if (!$oldCycle) {
+            die("No old cycle provided");
+        }
+        if (!$newCycle) {
+            die("No new cycle provided");
+        }
+        $backupTableName = "multi_table_fields_" . $oldCycle;
+        if (!Schema::hasTable($backupTableName)) { // make sure table does not exists already
+            // creates table structure
+            $db = \DB::connection();
+            $sql = 'CREATE TABLE ' . $backupTableName . ' LIKE ' . $this->table;
+            $db->statement($sql);
+            Log::info($sql . " executed ");
+            echo $sql . "\r\n";
+            //inserts table data
+            $sql = 'INSERT IGNORE INTO ' . $backupTableName . ' SELECT * FROM ' . $this->table . ' where cycle_id = ' . $oldCycle;
+            $db->statement($sql);
+            Log::info($sql . " executed ");
+            echo $sql . "\r\n";
+            // Add addtional column if you watch
+            $this->where('cycle_id', $oldCycle)->delete();
+            die("Duplicate Table $backupTableName completed");
+        } else {
+            die("Table $backupTableName already exists");
+        }
+
     }
 }
