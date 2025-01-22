@@ -242,8 +242,12 @@ class Formula extends Model
             //dd($values,$equivalences,$value1);
 
             $return = 0;
-            if (isset($equivalences[$value1])) {
+            if ($value1 == -876 ) {
+                $return = "";
+            } else if (isset($equivalences[$value1])) {
                 $return = $equivalences[$value1];
+            } else {
+                return "";
             }
             //dd($values,$value1,$equivalences, $row->student_id,$return);
             return $return;
@@ -443,7 +447,7 @@ class Formula extends Model
             $values[0] = str_replace("{", "", $values[0]);
             $values[0] = str_replace("}", "", $values[0]);
             $tmp = explode('->', $values[0]);
-            //dd($tmp);
+            //dd($tmp,$table1Field1[1]);
             $column1 = trim($tmp[1]);
             $studId = $row->student_id;
             $query = MultiTableFields::where("cycle_id", $cycle->id)
@@ -454,6 +458,7 @@ class Formula extends Model
                 $query->where('row_number', $rowNumber);
             }
             $result = $query->first();
+            //dd($result);
             $value = -876;
             if ($result) {
                 $value = $result->field_value;
