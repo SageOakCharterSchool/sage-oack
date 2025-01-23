@@ -114,29 +114,17 @@ class ConsolidateMapping extends Model
         $cycle = Cycle::getCurrentCycle();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
         // step 1: create temporary table
+
         $tempTableName = "consolidated_cycle_" . $cycle->id;
+
         $this->tablesUsed = [];
         $this->formulasUsed = [];
-        Schema::dropIfExists($tempTableName);
-
-        $result = Schema::create($tempTableName, function (Blueprint $table) use ($fields) {
-            $table->id();
-            $table->integer('cycle_id')->index()->comment('cycle id');;
-            $table->integer('teacher_id')->index()->comment('teacher id');;
-            $table->string('student_id', 55)->index()->comment('student id');
-            foreach ($fields as $field) {
-                $table->mediumText($field->column_name)->comment($field->column_description)->nullable();
-                if ($field->table_source) {
-                    $fieldInfo = explode("->",$field->field_source);
-                    $this->tablesUsed[$field->table_source][] = $fieldInfo[1];
-                    //dd($row,$tablesUsed);
-                } else if ($field->formula_id) {
-                    $this->formulasUsed[$field->formula_id] = $field->formula_id;
-                }
-            }
-            $table->timestamps();
-        });
+        $valuesFromConsolidated3 = Consolidate3::generateCycleTables($cycle,$fields);
+        //dd($valuesFromConsolidated3);
+        $this->tablesUsed = $valuesFromConsolidated3['tablesUsed'];
+        $this->formulasUsed = $valuesFromConsolidated3['formulasUsed'];
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        Consolidate3sAttributes::generateCycleTables($cycle);
         $tablesInfo = [];
         foreach ($this->tablesUsed as $tableId => $fieldId) {
             $tablesInfo[$tableId] = MasterTables::where("id", $tableId)->first();
@@ -146,6 +134,7 @@ class ConsolidateMapping extends Model
         foreach ($this->formulasUsed as $formulaId) {
             $formulasInfo[$formulaId] = Formula::where("id", $formulaId)->first();
         }
+        //dd($formulasInfo);
         //dd($this->tablesUsed, $this->formulasUsed);
         // step 3: cycle thru student_account table
         $table = MasterTables::getTableId();
@@ -157,6 +146,7 @@ class ConsolidateMapping extends Model
             ->where('table_id', $table->id)
             ->where('student_id', '>', 0)
             //->where('student_id', 9732038591)
+            //->where('student_id', 1004707282)
             ->groupBy('teacher_id', 'student_id')
             // ->take(50)
             ->get();
@@ -193,11 +183,12 @@ class ConsolidateMapping extends Model
                         }
                     }
                 }
+                //var_dump($formulasInfo);
                 if ($field->formula_id) {
                     if (!$consolidatedRow) {
                         $consolidatedRow = $tempTableModel->create($data);
                     }
-                    $result = Formula::formulaParsing($field->formula_id,$formulasInfo[$field->formula_id],$studentAccountRecord,$cycle,$data);
+                    $result = Formula::formulaParsing($field->formula_id,$formulasInfo[$field->formula_id],$studentAccountRecord,$cycle,$data,$consolidatedRow,$field->column_name);
                     //$data[$field->column_name] .= $result . "\r";
                     $consolidatedRow->{$field->column_name} .= $result . "\r";
                     $consolidatedRow->save();

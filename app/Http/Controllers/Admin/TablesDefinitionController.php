@@ -63,7 +63,7 @@ class TablesDefinitionController extends Controller
             'reset_tables' => 'required',
         ]);
         MasterTables::resetTablesInfo();
-        return redirect('/admin/table-def/clone-tables')->with('message','Tables clonned succesfully');
+        return redirect('/admin/table-def/clone-tables')->with('message','Tables reseted succesfully');
 
     }
 
@@ -74,7 +74,7 @@ class TablesDefinitionController extends Controller
             'reset_consolidated' => 'required',
         ]);
         ConsolidateGeneration::resetTablesInfo();
-        return redirect('/admin/table-def/clone-tables')->with('message','Tables clonned succesfully');
+        return redirect('/admin/table-def/clone-tables')->with('message','Reset consolidated succesfully');
 
     }
 

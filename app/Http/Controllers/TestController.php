@@ -68,6 +68,8 @@ class TestController extends Controller
     }
     public function testMe(Request $request) {
         //exit();
+        ConsolidateMapping::buildConsolidated();
+        exit;
         //test formulas
         $this->testFormulas();
         exit;

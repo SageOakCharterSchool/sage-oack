@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ChrometrackingController;
+use App\Http\Controllers\Admin\EquivalenceController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\BuildReportController;
 use App\Http\Controllers\Admin\TablesFieldsDefinitionController;
@@ -151,6 +152,8 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     Route::resource('specialist-students', SpecialistStudentController::class);
     // Sections
     Route::resource('sections', SectionController::class);
+    // Equivalences
+    Route::resource('equivalences', EquivalenceController::class);
     // Sections
     Route::resource('resources', ResourceController::class);
     //

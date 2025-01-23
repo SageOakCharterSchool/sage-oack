@@ -63,7 +63,7 @@ class Formula extends Model
         //dd($rows);
     }
 
-    protected function formulaParsing($formulaId, $formulaInfo, $row, $cycle, $currentRow)
+    protected function formulaParsing($formulaId, $formulaInfo, $row, $cycle, $currentRow, $consolidatedRow, $field_column_name)
     {
         //var_dump($formulaInfo->id);
         //dd($formulaInfo);
@@ -191,7 +191,7 @@ class Formula extends Model
                 $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 //dd($values, $value1, $value3, $row->student_id);
-                if ($value1 == -876 ) {
+                if ($value1 == -876) {
                     return "";
                 }
                 if ($value1 == "01" || $value1 == "1") {
@@ -213,7 +213,7 @@ class Formula extends Model
                 $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 //dd($values,$value1, $value3,$row->student_id,$tmp);
-                if ($value1 == -876 ) {
+                if ($value1 == -876) {
                     return "";
                 }
                 if ($value1 == "02" || $value1 == "2") {
@@ -223,6 +223,53 @@ class Formula extends Model
             return null;
         }
 
+        if (str_contains($formulaInfo->formula, '{getEquivalences}')) {
+
+            //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+            $formula = self::replaceChars($formulaInfo->formula);
+
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow);
+            //$equivalences = Consolidate3::columnACADEquivalences();
+
+            //var_dump($values,$formulaInfo->id, $value1);
+            //echo "<br>";
+            //dd($values,$equivalences,$value1);
+            $equivalences = null;
+            $return = 0;
+            if ($value1 == -876 || $value1 == 0) {
+                $return = "";
+            } else {
+                $equivalences = Equivalences::where('equivalence', $value1)->first();
+                //dd($equivalences);
+                if (!$equivalences) {
+                    $return = "";
+                } else {
+                    $return = $equivalences->value;
+                    $tempTableName2 = "consolidate3s_attributes_" . $cycle->id;
+                    $tempTableModel2 = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName2);
+                    $dataAttributes = [
+                        'cycle_id' => $cycle->id,
+                        'student_id' => $row->student_id,
+                        'consolidate_id' => $consolidatedRow->id,
+                        'column_name' => $field_column_name,
+                        'formula_id' => $formulaInfo->id,
+                        'equivalence_id' => $equivalences->id,
+                        'field_value' => $equivalences->equivalence,
+                        'attribute_1' => $equivalences->color,
+                        'attribute_2' => null,
+                        'attribute_3' => null,
+                        'attribute_4' => null,
+                        'attribute_5' => null,
+                    ];
+                    $tempTableModel2->create($dataAttributes);
+                }
+            }
+
+            //dd($values,$value1,$equivalences, $row->student_id,$return);
+            return $return;
+        }
         if (
             $formulaInfo->formula_name == "Get iReady Math BOY Growth Equivalence" ||
             $formulaInfo->formula_name == "Get iReady Reading BOY Growth Equivalence" ||
@@ -242,7 +289,7 @@ class Formula extends Model
             //dd($values,$equivalences,$value1);
 
             $return = 0;
-            if ($value1 == -876 ) {
+            if ($value1 == -876) {
                 $return = "";
             } else if (isset($equivalences[$value1])) {
                 $return = $equivalences[$value1];
@@ -252,37 +299,7 @@ class Formula extends Model
             //dd($values,$value1,$equivalences, $row->student_id,$return);
             return $return;
         }
-        if (
-            $formulaInfo->formula_name == "Color CAASPP Math" ||
-            $formulaInfo->formula_name == "Color CAASPP Reading"
-        ) {
-            //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
-            $formula = self::replaceChars($formulaInfo->formula);
-            $formulaArray = explode(";", $formula);
 
-            // get the value of the formula base
-            $values = preg_split('/({[^}]*})/', $formulaArray[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
-            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
-            $formulaId = preg_split('/(~)/', $tmp0[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE)[2];
-            $formulaInfo = Formula::where("id", $formulaId)->first();
-            $result = trim(Formula::formulaParsing($formulaId, $formulaInfo, $row, $cycle, $currentRow));
-
-            //dd($formulaInfo,$formulaArray,$result);
-            unset($formulaArray[0]);
-            foreach ($formulaArray as $formula) {
-                if (trim($formula) == "") {
-                    continue;
-                }
-                $formula = trim($formula);
-                preg_match('/==(.*?)then/', $formula, $matches);
-                if (isset($matches[1])) {
-                    if ($result == $matches[1]) {
-                        return trim(substr($formula, strpos($formula, 'then') + 4));
-                    }
-                }
-            }
-            return null;
-        }
         //dd($formulaInfo);
         if (
             Str::contains(strtolower($formulaInfo->formula_name), 'substract') ||
@@ -465,7 +482,6 @@ class Formula extends Model
             }
             //dd($value);
             return $value;
-
         } else if (str_contains($formulaInfo->formula, '[~999|999~]{Consolidated')) {
             //var_dump($formulaInfo->formula_name,$values,$value1,$value2);
             // if (!isset($side1[2])) {
@@ -495,8 +511,7 @@ class Formula extends Model
                     $consolidatedRow = $tempTableModel->where("student_id", $currentRow['student_id'])->first();
                     //dd($consolidatedRow);
                     if ($consolidatedRow) {
-                        if (is_null($consolidatedRow->{trim($tmp[1])}))
-                        {
+                        if (is_null($consolidatedRow->{trim($tmp[1])})) {
                             return -876;
                         }
                         return (float)$consolidatedRow->{trim($tmp[1])};
@@ -655,7 +670,7 @@ class Formula extends Model
             if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id') {
                 continue;
             }
-            $siteVariables[$row->id] = [$row->column_name, $row->column_description,$row->section_id];
+            $siteVariables[$row->id] = [$row->column_name, $row->column_description, $row->section_id];
         }
         return $siteVariables;
     }
@@ -668,7 +683,7 @@ class Formula extends Model
             'column_f',
         ];
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)
-            ->whereIn('column_name',$basicFields)
+            ->whereIn('column_name', $basicFields)
             ->orderBy('screen_sort')
             ->get();
 
@@ -679,7 +694,7 @@ class Formula extends Model
             if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id') {
                 continue;
             }
-            $siteVariables[$row->id] = [$row->column_name, $row->column_description,$row->section_id];
+            $siteVariables[$row->id] = [$row->column_name, $row->column_description, $row->section_id];
         }
         return $siteVariables;
     }

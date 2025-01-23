@@ -26,6 +26,9 @@
                                 <a href="{{ route('sections.index') }}" class="btn btn-info btn-sm float-right"  data-placement="left">
                                   {{ __('View Sections') }}
                                 </a>
+                                <a href="{{ route('equivalences.index') }}" class="btn btn-warning btn-sm float-right"  data-placement="left">
+                                  {{ __('View Equivalences') }}
+                                </a>
                               </div>
                         </div>
                     </div>
