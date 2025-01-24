@@ -105,4 +105,18 @@ class MasterTables extends Model
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $tempTableModel->delete();
     }
+
+    protected function buildTablesList(): array
+    {
+        $cycle = Cycle::getCurrentCycle();
+        $tmpTablesList = MasterTables::where("cycle_id", $cycle->id)
+                            ->orderBy('table_name')
+                            ->get();
+        $tablesList = [];
+        foreach ($tmpTablesList as $row) {
+            //$siteVariables[] = "[~" . $row->id . "|" . $row->table_id . "~]{" . $row->field_name . "}";
+            $tablesList[$row->table_name] = $row->table_alias;
+        }
+        return $tablesList;
+    }
 }

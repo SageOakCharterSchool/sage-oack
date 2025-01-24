@@ -17,6 +17,7 @@
             {!! $errors->first('color', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
         </div>
         <input type="hidden" name="created_by" value="{{ \Auth::user()->id }}">
+        <input type="hidden" name="id" value="{{ $equivalence?->id }}">
 
     </div>
     <div class="col-md-12 mt20 mt-2">

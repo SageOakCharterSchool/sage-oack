@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Helpers\LogActivity;
+use App\Models\ConsolidateColor;
 use App\Models\ConsolidateGeneration;
 use App\Models\ConsolidateMapping;
 use App\Models\Cycle;
@@ -50,6 +51,7 @@ class TablesDefinitionController extends Controller
         ]);
         $clonedTables = MasterTables::cloneTablesIntoNewCycle($request->cycle_from, $request->cycle_to);
         $clonedFormulas = Formula::cloneFormulaIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables);
+        $cloneConsolidateColors = ConsolidateColor::cloneColorsIntoNewCycle($request->cycle_from, $request->cycle_to);
         ConsolidateMapping::cloneConsolidateMappingIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables, $clonedFormulas);
         Report::cloneReportsIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables, $clonedFormulas);
         MultiTableFields::backupTableWithNewCycle($request->cycle_from, $request->cycle_to);

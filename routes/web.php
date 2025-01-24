@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\ChrometrackingController;
 use App\Http\Controllers\Admin\EquivalenceController;
+use App\Http\Controllers\Admin\ConsolidateColorController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\BuildReportController;
 use App\Http\Controllers\Admin\TablesFieldsDefinitionController;
@@ -154,6 +155,9 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
     Route::resource('sections', SectionController::class);
     // Equivalences
     Route::resource('equivalences', EquivalenceController::class);
+    // Consolidate Colors
+    Route::resource('consolidate-colors', ConsolidateColorController::class);
+    Route::get('/consolidate-colors/create/{column?}', [ConsolidateColorController::class,'create']);
     // Sections
     Route::resource('resources', ResourceController::class);
     //

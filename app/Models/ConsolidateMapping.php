@@ -77,6 +77,27 @@ class ConsolidateMapping extends Model
         return $fieldsToSelect;
     }
 
+    protected function getOnlyConsolidatedTableFieldsWithColumn($column=null)
+    {
+        $cycle = Cycle::getCurrentCycle();
+        if (!$column) {
+            $sql = "SELECT column_name, concat('Consolidated -> ', column_name, ' -> ', column_description) as field_name FROM
+                consolidate_mappings
+                where consolidate_mappings.cycle_id = ?
+                ORDER BY consolidate_mappings.id";
+            $fieldsToSelect = \DB::select($sql, [$cycle->id]);
+        } else {
+            $sql = "SELECT column_name, concat('Consolidated -> ', column_name, ' -> ', column_description) as field_name FROM
+                consolidate_mappings
+                where consolidate_mappings.cycle_id = ?
+                and  consolidate_mappings.column_name = ?
+                ORDER BY consolidate_mappings.id";
+            $fieldsToSelect = \DB::select($sql, [$cycle->id,$column]);
+        }
+        //dd($fieldsToSelect);
+        return $fieldsToSelect;
+    }
+
     protected function buildDynamicModel() {
         $cycle = Cycle::getCurrentCycle();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
