@@ -217,6 +217,7 @@ $myValues['siteOperations'] = [
     '{getMultipleValues}:{place column name to return here}',
     '{getEquivalences}:{place column name to evaluate}',
     '{self}:{place column name to evaluate}',
+    '{concatenate}:{place column name to evaluate}{&}{place column name to evaluate}',
 ];
 
 return $myValues;
