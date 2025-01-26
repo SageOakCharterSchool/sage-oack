@@ -108,6 +108,7 @@ class TablesDefinitionController extends Controller
     }
 
     public function uploadFiles(Request $request) {
+
         //dd($request->all());
         $this->validate($request, [
             'file_to_upload' => 'required|mimes:csv|max:10000',

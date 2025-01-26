@@ -216,6 +216,11 @@
 
         function processUpload() {
 
+            $.ajaxSetup({
+                headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+            });
             if (!validateFieldsEntered()) {
                 return;
             }
@@ -271,6 +276,8 @@
                     });
                 },
                 error: function(request, status, error) {
+                    console.log(request);
+
                     $("#buttonsToProcess").show();
                     $("#waitMessage").hide();
                     var response = JSON.parse(request.responseText);

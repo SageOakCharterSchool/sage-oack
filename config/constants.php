@@ -219,5 +219,12 @@ $myValues['siteOperations'] = [
     '{self}:{place column name to evaluate}',
     '{concatenate}:{place column name to evaluate}{&}{place column name to evaluate}',
 ];
+$myValues['userTypes'] = [
+    'Student' => 0,
+    'Teacher' => 2,
+    'Specialist' => 4,
+    'Manager' => 3,
+    'Admin' => 1,
+];
 
 return $myValues;

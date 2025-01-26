@@ -115,6 +115,7 @@
                                                         <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Options</button>
                                                         <ul class="dropdown-menu">
                                                           <li><a class="dropdown-item" href="{{ route('consolidate-mappings.edit', $consolidateMapping->id) }}">{{ __('Edit') }}</a></li>
+                                                          <li><a class="dropdown-item" href="/admin/sections">{{ __('Sections') }}</a></li>
                                                           <li><a class="dropdown-item" href="/admin/consolidate-colors?column={{$consolidateMapping->column_name }}">{{ __('Colors') }}</a></li>
                                                           <li><hr class="dropdown-divider"></li>
                                                           <li><button class="dropdown-item" type="submit" onclick="event.preventDefault(); confirm('Are you sure to delete?') ? this.closest('form').submit() : false;">Delete</button></li>

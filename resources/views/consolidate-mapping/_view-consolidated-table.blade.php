@@ -1,4 +1,4 @@
-<table class="table table-striped table-hover">
+<table class="table table-striped table-hover-hold">
     <thead class="thead">
         <tr>
             @if (!$exportFormat)
@@ -46,11 +46,37 @@
                 @foreach ($consolidatedFields as $k => $field)
                     @if (!isset($consolidatedBasicFields[$k]))
                         @if (!$sectionId || $sectionId == 0)
-                            <td>{{ $row->{$field[0]} }}</td>
+                            @php
+                                $backgroundColor = "#ffffff";
+                                $color = "#000000";
+                                $cleanString = str_replace("\r", "", $row->{$field[0]});
+                                if (isset($consolidateColors[$field[0]][$cleanString])) {
+                                    $backgroundColor = $consolidateColors[$field[0]][$cleanString]['background_color'];
+                                    $color = $consolidateColors[$field[0]][$cleanString]['color'];
+                                }
+                            @endphp
+                            <td style="background:{{ $backgroundColor }} !important">
+                                <span style="color:{{ $color }} !important">
+                                {{ $row->{$field[0]} }}
+                                </span>
+                            </td>
                         @else
                             @if (isset($sections[$field[2]]))
                                 @if ($sectionId == $field[2])
-                                    <td>{{ $row->{$field[0]} }}</td>
+                                @php
+                                    $backgroundColor = "#ffffff";
+                                    $color = "#000000";
+                                    $cleanString = str_replace("\r", "", $row->{$field[2]});
+                                    if (isset($consolidateColors[$field[2]][$cleanString])) {
+                                        $backgroundColor = $consolidateColors[$field[2]][$cleanString]['background_color'];
+                                        $color = $consolidateColors[$field[2]][$cleanString]['color'];
+                                    }
+                                @endphp
+                                    <td style="background:{{ $backgroundColor }} !important">
+                                        <span style="color:{{ $color }} !important">
+                                        {{ $row->{$field[0]} }}
+                                        </span>
+                                    </td>
                                 @endif
                             @endif
                         @endif

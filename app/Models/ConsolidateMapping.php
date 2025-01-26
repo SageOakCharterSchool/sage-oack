@@ -37,7 +37,7 @@ class ConsolidateMapping extends Model
     {
         //dd($fieldId);
         $cycle = Cycle::getCurrentCycle();
-        $tmp = explode("->",$fieldId);
+        $tmp = explode("->", $fieldId);
         $tableId = $tmp[0] ?? 0;
         $column = $tmp[1] ?? '';
         if ($column == "None") {
@@ -46,7 +46,7 @@ class ConsolidateMapping extends Model
         $sql = "SELECT tables_mappings.id, concat(master_tables.table_alias, '-> ',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
             where tables_mappings.table_id = ? and tables_mappings.column = ? and tables_mappings.cycle_id = ?
             ORDER BY master_tables.table_name, tables_mappings.id ";
-        $rows = \DB::select($sql, [$tableId,$column,$cycle->id]);
+        $rows = \DB::select($sql, [$tableId, $column, $cycle->id]);
         if (!empty($rows)) {
             //dd($rows);
         }
@@ -60,7 +60,7 @@ class ConsolidateMapping extends Model
         $sql = "SELECT tables_mappings.id,tables_mappings.table_id, concat(master_tables.table_alias, '-> ',tables_mappings.column, ' -> ' , tables_mappings.column_title) as field_name FROM tables_mappings join master_tables ON master_tables.id = tables_mappings.table_id
             where tables_mappings.cycle_id = ?
             ORDER BY master_tables.table_name ";
-            //ORDER BY master_tables.table_name, tables_mappings.id";
+        //ORDER BY master_tables.table_name, tables_mappings.id";
         $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         return $fieldsToSelect;
     }
@@ -77,7 +77,7 @@ class ConsolidateMapping extends Model
         return $fieldsToSelect;
     }
 
-    protected function getOnlyConsolidatedTableFieldsWithColumn($column=null)
+    protected function getOnlyConsolidatedTableFieldsWithColumn($column = null)
     {
         $cycle = Cycle::getCurrentCycle();
         if (!$column) {
@@ -92,13 +92,14 @@ class ConsolidateMapping extends Model
                 where consolidate_mappings.cycle_id = ?
                 and  consolidate_mappings.column_name = ?
                 ORDER BY consolidate_mappings.id";
-            $fieldsToSelect = \DB::select($sql, [$cycle->id,$column]);
+            $fieldsToSelect = \DB::select($sql, [$cycle->id, $column]);
         }
         //dd($fieldsToSelect);
         return $fieldsToSelect;
     }
 
-    protected function buildDynamicModel() {
+    protected function buildDynamicModel()
+    {
         $cycle = Cycle::getCurrentCycle();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
         // step 1: create temporary table
@@ -115,7 +116,7 @@ class ConsolidateMapping extends Model
             foreach ($fields as $field) {
                 $table->mediumText($field->column_name)->comment($field->column_description)->nullable();
                 if ($field->table_source) {
-                    $fieldInfo = explode("->",$field->field_source);
+                    $fieldInfo = explode("->", $field->field_source);
                     $this->tablesUsed[$field->table_source][] = $fieldInfo[1];
                     //dd($row,$tablesUsed);
                 } else if ($field->formula_id) {
@@ -140,7 +141,7 @@ class ConsolidateMapping extends Model
 
         $this->tablesUsed = [];
         $this->formulasUsed = [];
-        $valuesFromConsolidated3 = Consolidate3::generateCycleTables($cycle,$fields);
+        $valuesFromConsolidated3 = Consolidate3::generateCycleTables($cycle, $fields);
         //dd($valuesFromConsolidated3);
         $this->tablesUsed = $valuesFromConsolidated3['tablesUsed'];
         $this->formulasUsed = $valuesFromConsolidated3['formulasUsed'];
@@ -177,12 +178,12 @@ class ConsolidateMapping extends Model
             $data['teacher_id'] = $studentAccountRecord->teacher_id;
             $data['student_id'] = $studentAccountRecord->student_id;
             $consolidatedRow = $tempTableModel->where("cycle_id", $cycle->id)
-                    ->where('student_id', $studentAccountRecord->student_id)
-                    ->first();
+                ->where('student_id', $studentAccountRecord->student_id)
+                ->first();
             foreach ($fields as $field) {
                 $data[$field->column_name] = null;
                 if ($field->field_source && $field->field_source != 0) {
-                    $fieldInfo = explode("->",$field->field_source);
+                    $fieldInfo = explode("->", $field->field_source);
                     $column = "";
                     if (isset($fieldInfo[1])) {
                         $column = $fieldInfo[1];
@@ -209,7 +210,7 @@ class ConsolidateMapping extends Model
                     if (!$consolidatedRow) {
                         $consolidatedRow = $tempTableModel->create($data);
                     }
-                    $result = Formula::formulaParsing($field->formula_id,$formulasInfo[$field->formula_id],$studentAccountRecord,$cycle,$data,$consolidatedRow,$field->column_name);
+                    $result = Formula::formulaParsing($field->formula_id, $formulasInfo[$field->formula_id], $studentAccountRecord, $cycle, $data, $consolidatedRow, $field->column_name);
                     //$data[$field->column_name] .= $result . "\r";
                     $consolidatedRow->{$field->column_name} .= $result . "\r";
                     $consolidatedRow->save();
@@ -221,26 +222,28 @@ class ConsolidateMapping extends Model
         //dd($rows);
     }
 
-    protected function updateColumnA() {
+    protected function updateColumnA()
+    {
         set_time_limit(0);
         ini_set('memory_limit', '-1');
         $cycle = Cycle::getCurrentCycle();
         $tempTableName = "consolidated_cycle_" . $cycle->id;
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $fields = $tempTableModel->where("cycle_id", $cycle->id)
-                    ->update(['column_A' => \DB::raw('`id`') ]);
+            ->update(['column_A' => \DB::raw('`id`')]);
     }
 
-    protected function cloneConsolidateMappingIntoNewCycle($cycleFrom, $cycleTo,$clonedTables,$clonedFormulas) {
-        $this->where("cycle_id",$cycleTo)->delete(); // remove all formulas for new cycle
-        $consolidateMappings = $this->where("cycle_id",$cycleFrom)
-                        ->get();
+    protected function cloneConsolidateMappingIntoNewCycle($cycleFrom, $cycleTo, $clonedTables, $clonedFormulas)
+    {
+        $this->where("cycle_id", $cycleTo)->delete(); // remove all formulas for new cycle
+        $consolidateMappings = $this->where("cycle_id", $cycleFrom)
+            ->get();
         foreach ($consolidateMappings as $consolidateMapping) {
             $newConsolidateMapping = $consolidateMapping->replicate();
             $newConsolidateMapping->cycle_id = $cycleTo;
-            if ($consolidateMapping->table_source && $consolidateMapping->table_source > 0 && $consolidateMapping->table_source != 999 ) {
+            if ($consolidateMapping->table_source && $consolidateMapping->table_source > 0 && $consolidateMapping->table_source != 999) {
                 $newConsolidateMapping->table_source = $clonedTables[$consolidateMapping->table_source];
-                $tmp = explode("->",$consolidateMapping->field_source);
+                $tmp = explode("->", $consolidateMapping->field_source);
                 $fieldSource = "";
                 if (!isset($tmp[1])) {
                     Log::info("field source -> " . $consolidateMapping);
@@ -258,10 +261,11 @@ class ConsolidateMapping extends Model
         }
     }
 
-    protected function generateReport($request, $sectionId=null,$cycleId, $overrideCycle = null, $exportFormat = null) {
+    protected function generateReport($request, $sectionId = null, $cycleId, $overrideCycle = null, $exportFormat = null)
+    {
         //dd($request, $sectionId, $overrideCycle, $exportFormat);
         set_time_limit(0);
-        ini_set('memory_limit','-1');
+        ini_set('memory_limit', '-1');
         if (!\Auth::user()->isAdmin()) {
             $overrideCycle = null;
             $cycle = Cycle::getCurrentCycle();
@@ -277,7 +281,7 @@ class ConsolidateMapping extends Model
         $cycles = Cycle::getAllCycles();
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
         //dd($cycle);
-        $reportsList = Report::where('cycle_id',$cycle->id)->pluck('report_name','id')->all();
+        $reportsList = Report::getReportList($cycle);
         //dd($consolidateGeneration);
         if ($consolidateGeneration->status > 1) {
             return Redirect::route('consolidate-mappings.index')
@@ -343,10 +347,11 @@ class ConsolidateMapping extends Model
             }
         }
 
-        return compact('rows','consolidatedFields','consolidatedBasicFields','cycles','sections','reportsList');
+        return compact('rows', 'consolidatedFields', 'consolidatedBasicFields', 'cycles', 'sections', 'reportsList');
     }
 
-    protected function generateCSV($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId) {
+    protected function generateCSV($rows, $consolidatedFields, $consolidatedBasicFields, $cycles, $sections, $sectionId)
+    {
         $fielMapping = [];
         $csvRows = [];
         $i = 1;
@@ -367,14 +372,13 @@ class ConsolidateMapping extends Model
                         }
                     }
                 }
-
             }
         }
         $i++;
         foreach ($rows as $row) {
             foreach ($consolidatedBasicFields as $consolidatedField) {
-                $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
-                $tmp = str_replace("\n","",$tmp);
+                $tmp = str_replace("\r", "", $row[$consolidatedField[0]]);
+                $tmp = str_replace("\n", "", $tmp);
                 $csvRows[$i][] = $tmp;
             }
             //dd($consolidatedFields,$consolidatedBasicFields);
@@ -383,14 +387,14 @@ class ConsolidateMapping extends Model
                 if (!isset($consolidatedBasicFields[$k])) {
                     if (!$sectionId || $sectionId == 0) {
                         //dd($k,$consolidatedField);
-                        $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
-                        $tmp = str_replace("\n","",$tmp);
+                        $tmp = str_replace("\r", "", $row[$consolidatedField[0]]);
+                        $tmp = str_replace("\n", "", $tmp);
                         $csvRows[$i][] = $tmp;
                     } else {
                         if (isset($sections[$consolidatedField[2]])) {
                             if ($sectionId == $consolidatedField[2]) {
-                                $tmp = str_replace("\r","",$row[$consolidatedField[0]]);
-                                $tmp = str_replace("\n","",$tmp);
+                                $tmp = str_replace("\r", "", $row[$consolidatedField[0]]);
+                                $tmp = str_replace("\n", "", $tmp);
                                 $csvRows[$i][] = $tmp;
                             }
                         }
@@ -402,7 +406,8 @@ class ConsolidateMapping extends Model
         return $csvRows;
     }
 
-    protected function generateExcel($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId) {
+    protected function generateExcel($rows, $consolidatedFields, $consolidatedBasicFields, $cycles, $sections, $sectionId, $consolidateColors)
+    {
         $spreadsheet = new Spreadsheet();
 
         // Set document properties
@@ -410,13 +415,13 @@ class ConsolidateMapping extends Model
             ->setTitle('SIP Report Consolidated');
 
         $i = "A";
-        $excelRow= 1;
+        $excelRow = 1;
         foreach ($sections as $section) {
             $spreadsheet->setActiveSheetIndex(0)
-                ->setCellValue($i.$excelRow, $section->section);
-            $spreadsheet->getActiveSheet()->getStyle($i.$excelRow)->getFill()
-            ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
-            ->getStartColor()->setARGB(str_replace("#",'',$section->color));
+                ->setCellValue($i . $excelRow, $section->section);
+            $spreadsheet->getActiveSheet()->getStyle($i . $excelRow)->getFill()
+                ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
+                ->getStartColor()->setARGB(str_replace("#", '', $section->color));
             $i++;
         }
 
@@ -424,28 +429,28 @@ class ConsolidateMapping extends Model
         $i = "A";
         foreach ($consolidatedBasicFields as $consolidatedField) {
             $spreadsheet->setActiveSheetIndex(0)
-                ->setCellValue($i.$excelRow, $consolidatedField[1]);
+                ->setCellValue($i . $excelRow, $consolidatedField[1]);
             $i++;
         }
         foreach ($consolidatedFields as $k => $consolidatedField) {
             if (!isset($consolidatedBasicFields[$k])) {
                 if (!$sectionId || $sectionId == 0) {
                     $spreadsheet->setActiveSheetIndex(0)
-                        ->setCellValue($i.$excelRow, $consolidatedField[1]);
+                        ->setCellValue($i . $excelRow, $consolidatedField[1]);
                     if (isset($sections[$consolidatedField[2]])) {
-                        $spreadsheet->getActiveSheet()->getStyle($i.$excelRow)->getFill()
-                                ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
-                                ->getStartColor()->setARGB(str_replace("#",'',$sections[$consolidatedField[2]]->color));
+                        $spreadsheet->getActiveSheet()->getStyle($i . $excelRow)->getFill()
+                            ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
+                            ->getStartColor()->setARGB(str_replace("#", '', $sections[$consolidatedField[2]]->color));
                     }
                     $i++;
                 } else {
                     if (isset($sections[$consolidatedField[2]])) {
                         if ($sectionId == $consolidatedField[2]) {
                             $spreadsheet->setActiveSheetIndex(0)
-                                ->setCellValue($i.$excelRow, $consolidatedField[1]);
-                            $spreadsheet->getActiveSheet()->getStyle($i.$excelRow)->getFill()
+                                ->setCellValue($i . $excelRow, $consolidatedField[1]);
+                            $spreadsheet->getActiveSheet()->getStyle($i . $excelRow)->getFill()
                                 ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
-                                ->getStartColor()->setARGB(str_replace("#",'',$sections[$consolidatedField[2]]->color));
+                                ->getStartColor()->setARGB(str_replace("#", '', $sections[$consolidatedField[2]]->color));
                             $i++;
                         }
                     }
@@ -459,23 +464,59 @@ class ConsolidateMapping extends Model
             $excelRow++;
             foreach ($consolidatedBasicFields as $consolidatedField) {
                 $spreadsheet->setActiveSheetIndex(0)
-                    ->setCellValue($i.$excelRow, $row[$consolidatedField[0]]);
+                    ->setCellValue($i . $excelRow, $row[$consolidatedField[0]]);
                 $i++;
             }
-            //dd($consolidatedFields,$consolidatedBasicFields);
+            //dd($consolidatedFields, $consolidatedBasicFields, $row);
             //dd($sectionId);
             foreach ($consolidatedFields as $k => $consolidatedField) {
+                $backgroundColor = "#ffffff";
+                $color = "#000000";
+                $styleArray = [
+                    'font'  => [
+                        'bold' => false,
+                        'color' => array('rgb' => str_replace("#", '', $color)),
+                        //'color' => array('rgb' => 'FF0000'),
+                        //'size'  => 15,
+                        //'name' => 'Verdana'
+                    ]];
+                $cleanString = str_replace("\r", "", $row[$consolidatedField[0]]);
+                if (isset($consolidateColors[$consolidatedField[0]][$cleanString])) {
+                    $backgroundColor = $consolidateColors[$consolidatedField[0]][$cleanString]['background_color'];
+                    $color = $consolidateColors[$consolidatedField[0]][$cleanString]['color'];
+                    $styleArray = [
+                        'font'  => [
+                            'bold' => false,
+                            'color' => array('rgb' => str_replace("#", '', $color)),
+                            //'color' => array('rgb' => 'FF0000'),
+                            //'size'  => 15,
+                            //'name' => 'Verdana'
+                        ]];
+                }
+                //dd($styleArray);
                 if (!isset($consolidatedBasicFields[$k])) {
                     if (!$sectionId || $sectionId == 0) {
                         //dd($k,$consolidatedField);
                         $spreadsheet->setActiveSheetIndex(0)
-                            ->setCellValue($i.$excelRow, $row[$consolidatedField[0]]);
+                            ->setCellValue($i . $excelRow, $row[$consolidatedField[0]]);
+                        $spreadsheet->getActiveSheet()->getStyle($i . $excelRow)->getFill()
+                            ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
+                            ->getStartColor()->setARGB(str_replace("#", '', $backgroundColor));
+                        $spreadsheet->getActiveSheet()->getStyle($i . $excelRow)->applyFromArray($styleArray);
+                        $spreadsheet->getActiveSheet()->getStyle($i . $excelRow)->getFill()
+                            ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
+                            ->getStartColor()->setARGB(str_replace("#", '', $backgroundColor))
+                            ->applyFromArray($styleArray);
                         $i++;
                     } else {
                         if (isset($sections[$consolidatedField[2]])) {
                             if ($sectionId == $consolidatedField[2]) {
                                 $spreadsheet->setActiveSheetIndex(0)
-                                    ->setCellValue($i.$excelRow, $row[$consolidatedField[0]]);
+                                    ->setCellValue($i . $excelRow, $row[$consolidatedField[0]]);
+                                $spreadsheet->getActiveSheet()->getStyle($i . $excelRow)->getFill()
+                                    ->setFillType(\PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID)
+                                    ->getStartColor()->setARGB(str_replace("#", '', $backgroundColor))
+                                    ->applyFromArray($styleArray);
                                 $i++;
                             }
                         }
@@ -491,5 +532,4 @@ class ConsolidateMapping extends Model
         $spreadsheet->setActiveSheetIndex(0);
         return $spreadsheet;
     }
-
 }

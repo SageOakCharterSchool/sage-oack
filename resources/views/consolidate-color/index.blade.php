@@ -39,7 +39,7 @@
                                     <tr>
                                         <th>No</th>
 
-										<th>Cycle Id</th>
+										<th>Column</th>
 										<th>Field to Color</th>
 										<th>Value</th>
 										<th>Color</th>
@@ -50,13 +50,13 @@
                                 <tbody>
                                     @foreach ($masterTableColors as $masterTableColor)
                                         <tr>
-                                            <td>{{ ++$i }}</td>
+                                            <td>{{ $masterTableColor->id }}</td>
 
-											<td>{{ $masterTableColor->cycle_id }}</td>
+											<td>{{ $masterTableColor->column_name }}</td>
 											<td>{{ $tmpVariables[$masterTableColor->column_name] }}</td>
 											<td>{{ $masterTableColor->value }}</td>
                                             <td>
-                                                <div class="text-center" style="height: 40px; width:80px; background: {{$masterTableColor->color}}">
+                                                <div class="text-center" style="height: 40px; width:80px; background-color: {{$masterTableColor->background_color}};color: {{$masterTableColor->color}}">
                                                     <br>{{ $masterTableColor->color }}</td>
                                                 </div>
                                             </td>
@@ -77,7 +77,8 @@
                         </div>
                     </div>
                 </div>
-                {!! $masterTableColors->links() !!}
+                {!! $masterTableColors->links('pagination::simple-bootstrap-5') !!}
+
             </div>
         </div>
     </div>

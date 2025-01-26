@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\ConsolidateMappingRequest;
 use App\Jobs\GenerateConsolidatedRecords;
+use App\Models\ConsolidateColor;
 use App\Models\ConsolidateGeneration;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\View;
@@ -207,6 +208,7 @@ class ConsolidateMappingController extends Controller
         $cycles = $return['cycles'];
         $sections = $return['sections'];
         $reportsList = $return['reportsList'];
+        $consolidateColors = ConsolidateColor::getAllColumnColors($cycleId);
 
 
         if ($rows->isEmpty()) {
@@ -215,7 +217,7 @@ class ConsolidateMappingController extends Controller
 
         if (!$exportFormat) {
             //dd($sections);
-            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'consolidatedBasicFields','rows', 'cycles','overrideCycle','sections','sectionId','exportFormat','reportsList','cycle'));
+            return view('consolidate-mapping.view-consolidated', compact('consolidatedFields', 'consolidatedBasicFields','rows', 'cycles','overrideCycle','sections','sectionId','exportFormat','reportsList','cycle','consolidateColors'));
         } elseif ($exportFormat == "CSV") {
             $csvRows = ConsolidateMapping::generateCSV($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId);
 
@@ -230,7 +232,8 @@ class ConsolidateMappingController extends Controller
             fclose($output);
         } elseif ($exportFormat == "EXCEL") {
 
-            $spreadsheet = $csvRows = ConsolidateMapping::generateExcel($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId);
+            $consolidateColors = ConsolidateColor::getAllColumnColors($cycleId);
+            $spreadsheet = $csvRows = ConsolidateMapping::generateExcel($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId,$consolidateColors);
 
             // Redirect output to a client’s web browser (Xlsx)
             header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');

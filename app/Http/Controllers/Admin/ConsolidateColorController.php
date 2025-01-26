@@ -24,9 +24,12 @@ class ConsolidateColorController extends Controller
     {
         $this->columnToFilter = $request->column ?? null;
         if (!$this->columnToFilter) {
-            $masterTableColors = ConsolidateColor::paginate();
+            $masterTableColors = ConsolidateColor::orderBy('column_name')
+                        ->paginate();
         } else {
-            $masterTableColors = ConsolidateColor::where('column_name',$this->columnToFilter)->paginate();
+            $masterTableColors = ConsolidateColor::where('column_name',$this->columnToFilter)
+                            ->orderBy('column_name')
+                            ->paginate();
         }
         $tmp = ConsolidateMapping::getOnlyConsolidatedTableFieldsWithColumn($this->columnToFilter);
         $tmpVariables = [];
@@ -82,6 +85,7 @@ class ConsolidateColorController extends Controller
     public function edit($id)
     {
         $columnToFilter = $this->columnToFilter ?? null;
+        //dd($columnToFilter);
         $cycle = Cycle::getCurrentCycle();
         $masterTableColor = ConsolidateColor::find($id);
         $tmpVariables = ConsolidateMapping::getOnlyConsolidatedTableFieldsWithColumn();
@@ -94,7 +98,9 @@ class ConsolidateColorController extends Controller
      */
     public function update(ConsolidateColorRequest $request, ConsolidateColor $masterTableColor)
     {
-        $masterTableColor->update($request->validated());
+        //dd($request->all(),$request->validated(),$masterTableColor);
+        ConsolidateColor::where('id',$request->id)->update($request->validated());
+        //dd($request->validated(),$masterTableColor);
 
         return redirect()->route('consolidate-colors.index')
             ->with('success', 'ConsolidateColor updated successfully');

@@ -12,6 +12,7 @@ use App\Models\FileUploads;
 use App\Models\Formula;
 use App\Models\GlobalActions;
 use App\Models\Report;
+use App\Models\ReportPermission;
 use App\Models\SpecialistStudent;
 use App\Models\StudentList;
 use App\Models\TeacherStudent;
@@ -374,9 +375,14 @@ class ReportController extends Controller
 
     public function ViewReport($reportId, $studentId,$overrideCycle)
     {
+        $isThisReportAuthorized = true;
         $cycles = Cycle::getAllCycles();
         if (!\Auth::user()->isAdmin()) {
             $overrideCycle = null;
+            $isThisReportAuthorized = ReportPermission::evaluatePermissions($reportId);
+        }
+        if (!$isThisReportAuthorized) {
+            return redirect('admin/consolidate-view')->with('error_message','Seems the report selected does not exist');
         }
         if (!$overrideCycle) {
             $cycle = Cycle::getCurrentCycle();

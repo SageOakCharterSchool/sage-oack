@@ -33,6 +33,7 @@ class ConsolidateColorRequest extends FormRequest
             //'column_name' => ['required','string', 'max:155',new UniqueTableColor($request->table_name)],
 			'value' => 'string',
 			'color' => 'string',
+			'background_color' => 'string',
         ];
 
         // if ($request->form_status == "E") {

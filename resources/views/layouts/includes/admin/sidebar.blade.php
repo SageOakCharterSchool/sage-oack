@@ -78,6 +78,9 @@
         <li class="nav-item"> <a class="nav-link" href="/admin/consolidate-mappings">Map Consolidate </a></li>
       </ul>
       <ul class="nav flex-column sub-menu">
+        <li class="nav-item"> <a class="nav-link" href="/admin/consolidate-view">View Consolidate </a></li>
+      </ul>
+      <ul class="nav flex-column sub-menu">
         <li class="nav-item"> <a class="nav-link" href="/admin/build-reports"> Build Reports </a></li>
       </ul>
       <ul class="nav flex-column sub-menu">

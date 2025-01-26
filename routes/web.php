@@ -148,6 +148,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
 
     // Reports
     Route::resource('build-reports', BuildReportController::class);
+    Route::post('/build-reports/update-permissions',[BuildReportController::class, 'updatePermissions'])->name('update-permissions');
 
     // Specialists
     Route::resource('specialist-students', SpecialistStudentController::class);
