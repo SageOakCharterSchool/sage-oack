@@ -8,7 +8,7 @@
                 <select readonly="readonly"  disabled class="form-select @error('column_name') is-invalid @enderror" name="column_name_dummy" id="column_name_dummy">
             @elseif (!$columnToFilter || $form_status == "A")
                 <select class="form-select @error('column_name') is-invalid @enderror"   name="column_name" id="column_name">
-                <option value="">Please select table</option>
+                <option value="">Please select consolidate field to color</option>
             @endif
             @foreach ($tmpVariables as $row)
                 <option value="{{ $row->column_name }}"
