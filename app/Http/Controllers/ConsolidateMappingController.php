@@ -186,7 +186,8 @@ class ConsolidateMappingController extends Controller
     {
         $this->consolidatedView($request, $cycleId, $sectionId,$overrideCycle = null, 'EXCEL');
     }
-    public function consolidatedView(Request $request, $cycleId=null, $sectionId=null, $overrideCycle = null, $exportFormat = null)
+
+    public function consolidatedView(Request $request, $cycleId=null, $sectionId=null, $overrideCycle = null, $exportFormat = null )
     {
 
         //dd($request, $cycleId, $sectionId, $overrideCycle, $exportFormat);

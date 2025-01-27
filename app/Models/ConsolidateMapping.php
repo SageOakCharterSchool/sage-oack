@@ -472,6 +472,12 @@ class ConsolidateMapping extends Model
             foreach ($consolidatedFields as $k => $consolidatedField) {
                 $backgroundColor = "#ffffff";
                 $color = "#000000";
+                $borders = [
+                    'allBorders' => [
+                        'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                        'color' => ['argb' => '000000'],
+                    ],
+                ];
                 $styleArray = [
                     'font'  => [
                         'bold' => false,
@@ -479,7 +485,14 @@ class ConsolidateMapping extends Model
                         //'color' => array('rgb' => 'FF0000'),
                         //'size'  => 15,
                         //'name' => 'Verdana'
-                    ]];
+                    ],
+                    'borders' => [
+                        'allBorders' => [
+                            'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                            'color' => ['argb' => '000000'],
+                        ],
+                    ]
+                ];
                 $cleanString = str_replace("\r", "", $row[$consolidatedField[0]]);
                 if (isset($consolidateColors[$consolidatedField[0]][$cleanString])) {
                     $backgroundColor = $consolidateColors[$consolidatedField[0]][$cleanString]['background_color'];
@@ -491,7 +504,14 @@ class ConsolidateMapping extends Model
                             //'color' => array('rgb' => 'FF0000'),
                             //'size'  => 15,
                             //'name' => 'Verdana'
-                        ]];
+                        ],
+                        'borders' => [
+                            'allBorders' => [
+                                'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                                'color' => ['argb' => '000000'],
+                            ],
+                        ]
+                    ];
                 }
                 //dd($styleArray);
                 if (!isset($consolidatedBasicFields[$k])) {
