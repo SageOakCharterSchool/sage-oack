@@ -36,7 +36,7 @@ class Consolidate3sAttributes extends Model
         $result = Schema::create($tempTableName2, function (Blueprint $table) {
             $table->id();
             $table->integer('cycle_id')->index();
-            $table->integer('student_id')->index();
+            $table->string('student_id',55)->nullable()->index();
             $table->integer('consolidate_id')->index();
             $table->string('column_name',55)->index();
             $table->integer('formula_id')->index();
