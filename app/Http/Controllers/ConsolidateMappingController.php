@@ -203,6 +203,10 @@ class ConsolidateMappingController extends Controller
         //dd($cycleId,$sectionId);
         $return = ConsolidateMapping::generateReport($request,$sectionId, $cycleId,  $overrideCycle, $exportFormat);
         //dd($return);
+        if (!isset($return['rows'])) {
+            session()->flash('error-message', $return['status']);
+            return redirect("/admin/consolidate-view");
+        }
         $rows = $return['rows'];
         $consolidatedBasicFields = $return['consolidatedBasicFields'];
         $consolidatedFields = $return['consolidatedFields'];

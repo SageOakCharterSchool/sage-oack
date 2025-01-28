@@ -285,14 +285,16 @@ class ConsolidateMapping extends Model
         $reportsList = Report::getReportList($cycle);
         //dd($consolidateGeneration);
         if ($consolidateGeneration->status > 1) {
-            return redirect("/admin/consolidate-view")->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
+            return ['status' => 'Consolidated Generation in process.. please wait unitl completion.'];
+            //return redirect("/admin/consolidate-view")->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
             // return Redirect::route('consolidate-mappings.index')
             //     ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
         }
 
         if (!$cycle) {
-            session()->flash('error-message', 'This cycle doesnt exists');
-            return redirect("/admin/consolidate-view");
+            return ['status' => 'This cycle doesnt exists'];
+            // session()->flash('error-message', 'This cycle doesnt exists');
+            // return redirect("/admin/consolidate-view");
         }
         $consolidatedFields = Formula::getConsolidatedFieldsWithDescription($cycle);
         $consolidatedBasicFields = Formula::getConsolidatedBasicFieldsWithDescription($cycle);
@@ -304,8 +306,9 @@ class ConsolidateMapping extends Model
         //dd($tempTableName);
         if (!Schema::hasTable($tempTableName)) {
             ConsolidateMapping::buildDynamicModel();
+            return ['status' => 'No Data for that cycle '];
             //$tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
-            session()->flash('error-message', 'No Data for that cycle ');
+            //session()->flash('error-message', 'No Data for that cycle ');
             //return redirect("/admin/consolidate-mappings");
             //return redirect("/admin/consolidate-view");
         }
