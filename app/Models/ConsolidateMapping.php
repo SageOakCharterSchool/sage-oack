@@ -10,6 +10,7 @@ use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
 use Illuminate\Support\Facades\Log;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use Illuminate\Support\Facades\Redirect;
 
 
 class ConsolidateMapping extends Model
