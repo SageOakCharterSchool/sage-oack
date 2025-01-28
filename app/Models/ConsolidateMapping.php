@@ -285,8 +285,9 @@ class ConsolidateMapping extends Model
         $reportsList = Report::getReportList($cycle);
         //dd($consolidateGeneration);
         if ($consolidateGeneration->status > 1) {
-            return Redirect::route('consolidate-mappings.index')
-                ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
+            return redirect("/admin/consolidate-view")->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
+            // return Redirect::route('consolidate-mappings.index')
+            //     ->with('error', 'Consolidated Generation in process.. please wait unitl completion.');
         }
 
         if (!$cycle) {
