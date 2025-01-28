@@ -205,7 +205,7 @@ class ConsolidateMappingController extends Controller
         //dd($return);
         if (!isset($return['rows'])) {
             session()->flash('error-message', $return['status']);
-            return redirect("/admin/consolidate-view");
+            return redirect("/admin/consolidate-mappings");
         }
         $rows = $return['rows'];
         $consolidatedBasicFields = $return['consolidatedBasicFields'];
