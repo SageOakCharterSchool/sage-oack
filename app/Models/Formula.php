@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
 use Illuminate\Support\Facades\Schema;
-
+use App\Models\Equivalences;
 
 
 use function PHPUnit\Framework\isEmpty;
@@ -308,13 +308,16 @@ class Formula extends Model
             return $return;
         }
         //dd($formulaInfo);
+        //dd(strtolower($formulaInfo->formula_name));
         $processFormula = 0;
+        //preg_match('/(subtract)(substract)(add)(multiply)(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
         $processFormula = $this->validatePreg($formulaInfo);
 
         if (
             $processFormula == 1
         ) {
             //{getEquivalences}:[~999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+
             $formula = self::replaceChars($formulaInfo->formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
@@ -407,8 +410,8 @@ class Formula extends Model
     protected function getConsolidatedValues($formulaName, $studentId, $cycle)
     {
         if (
-            $formulaName == "Color CAASPP Math" ||
-            $formulaName == "Color CAASPP Reading"
+            $formulaName == "Get CAASPP Math" ||
+            $formulaName == "Get CAASPP Reading"
         ) {
             //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
 
@@ -569,6 +572,7 @@ class Formula extends Model
             //dd($value);
             return $value;
         } else if (str_contains($formulaInfo->formula, '[~999|999~]{Consolidated')) {
+
             //var_dump($formulaInfo->formula_name,$values,$value1,$value2);
             // if (!isset($side1[2])) {
             //     Log::info('Error in formula... ' . $formulaInfo . " Student Id:" . $currentRow['student_id']);
@@ -796,7 +800,7 @@ class Formula extends Model
         }
 
         return $value;
-        dd($value1, $value2, $values, $side1, $table1Field1, $tmp, $column1, $field1Id, $row, $value);
+        //dd($value1, $value2, $values, $side1, $table1Field1, $tmp, $column1, $field1Id, $row, $value);
     }
 
     protected function buildSiteVariables(): array
@@ -848,12 +852,10 @@ class Formula extends Model
             if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id') {
                 continue;
             }
-            $siteVariables[$row->id] = [$row->column_name, $row->column_description];
+            $siteVariables[$row->id] = [$row->column_name, $row->column_description, $row->section_id];
         }
         return $siteVariables;
     }
-
-
 
     protected function getConsolidatedBasicFieldsWithDescription($cycle)
     {
@@ -899,9 +901,6 @@ class Formula extends Model
         return $clonedFormulas;
     }
 
-    /**
-     *
-     */
     protected function validatePreg($formulaInfo) {
         preg_match('/(subtract)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
         if (!empty($matches)) {
