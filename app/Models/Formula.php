@@ -605,6 +605,9 @@ class Formula extends Model
                         //     return -876;
                         // }
                         //return (float)$consolidatedRow->{trim($tmp[1])};
+                        if ($consolidatedRow[$currentRow['student_id']][trim($tmp[1])] == "") {
+                            return -876;
+                        }
                         return (float)$consolidatedRow[$currentRow['student_id']][trim($tmp[1])];
                     } else {
                         return -876;
