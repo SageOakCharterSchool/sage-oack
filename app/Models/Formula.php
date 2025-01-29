@@ -853,6 +853,32 @@ class Formula extends Model
         return $siteVariables;
     }
 
+
+
+    protected function getConsolidatedBasicFieldsWithDescription($cycle)
+    {
+        $basicFields = [
+            'column_d',
+            'column_e',
+            'column_f',
+        ];
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)
+            ->whereIn('column_name', $basicFields)
+            ->orderBy('screen_sort')
+            ->get();
+
+        if ($fields->isEmpty()) {
+            return [];
+        }
+        foreach ($fields as $row) {
+            if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id') {
+                continue;
+            }
+            $siteVariables[$row->id] = [$row->column_name, $row->column_description, $row->section_id];
+        }
+        return $siteVariables;
+    }
+
     protected function cloneFormulaIntoNewCycle($cycleFrom, $cycleTo, $clonedTables)
     {
         $clonedFormulas = [];
