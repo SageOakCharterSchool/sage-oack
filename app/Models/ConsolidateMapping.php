@@ -111,29 +111,17 @@ class ConsolidateMapping extends Model
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
         $equivalences = Consolidate3::columnACADEquivalences();
         // step 1: create temporary table
+        $consolidatedRow = [];
         $tempTableName = "consolidated_cycle_" . $cycle->id;
+
         $this->tablesUsed = [];
         $this->formulasUsed = [];
-        Schema::dropIfExists($tempTableName);
-
-        $result = Schema::create($tempTableName, function (Blueprint $table) use ($fields) {
-            $table->id();
-            $table->integer('cycle_id')->index()->comment('cycle id');;
-            $table->integer('teacher_id')->index()->comment('teacher id');;
-            $table->string('student_id', 55)->index()->comment('student id');
-            foreach ($fields as $field) {
-                $table->mediumText($field->column_name)->comment($field->column_description)->nullable();
-                if ($field->table_source) {
-                    $fieldInfo = explode("->",$field->field_source);
-                    $this->tablesUsed[$field->table_source][] = $fieldInfo[1];
-                    //dd($row,$tablesUsed);
-                } else if ($field->formula_id) {
-                    $this->formulasUsed[$field->formula_id] = $field->formula_id;
-                }
-            }
-            $table->timestamps();
-        });
+        $valuesFromConsolidated3 = Consolidate3::generateCycleTables($cycle, $fields);
+        //dd($valuesFromConsolidated3);
+        $this->tablesUsed = $valuesFromConsolidated3['tablesUsed'];
+        $this->formulasUsed = $valuesFromConsolidated3['formulasUsed'];
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        Consolidate3sAttributes::generateCycleTables($cycle);
         $tablesInfo = [];
         foreach ($this->tablesUsed as $tableId => $fieldId) {
             $tablesInfo[$tableId] = MasterTables::where("id", $tableId)->first();
@@ -143,6 +131,7 @@ class ConsolidateMapping extends Model
         foreach ($this->formulasUsed as $formulaId) {
             $formulasInfo[$formulaId] = Formula::where("id", $formulaId)->first();
         }
+        //dd($formulasInfo);
         //dd($this->tablesUsed, $this->formulasUsed);
         // step 3: cycle thru student_account table
         $table = MasterTables::getTableId();
@@ -154,21 +143,28 @@ class ConsolidateMapping extends Model
             ->where('table_id', $table->id)
             ->where('student_id', '>', 0)
             //->where('student_id', 9732038591)
+            //->where('student_id', 1004707282)
             ->groupBy('teacher_id', 'student_id')
-            //->take(500)
+            ->take(1000)
             ->get();
+            //dd(count($studentAccountRecords));
+        $loops = 1;
         foreach ($studentAccountRecords as $studentAccountRecord) {
             $data = [];
             $data['cycle_id'] = $cycle->id;
             $data['teacher_id'] = $studentAccountRecord->teacher_id;
             $data['student_id'] = $studentAccountRecord->student_id;
-            $consolidatedRow = $tempTableModel->where("cycle_id", $cycle->id)
-                    ->where('student_id', $studentAccountRecord->student_id)
-                    ->first();
+            if (!isset($consolidatedRow[$studentAccountRecord->student_id])) {
+                $consolidatedRow[$studentAccountRecord->student_id] = $data;
+            }
+            //dd($consolidatedRow);
+            // $consolidatedRow = $tempTableModel->where("cycle_id", $cycle->id)
+            //     ->where('student_id', $studentAccountRecord->student_id)
+            //     ->first();
             foreach ($fields as $field) {
                 $data[$field->column_name] = null;
                 if ($field->field_source && $field->field_source != 0) {
-                    $fieldInfo = explode("->",$field->field_source);
+                    $fieldInfo = explode("->", $field->field_source);
                     $column = "";
                     if (isset($fieldInfo[1])) {
                         $column = $fieldInfo[1];
@@ -182,38 +178,72 @@ class ConsolidateMapping extends Model
                     foreach ($values as $value) {
                         //dd($value);
                         $data[$field->column_name] .= $value->field_value . "\r";
-                        if (!$consolidatedRow) {
-                            $consolidatedRow = $tempTableModel->create($data);
+                        if (!isset($consolidatedRow[$studentAccountRecord->student_id])) {
+                            $consolidatedRow[$studentAccountRecord->student_id] = $data;
                         } else {
-                            $consolidatedRow->{$field->column_name} .= $value->field_value . "\r";
-                            $consolidatedRow->save();
+                            $consolidatedRow[$studentAccountRecord->student_id][$field->column_name] = $value->field_value . "";
                         }
+                        // if (!$consolidatedRow) {
+                        //     $consolidatedRow = $tempTableModel->create($data);
+                        // } else {
+                        //     $consolidatedRow->{$field->column_name} .= $value->field_value . "\r";
+                        //     $consolidatedRow->save();
+                        // }
                     }
                 }
+                //var_dump($formulasInfo);
                 if ($field->formula_id) {
-                    if (!$consolidatedRow) {
-                        $consolidatedRow = $tempTableModel->create($data);
+
+                    // if (!$consolidatedRow) {
+                    //     $consolidatedRow = $tempTableModel->create($data);
+                    // }
+                    if (!isset($consolidatedRow[$studentAccountRecord->student_id])) {
+                        $consolidatedRow[$studentAccountRecord->student_id] = $data;
                     }
-                    $result = Formula::formulaParsing($field->formula_id,$formulasInfo[$field->formula_id],$studentAccountRecord,$cycle,$data,$equivalences);
+                    $time1 = time();
+                    //Log::info('Entering Formula');
+                    $result = Formula::formulaParsing($field->formula_id, $formulasInfo[$field->formula_id], $studentAccountRecord, $cycle, $data, $consolidatedRow, $field->column_name,$equivalences);
+                    //$result = "";
+                    $time2 = time();
+                    //Log::info('Returning Formula on ' . ($time2 - $time1) . " ms");
+                    //$result = null;
+                    $consolidatedRow[$studentAccountRecord->student_id][$field->column_name] = $result . "";
                     //$data[$field->column_name] .= $result . "\r";
-                    $consolidatedRow->{$field->column_name} .= $result . "\r";
-                    $consolidatedRow->save();
+                    // $consolidatedRow->{$field->column_name} .= $result . "\r";
+                    // $consolidatedRow->save();
                 }
             }
 
             //$tempTableModel->save();
+            Log::info("Processing $loops of " . count($studentAccountRecords));
+            $loops++;
         }
+        // Batch Insert
+        $batchToInsert = [];
+        foreach ($consolidatedRow as $row) {
+            //$batchToInsert[] = $row;
+            $tempTableModel->insert($row);
+        }
+        Log::info("Saving Batch " . count($batchToInsert));
+        //dd($consolidatedRow);
+        //$tempTableModel->insert($batchToInsert);
+        Log::info("Saving Batch Completed " . count($batchToInsert));
         //dd($rows);
     }
 
-    protected function updateColumnA() {
+    protected function updateColumnA()
+    {
+        $time1 = time();
+        Log::info("Update Column A start ");
         set_time_limit(0);
         ini_set('memory_limit', '-1');
         $cycle = Cycle::getCurrentCycle();
         $tempTableName = "consolidated_cycle_" . $cycle->id;
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $fields = $tempTableModel->where("cycle_id", $cycle->id)
-                    ->update(['column_A' => \DB::raw('`id`') ]);
+            ->update(['column_A' => \DB::raw('`id`')]);
+        $time2 = time();
+        Log::info("Update Column A completed " . ($time2 - $time1) . "ms");
     }
 
     protected function cloneConsolidateMappingIntoNewCycle($cycleFrom, $cycleTo,$clonedTables,$clonedFormulas) {
