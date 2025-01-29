@@ -4,6 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use LaracraftTech\LaravelDynamicModel\DynamicModel;
+use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
 
 class Consolidate3 extends Model
 {
@@ -347,4 +351,35 @@ class Consolidate3 extends Model
             return $fieldValue;
 
         }
+        protected function generateCycleTables($cycle,$fields)
+    {
+        //dd($fields);
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        Schema::dropIfExists($tempTableName);
+        $this->tablesUsed2 = [];
+        $this->formulasUsed2 = [];
+        $result = Schema::create($tempTableName, function (Blueprint $table) use ($fields) {
+            $table->id();
+            $table->integer('cycle_id')->index()->comment('cycle id');;
+            $table->integer('teacher_id')->index()->comment('teacher id');;
+            $table->string('student_id', 55)->index()->comment('student id');
+
+            foreach ($fields as $field) {
+                $table->mediumText($field->column_name)->comment($field->column_description)->nullable();
+                if ($field->table_source) {
+                    $fieldInfo = explode("->", $field->field_source);
+                    $this->tablesUsed2[$field->table_source][] = $fieldInfo[1];
+                    //dd($tablesUsed,$field);
+                } else if ($field->formula_id) {
+                    $this->formulasUsed2[$field->formula_id] = $field->formula_id;
+                }
+            }
+            $table->timestamps();
+        });
+
+        return [
+            'formulasUsed' => $this->formulasUsed2,
+            'tablesUsed' => $this->tablesUsed2
+        ];
+    }
 }
