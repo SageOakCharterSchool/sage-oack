@@ -121,7 +121,7 @@ class ConsolidateMapping extends Model
         $this->tablesUsed = $valuesFromConsolidated3['tablesUsed'];
         $this->formulasUsed = $valuesFromConsolidated3['formulasUsed'];
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
-        Consolidate3sAttributes::generateCycleTables($cycle);
+        //Consolidate3sAttributes::generateCycleTables($cycle);
         $tablesInfo = [];
         foreach ($this->tablesUsed as $tableId => $fieldId) {
             $tablesInfo[$tableId] = MasterTables::where("id", $tableId)->first();
