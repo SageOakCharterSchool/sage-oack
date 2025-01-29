@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Schema;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
 use Illuminate\Support\Facades\Log;
+use App\Models\Equivalences;
 
 class ConsolidateMapping extends Model
 {
