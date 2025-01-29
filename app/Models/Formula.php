@@ -873,6 +873,9 @@ class Formula extends Model
         return $clonedFormulas;
     }
 
+    /**
+     *
+     */
     protected function validatePreg($formulaInfo) {
         preg_match('/(subtract)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
         if (!empty($matches)) {
