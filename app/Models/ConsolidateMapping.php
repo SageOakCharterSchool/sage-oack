@@ -216,7 +216,9 @@ class ConsolidateMapping extends Model
             }
 
             //$tempTableModel->save();
-            Log::info("Processing $loops of " . count($studentAccountRecords));
+            if ($loops % 100 == 0) {
+                Log::info("Processing $loops of " . count($studentAccountRecords));
+            }
             $loops++;
         }
         // Batch Insert
