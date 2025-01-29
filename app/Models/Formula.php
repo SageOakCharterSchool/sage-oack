@@ -63,7 +63,7 @@ class Formula extends Model
         //dd($rows);
     }
 
-    protected function formulaParsing($formulaId, $formulaInfo, $row, $cycle, $currentRow)
+    protected function formulaParsing($formulaId, $formulaInfo, $row, $cycle, $currentRow,$equivalences)
     {
         //var_dump($formulaInfo->id);
         //dd($formulaInfo);
@@ -245,7 +245,7 @@ class Formula extends Model
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow);
-            $equivalences = Consolidate3::columnACADEquivalences();
+            //$equivalences = Consolidate3::columnACADEquivalences();
             //dd($values,$equivalences,$value1);
 
             $return = 0;
@@ -260,44 +260,16 @@ class Formula extends Model
             return $return;
         }
 
-        if (
-            $formulaInfo->formula_name == "Color CAASPP Math" ||
-            $formulaInfo->formula_name == "Color CAASPP Reading"
-        ) {
-            //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
-            $formula = self::replaceChars($formulaInfo->formula);
-            $formulaArray = explode(";", $formula);
 
-            // get the value of the formula base
-            $values = preg_split('/({[^}]*})/', $formulaArray[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
-            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
-            $formulaId = preg_split('/(~)/', $tmp0[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE)[2];
-            $formulaInfo = Formula::where("id", $formulaId)->first();
-            $result = trim(Formula::formulaParsing($formulaId, $formulaInfo, $row, $cycle, $currentRow));
-
-            //dd($formulaInfo,$formulaArray,$result);
-            unset($formulaArray[0]);
-            foreach ($formulaArray as $formula) {
-                if (trim($formula) == "") {
-                    continue;
-                }
-                $formula = trim($formula);
-                preg_match('/==(.*?)then/', $formula, $matches);
-                if (isset($matches[1])) {
-                    if ($result == $matches[1]) {
-                        return trim(substr($formula, strpos($formula, 'then') + 4));
-                    }
-                }
-            }
-            return null;
-        }
         //dd($formulaInfo);
+        $processFormula = 0;
+        preg_match('/(subtract)(substract)(add)(multiply)(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            $processFormula = 1;
+        }
+
         if (
-            Str::contains(strtolower($formulaInfo->formula_name), 'substract') ||
-            Str::contains(strtolower($formulaInfo->formula_name), 'subtract') ||
-            Str::contains(strtolower($formulaInfo->formula_name), 'add') ||
-            Str::contains(strtolower($formulaInfo->formula_name), 'multiply') ||
-            Str::contains(strtolower($formulaInfo->formula_name), 'dividedby')
+            $processFormula == 1
         ) {
             //{getEquivalences}:[~999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
             $formula = self::replaceChars($formulaInfo->formula);
@@ -310,7 +282,7 @@ class Formula extends Model
             //var_dump($formulaInfo->id,$value1,$value3);
             //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
 
-            $equivalences = Consolidate3::columnACADEquivalences();
+            //$equivalences = Consolidate3::columnACADEquivalences();
             if ($value1 == -876 || $value3 == -876) {
                 $return = "";
             } else {
@@ -320,8 +292,14 @@ class Formula extends Model
             //dd($values,$value1,$equivalences, $row->student_id,$return);
             return $return;
         }
+        $processFormula = 0;
+        preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            $processFormula = 1;
+        }
+
         if (
-            Str::contains(strtolower($formulaInfo->formula_name), 'concatenate')
+            $processFormula == 1
         ) {
             //{getEquivalences}:[~999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
             $formula = self::replaceChars($formulaInfo->formula);
