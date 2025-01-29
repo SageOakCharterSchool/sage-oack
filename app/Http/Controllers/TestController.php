@@ -39,8 +39,8 @@ class TestController extends Controller
         //exit;
         $cycle = Cycle::getCurrentCycle();
         //$formulaId = 162;
-        $formulaId = 158;
-        $studentId = 9684891325;
+        $formulaId = 151;
+        $studentId = 1046915728;
 
         $formulaInfo = Formula::where("id", $formulaId)->first();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
@@ -61,15 +61,21 @@ class TestController extends Controller
         $data['cycle_id'] = $cycle->id;
         $data['teacher_id'] = $studentAccountRecord->teacher_id;
         $data['student_id'] = $studentAccountRecord->student_id;
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        $consolidatedRow = $tempTableModel->where("cycle_id", $cycle->id)
+                ->where('student_id', $studentAccountRecord->student_id)
+                ->first();
         //dd($data);
-        //dd($formulaInfo);
-        $result = Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data);
+        //dd($formulaInfo,$consolidatedRow);
+
+        $result = Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data, $consolidatedRow, null);
         dd($result);
     }
     public function testMe(Request $request) {
-        //exit();
-        ConsolidateMapping::buildConsolidated();
-        exit;
+        exit();
+        //ConsolidateMapping::buildConsolidated();
+        //exit;
         //test formulas
         $this->testFormulas();
         exit;
