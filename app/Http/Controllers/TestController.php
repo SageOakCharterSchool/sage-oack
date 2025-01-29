@@ -38,7 +38,7 @@ class TestController extends Controller
         //ConsolidateMapping::buildConsolidated();
         //exit;
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 162;
+        $formulaId = 163;
 
         $studentId = 7720295488;
 
@@ -87,7 +87,7 @@ class TestController extends Controller
         // }
 
         //ConsolidateMapping::buildConsolidated();
-        exit;
+        //exit;
         //test formulas
         $this->testFormulas();
         exit;

@@ -170,7 +170,7 @@ class ConsolidateMapping extends Model
             ->where('table_id', $table->id)
             ->where('student_id', '>', 0)
             //->where('student_id', 9732038591)
-            //->where('student_id', 1004707282)
+            //->where('student_id', 7720295488)
             ->groupBy('teacher_id', 'student_id')
             //->take(100)
             ->get();
@@ -242,7 +242,9 @@ class ConsolidateMapping extends Model
             }
 
             //$tempTableModel->save();
-            Log::info("Processing $loops of " . count($studentAccountRecords));
+            if ($loops % 100 == 0) {
+                Log::info("Processing $loops of " . count($studentAccountRecords));
+            }
             $loops++;
         }
         // Batch Insert
