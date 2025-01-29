@@ -109,6 +109,7 @@ class ConsolidateMapping extends Model
         ini_set('memory_limit', '-1');
         $cycle = Cycle::getCurrentCycle();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        $equivalences = Consolidate3::columnACADEquivalences();
         // step 1: create temporary table
         $tempTableName = "consolidated_cycle_" . $cycle->id;
         $this->tablesUsed = [];
@@ -154,7 +155,7 @@ class ConsolidateMapping extends Model
             ->where('student_id', '>', 0)
             //->where('student_id', 9732038591)
             ->groupBy('teacher_id', 'student_id')
-            // ->take(50)
+            //->take(500)
             ->get();
         foreach ($studentAccountRecords as $studentAccountRecord) {
             $data = [];
@@ -193,7 +194,7 @@ class ConsolidateMapping extends Model
                     if (!$consolidatedRow) {
                         $consolidatedRow = $tempTableModel->create($data);
                     }
-                    $result = Formula::formulaParsing($field->formula_id,$formulasInfo[$field->formula_id],$studentAccountRecord,$cycle,$data);
+                    $result = Formula::formulaParsing($field->formula_id,$formulasInfo[$field->formula_id],$studentAccountRecord,$cycle,$data,$equivalences);
                     //$data[$field->column_name] .= $result . "\r";
                     $consolidatedRow->{$field->column_name} .= $result . "\r";
                     $consolidatedRow->save();
