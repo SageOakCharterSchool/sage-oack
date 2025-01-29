@@ -307,16 +307,16 @@ class Formula extends Model
             return $return;
         }
         //dd($formulaInfo);
+        //dd(strtolower($formulaInfo->formula_name));
         $processFormula = 0;
-        preg_match('/(subtract)(substract)(add)(multiply)(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            $processFormula = 1;
-        }
+        //preg_match('/(subtract)(substract)(add)(multiply)(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        $processFormula = $this->validatePreg($formulaInfo);
 
         if (
             $processFormula == 1
         ) {
             //{getEquivalences}:[~999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+
             $formula = self::replaceChars($formulaInfo->formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
@@ -571,6 +571,7 @@ class Formula extends Model
             //dd($value);
             return $value;
         } else if (str_contains($formulaInfo->formula, '[~999|999~]{Consolidated')) {
+
             //var_dump($formulaInfo->formula_name,$values,$value1,$value2);
             // if (!isset($side1[2])) {
             //     Log::info('Error in formula... ' . $formulaInfo . " Student Id:" . $currentRow['student_id']);
@@ -894,5 +895,29 @@ class Formula extends Model
             $clonedFormulas[$formula->id] = $newFormula->id;
         }
         return $clonedFormulas;
+    }
+
+    protected function validatePreg($formulaInfo) {
+        preg_match('/(subtract)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            return 1;
+        }
+        preg_match('/(substract)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            return 1;
+        }
+        preg_match('/(add)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            return 1;
+        }
+        preg_match('/(multiply)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            return 1;
+        }
+        preg_match('/(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            return 1;
+        }
+        return 0;
     }
 }

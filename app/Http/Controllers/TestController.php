@@ -34,15 +34,16 @@ class TestController extends Controller
 
 
     public function testFormulas() {
-        exit;
+       exit;
         //ConsolidateMapping::buildConsolidated();
         //exit;
         $cycle = Cycle::getCurrentCycle();
-        //$formulaId = 162;
-        $formulaId = 151;
-        $studentId = 7355778298;
+        $formulaId = 162;
+
+        $studentId = 7720295488;
 
         $formulaInfo = Formula::where("id", $formulaId)->first();
+
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
         $table = MasterTables::getTableId('i_ready_reading_boy_s');
         //dd($table->id,$cycle->id,$studentId);
@@ -65,11 +66,15 @@ class TestController extends Controller
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $consolidatedRow = $tempTableModel->where("cycle_id", $cycle->id)
                 ->where('student_id', $studentAccountRecord->student_id)
-                ->first();
+                ->get()
+                ->toArray();
         //dd($data);
-        //dd($formulaInfo,$consolidatedRow);
+        //dd($formulaInfo,$consolidatedRow[0]);
+        $consolidatedRowToPass[$studentId] = $consolidatedRow[0];
+        //dd($consolidatedRowToPass);
         $equivalences = Consolidate3::columnACADEquivalences();
-        $result = Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data,       $consolidatedRow, null,$equivalences);
+        $result = Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data, $consolidatedRowToPass, null,$equivalences);
+
         dd($result);
     }
     public function testMe(Request $request) {
