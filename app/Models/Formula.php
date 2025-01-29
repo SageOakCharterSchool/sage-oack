@@ -179,11 +179,14 @@ class Formula extends Model
         if ($formulaInfo->formula_name == "Get CAASPP Math") {
             // this formula is based on multiple records
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
+
             $formula = self::replaceChars($formulaInfo->formula);
             $tableId =  MasterTables::getTableId('caaspps')->id;
+            //dd($tableId);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp = explode('->', $values[2]);
             $column = trim($tmp[1]);
+            //dd($formulaInfo, $column);
             $multipleRowNumbers = MultiTableFields::getAllTheRowsForRecordThatHasMultipleRecords($cycle->id, $tableId, $row->student_id, $column);
             //dd($multipleRowNumbers);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
@@ -191,11 +194,13 @@ class Formula extends Model
                 $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 //dd($values, $value1, $value3, $row->student_id);
-                if ($value1 == -876 ) {
+                if ($value1 == -876) {
                     return "";
                 }
                 if ($value1 == "01" || $value1 == "1") {
-                    return $value3;
+                    //return $value3;
+                    //dd($value1);
+                    return $value1;
                 }
             }
             return null;
@@ -208,16 +213,18 @@ class Formula extends Model
             $tmp = explode('->', $values[2]);
             $column = trim($tmp[1]);
             $multipleRowNumbers = MultiTableFields::getAllTheRowsForRecordThatHasMultipleRecords($cycle->id, $tableId, $row->student_id, $column);
+            //dd($formulaInfo, $column);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             foreach ($multipleRowNumbers as $multipleRowNumber) {
                 $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
                 //dd($values,$value1, $value3,$row->student_id,$tmp);
-                if ($value1 == -876 ) {
+                if ($value1 == -876) {
                     return "";
                 }
                 if ($value1 == "02" || $value1 == "2") {
-                    return $value3;
+                    return $value1;
+                    //return $value3;
                 }
             }
             return null;
@@ -485,7 +492,62 @@ class Formula extends Model
             }
             //dd($value);
             return $value;
+        } else if (str_contains($formulaInfo->formula, '{getCaasppMath01}')) {
 
+            if (!isset($side1[2])) {
+                return 0; // no formulad defined
+            }
+            //var_dump($formulaInfo->id,$side1);
+            $table1Field1 = explode("|", $side1[2]); // field/table
+            $values[0] = str_replace("{", "", $values[0]);
+            $values[0] = str_replace("}", "", $values[0]);
+            $tmp = explode('->', $values[0]);
+            //dd($tmp,$table1Field1[1]);
+            $column1 = trim($tmp[1]);
+            $studId = $row->student_id;
+            $query = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('table_id', $table1Field1[1])
+                ->where('column', $column1)
+                ->where('student_id', $studId);
+            if ($rowNumber) {
+                $query->where('row_number', $rowNumber);
+            }
+            $result = $query->first();
+            //dd($result);
+            $value = -876;
+            if ($result) {
+                $value = $result->field_value;
+            }
+            //dd($value);
+            return $value;
+        } else if (str_contains($formulaInfo->formula, '{getCaasppReading02}')) {
+
+            if (!isset($side1[2])) {
+                return 0; // no formulad defined
+            }
+            //var_dump($formulaInfo->id,$side1);
+            $table1Field1 = explode("|", $side1[2]); // field/table
+            $values[0] = str_replace("{", "", $values[0]);
+            $values[0] = str_replace("}", "", $values[0]);
+            $tmp = explode('->', $values[0]);
+            //dd($tmp,$table1Field1[1]);
+            $column1 = trim($tmp[1]);
+            $studId = $row->student_id;
+            $query = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('table_id', $table1Field1[1])
+                ->where('column', $column1)
+                ->where('student_id', $studId);
+            if ($rowNumber) {
+                $query->where('row_number', $rowNumber);
+            }
+            $result = $query->first();
+            //dd($result);
+            $value = -876;
+            if ($result) {
+                $value = $result->field_value;
+            }
+            //dd($value);
+            return $value;
         } else if (str_contains($formulaInfo->formula, '[~999|999~]{Consolidated')) {
             //var_dump($formulaInfo->formula_name,$values,$value1,$value2);
             // if (!isset($side1[2])) {
@@ -515,8 +577,7 @@ class Formula extends Model
                     $consolidatedRow = $tempTableModel->where("student_id", $currentRow['student_id'])->first();
                     //dd($consolidatedRow);
                     if ($consolidatedRow) {
-                        if (is_null($consolidatedRow->{trim($tmp[1])}))
-                        {
+                        if (is_null($consolidatedRow->{trim($tmp[1])})) {
                             return -876;
                         }
                         return (float)$consolidatedRow->{trim($tmp[1])};
