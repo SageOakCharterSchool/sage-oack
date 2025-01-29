@@ -146,7 +146,7 @@ class ConsolidateMapping extends Model
             //->where('student_id', 9732038591)
             //->where('student_id', 1004707282)
             ->groupBy('teacher_id', 'student_id')
-            ->take(1000)
+            //->take(1000)
             ->get();
             //dd(count($studentAccountRecords));
         $loops = 1;
