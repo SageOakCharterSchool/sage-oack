@@ -63,7 +63,7 @@ class Formula extends Model
         //dd($rows);
     }
 
-    protected function formulaParsing($formulaId, $formulaInfo, $row, $cycle, $currentRow,$equivalences)
+    protected function formulaParsing($formulaId, $formulaInfo, $row, $cycle, $currentRow, $consolidatedRow, $field_column_name, $equivalences)
     {
         //var_dump($formulaInfo->id);
         //dd($formulaInfo);
@@ -112,17 +112,17 @@ class Formula extends Model
             $firstName = "";
             $lastName = "";
             $result = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $row->student_id)
                 ->where('table_id', $table1Field1[1])
                 ->where('column', $column1)
-                ->where('student_id', $row->student_id)
                 ->first();
             if ($result) {
                 $firstName = $result->field_value;
             }
             $result = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $row->student_id)
                 ->where('table_id', $table2Field2[1])
                 ->where('column', $column2)
-                ->where('student_id', $row->student_id)
                 ->first();
             if ($result) {
                 $lastName = $result->field_value;
@@ -163,9 +163,9 @@ class Formula extends Model
                 $field1Id = $tablesMappings->id;
             }
             $result = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $row->student_id)
                 ->where('table_id', $table1Field1[1])
                 ->where('column', $column1)
-                ->where('student_id', $row->student_id)
                 ->first();
             //dd($result);
             if ($result) {
@@ -191,21 +191,22 @@ class Formula extends Model
             //dd($multipleRowNumbers);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             foreach ($multipleRowNumbers as $multipleRowNumber) {
-                $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
-                $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
+                $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number, $consolidatedRow);
+                $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number, $consolidatedRow);
                 //dd($values, $value1, $value3, $row->student_id);
                 if ($value1 == -876) {
                     return "";
                 }
                 if ($value1 == "01" || $value1 == "1") {
-                    //return $value3;
+                    return $value3;
                     //dd($value1);
-                    return $value1;
+                    //return $value1;
                 }
             }
             return null;
         }
         if ($formulaInfo->formula_name == "Get CAASPP Reading") {
+
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
             $tableId =  MasterTables::getTableId('caaspps')->id;
@@ -216,20 +217,66 @@ class Formula extends Model
             //dd($formulaInfo, $column);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             foreach ($multipleRowNumbers as $multipleRowNumber) {
-                $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
-                $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number);
+                $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number, $consolidatedRow);
+                $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number, $consolidatedRow);
                 //dd($values,$value1, $value3,$row->student_id,$tmp);
                 if ($value1 == -876) {
                     return "";
                 }
                 if ($value1 == "02" || $value1 == "2") {
-                    return $value1;
-                    //return $value3;
+                    //return $value1;
+                    return $value3;
                 }
             }
             return null;
         }
+        if (str_contains($formulaInfo->formula, '{getEquivalences}')) {
 
+            //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+            $formula = self::replaceChars($formulaInfo->formula);
+
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, null, $consolidatedRow);
+            //$equivalences = Consolidate3::columnACADEquivalences();
+
+            //var_dump($values,$formulaInfo->id, $value1);
+            //echo "<br>";
+            //dd($values,$equivalences,$value1);
+            $equivalences = null;
+            $return = 0;
+            if ($value1 == -876 || $value1 == 0) {
+                $return = "";
+            } else {
+                $equivalences = Equivalences::where('equivalence', $value1)->first();
+                //dd($equivalences);
+                if (!$equivalences) {
+                    $return = "";
+                } else {
+                    $return = $equivalences->value;
+                    //$tempTableName2 = "consolidate3s_attributes_" . $cycle->id;
+                    //$tempTableModel2 = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName2);
+                    // $dataAttributes = [
+                    //     'cycle_id' => $cycle->id,
+                    //     'student_id' => $row->student_id,
+                    //     'consolidate_id' => $consolidatedRow->id,
+                    //     'column_name' => $field_column_name,
+                    //     'formula_id' => $formulaInfo->id,
+                    //     'equivalence_id' => $equivalences->id,
+                    //     'field_value' => $equivalences->equivalence,
+                    //     'attribute_1' => $equivalences->color,
+                    //     'attribute_2' => null,
+                    //     'attribute_3' => null,
+                    //     'attribute_4' => null,
+                    //     'attribute_5' => null,
+                    // ];
+                    // $tempTableModel2->create($dataAttributes);
+                }
+            }
+
+            //dd($values,$value1,$equivalences, $row->student_id,$return);
+            return $return;
+        }
         if (
             $formulaInfo->formula_name == "Get iReady Math BOY Growth Equivalence" ||
             $formulaInfo->formula_name == "Get iReady Reading BOY Growth Equivalence" ||
@@ -244,12 +291,12 @@ class Formula extends Model
 
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
-            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, null, $consolidatedRow);
             //$equivalences = Consolidate3::columnACADEquivalences();
             //dd($values,$equivalences,$value1);
 
             $return = 0;
-            if ($value1 == -876 ) {
+            if ($value1 == -876) {
                 $return = "";
             } else if (isset($equivalences[$value1])) {
                 $return = $equivalences[$value1];
@@ -259,8 +306,6 @@ class Formula extends Model
             //dd($values,$value1,$equivalences, $row->student_id,$return);
             return $return;
         }
-
-
         //dd($formulaInfo);
         $processFormula = 0;
         preg_match('/(subtract)(substract)(add)(multiply)(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
@@ -276,8 +321,8 @@ class Formula extends Model
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             //dd($values,$tmp0);
-            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[0]), trim($values[1]), $cycle, $row, $currentRow);
-            $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[0]), trim($values[1]), $cycle, $row, $currentRow, null, $consolidatedRow);
+            $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, null, $consolidatedRow);
 
             //var_dump($formulaInfo->id,$value1,$value3);
             //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
@@ -306,8 +351,8 @@ class Formula extends Model
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             //dd($values,$tmp0);
-            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow);
-            $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[4]), trim($values[5]), $cycle, $row, $currentRow);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, null, $consolidatedRow);
+            $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[4]), trim($values[5]), $cycle, $row, $currentRow, null, $consolidatedRow);
 
             //var_dump($formulaInfo->id,$value1,$value3);
             //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
@@ -317,7 +362,6 @@ class Formula extends Model
             //dd($values,$value1,$equivalences, $row->student_id,$return);
             return $return;
         }
-
         // check if the student exists on any table
         //if ($formulaInfo->formula == "{self:student_id}") {
         if ($formulaInfo->formula_name == "check if student exists") {
@@ -429,7 +473,7 @@ class Formula extends Model
      * getting :[~999|18~]
      * returning: value
      */
-    protected function resolveTwoPartsFormula($formulaInfo, $value1, $value2, $cycle, $row, $currentRow, $rowNumber = false)
+    protected function resolveTwoPartsFormula($formulaInfo, $value1, $value2, $cycle, $row, $currentRow, $rowNumber = false, $consolidatedRow)
     {
         if (!$currentRow) {
             Log::info('Error in formula... ' . $formulaInfo . " Student Id:----");
@@ -456,9 +500,9 @@ class Formula extends Model
             $column1 = trim($tmp[1]);
             $studId = $row->student_id;
             $query = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
-                ->where('column', $column1)
-                ->where('student_id', $studId);
+                ->where('column', $column1);
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
@@ -484,9 +528,9 @@ class Formula extends Model
             $column1 = trim($tmp[1]);
             $studId = $row->student_id;
             $query = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
-                ->where('column', $column1)
-                ->where('student_id', $studId);
+                ->where('column', $column1);
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
@@ -512,9 +556,9 @@ class Formula extends Model
             $column1 = trim($tmp[1]);
             $studId = $row->student_id;
             $query = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
-                ->where('column', $column1)
-                ->where('student_id', $studId);
+                ->where('column', $column1);
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
@@ -549,16 +593,22 @@ class Formula extends Model
                     if (!Schema::hasTable($tempTableName)) {
                         return -876;
                     }
-                    $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+                    //$tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
                     //var_dump($currentRow);
                     //dd($currentRow);
-                    $consolidatedRow = $tempTableModel->where("student_id", $currentRow['student_id'])->first();
+
+                    //$consolidatedRow = $tempTableModel->where("student_id", $currentRow['student_id'])->first();
                     //dd($consolidatedRow);
-                    if ($consolidatedRow) {
-                        if (is_null($consolidatedRow->{trim($tmp[1])})) {
+                    if (isset($consolidatedRow[$currentRow['student_id']])) {
+                        //if ($consolidatedRow) {
+                        if (!isset($consolidatedRow[$currentRow['student_id']][trim($tmp[1])])) {
                             return -876;
                         }
-                        return (float)$consolidatedRow->{trim($tmp[1])};
+                        // if (is_null($consolidatedRow->{trim($tmp[1])})) {
+                        //     return -876;
+                        // }
+                        //return (float)$consolidatedRow->{trim($tmp[1])};
+                        return (float)$consolidatedRow[$currentRow['student_id']][trim($tmp[1])];
                     } else {
                         return -876;
                     }
@@ -593,9 +643,9 @@ class Formula extends Model
             //$studId = 1351902554;
 
             $query = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
-                ->where('column', $column1)
-                ->where('student_id', $studId);
+                ->where('column', $column1);
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
@@ -622,6 +672,7 @@ class Formula extends Model
                 $consolidatedFields = $this->getConsolidatedFields($cycle);
                 $consolidatedFieldsFlipped = array_flip($consolidatedFields);
                 //dd($consolidatedFieldsFlipped,$tmp);
+
                 if (isset($consolidatedFieldsFlipped[trim($tmp[1])])) {
                     $tempTableName = "consolidated_cycle_" . $cycle->id;
                     if (!Schema::hasTable($tempTableName)) {
@@ -630,14 +681,17 @@ class Formula extends Model
                     $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
                     //var_dump($currentRow);
                     //dd($currentRow);
-                    $consolidatedRow = $tempTableModel->where("student_id", $currentRow['student_id'])->first();
+                    //$consolidatedRow = $tempTableModel->where("student_id", $currentRow['student_id'])->first();
                     //dd($consolidatedRow);
-                    if ($consolidatedRow) {
-                        if (is_null($consolidatedRow->{trim($tmp[1])}))
-                        {
+
+                    if (isset($consolidatedRow[$currentRow['student_id']])) {
+                        //if ($consolidatedRow) {
+                        if (!isset($consolidatedRow[$currentRow['student_id']][trim($tmp[1])])) {
                             return -876;
                         }
-                        return (float)$consolidatedRow->{trim($tmp[1])};
+
+                        //return (float)$consolidatedRow->{trim($tmp[1])};
+                        return $consolidatedRow[$currentRow['student_id']][trim($tmp[1])];
                     } else {
                         return -876;
                     }
@@ -672,9 +726,9 @@ class Formula extends Model
             //$studId = 1351902554;
 
             $query = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
-                ->where('column', $column1)
-                ->where('student_id', $studId);
+                ->where('column', $column1);
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
