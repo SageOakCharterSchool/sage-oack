@@ -308,10 +308,7 @@ class Formula extends Model
         }
         //dd($formulaInfo);
         $processFormula = 0;
-        preg_match('/(subtract)(substract)(add)(multiply)(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            $processFormula = 1;
-        }
+        $processFormula = $this->validatePreg($formulaInfo);
 
         if (
             $processFormula == 1
@@ -870,5 +867,29 @@ class Formula extends Model
             $clonedFormulas[$formula->id] = $newFormula->id;
         }
         return $clonedFormulas;
+    }
+
+    protected function validatePreg($formulaInfo) {
+        preg_match('/(subtract)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            return 1;
+        }
+        preg_match('/(substract)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            return 1;
+        }
+        preg_match('/(add)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            return 1;
+        }
+        preg_match('/(multiply)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            return 1;
+        }
+        preg_match('/(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (!empty($matches)) {
+            return 1;
+        }
+        return 0;
     }
 }
