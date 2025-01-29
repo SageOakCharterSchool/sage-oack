@@ -40,7 +40,7 @@ class TestController extends Controller
         $cycle = Cycle::getCurrentCycle();
         //$formulaId = 162;
         $formulaId = 151;
-        $studentId = 1046915728;
+        $studentId = 7355778298;
 
         $formulaInfo = Formula::where("id", $formulaId)->first();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
@@ -68,14 +68,21 @@ class TestController extends Controller
                 ->first();
         //dd($data);
         //dd($formulaInfo,$consolidatedRow);
-
-        $result = Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data, $consolidatedRow, null);
+        $equivalences = Consolidate3::columnACADEquivalences();
+        $result = Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data,       $consolidatedRow, null,$equivalences);
         dd($result);
     }
     public function testMe(Request $request) {
-        exit();
+        // $name = "Substract Columns AJ-X";
+        // preg_match('/(substract)/', strtolower($name), $matches, PREG_OFFSET_CAPTURE);
+        // //dd($matches);
+        // $processFormula = 0;
+        // if (!empty($matches)) {
+        //     $processFormula = 1;
+        // }
+
         //ConsolidateMapping::buildConsolidated();
-        //exit;
+        exit;
         //test formulas
         $this->testFormulas();
         exit;

@@ -583,6 +583,8 @@ class TeacherStudent extends Model
             $cycle = Cycle::getCurrentCycle();
             $cycleId = $cycle->id;
         }
+        $time1 = time();
+        Log::info("Reassing teachesr start ");
         set_time_limit(0);
         ini_set('memory_limit','-1');
         $table = MasterTables::getTableId('teacher_students');
@@ -618,6 +620,8 @@ class TeacherStudent extends Model
                                 'teacher_id' => $teacherRow->teacher_id
                             ]);
         }
+        $time2 = time();
+        Log::info("Reassign teachers completed " . ($time2 - $time1) . "ms");
     }
 
 
