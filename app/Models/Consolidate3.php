@@ -12,6 +12,7 @@ use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
 class Consolidate3 extends Model
 {
     use HasFactory;
+    protected $tablesUsed2, $formulasUsed2;
 
     protected $fillable = [
         'created_by', //created_by
