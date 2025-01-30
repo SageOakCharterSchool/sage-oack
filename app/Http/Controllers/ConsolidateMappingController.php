@@ -40,7 +40,9 @@ class ConsolidateMappingController extends Controller
             ->orderBy('screen_sort')
             ->paginate();
         $consolidateGeneration = ConsolidateGeneration::checkstatus();
-        return view('consolidate-mapping.index', compact('consolidateMappings', 'consolidateGeneration'))
+        $consolidateColorContent = ConsolidateColor::getAllColumnColors($cycle->id);
+        //dd($consolidateColorContent);
+        return view('consolidate-mapping.index', compact('consolidateMappings', 'consolidateGeneration','consolidateColorContent'))
             ->with('i', ($request->input('page', 1) - 1) * $consolidateMappings->perPage());
     }
 

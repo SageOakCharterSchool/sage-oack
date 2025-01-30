@@ -84,6 +84,7 @@
                                         <th style="width: 20%">Column Description</th>
                                         <th style="width: 20%">Field Source</th>
                                         <th style="width: 25%">Formula</th>
+                                        <th style="">Color</th>
                                         <th style="">Section</th>
 
 
@@ -104,6 +105,22 @@
                                                     $sectionInfo = \App\Models\Section::getSectionInfo($consolidateMapping->section_id);
                                                 @endphp
                                                 <td style="background-color: {{$sectionInfo->color ?? ''}}">{{$sectionInfo->section ?? ''}}</td>
+                                                <td>
+                                                    @if (isset($consolidateColorContent[$consolidateMapping->column_name]))
+                                                    <div class="btn-group">
+                                                        <button type="button" class="btn btn-warning dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                                          Colors
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            @foreach ($consolidateColorContent[$consolidateMapping->column_name] as $value => $consolidateColor)
+                                                                <li style="background-color: {{$consolidateColor['background_color']}};"><a class="dropdown-item" href="#" style="color:{{$consolidateColor['color']}}">{{$value}}</a></li>
+                                                            @endforeach
+                                                        </ul>
+                                                      </div>
+                                                    @else
+                                                        &nbsp;
+                                                    @endif
+                                                </td>
 
 
 

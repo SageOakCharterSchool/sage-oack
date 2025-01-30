@@ -77,6 +77,24 @@ class CreateConsolidateColors extends Seeder
         $columns[]['column_BL'] = ['2 Grade Levels Below',	'#FF0000'];
         $columns[]['column_BL'] = ['3 or More Grade Levels Below',	'#FF0000'];
         // Iready relative
+        $columns[]['column_BM'] = ['Mid or Above Grade Level',	'#0000FF'];
+        $columns[]['column_BM'] = ['Early On Grade Level',	'#008000'];
+        $columns[]['column_BM'] = ['1 Grade Level Below',	'#FFFF00'];
+        $columns[]['column_BM'] = ['2 Grade Levels Below',	'#FF0000'];
+        $columns[]['column_BM'] = ['3 or More Grade Levels Below',	'#FF0000'];
+        // Iready relative
+        $columns[]['column_BN'] = ['Mid or Above Grade Level',	'#0000FF'];
+        $columns[]['column_BN'] = ['Early On Grade Level',	'#008000'];
+        $columns[]['column_BN'] = ['1 Grade Level Below',	'#FFFF00'];
+        $columns[]['column_BN'] = ['2 Grade Levels Below',	'#FF0000'];
+        $columns[]['column_BN'] = ['3 or More Grade Levels Below',	'#FF0000'];
+        // Iready relative
+        $columns[]['column_BO'] = ['Mid or Above Grade Level',	'#0000FF'];
+        $columns[]['column_BO'] = ['Early On Grade Level',	'#008000'];
+        $columns[]['column_BO'] = ['1 Grade Level Below',	'#FFFF00'];
+        $columns[]['column_BO'] = ['2 Grade Levels Below',	'#FF0000'];
+        $columns[]['column_BO'] = ['3 or More Grade Levels Below',	'#FF0000'];
+        // Iready relative
         $columns[]['column_AC'] = ['Mid or Above Grade Level',	'#0000FF'];
         $columns[]['column_AC'] = ['Early On Grade Level',	'#008000'];
         $columns[]['column_AC'] = ['1 Grade Level Below',	'#FFFF00'];
@@ -98,6 +116,16 @@ class CreateConsolidateColors extends Seeder
         $columns[]['column_O'] = ['3',	'#008000'];
         $columns[]['column_O'] = ['2',	'#FFFF00'];
         $columns[]['column_O'] = ['1',	'#FF0000'];
+        // Caaspp
+        $columns[]['column_Q'] = ['4',	'#0000FF'];
+        $columns[]['column_Q'] = ['3',	'#008000'];
+        $columns[]['column_Q'] = ['2',	'#FFFF00'];
+        $columns[]['column_Q'] = ['1',	'#FF0000'];
+        // Caaspp
+        $columns[]['column_R'] = ['4',	'#0000FF'];
+        $columns[]['column_R'] = ['3',	'#008000'];
+        $columns[]['column_R'] = ['2',	'#FFFF00'];
+        $columns[]['column_R'] = ['1',	'#FF0000'];
         // EasyCBM
         $columns[]['column_AP'] = ['Low',	'#008000'];
         $columns[]['column_AP'] = ['Some',	'#FFFF00'];
@@ -106,6 +134,14 @@ class CreateConsolidateColors extends Seeder
         $columns[]['column_AQ'] = ['Low',	'#008000'];
         $columns[]['column_AQ'] = ['Some',	'#FFFF00'];
         $columns[]['column_AQ'] = ['High',	'#FF0000'];
+        // EasyCBM
+        $columns[]['column_AS'] = ['Low',	'#008000'];
+        $columns[]['column_AS'] = ['Some',	'#FFFF00'];
+        $columns[]['column_AS'] = ['High',	'#FF0000'];
+        // EasyCBM
+        $columns[]['column_AT'] = ['Low',	'#008000'];
+        $columns[]['column_AT'] = ['Some',	'#FFFF00'];
+        $columns[]['column_AT'] = ['High',	'#FF0000'];
         // Elpac
         $columns[]['column_BF'] = ['4- Well Developed',	'#0000FF'];
         $columns[]['column_BF'] = ['3- Moderately Developed',	'#008000'];
