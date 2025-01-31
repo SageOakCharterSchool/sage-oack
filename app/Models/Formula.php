@@ -346,7 +346,7 @@ class Formula extends Model
             $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[0]), trim($values[1]), $cycle, $row, $currentRow, null, $consolidatedRow);
             $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, null, $consolidatedRow);
 
-            dd($formulaInfo->id,$value1,$value3);
+            //dd($formulaInfo->id,$value1,$value3);
             //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
 
             //$equivalences = Consolidate3::columnACADEquivalences();
