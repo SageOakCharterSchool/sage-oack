@@ -395,7 +395,8 @@ class ConsolidateMapping extends Model
                 if (getenv("APP_ENV") == "PROD") {
                     $rows = $rows->get();
                 } else {
-                    $rows = $rows->take(100)->get();
+                    //$rows = $rows->take(100)->get();
+                    $rows = $rows->get();
                 }
             }
         }
