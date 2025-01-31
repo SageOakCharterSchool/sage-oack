@@ -176,11 +176,11 @@ class TablesDefinitionController extends Controller
 
     public function update(Request $request, $id) {
         $this->validate($request, [
-            'table_name' => 'required|max:55',
+            'table_alias' => 'required|max:55',
         ]);
 
         $data = [
-            'table_name' => $request->table_name,
+            'table_alias' => $request->table_alias,
         ];
         MasterTables::where("id",$id)->update($data);
         LogActivity::addToLog('update');

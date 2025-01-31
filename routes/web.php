@@ -93,6 +93,7 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
         Route::post('/table-def/reset-consolidated','resetConsolidated');
         Route::post('/table-def/store','store');
         Route::post('/table-def/upload','uploadFiles');
+        Route::get('/table-def/edit/{id}','edit');
         Route::get('/table-def/{tablefield}/edit','edit');
         Route::put('/table-def/{tablefield}','update');
         Route::post('/table-def/get-last-mapping','getLastMapping');
