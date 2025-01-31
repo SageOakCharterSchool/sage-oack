@@ -34,13 +34,13 @@ class TestController extends Controller
 
 
     public function testFormulas() {
-       exit;
+       //exit;
         //ConsolidateMapping::buildConsolidated();
         //exit;
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 163;
+        $formulaId = 150;
 
-        $studentId = 7720295488;
+        $studentId = 1004707282;
 
         $formulaInfo = Formula::where("id", $formulaId)->first();
 
@@ -78,7 +78,14 @@ class TestController extends Controller
         dd($result);
     }
     public function testMe(Request $request) {
-        // $name = "Substract Columns AJ-X";
+        //exit;
+
+        // $formulaId = 162;
+        // $formulaInfo = Formula::where("id", $formulaId)->first();
+        // $validators = ['substract','subtract'];
+        // $return = Formula::validatePreg($formulaInfo,$validators);
+        // dd($return);
+        /////////
         // preg_match('/(substract)/', strtolower($name), $matches, PREG_OFFSET_CAPTURE);
         // //dd($matches);
         // $processFormula = 0;

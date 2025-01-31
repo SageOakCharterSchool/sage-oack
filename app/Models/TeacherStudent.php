@@ -584,7 +584,7 @@ class TeacherStudent extends Model
             $cycleId = $cycle->id;
         }
         $time1 = time();
-        Log::info("Reassing teachesr start ");
+        Log::info("Reassing teachers start ");
         set_time_limit(0);
         ini_set('memory_limit','-1');
         $table = MasterTables::getTableId('teacher_students');

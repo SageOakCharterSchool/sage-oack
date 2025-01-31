@@ -165,16 +165,20 @@ class ConsolidateMapping extends Model
         if (!$table) {
             return;
         }
-        $studentAccountRecords = MultiTableFields::select('teacher_id', 'student_id')
+        $query = MultiTableFields::select('teacher_id', 'student_id')
             ->where("cycle_id", $cycle->id)
             ->where('table_id', $table->id)
             ->where('student_id', '>', 0)
             //->where('student_id', 9732038591)
             //->where('student_id', 7720295488)
-            ->groupBy('teacher_id', 'student_id')
-            //->take(100)
-            ->get();
-            //dd(count($studentAccountRecords));
+            ->groupBy('teacher_id', 'student_id');
+        if (getenv("APP_ENV") == "PROD") {
+            $studentAccountRecords = $query->get();
+        } else {
+            //$studentAccountRecords  = $query->take(1000)->get();
+            $studentAccountRecords = $query->get();
+        }
+        //dd(count($studentAccountRecords));
         $loops = 1;
         foreach ($studentAccountRecords as $studentAccountRecord) {
             $data = [];
@@ -249,14 +253,17 @@ class ConsolidateMapping extends Model
         }
         // Batch Insert
         $batchToInsert = [];
+        $time1 = time();
+        Log::info("Saving Batch rows to insert -> " . count($consolidatedRow));
         foreach ($consolidatedRow as $row) {
             //$batchToInsert[] = $row;
             $tempTableModel->insert($row);
         }
-        Log::info("Saving Batch " . count($batchToInsert));
+
         //dd($consolidatedRow);
         //$tempTableModel->insert($batchToInsert);
-        Log::info("Saving Batch Completed " . count($batchToInsert));
+        $time2 = time();
+        Log::info("Saving Batch Completed on " . ($time2 - $time1) . "ms");
         //dd($rows);
     }
 

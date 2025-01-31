@@ -177,7 +177,13 @@ class Formula extends Model
             }
             return $value;
         }
-        if ($formulaInfo->formula_name == "Get CAASPP Math") {
+
+        $processFormula = 0;
+        $validators = ['getCaasppMath01'];
+        $processFormula = $this->validatePreg($formulaInfo,$validators);
+        if (
+            $processFormula == 1
+        ) {
             // this formula is based on multiple records
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
 
@@ -206,7 +212,14 @@ class Formula extends Model
             }
             return null;
         }
-        if ($formulaInfo->formula_name == "Get CAASPP Reading") {
+
+        $processFormula = 0;
+        $validators = ['getCaasppReading02'];
+        $processFormula = $this->validatePreg($formulaInfo,$validators);
+
+        if (
+            $processFormula == 1
+        ) {
 
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
@@ -231,7 +244,14 @@ class Formula extends Model
             }
             return null;
         }
-        if (str_contains($formulaInfo->formula, '{getEquivalences}')) {
+
+        $processFormula = 0;
+        $validators = ['getEquivalences'];
+        $processFormula = $this->validatePreg($formulaInfo,$validators);
+
+        if (
+            $processFormula == 1
+        ) {
 
             //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
             $formula = self::replaceChars($formulaInfo->formula);
@@ -311,7 +331,8 @@ class Formula extends Model
         //dd(strtolower($formulaInfo->formula_name));
         $processFormula = 0;
         //preg_match('/(subtract)(substract)(add)(multiply)(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        $processFormula = $this->validatePreg($formulaInfo);
+        $validators = ['substract','subtract','add','multiply','dividedby'];
+        $processFormula = $this->validatePreg($formulaInfo,$validators);
 
         if (
             $processFormula == 1
@@ -339,11 +360,10 @@ class Formula extends Model
             return $return;
         }
         $processFormula = 0;
-        preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            $processFormula = 1;
-        }
+        $validators = ['concatenate'];
+        $processFormula = $this->validatePreg($formulaInfo,$validators);
 
+        //preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
         if (
             $processFormula == 1
         ) {
@@ -488,7 +508,10 @@ class Formula extends Model
         $side1 = preg_split('/(~)/', $value1, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
         //dd($formulaInfo->formula,str_contains($formulaInfo->formula,'{getEquivalences}'));
 
-        if (str_contains($formulaInfo->formula, '{getEquivalences}')) {
+        $validators = ['getEquivalences'];
+        $return = Formula::validatePreg($formulaInfo,$validators);
+
+        if ($return == 1) {
             if (!isset($side1[2])) {
                 return 0; // no formulad defined
             }
@@ -515,7 +538,11 @@ class Formula extends Model
             }
             //dd($value);
             return $value;
-        } else if (str_contains($formulaInfo->formula, '{getCaasppMath01}')) {
+        }
+        $validators = ['getCaasppMath01'];
+        $return = Formula::validatePreg($formulaInfo,$validators);
+        //dd($validators,$formulaInfo->formula,$return);
+        if ($return == 1) {
 
             if (!isset($side1[2])) {
                 return 0; // no formulad defined
@@ -543,7 +570,12 @@ class Formula extends Model
             }
             //dd($value);
             return $value;
-        } else if (str_contains($formulaInfo->formula, '{getCaasppReading02}')) {
+        }
+
+        $validators = ['getCaasppReading02'];
+        $return = Formula::validatePreg($formulaInfo,$validators);
+
+        if ($return == 1) {
 
             if (!isset($side1[2])) {
                 return 0; // no formulad defined
@@ -571,7 +603,12 @@ class Formula extends Model
             }
             //dd($value);
             return $value;
-        } else if (str_contains($formulaInfo->formula, '[~999|999~]{Consolidated')) {
+        }
+
+        $validators = ['[~999|999~]{Consolidated'];
+        $return = Formula::validatePreg($formulaInfo,$validators);
+
+        if ($return == 1) {
 
             //var_dump($formulaInfo->formula_name,$values,$value1,$value2);
             // if (!isset($side1[2])) {
@@ -659,7 +696,13 @@ class Formula extends Model
                 $value = $result->field_value;
             }
             return $value;
-        } else if (str_contains($formulaInfo->formula, '{concatenate}')) {
+        }
+
+        $validators = ['{concatenate}'];
+        $return = Formula::validatePreg($formulaInfo,$validators);
+
+        if ($return == 1) {
+
             //var_dump($formulaInfo->formula_name,$values,$value1,$value2);
             // if (!isset($side1[2])) {
             //     Log::info('Error in formula... ' . $formulaInfo . " Student Id:" . $currentRow['student_id']);
@@ -901,26 +944,16 @@ class Formula extends Model
         return $clonedFormulas;
     }
 
-    protected function validatePreg($formulaInfo) {
-        preg_match('/(subtract)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            return 1;
-        }
-        preg_match('/(substract)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            return 1;
-        }
-        preg_match('/(add)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            return 1;
-        }
-        preg_match('/(multiply)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            return 1;
-        }
-        preg_match('/(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            return 1;
+    protected function validatePreg($formulaInfo,array $validators) {
+        //dd($formulaInfo,$validators);
+
+        foreach ($validators as $validator) {
+            //var_dump('/(' . $validator .')/');
+            preg_match_all('/(' . $validator .')/', ($formulaInfo->formula), $matches, PREG_SET_ORDER, 0);
+            //dd($matches);
+            if (!empty($matches)) {
+                return 1;
+            }
         }
         return 0;
     }
