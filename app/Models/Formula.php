@@ -346,7 +346,7 @@ class Formula extends Model
             $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[0]), trim($values[1]), $cycle, $row, $currentRow, null, $consolidatedRow);
             $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, null, $consolidatedRow);
 
-            var_dump($formulaInfo->id,$value1,$value3);
+            dd($formulaInfo->id,$value1,$value3);
             //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
 
             //$equivalences = Consolidate3::columnACADEquivalences();
@@ -405,10 +405,11 @@ class Formula extends Model
     protected function performFormulaOperation($values, $value1, $value2, $currentRow, $formulaInfo)
     {
         //dd($values,$value1,$value2);
-        if (!(is_numeric($value1) && is_numeric($value2))) {
-            Log::info($formulaInfo->formula_name . ' Studemt id: ' . $currentRow['student_id'] . " -> No numeric values for operation ");
-            return 0;
-        }
+
+        // if (!(is_numeric($value1) && is_numeric($value2))) {
+        //     Log::info($formulaInfo->formula_name . ' Student id: ' . $currentRow['student_id'] . " -> No numeric values for operation ");
+        //     return 0;
+        // }
         if (trim($values[2]) == "{+}") {
             return $value1 + $value2;
         } else if (trim($values[2]) == "{-}") {
@@ -605,7 +606,7 @@ class Formula extends Model
             return $value;
         }
 
-        $validators = ['[~999|999~]{Consolidated'];
+        $validators = ['{Consolidated'];
         $return = Formula::validatePreg($formulaInfo->formula,$validators);
 
         if ($return == 1) {
@@ -948,7 +949,7 @@ class Formula extends Model
         //dd($formulaInfo,$validators);
 
         foreach ($validators as $validator) {
-            //var_dump('/(' . $validator .')/');
+            //var_dump('/(' . $validator .')/',$formulaString);
             preg_match_all('/(' . $validator .')/', ($formulaString), $matches, PREG_SET_ORDER, 0);
             //dd($matches);
             if (!empty($matches)) {
