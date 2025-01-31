@@ -180,7 +180,7 @@ class Formula extends Model
 
         $processFormula = 0;
         $validators = ['getCaasppMath01'];
-        $processFormula = $this->validatePreg($formulaInfo,$validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
         if (
             $processFormula == 1
         ) {
@@ -215,7 +215,7 @@ class Formula extends Model
 
         $processFormula = 0;
         $validators = ['getCaasppReading02'];
-        $processFormula = $this->validatePreg($formulaInfo,$validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
 
         if (
             $processFormula == 1
@@ -247,7 +247,7 @@ class Formula extends Model
 
         $processFormula = 0;
         $validators = ['getEquivalences'];
-        $processFormula = $this->validatePreg($formulaInfo,$validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
 
         if (
             $processFormula == 1
@@ -332,8 +332,8 @@ class Formula extends Model
         $processFormula = 0;
         //preg_match('/(subtract)(substract)(add)(multiply)(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
         $validators = ['substract','subtract','add','multiply','dividedby'];
-        $processFormula = $this->validatePreg($formulaInfo,$validators);
-
+        $processFormula = $this->validatePreg(strtolower($formulaInfo->formula_name),$validators);
+        //dd($validators,$formulaInfo,$processFormula);
         if (
             $processFormula == 1
         ) {
@@ -346,7 +346,7 @@ class Formula extends Model
             $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[0]), trim($values[1]), $cycle, $row, $currentRow, null, $consolidatedRow);
             $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, null, $consolidatedRow);
 
-            //var_dump($formulaInfo->id,$value1,$value3);
+            var_dump($formulaInfo->id,$value1,$value3);
             //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
 
             //$equivalences = Consolidate3::columnACADEquivalences();
@@ -361,7 +361,7 @@ class Formula extends Model
         }
         $processFormula = 0;
         $validators = ['concatenate'];
-        $processFormula = $this->validatePreg($formulaInfo,$validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
 
         //preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
         if (
@@ -509,7 +509,7 @@ class Formula extends Model
         //dd($formulaInfo->formula,str_contains($formulaInfo->formula,'{getEquivalences}'));
 
         $validators = ['getEquivalences'];
-        $return = Formula::validatePreg($formulaInfo,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
 
         if ($return == 1) {
             if (!isset($side1[2])) {
@@ -540,7 +540,7 @@ class Formula extends Model
             return $value;
         }
         $validators = ['getCaasppMath01'];
-        $return = Formula::validatePreg($formulaInfo,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
         //dd($validators,$formulaInfo->formula,$return);
         if ($return == 1) {
 
@@ -573,7 +573,7 @@ class Formula extends Model
         }
 
         $validators = ['getCaasppReading02'];
-        $return = Formula::validatePreg($formulaInfo,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
 
         if ($return == 1) {
 
@@ -606,7 +606,7 @@ class Formula extends Model
         }
 
         $validators = ['[~999|999~]{Consolidated'];
-        $return = Formula::validatePreg($formulaInfo,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
 
         if ($return == 1) {
 
@@ -699,7 +699,7 @@ class Formula extends Model
         }
 
         $validators = ['{concatenate}'];
-        $return = Formula::validatePreg($formulaInfo,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
 
         if ($return == 1) {
 
@@ -944,12 +944,12 @@ class Formula extends Model
         return $clonedFormulas;
     }
 
-    protected function validatePreg($formulaInfo,array $validators) {
+    protected function validatePreg($formulaString,array $validators) {
         //dd($formulaInfo,$validators);
 
         foreach ($validators as $validator) {
             //var_dump('/(' . $validator .')/');
-            preg_match_all('/(' . $validator .')/', ($formulaInfo->formula), $matches, PREG_SET_ORDER, 0);
+            preg_match_all('/(' . $validator .')/', ($formulaString), $matches, PREG_SET_ORDER, 0);
             //dd($matches);
             if (!empty($matches)) {
                 return 1;
