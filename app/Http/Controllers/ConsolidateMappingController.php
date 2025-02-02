@@ -53,8 +53,9 @@ class ConsolidateMappingController extends Controller
         if ($consolidateGeneration->status <= 1) {
             ConsolidateGeneration::markGenerationAsInProcess(2);
             if (getenv("DISPATCH_JOBS") == 0) {
-                $job = new GenerateConsolidatedRecords();
-                $job->handle();
+                GenerateConsolidatedRecords::dispatch();
+                //$job = new GenerateConsolidatedRecords();
+                //$job->handle();
             } else {
                 GenerateConsolidatedRecords::dispatch();
             }

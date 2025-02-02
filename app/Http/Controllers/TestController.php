@@ -34,18 +34,18 @@ class TestController extends Controller
 
 
     public function testFormulas() {
-       exit;
+       //exit;
         //ConsolidateMapping::buildConsolidated();
         //exit;
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 150;
+        $formulaId = 176;
 
-        $studentId = 7720295488;
+        $studentId = 1022488468;
 
         $formulaInfo = Formula::where("id", $formulaId)->first();
 
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
-        $table = MasterTables::getTableId('i_ready_reading_boy_s');
+        $table = MasterTables::getTableId('iReady 23/24 Math');
         //dd($table->id,$cycle->id,$studentId);
         $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
             ->where("cycle_id", $cycle->id)
@@ -78,7 +78,7 @@ class TestController extends Controller
         dd($result);
     }
     public function testMe(Request $request) {
-        exit;
+        //exit;
 
         // $formulaId = 162;
         // $formulaInfo = Formula::where("id", $formulaId)->first();
