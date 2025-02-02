@@ -19,7 +19,8 @@
                             <tr>
                                 <th scope="col" style="width:10%">Column</td>
                                 <th scope="col" style="width:10%">Description</td>
-                                <th scope="col">Source</td>
+                                <th scope="col">Table Source</td>
+                                <th scope="col">Forumula Source</td>
                                 <th scope="col">Value</td>
                             </tr>
                         </thead>
@@ -36,7 +37,9 @@
                                     <td >{{ \App\Models\ConsolidateMapping::getFieldSource($field->field_source) ?? "" }}</td>
 
                                     <td ><a href="/admin/formulas/{{$field->formula_id}}">{{ \App\Models\Formula::getFormulaName($field->formula_id)->formula_name ?? "" }}</a> </td>
-
+                                    <td>
+                                        {{$consolidatedRow[$field->column_name]}}
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>
