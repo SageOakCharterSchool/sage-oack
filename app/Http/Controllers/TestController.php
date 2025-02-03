@@ -34,13 +34,13 @@ class TestController extends Controller
 
 
     public function testFormulas() {
-       //exit;
+       exit;
         //ConsolidateMapping::buildConsolidated();
         //exit;
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 176;
+        $formulaId = 174;
 
-        $studentId = 1022488468;
+        $studentId = 1134414540;
 
         $formulaInfo = Formula::where("id", $formulaId)->first();
 
@@ -78,7 +78,7 @@ class TestController extends Controller
         dd($result);
     }
     public function testMe(Request $request) {
-        //exit;
+        exit;
 
         // $formulaId = 162;
         // $formulaInfo = Formula::where("id", $formulaId)->first();

@@ -188,16 +188,21 @@ class Formula extends Model
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
 
             $formula = self::replaceChars($formulaInfo->formula);
-            $tableId =  MasterTables::getTableId('caaspps')->id;
+            //$tableId =  MasterTables::getTableId('caaspps')->id;
             //dd($tableId);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp = explode('->', $values[2]);
             $column = trim($tmp[1]);
-            //dd($formulaInfo, $column);
+            $side1 = preg_split('/(~)/', $values[1], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $table1Field1 = explode("|", $side1[2]); // field/table
+            //dd($formulaInfo, $column,$values,$side1,$table1Field1);
+            $tableId =  $table1Field1[1];
+            //dd($tableId);
             $multipleRowNumbers = MultiTableFields::getAllTheRowsForRecordThatHasMultipleRecords($cycle->id, $tableId, $row->student_id, $column);
             //dd($multipleRowNumbers);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             foreach ($multipleRowNumbers as $multipleRowNumber) {
+
                 $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number, $consolidatedRow);
                 $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number, $consolidatedRow);
                 //dd($values, $value1, $value3, $row->student_id);
@@ -223,10 +228,15 @@ class Formula extends Model
 
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
-            $tableId =  MasterTables::getTableId('caaspps')->id;
+            //$tableId =  MasterTables::getTableId('caaspps')->id;
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp = explode('->', $values[2]);
             $column = trim($tmp[1]);
+            $side1 = preg_split('/(~)/', $values[1], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $table1Field1 = explode("|", $side1[2]); // field/table
+            //dd($formulaInfo, $column,$values,$side1,$table1Field1);
+            $tableId =  $table1Field1[1];
+
             $multipleRowNumbers = MultiTableFields::getAllTheRowsForRecordThatHasMultipleRecords($cycle->id, $tableId, $row->student_id, $column);
             //dd($formulaInfo, $column);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
@@ -553,17 +563,22 @@ class Formula extends Model
             $values[0] = str_replace("{", "", $values[0]);
             $values[0] = str_replace("}", "", $values[0]);
             $tmp = explode('->', $values[0]);
-            //dd($tmp,$table1Field1[1]);
+            //var_dump($tmp,$table1Field1[1]);
             $column1 = trim($tmp[1]);
             $studId = $row->student_id;
+
             $query = MultiTableFields::where("cycle_id", $cycle->id)
                 ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
                 ->where('column', $column1);
+                //->where(trim($column1), '01');
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
             $result = $query->first();
+            // if ($column1 != 'Column_A') {
+            //     dd($studId,$table1Field1[1],$column1,$rowNumber,$result);
+            // }
             //dd($result);
             $value = -876;
             if ($result) {
@@ -593,6 +608,7 @@ class Formula extends Model
                 ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
                 ->where('column', $column1);
+                //->where(trim($table1Field1[1]), '02');
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }

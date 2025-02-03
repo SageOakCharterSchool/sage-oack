@@ -448,6 +448,7 @@ class ReportController extends Controller
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $consolidatedRow = $tempTableModel->where("student_id", $studentId)->first();
         $mappingFfields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        $formulas = Formula::where("cycle_id", $cycle->id)->get()->keyBy('id');
 
         $tables = MasterTables::where('cycle_id',$cycle->id)
                 //->where('id',138)
@@ -478,7 +479,7 @@ class ReportController extends Controller
         //dd($consolidatedRow);
         //dd($fields);
         //dd($tableFields);
-        return view('reports/analize-student', compact('tables','records','tableFields','consolidatedRow','mappingFfields'));
+        return view('reports/analize-student', compact('tables','records','tableFields','consolidatedRow','mappingFfields','formulas'));
 
     }
 }
