@@ -52,10 +52,14 @@ class CreateConsolidateColors extends Seeder
             ["Above Level", 	"#0000FF"],
         ];
         $caaspp['Cols'] = [
-            "N",
-            "O",
+            // "N",
+            // "O",
             "Q",
             "R",
+            "BP",
+            "BQ",
+            "BR",
+            "BS",
         ];
         $caaspp['Colors'] = [
             ['4',	'#0000FF'],
