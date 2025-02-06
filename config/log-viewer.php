@@ -71,7 +71,7 @@ return [
      */
 
     'download'      => [
-        'prefix'    => 'laravel',
+        'prefix'    => 'laravel-',
 
         'extension' => 'log',
     ],
