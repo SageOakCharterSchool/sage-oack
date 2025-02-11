@@ -38,14 +38,14 @@ class TestController extends Controller
         //ConsolidateMapping::buildConsolidated();
         //exit;
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 174;
+        $formulaId = 180;
 
-        $studentId = 1134414540;
+        $studentId = 7903204075;
 
         $formulaInfo = Formula::where("id", $formulaId)->first();
 
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
-        $table = MasterTables::getTableId('iReady 23/24 Math');
+        $table = MasterTables::getTableId('student_accounts');
         //dd($table->id,$cycle->id,$studentId);
         $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
             ->where("cycle_id", $cycle->id)

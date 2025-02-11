@@ -344,6 +344,9 @@ class Formula extends Model
         $validators = ['substract','subtract','add','multiply','dividedby'];
         $processFormula = $this->validatePreg(strtolower($formulaInfo->formula_name),$validators);
         //dd($validators,$formulaInfo,$processFormula);
+        if ($processFormula == 0) {
+            $processFormula = $this->validatePreg(strtolower($formulaInfo->formula),$validators);
+        }
         if (
             $processFormula == 1
         ) {
@@ -393,6 +396,64 @@ class Formula extends Model
             //dd($values,$value1,$equivalences, $row->student_id,$return);
             return $return;
         }
+
+        $validators = ['evaluateStudentAccountColumnK'];
+        //dd($validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        //preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (
+            $processFormula == 1
+        ) {
+            //{getEquivalences}:[~999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+            $formula = self::replaceChars($formulaInfo->formula);
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            //dd($values,$tmp0);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, null, $consolidatedRow);
+
+            //dd($formulaInfo->id,$value1);
+            //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
+            if ($value1 == -876) {
+                return "";
+            }
+            if (strtolower($value1) == strtolower("English or American Sign Language Only")) {
+                return "";
+            } else {
+                return $value1;
+            }
+            //dd($value1, $value3,$return);
+            //dd($values,$value1,$equivalences, $row->student_id,$return);
+            return "";
+        }
+
+        $validators = ['evaluateStudentAccountColumnN'];
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        //preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (
+            $processFormula == 1
+        ) {
+            //{getEquivalences}:[~999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+            $formula = self::replaceChars($formulaInfo->formula);
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            //dd($values,$tmp0);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, null, $consolidatedRow);
+
+            //var_dump($formulaInfo->id,$value1,$value3);
+            //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
+            if ($value1 == -876) {
+                return "";
+            }
+            if (strtolower($value1) == strtolower("Sheline-Biernat")) {
+                $return = "Y";
+            } else {
+                $return = $value1;
+            }
+            //dd($value1, $value3,$return);
+            //dd($values,$value1,$equivalences, $row->student_id,$return);
+            return $return;
+        }
+
         // check if the student exists on any table
         //if ($formulaInfo->formula == "{self:student_id}") {
         if ($formulaInfo->formula_name == "check if student exists") {
@@ -591,6 +652,75 @@ class Formula extends Model
         $validators = ['getCaasppReading02'];
         $return = Formula::validatePreg($formulaInfo->formula,$validators);
 
+        if ($return == 1) {
+
+            if (!isset($side1[2])) {
+                return 0; // no formulad defined
+            }
+            //var_dump($formulaInfo->id,$side1);
+            $table1Field1 = explode("|", $side1[2]); // field/table
+            $values[0] = str_replace("{", "", $values[0]);
+            $values[0] = str_replace("}", "", $values[0]);
+            $tmp = explode('->', $values[0]);
+            //dd($tmp,$table1Field1[1]);
+            $column1 = trim($tmp[1]);
+            $studId = $row->student_id;
+            $query = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $studId)
+                ->where('table_id', $table1Field1[1])
+                ->where('column', $column1);
+                //->where(trim($table1Field1[1]), '02');
+            if ($rowNumber) {
+                $query->where('row_number', $rowNumber);
+            }
+            $result = $query->first();
+            //dd($result);
+            $value = -876;
+            if ($result) {
+                $value = $result->field_value;
+            }
+            //dd($value);
+            return $value;
+        }
+
+        $validators = ['evaluateStudentAccountColumnK'];
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        //dd($return);
+        if ($return == 1) {
+
+            if (!isset($side1[2])) {
+                return 0; // no formulad defined
+            }
+            //var_dump($formulaInfo->id,$side1);
+            $table1Field1 = explode("|", $side1[2]); // field/table
+            $values[0] = str_replace("{", "", $values[0]);
+            $values[0] = str_replace("}", "", $values[0]);
+            $tmp = explode('->', $values[0]);
+            //dd($tmp,$table1Field1[1]);
+            $column1 = trim($tmp[1]);
+            $studId = $row->student_id;
+            $query = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $studId)
+                ->where('table_id', $table1Field1[1])
+                ->where('column', $column1);
+                //->where(trim($table1Field1[1]), '02');
+            if ($rowNumber) {
+                $query->where('row_number', $rowNumber);
+            }
+            $result = $query->first();
+            //dd($result);
+            $value = -876;
+            if ($result) {
+                $value = $result->field_value;
+            }
+            //dd($value);
+            return $value;
+        }
+
+
+        $validators = ['evaluateStudentAccountColumnN'];
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        //dd($return);
         if ($return == 1) {
 
             if (!isset($side1[2])) {

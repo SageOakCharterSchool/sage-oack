@@ -60,6 +60,8 @@ class CreateConsolidateColors extends Seeder
             "BQ",
             "BR",
             "BS",
+            "BU",
+            "BV",
         ];
         $caaspp['Colors'] = [
             ['4',	'#0000FF'],
