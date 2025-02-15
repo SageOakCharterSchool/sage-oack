@@ -60,7 +60,7 @@
                                     @endforeach
                                 </ul>
                             @else
-                                <a href="" type="button" class="btn btn-warning float-end m-2">Export CSV</a>
+                                <a href="/admin/consolidate-view-csv/{{ App\Models\Cycle::getCurrentCycle()->id }}" type="button" class="btn btn-warning float-end m-2">Export CSV</a>
                             @endif
                             <form action="{{ route('consolidate-search') }}" method="POST">
                                 @csrf
