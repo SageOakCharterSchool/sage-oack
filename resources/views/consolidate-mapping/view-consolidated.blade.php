@@ -89,6 +89,8 @@
                                             @endforeach
                                         </ul>
                                     @else
+                                        <a href="/admin/consolidate-view-excel/{{ App\Models\Cycle::getCurrentCycle()->id }}/{{ $sectionId ?? 0 }}" type="button" class="btn btn-info float-end m-2">Export
+                                                    Excel</a>
                                         <a href="/admin/consolidate-view-csv/{{ App\Models\Cycle::getCurrentCycle()->id }}/{{ $sectionId ?? 0 }}" type="button" class="btn btn-warning float-end m-2">Export CSV</a>
                                     @endif
                                     {{-- <a href="/admin/consolidate-view-full" type="button" class="btn btn-outline-secondary float-end m-2">Full Screen</a> --}}

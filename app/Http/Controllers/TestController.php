@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\JMHelper;
+use App\Jobs\GenerateExcelReport;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\HelloEmail;
 use App\Models\Attendance;
@@ -13,6 +14,7 @@ use App\Models\Cycle;
 use App\Models\StudentList;
 use Illuminate\Http\Request;
 use App\Models\Consolidate3;
+use App\Models\ConsolidateColor;
 use App\Models\ConsolidateMapping;
 use App\Models\FileUploads;
 use App\Models\Formula;
@@ -78,7 +80,51 @@ class TestController extends Controller
         dd($result);
     }
     public function testMe(Request $request) {
-        //exit;
+        $cycle = Cycle::getCurrentCycle();
+        $cycleId = $cycle->id;
+        $sectionId = 0;
+        $overrideCycle = null;
+        $exportFormat = "EXCEL";
+        $return = ConsolidateMapping::generateReport($request,$sectionId, $cycleId,  $overrideCycle, $exportFormat);
+        //dd($return);
+        if (!isset($return['rows'])) {
+            session()->flash('error-message', $return['status']);
+            return redirect("/admin/consolidate-mappings");
+        }
+        $rows = $return['rows'];
+        $consolidatedBasicFields = $return['consolidatedBasicFields'];
+        $consolidatedFields = $return['consolidatedFields'];
+        $cycles = $return['cycles'];
+        $sections = $return['sections'];
+        $reportsList = $return['reportsList'];
+        $consolidateColors = ConsolidateColor::getAllColumnColors($cycleId);
+
+        // GenerateExcelReport::dispatch(
+        //     $cycleId,
+        //     $rows,
+        //     $consolidatedFields,
+        //     $consolidatedBasicFields,
+        //     $cycles,
+        //     $sections,
+        //     $sectionId,
+        //     $consolidateColors
+        // );
+
+        $job = new GenerateExcelReport(
+            $cycleId,
+                    $rows,
+                    $consolidatedFields,
+                    $consolidatedBasicFields,
+                    $cycles,
+                    $sections,
+                    $sectionId,
+                    $consolidateColors
+        );
+        // //$job->dispatch();
+        $job->handle();
+
+
+        exit;
 
         // $formulaId = 162;
         // $formulaInfo = Formula::where("id", $formulaId)->first();

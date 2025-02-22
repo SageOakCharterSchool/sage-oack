@@ -8,6 +8,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use App\Http\Requests\ConsolidateMappingRequest;
 use App\Jobs\GenerateConsolidatedRecords;
+use App\Jobs\GenerateExcelReport;
+use App\Models\BatchReports;
 use App\Models\ConsolidateColor;
 use App\Models\ConsolidateGeneration;
 use Illuminate\Support\Facades\Redirect;
@@ -184,10 +186,13 @@ class ConsolidateMappingController extends Controller
     {
 
         $this->consolidatedView($request, $cycleId, $sectionId,$overrideCycle = null, 'CSV');
+
     }
     public function consolidatedViewExcel(Request $request, $cycleId=null, $sectionId=null, $overrideCycle = null)
     {
         $this->consolidatedView($request, $cycleId, $sectionId,$overrideCycle = null, 'EXCEL');
+        return redirect('/admin/consolidate-view')
+                        ->with('message', 'Consolidated EXCEL Generation submitted to queue and will be processes in a moment, You should receive an email with this report shortly');
     }
 
     public function consolidatedView(Request $request, $cycleId=null, $sectionId=null, $overrideCycle = null, $exportFormat = null )
@@ -202,6 +207,10 @@ class ConsolidateMappingController extends Controller
             $cycleId = $cycle->id;
         } else {
             $cycle = Cycle::getCyclesById($cycleId);
+        }
+        if (!\Auth::user()->isAdmin()) {
+            $cycle = Cycle::getCurrentCycle();
+            $cycleId = $cycle->id;
         }
         //dd($cycleId,$sectionId);
         $return = ConsolidateMapping::generateReport($request,$sectionId, $cycleId,  $overrideCycle, $exportFormat);
@@ -240,16 +249,23 @@ class ConsolidateMappingController extends Controller
             fclose($output);
         } elseif ($exportFormat == "EXCEL") {
 
-            $consolidateColors = ConsolidateColor::getAllColumnColors($cycleId);
-            $spreadsheet = $csvRows = ConsolidateMapping::generateExcel($rows, $consolidatedFields,$consolidatedBasicFields,$cycles,$sections,$sectionId,$consolidateColors);
+            //'status', // 1 = in queue / 2 = in process / 3 = completed
+            $data = [
+                'cycle_id' => $cycleId,
+                'section_id' => $sectionId,
+                'student_id' => null,
+                'report_id' => null,
+                'created_by' => \Auth::user()->id,
+                'status' => 1,
+                'started_at' => null,
+                'completed_at' => null,
+            ];
+            BatchReports::create($data);
 
-            // Redirect output to a client’s web browser (Xlsx)
-            header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-            header('Content-Disposition: attachment;filename="consolidated_report_'. date("Y-m-d") . '.xlsx"');
-            header('Cache-Control: max-age=0');
 
-            $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
-            $writer->save('php://output');
+
+
+
 
         }
     }
