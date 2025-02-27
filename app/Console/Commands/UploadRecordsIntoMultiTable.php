@@ -44,6 +44,11 @@ class UploadRecordsIntoMultiTable extends Command
         if (!$report) {
             return;
         }
+        Log::info("Consolidated Generation report: " . $report->id);
+        $report->status = 2;
+        $report->started_at = date("Y-m-d H:i:s");
+        $report->save();
+
         set_time_limit(0);
         ini_set('memory_limit', '-1');
         $data = json_decode($report->payload,true);

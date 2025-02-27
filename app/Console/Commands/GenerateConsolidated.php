@@ -7,6 +7,7 @@ use App\Models\ConsolidateGeneration;
 use App\Models\ConsolidateMapping;
 use App\Models\TeacherStudent;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 class GenerateConsolidated extends Command
 {
@@ -36,10 +37,22 @@ class GenerateConsolidated extends Command
         if (!$report) {
             return;
         }
+        Log::info("Started Excel Generation report: " . $report->id);
+        $report->status = 2;
+        $report->started_at = date("Y-m-d H:i:s");
+        $report->save();
+
         ConsolidateGeneration::markGenerationAsInProcess(3);
         ConsolidateMapping::buildConsolidated();
         ConsolidateMapping::updateColumnA();
         TeacherStudent::reassignTeacherIds();
         ConsolidateGeneration::markGenerationAsInProcess(1);
+
+        $report->status = 3;
+        $report->completed_at = date("Y-m-d H:i:s");
+        $report->result = "Completed normally";
+        $report->save();
+        Log::info("Completed normally => Excel Generation report: " . $report->id);
+
     }
 }
