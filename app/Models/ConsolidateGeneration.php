@@ -4,6 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use LaracraftTech\LaravelDynamicModel\DynamicModel;
+use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
+use Illuminate\Support\Facades\Schema;
+use App\Helpers\LogActivity;
+
 
 class ConsolidateGeneration extends Model
 {
@@ -48,5 +53,14 @@ class ConsolidateGeneration extends Model
     }
 
 
+    protected function resetTablesInfo() {
+        LogActivity::addToLog('reset consolidated info');
+        $cycle =  Cycle::getCurrentCycle();
+
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        $tempTableModel->delete();
+        $this->markGenerationAsInProcess(1);
+    }
 
 }

@@ -5,14 +5,21 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Helpers\LogActivity;
+use App\Models\ConsolidateColor;
+use App\Models\ConsolidateGeneration;
 use App\Models\ConsolidateMapping;
 use App\Models\Cycle;
+use App\Models\FileUploads;
 use App\Models\Formula;
 use App\Models\LastMapping;
 use App\Models\MasterTables;
 use App\Models\MultiTableFields;
 use App\Models\Report;
+use App\Models\StudentAccounts;
+use App\Models\TableAlias;
 use App\Models\TablesMapping;
+use App\Models\TeacherStudent;
+use App\Rules\UniqueTableAlias;
 
 class TablesDefinitionController extends Controller
 {
@@ -31,7 +38,8 @@ class TablesDefinitionController extends Controller
         $cyclesTo = Cycle::where('date_from','>',date("Y-m-d"))
                     ->get();
         $cycles = Cycle::get();
-        return view('admin.tables-fields.clone-tables',compact('cycles'));
+        $consolidateGeneration = ConsolidateGeneration::checkstatus();
+        return view('admin.tables-fields.clone-tables',compact('cycles','consolidateGeneration'));
     }
 
     public function cloneTablesStore(Request $request) {
@@ -43,10 +51,33 @@ class TablesDefinitionController extends Controller
         ]);
         $clonedTables = MasterTables::cloneTablesIntoNewCycle($request->cycle_from, $request->cycle_to);
         $clonedFormulas = Formula::cloneFormulaIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables);
+        $cloneConsolidateColors = ConsolidateColor::cloneColorsIntoNewCycle($request->cycle_from, $request->cycle_to);
         ConsolidateMapping::cloneConsolidateMappingIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables, $clonedFormulas);
         Report::cloneReportsIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables, $clonedFormulas);
         MultiTableFields::backupTableWithNewCycle($request->cycle_from, $request->cycle_to);
         return redirect('/admin/table-def')->with('message','Tables clonned succesfully');
+    }
+
+    public function resetTablesInfo(Request $request) {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
+        $this->validate($request, [
+            'reset_tables' => 'required',
+        ]);
+        MasterTables::resetTablesInfo();
+        return redirect('/admin/table-def/clone-tables')->with('message','Tables reseted succesfully');
+
+    }
+
+    public function resetConsolidated(Request $request) {
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
+        $this->validate($request, [
+            'reset_consolidated' => 'required',
+        ]);
+        ConsolidateGeneration::resetTablesInfo();
+        return redirect('/admin/table-def/clone-tables')->with('message','Reset consolidated succesfully');
+
     }
 
     public function create() {
@@ -57,20 +88,27 @@ class TablesDefinitionController extends Controller
 
     public function store(Request $request) {
         $this->validate($request, [
-            'table_name' => 'required|max:55',
+            'table_name' => ['required','max:55',new UniqueTableAlias($request->table_name)],
         ]);
         $cycle =  Cycle::getCurrentCycle();
         $data = [
             'cycle_id' => $cycle->id,
             'table_name' => $request->table_name,
+            'table_alias' => $request->table_name,
             'created_by' => \Auth::user()->id,
         ];
         MasterTables::create($data);
+        TableAlias::create([
+            'table_name' => $request->table_name,
+            'table_alias' => $request->table_name,
+            'created_by' => \Auth::user()->id,
+        ]);
         LogActivity::addToLog('store');
         return redirect('/admin/table-def')->with('message','Table created succesfully');
     }
 
     public function uploadFiles(Request $request) {
+
         //dd($request->all());
         $this->validate($request, [
             'file_to_upload' => 'required|mimes:csv|max:10000',
@@ -138,11 +176,11 @@ class TablesDefinitionController extends Controller
 
     public function update(Request $request, $id) {
         $this->validate($request, [
-            'table_name' => 'required|max:55',
+            'table_alias' => 'required|max:55',
         ]);
 
         $data = [
-            'table_name' => $request->table_name,
+            'table_alias' => $request->table_alias,
         ];
         MasterTables::where("id",$id)->update($data);
         LogActivity::addToLog('update');

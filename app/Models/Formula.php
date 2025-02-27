@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
 use Illuminate\Support\Facades\Schema;
+use App\Models\Equivalences;
 
 
 use function PHPUnit\Framework\isEmpty;
@@ -176,21 +177,32 @@ class Formula extends Model
             }
             return $value;
         }
-        if ($formulaInfo->formula_name == "Get CAASPP Math") {
+
+        $processFormula = 0;
+        $validators = ['getCaasppMath01'];
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        if (
+            $processFormula == 1
+        ) {
             // this formula is based on multiple records
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
 
             $formula = self::replaceChars($formulaInfo->formula);
-            $tableId =  MasterTables::getTableId('caaspps')->id;
+            //$tableId =  MasterTables::getTableId('caaspps')->id;
             //dd($tableId);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp = explode('->', $values[2]);
             $column = trim($tmp[1]);
-            //dd($formulaInfo, $column);
+            $side1 = preg_split('/(~)/', $values[1], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $table1Field1 = explode("|", $side1[2]); // field/table
+            //dd($formulaInfo, $column,$values,$side1,$table1Field1);
+            $tableId =  $table1Field1[1];
+            //dd($tableId);
             $multipleRowNumbers = MultiTableFields::getAllTheRowsForRecordThatHasMultipleRecords($cycle->id, $tableId, $row->student_id, $column);
             //dd($multipleRowNumbers);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             foreach ($multipleRowNumbers as $multipleRowNumber) {
+
                 $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number, $consolidatedRow);
                 $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number, $consolidatedRow);
                 //dd($values, $value1, $value3, $row->student_id);
@@ -205,14 +217,26 @@ class Formula extends Model
             }
             return null;
         }
-        if ($formulaInfo->formula_name == "Get CAASPP Reading") {
+
+        $processFormula = 0;
+        $validators = ['getCaasppReading02'];
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+
+        if (
+            $processFormula == 1
+        ) {
 
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
-            $tableId =  MasterTables::getTableId('caaspps')->id;
+            //$tableId =  MasterTables::getTableId('caaspps')->id;
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp = explode('->', $values[2]);
             $column = trim($tmp[1]);
+            $side1 = preg_split('/(~)/', $values[1], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $table1Field1 = explode("|", $side1[2]); // field/table
+            //dd($formulaInfo, $column,$values,$side1,$table1Field1);
+            $tableId =  $table1Field1[1];
+
             $multipleRowNumbers = MultiTableFields::getAllTheRowsForRecordThatHasMultipleRecords($cycle->id, $tableId, $row->student_id, $column);
             //dd($formulaInfo, $column);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
@@ -230,7 +254,14 @@ class Formula extends Model
             }
             return null;
         }
-        if (str_contains($formulaInfo->formula, '{getEquivalences}')) {
+
+        $processFormula = 0;
+        $validators = ['getEquivalences'];
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+
+        if (
+            $processFormula == 1
+        ) {
 
             //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
             $formula = self::replaceChars($formulaInfo->formula);
@@ -307,13 +338,20 @@ class Formula extends Model
             return $return;
         }
         //dd($formulaInfo);
+        //dd(strtolower($formulaInfo->formula_name));
         $processFormula = 0;
-        $processFormula = $this->validatePreg($formulaInfo);
-
+        //preg_match('/(subtract)(substract)(add)(multiply)(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        $validators = ['substract','subtract','add','multiply','dividedby'];
+        $processFormula = $this->validatePreg(strtolower($formulaInfo->formula_name),$validators);
+        //dd($validators,$formulaInfo,$processFormula);
+        if ($processFormula == 0) {
+            $processFormula = $this->validatePreg(strtolower($formulaInfo->formula),$validators);
+        }
         if (
             $processFormula == 1
         ) {
             //{getEquivalences}:[~999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+
             $formula = self::replaceChars($formulaInfo->formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
@@ -321,7 +359,7 @@ class Formula extends Model
             $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[0]), trim($values[1]), $cycle, $row, $currentRow, null, $consolidatedRow);
             $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, null, $consolidatedRow);
 
-            //var_dump($formulaInfo->id,$value1,$value3);
+            //dd($formulaInfo->id,$value1,$value3);
             //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
 
             //$equivalences = Consolidate3::columnACADEquivalences();
@@ -335,11 +373,10 @@ class Formula extends Model
             return $return;
         }
         $processFormula = 0;
-        preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            $processFormula = 1;
-        }
+        $validators = ['concatenate'];
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
 
+        //preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
         if (
             $processFormula == 1
         ) {
@@ -359,6 +396,64 @@ class Formula extends Model
             //dd($values,$value1,$equivalences, $row->student_id,$return);
             return $return;
         }
+
+        $validators = ['evaluateStudentAccountColumnK'];
+        //dd($validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        //preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (
+            $processFormula == 1
+        ) {
+            //{getEquivalences}:[~999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+            $formula = self::replaceChars($formulaInfo->formula);
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            //dd($values,$tmp0);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, null, $consolidatedRow);
+
+            //dd($formulaInfo->id,$value1);
+            //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
+            if ($value1 == -876) {
+                return "";
+            }
+            if (strtolower($value1) == strtolower("English or American Sign Language Only")) {
+                return "";
+            } else {
+                return $value1;
+            }
+            //dd($value1, $value3,$return);
+            //dd($values,$value1,$equivalences, $row->student_id,$return);
+            return "";
+        }
+
+        $validators = ['evaluateStudentAccountColumnN'];
+        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        //preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
+        if (
+            $processFormula == 1
+        ) {
+            //{getEquivalences}:[~999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
+            $formula = self::replaceChars($formulaInfo->formula);
+            $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+            //dd($values,$tmp0);
+            $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, null, $consolidatedRow);
+
+            //var_dump($formulaInfo->id,$value1,$value3);
+            //dd($currentRow,$formulaInfo,$formula,$values,$value1,$value3);
+            if ($value1 == -876) {
+                return "";
+            }
+            if (strtolower($value1) == strtolower("Sheline-Biernat")) {
+                $return = "Y";
+            } else {
+                $return = $value1;
+            }
+            //dd($value1, $value3,$return);
+            //dd($values,$value1,$equivalences, $row->student_id,$return);
+            return $return;
+        }
+
         // check if the student exists on any table
         //if ($formulaInfo->formula == "{self:student_id}") {
         if ($formulaInfo->formula_name == "check if student exists") {
@@ -381,10 +476,11 @@ class Formula extends Model
     protected function performFormulaOperation($values, $value1, $value2, $currentRow, $formulaInfo)
     {
         //dd($values,$value1,$value2);
-        if (!(is_numeric($value1) && is_numeric($value2))) {
-            Log::info($formulaInfo->formula_name . ' Studemt id: ' . $currentRow['student_id'] . " -> No numeric values for operation ");
-            return 0;
-        }
+
+        // if (!(is_numeric($value1) && is_numeric($value2))) {
+        //     Log::info($formulaInfo->formula_name . ' Student id: ' . $currentRow['student_id'] . " -> No numeric values for operation ");
+        //     return 0;
+        // }
         if (trim($values[2]) == "{+}") {
             return $value1 + $value2;
         } else if (trim($values[2]) == "{-}") {
@@ -406,8 +502,8 @@ class Formula extends Model
     protected function getConsolidatedValues($formulaName, $studentId, $cycle)
     {
         if (
-            $formulaName == "Color CAASPP Math" ||
-            $formulaName == "Color CAASPP Reading"
+            $formulaName == "Get CAASPP Math" ||
+            $formulaName == "Get CAASPP Reading"
         ) {
             //{getEquivalences}:999|5~]{iReady Math BOY-> Column_AF -> Overall Placement}
 
@@ -484,7 +580,10 @@ class Formula extends Model
         $side1 = preg_split('/(~)/', $value1, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
         //dd($formulaInfo->formula,str_contains($formulaInfo->formula,'{getEquivalences}'));
 
-        if (str_contains($formulaInfo->formula, '{getEquivalences}')) {
+        $validators = ['getEquivalences'];
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+
+        if ($return == 1) {
             if (!isset($side1[2])) {
                 return 0; // no formulad defined
             }
@@ -511,7 +610,49 @@ class Formula extends Model
             }
             //dd($value);
             return $value;
-        } else if (str_contains($formulaInfo->formula, '{getCaasppMath01}')) {
+        }
+        $validators = ['getCaasppMath01'];
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        //dd($validators,$formulaInfo->formula,$return);
+        if ($return == 1) {
+
+            if (!isset($side1[2])) {
+                return 0; // no formulad defined
+            }
+            //var_dump($formulaInfo->id,$side1);
+            $table1Field1 = explode("|", $side1[2]); // field/table
+            $values[0] = str_replace("{", "", $values[0]);
+            $values[0] = str_replace("}", "", $values[0]);
+            $tmp = explode('->', $values[0]);
+            //var_dump($tmp,$table1Field1[1]);
+            $column1 = trim($tmp[1]);
+            $studId = $row->student_id;
+
+            $query = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $studId)
+                ->where('table_id', $table1Field1[1])
+                ->where('column', $column1);
+                //->where(trim($column1), '01');
+            if ($rowNumber) {
+                $query->where('row_number', $rowNumber);
+            }
+            $result = $query->first();
+            // if ($column1 != 'Column_A') {
+            //     dd($studId,$table1Field1[1],$column1,$rowNumber,$result);
+            // }
+            //dd($result);
+            $value = -876;
+            if ($result) {
+                $value = $result->field_value;
+            }
+            //dd($value);
+            return $value;
+        }
+
+        $validators = ['getCaasppReading02'];
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+
+        if ($return == 1) {
 
             if (!isset($side1[2])) {
                 return 0; // no formulad defined
@@ -528,6 +669,7 @@ class Formula extends Model
                 ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
                 ->where('column', $column1);
+                //->where(trim($table1Field1[1]), '02');
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
@@ -539,7 +681,12 @@ class Formula extends Model
             }
             //dd($value);
             return $value;
-        } else if (str_contains($formulaInfo->formula, '{getCaasppReading02}')) {
+        }
+
+        $validators = ['evaluateStudentAccountColumnK'];
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        //dd($return);
+        if ($return == 1) {
 
             if (!isset($side1[2])) {
                 return 0; // no formulad defined
@@ -556,6 +703,7 @@ class Formula extends Model
                 ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
                 ->where('column', $column1);
+                //->where(trim($table1Field1[1]), '02');
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
@@ -567,7 +715,48 @@ class Formula extends Model
             }
             //dd($value);
             return $value;
-        } else if (str_contains($formulaInfo->formula, '[~999|999~]{Consolidated')) {
+        }
+
+
+        $validators = ['evaluateStudentAccountColumnN'];
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        //dd($return);
+        if ($return == 1) {
+
+            if (!isset($side1[2])) {
+                return 0; // no formulad defined
+            }
+            //var_dump($formulaInfo->id,$side1);
+            $table1Field1 = explode("|", $side1[2]); // field/table
+            $values[0] = str_replace("{", "", $values[0]);
+            $values[0] = str_replace("}", "", $values[0]);
+            $tmp = explode('->', $values[0]);
+            //dd($tmp,$table1Field1[1]);
+            $column1 = trim($tmp[1]);
+            $studId = $row->student_id;
+            $query = MultiTableFields::where("cycle_id", $cycle->id)
+                ->where('student_id', $studId)
+                ->where('table_id', $table1Field1[1])
+                ->where('column', $column1);
+                //->where(trim($table1Field1[1]), '02');
+            if ($rowNumber) {
+                $query->where('row_number', $rowNumber);
+            }
+            $result = $query->first();
+            //dd($result);
+            $value = -876;
+            if ($result) {
+                $value = $result->field_value;
+            }
+            //dd($value);
+            return $value;
+        }
+
+        $validators = ['{Consolidated'];
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+
+        if ($return == 1) {
+
             //var_dump($formulaInfo->formula_name,$values,$value1,$value2);
             // if (!isset($side1[2])) {
             //     Log::info('Error in formula... ' . $formulaInfo . " Student Id:" . $currentRow['student_id']);
@@ -605,7 +794,7 @@ class Formula extends Model
                         //     return -876;
                         // }
                         //return (float)$consolidatedRow->{trim($tmp[1])};
-                        if (trim($consolidatedRow[$currentRow['student_id']][trim($tmp[1])]) == "") {
+                        if ($consolidatedRow[$currentRow['student_id']][trim($tmp[1])] == "") {
                             return -876;
                         }
                         return (float)$consolidatedRow[$currentRow['student_id']][trim($tmp[1])];
@@ -654,7 +843,13 @@ class Formula extends Model
                 $value = $result->field_value;
             }
             return $value;
-        } else if (str_contains($formulaInfo->formula, '{concatenate}')) {
+        }
+
+        $validators = ['{concatenate}'];
+        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+
+        if ($return == 1) {
+
             //var_dump($formulaInfo->formula_name,$values,$value1,$value2);
             // if (!isset($side1[2])) {
             //     Log::info('Error in formula... ' . $formulaInfo . " Student Id:" . $currentRow['student_id']);
@@ -795,7 +990,7 @@ class Formula extends Model
         }
 
         return $value;
-        dd($value1, $value2, $values, $side1, $table1Field1, $tmp, $column1, $field1Id, $row, $value);
+        //dd($value1, $value2, $values, $side1, $table1Field1, $tmp, $column1, $field1Id, $row, $value);
     }
 
     protected function buildSiteVariables(): array
@@ -847,7 +1042,31 @@ class Formula extends Model
             if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id') {
                 continue;
             }
-            $siteVariables[$row->id] = [$row->column_name, $row->column_description];
+            $siteVariables[$row->id] = [$row->column_name, $row->column_description, $row->section_id];
+        }
+        return $siteVariables;
+    }
+
+    protected function getConsolidatedBasicFieldsWithDescription($cycle)
+    {
+        $basicFields = [
+            'column_d',
+            'column_e',
+            'column_f',
+        ];
+        $fields = ConsolidateMapping::where("cycle_id", $cycle->id)
+            ->whereIn('column_name', $basicFields)
+            ->orderBy('screen_sort')
+            ->get();
+
+        if ($fields->isEmpty()) {
+            return [];
+        }
+        foreach ($fields as $row) {
+            if ($row->column_description == 'id' || $row->column_description == 'teacher_id' || $row->column_description == 'cycle_id') {
+                continue;
+            }
+            $siteVariables[$row->id] = [$row->column_name, $row->column_description, $row->section_id];
         }
         return $siteVariables;
     }
@@ -872,26 +1091,16 @@ class Formula extends Model
         return $clonedFormulas;
     }
 
-    protected function validatePreg($formulaInfo) {
-        preg_match('/(subtract)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            return 1;
-        }
-        preg_match('/(substract)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            return 1;
-        }
-        preg_match('/(add)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            return 1;
-        }
-        preg_match('/(multiply)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            return 1;
-        }
-        preg_match('/(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        if (!empty($matches)) {
-            return 1;
+    protected function validatePreg($formulaString,array $validators) {
+        //dd($formulaInfo,$validators);
+
+        foreach ($validators as $validator) {
+            //var_dump('/(' . $validator .')/',$formulaString);
+            preg_match_all('/(' . $validator .')/', ($formulaString), $matches, PREG_SET_ORDER, 0);
+            //dd($matches);
+            if (!empty($matches)) {
+                return 1;
+            }
         }
         return 0;
     }
