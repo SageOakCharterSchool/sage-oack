@@ -162,7 +162,7 @@
                 success: function(response) {
                     $.unblockUI();
                     Swal.fire({
-                        title: "Reassing Completed!",
+                        title: "Reassign Completed!",
                         text: response.msg,
                         icon: "success"
                     });

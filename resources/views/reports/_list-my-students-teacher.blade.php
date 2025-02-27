@@ -45,6 +45,12 @@
                                 href="javascript:assignStudentsToSpecialist({{ $row->student_id }})">Assign To
                                 Specialist</a>
                         </li>
+                        @if (Auth::user()->isAdmin())
+                        <li>
+                            <a class="dropdown-item"
+                                href="/admin/view-students/analize-student/{{ $row->student_id }}">Analize Student</a>
+                        </li>
+                        @endif
                     </ul>
                 </div>
             @endif

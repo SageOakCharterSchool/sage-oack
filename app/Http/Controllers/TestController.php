@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\JMHelper;
+use App\Jobs\GenerateExcelReport;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\HelloEmail;
 use App\Models\Attendance;
@@ -13,6 +14,7 @@ use App\Models\Cycle;
 use App\Models\StudentList;
 use Illuminate\Http\Request;
 use App\Models\Consolidate3;
+use App\Models\ConsolidateColor;
 use App\Models\ConsolidateMapping;
 use App\Models\FileUploads;
 use App\Models\Formula;
@@ -34,17 +36,18 @@ class TestController extends Controller
 
 
     public function testFormulas() {
-        exit;
+       //exit;
         //ConsolidateMapping::buildConsolidated();
         //exit;
         $cycle = Cycle::getCurrentCycle();
-        //$formulaId = 162;
-        $formulaId = 158;
-        $studentId = 9684891325;
+        $formulaId = 178;
+
+        $studentId = 1013785648;
 
         $formulaInfo = Formula::where("id", $formulaId)->first();
+
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
-        $table = MasterTables::getTableId('i_ready_reading_boy_s');
+        $table = MasterTables::getTableId('student_accounts');
         //dd($table->id,$cycle->id,$studentId);
         $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
             ->where("cycle_id", $cycle->id)
@@ -61,13 +64,86 @@ class TestController extends Controller
         $data['cycle_id'] = $cycle->id;
         $data['teacher_id'] = $studentAccountRecord->teacher_id;
         $data['student_id'] = $studentAccountRecord->student_id;
+        $tempTableName = "consolidated_cycle_" . $cycle->id;
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+        $consolidatedRow = $tempTableModel->where("cycle_id", $cycle->id)
+                ->where('student_id', $studentAccountRecord->student_id)
+                ->get()
+                ->toArray();
         //dd($data);
-        //dd($formulaInfo);
-        $result = Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data);
+        //dd($formulaInfo,$consolidatedRow[0]);
+        $consolidatedRowToPass[$studentId] = $consolidatedRow[0];
+        //dd($consolidatedRowToPass);
+        $equivalences = Consolidate3::columnACADEquivalences();
+        $result = Formula::formulaParsing($formulaId, $formulaInfo, $studentAccountRecord, $cycle, $data, $consolidatedRowToPass, null,$equivalences);
+
         dd($result);
     }
     public function testMe(Request $request) {
-        //exit();
+        $cycle = Cycle::getCurrentCycle();
+        $cycleId = $cycle->id;
+        $sectionId = 0;
+        $overrideCycle = null;
+        $exportFormat = "EXCEL";
+        $return = ConsolidateMapping::generateReport($request,$sectionId, $cycleId,  $overrideCycle, $exportFormat);
+        //dd($return);
+        if (!isset($return['rows'])) {
+            session()->flash('error-message', $return['status']);
+            return redirect("/admin/consolidate-mappings");
+        }
+        $rows = $return['rows'];
+        $consolidatedBasicFields = $return['consolidatedBasicFields'];
+        $consolidatedFields = $return['consolidatedFields'];
+        $cycles = $return['cycles'];
+        $sections = $return['sections'];
+        $reportsList = $return['reportsList'];
+        $consolidateColors = ConsolidateColor::getAllColumnColors($cycleId);
+
+        // GenerateExcelReport::dispatch(
+        //     $cycleId,
+        //     $rows,
+        //     $consolidatedFields,
+        //     $consolidatedBasicFields,
+        //     $cycles,
+        //     $sections,
+        //     $sectionId,
+        //     $consolidateColors
+        // );
+
+        $job = new GenerateExcelReport(
+            $cycleId,
+                    $rows,
+                    $consolidatedFields,
+                    $consolidatedBasicFields,
+                    $cycles,
+                    $sections,
+                    $sectionId,
+                    $consolidateColors
+        );
+        // //$job->dispatch();
+        $job->handle();
+
+
+        exit;
+
+        // $formulaId = 162;
+        // $formulaInfo = Formula::where("id", $formulaId)->first();
+        // $validators = ['{Consolidated'];
+        // $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        // dd($return);
+        // $validators = ['substract','subtract'];
+        // $return = Formula::validatePreg($formulaInfo,$validators);
+        // dd($return);
+        /////////
+        // preg_match('/(substract)/', strtolower($name), $matches, PREG_OFFSET_CAPTURE);
+        // //dd($matches);
+        // $processFormula = 0;
+        // if (!empty($matches)) {
+        //     $processFormula = 1;
+        // }
+
+        //ConsolidateMapping::buildConsolidated();
+        //exit;
         //test formulas
         $this->testFormulas();
         exit;
@@ -82,17 +158,19 @@ class TestController extends Controller
 
         // verify formula
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 122;
-        $studentId = 1005195734;
+        $formulaId = 150;
+        $studentId = 8973406438;
         //$studentId = 3828430956;
         //$studentId = 1005195734;
         //$studentId = 8470039263;
 
+        $table =  MasterTables::getTableId('i_ready_reading_boy_s');
         $formulaInfo = Formula::where("id", $formulaId)->first();
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
+        //dd($table,$formulaInfo);
         $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
             ->where("cycle_id", $cycle->id)
-            ->where('table_id', 6)
+            ->where('table_id', $table->id)
             ->where('student_id', $studentId)
             ->groupBy('teacher_id', 'student_id')
             // ->take(50)
