@@ -37,7 +37,7 @@ class GenerateConsolidated extends Command
         if (!$report) {
             return;
         }
-        Log::info("Started Excel Generation report: " . $report->id);
+        Log::info("Started Consolidated Generation report: " . $report->id);
         $report->status = 2;
         $report->started_at = date("Y-m-d H:i:s");
         $report->save();
@@ -52,7 +52,7 @@ class GenerateConsolidated extends Command
         $report->completed_at = date("Y-m-d H:i:s");
         $report->result = "Completed normally";
         $report->save();
-        Log::info("Completed normally => Excel Generation report: " . $report->id);
+        Log::info("Completed normally => Consolidated Generation report: " . $report->id);
 
     }
 }
