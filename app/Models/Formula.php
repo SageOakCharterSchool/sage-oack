@@ -202,6 +202,7 @@ class Formula extends Model
             //dd($multipleRowNumbers);
             $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             foreach ($multipleRowNumbers as $multipleRowNumber) {
+
                 $value1 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[1]), trim($values[2]), $cycle, $row, $currentRow, $multipleRowNumber->row_number, $consolidatedRow);
                 $value3 = $this->resolveTwoPartsFormula($formulaInfo, trim($values[3]), trim($values[4]), $cycle, $row, $currentRow, $multipleRowNumber->row_number, $consolidatedRow);
                 //dd($values, $value1, $value3, $row->student_id);
@@ -253,7 +254,6 @@ class Formula extends Model
             }
             return null;
         }
-        if (str_contains($formulaInfo->formula, '{getEquivalences}')) {
 
         $processFormula = 0;
         $validators = ['getEquivalences'];
