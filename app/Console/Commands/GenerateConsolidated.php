@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\BatchReports;
 use App\Models\ConsolidateGeneration;
 use App\Models\ConsolidateMapping;
 use App\Models\TeacherStudent;
@@ -29,6 +30,12 @@ class GenerateConsolidated extends Command
     public function handle()
     {
 
+        $report = BatchReports::where("status",1)
+                    ->where('job_type',2)
+                    ->first();
+        if (!$report) {
+            return;
+        }
         ConsolidateGeneration::markGenerationAsInProcess(3);
         ConsolidateMapping::buildConsolidated();
         ConsolidateMapping::updateColumnA();

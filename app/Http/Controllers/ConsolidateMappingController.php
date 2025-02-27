@@ -59,7 +59,20 @@ class ConsolidateMappingController extends Controller
                 //$job = new GenerateConsolidatedRecords();
                 //$job->handle();
             } else {
-                GenerateConsolidatedRecords::dispatch();
+                //GenerateConsolidatedRecords::dispatch();
+                $cycle = Cycle::getCurrentCycle();
+                $data = [
+                    'cycle_id' => $cycle->id,
+                    'section_id' => null,
+                    'student_id' => null,
+                    'report_id' => null,
+                    'created_by' => \Auth::user()->id,
+                    'status' => 1,
+                    'started_at' => null,
+                    'completed_at' => null,
+                    'job_type' => 2,
+                ];
+                BatchReports::create($data);
             }
             return Redirect::route('consolidate-mappings.index')
                 ->with('success', 'Consolidated Generation submitted to queue and will be processes in a moment.');
@@ -259,6 +272,7 @@ class ConsolidateMappingController extends Controller
                 'status' => 1,
                 'started_at' => null,
                 'completed_at' => null,
+                'job_type' => 1,
             ];
             BatchReports::create($data);
 

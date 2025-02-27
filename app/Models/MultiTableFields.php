@@ -56,12 +56,12 @@ class MultiTableFields extends Model
             $tableName = $request->table_name;
             $tableId = (int)$request->table_id;
             $this->removeRecordsForTableThisCycle($cycle->id, $tableId);
-            if (getenv("DISPATCH_JOBS") == 0) {
-                $job = new DeleteMultiTableFieldsRecords($cycle->id, $tableId);
-                $job->handle();
-            } else {
-                DeleteMultiTableFieldsRecords::dispatch($cycle->id, $tableId);
-            }
+            // if (getenv("DISPATCH_JOBS") == 0) {
+            //     $job = new DeleteMultiTableFieldsRecords($cycle->id, $tableId);
+            //     $job->handle();
+            // } else {
+            //     DeleteMultiTableFieldsRecords::dispatch($cycle->id, $tableId);
+            // }
             $table = MasterTables::getTableId('teacher_students');
             if ($tableId == $table->id) { // Table Teacher_Student
                 TeacherStudent::removeRecordsOnCurrentCycle($cycle);
@@ -109,22 +109,48 @@ class MultiTableFields extends Model
                     $rowNumber++;
                 }
 
-                for ($i = 0; $i <= ($csvTotLines / 2000); $i++) {
-                    $from = $i * 2000;
-                    if (($from + 1999) > $csvTotLines) {
+                for ($i = 0; $i <= ($csvTotLines / 20000); $i++) {
+                    $from = $i * 20000;
+                    if (($from + 19999) > $csvTotLines) {
                         $to = $csvTotLines;
                     } else {
-                        $to = $from + 1999;
+                        $to = $from + 19999;
                         if ($to > $csvTotLines) {
                             $to = $csvTotLines;
                         }
                     }
-                    if (getenv("DISPATCH_JOBS") == 0) {
-                        $job = new ProcessUploadedFileInChunks($dataFinal, $cycle->id, $tableId, $i, $from, $to, $fieldsForThisTable, \Auth::user()->id, $csvTotLines, $tableName);
-                        $job->handle();
-                    } else {
-                        ProcessUploadedFileInChunks::dispatch($dataFinal, $cycle->id, $tableId, $i, $from, $to, $fieldsForThisTable, \Auth::user()->id, $csvTotLines, $tableName);
-                    }
+                    // if (getenv("DISPATCH_JOBS") == 0) {
+                    //     $job = new ProcessUploadedFileInChunks($dataFinal, $cycle->id, $tableId, $i, $from, $to, $fieldsForThisTable, \Auth::user()->id, $csvTotLines, $tableName);
+                    //     $job->handle();
+                    // } else {
+                        $dataToSend = [
+                            'dataFinal' => $dataFinal,
+                            'cycle' => $cycle->id,
+                            'tableId' => $tableId,
+                            'i' => $i,
+                            'from' => $from,
+                            'to' => $to,
+                            'fieldsForThisTable' => $fieldsForThisTable,
+                            'user' => \Auth::user()->id,
+                            'csvTotLines' => $csvTotLines,
+                            'tableName' => $tableName
+                        ];
+                        $cycle = Cycle::getCurrentCycle();
+                        $data = [
+                            'cycle_id' => $cycle->id,
+                            'section_id' => null,
+                            'student_id' => null,
+                            'report_id' => null,
+                            'created_by' => \Auth::user()->id,
+                            'status' => 1,
+                            'started_at' => null,
+                            'completed_at' => null,
+                            'job_type' => 3,
+                            'payload' => json_encode($dataToSend)
+                        ];
+                        BatchReports::create($data);
+                        //ProcessUploadedFileInChunks::dispatch($dataFinal, $cycle->id, $tableId, $i, $from, $to, $fieldsForThisTable, \Auth::user()->id, $csvTotLines, $tableName);
+                    //}
                 }
                 $dataLog = [
                     'cycle_id' => $cycle->id,
