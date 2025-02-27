@@ -20,5 +20,7 @@ class BatchReports extends Model
         'started_at',
         'completed_at',
         'result',
+        'payload',
+        'job_type', // 1 = Excel reports / 2 = Consolidated / 3 = File Uploads
     ];
 }

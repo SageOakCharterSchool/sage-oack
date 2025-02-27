@@ -33,7 +33,9 @@ class GenerateExcel extends Command
      */
     public function handle()
     {
-        $report = BatchReports::where("status",1)->first();
+        $report = BatchReports::where("status",1)
+                    ->where('job_type',1)
+                    ->first();
         if (!$report) {
             return;
         }
