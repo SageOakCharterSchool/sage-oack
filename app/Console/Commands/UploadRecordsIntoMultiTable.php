@@ -138,7 +138,7 @@ class UploadRecordsIntoMultiTable extends Command
 
                 if ($tableName == "Student Accounts") {
                     if ($fieldKey == $this->fieldsForThisTable['isPassword']) {
-                        $calculatedValue = $calculateSpecialValues($data);
+                        $calculatedValue = $this->calculateSpecialValues($data);
                         if ($calculatedValue) {
                             $tmpData['field_value'] = $calculatedValue;
                         }
