@@ -149,10 +149,11 @@ class UploadRecordsIntoMultiTable extends Command
                     continue;
                 }
                 if (count($bulkData) >= 3000) {
-
+                    Log::info("Inserting records on Multi Tables table: " . $tableName);
                     $insert_data = collect($bulkData);
                     $chunks = $insert_data->chunk(500);
                     foreach ($chunks as $chunk) {
+
                         \DB::table('multi_table_fields')->insert($chunk->toArray());
                     }
                     //UploadRecordsIntoMultiTable::dispatch($bulkData);
