@@ -34,6 +34,7 @@ class GenerateConsolidated extends Command
             ->where('job_type',3)
             ->first();
         if ($report) {
+            Log::info("Consolidate on wait because a upload running");
             return;  // upload in process
         }
 
