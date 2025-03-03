@@ -42,20 +42,21 @@ class UploadRecordsIntoMultiTable extends Command
             ->where('job_type',2)
             ->first();
         if ($report) {
-            Log::info("Upload on wait because a consolidate running");
+            Log::info("Uploads on wait because a consolidate running");
             return;  // consolidate in process
         }
         $report = BatchReports::where("status",2)
             ->where('job_type',3)
             ->first();
         if ($report) {
-            Log::info("Upload on wait because anther upload running");
+            Log::info("Uploads running");
             return;  // one upload in process
         }
         $report = BatchReports::where("status",1)
             ->where('job_type',3)
             ->first();
         if (!$report) {
+            Log::info("No Uploads to run... good bye");
             return;
         }
         Log::info("File Uploads report: " . $report->id);

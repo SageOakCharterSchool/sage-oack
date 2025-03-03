@@ -42,6 +42,7 @@ class GenerateConsolidated extends Command
                     ->where('job_type',2)
                     ->first();
         if (!$report) {
+            Log::info("NO Consolidate to run... see you");
             return;
         }
         Log::info("Started Consolidated Generation report: " . $report->id);
