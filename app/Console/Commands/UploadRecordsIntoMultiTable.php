@@ -83,7 +83,7 @@ class UploadRecordsIntoMultiTable extends Command
                 ->where('cycle_id',$cycleId)
                 ->update(['process_status'=>2]);
         MultiTableFields::removeRecordsForTableThisCycle($cycleId, $tableId);
-
+        Log::info("Remove records on multi-table-fileds for " . $tableName );
         $table = MasterTables::getTableId('teacher_students');
         if ($tableId == $table->id) { // Table Teacher_Student
             TeacherStudent::where('cycle_id',$cycleId)->delete();
@@ -162,6 +162,9 @@ class UploadRecordsIntoMultiTable extends Command
                 $bulkData[] = $tmpData;
                 if ($tmpData['student_id'] == 0) {
                     continue;
+                }
+                if (count($bulkData) % 100 == 0) {
+                    Log::info("Inserting records on Multi Tables table: " . $tableName . " rows " . count($bulkData));
                 }
                 if (count($bulkData) >= 3000) {
                     Log::info("Inserting records on Multi Tables table: " . $tableName);
