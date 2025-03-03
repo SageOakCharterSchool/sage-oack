@@ -30,6 +30,12 @@ class GenerateConsolidated extends Command
      */
     public function handle()
     {
+        $report = BatchReports::where("status",2)
+            ->where('job_type',3)
+            ->first();
+        if ($report) {
+            return;  // upload in process
+        }
 
         $report = BatchReports::where("status",1)
                     ->where('job_type',2)
