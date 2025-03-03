@@ -194,6 +194,8 @@ class UploadRecordsIntoMultiTable extends Command
         $insert_data = collect($bulkData);
         $chunks = $insert_data->chunk(500);
         foreach ($chunks as $chunk) {
+            Log::info("Final Inserting records on Multi Tables table: " . $tableName);
+
             \DB::table('multi_table_fields')->insert($chunk->toArray());
         }
 
@@ -208,9 +210,11 @@ class UploadRecordsIntoMultiTable extends Command
                 $job = new UploadRecordsStudentAccounts($dataCSV, $cycleId, $tableId, $this->fieldsForThisTable, $userId, $csvTotLines, $tableName);
                 $job->handle();
             }
+            Log::info("Assign teachers to records uploaded " . $tableName);
 
             $job = new AssignTeacherIdToRecordsUploaded($cycleId, $tableId);
             $job->handle();
+            Log::info("Mark batch as completed " . $tableName);
             $job = new MarkBatchUploadAsCompleted($cycleId, $tableId);
             $job->handle();
 
