@@ -104,7 +104,7 @@ class UploadRecordsIntoMultiTable extends Command
         $rowNumber = $from + 1;
         Log::info($tableName);
         $totalRowsToInsert = count($dataCSV);
-        $totalFieldsToInsert = count($$this->fieldsForThisTable);
+        $totalFieldsToInsert = count($this->fieldsForThisTable);
         for ($j = $from; $j <= $to; $j++) {
             if ($j == 0) {
                 continue;
