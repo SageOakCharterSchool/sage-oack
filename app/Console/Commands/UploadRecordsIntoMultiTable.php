@@ -38,13 +38,19 @@ class UploadRecordsIntoMultiTable extends Command
      */
     public function handle()
     {
+        $report = BatchReports::where("status",2)
+            ->where('job_type',3)
+            ->first();
+        if ($report) {
+            return;  // one upload in process
+        }
         $report = BatchReports::where("status",1)
             ->where('job_type',3)
             ->first();
         if (!$report) {
             return;
         }
-        Log::info("Consolidated Generation report: " . $report->id);
+        Log::info("File Uploads report: " . $report->id);
         $report->status = 2;
         $report->started_at = date("Y-m-d H:i:s");
         $report->save();
