@@ -103,6 +103,8 @@ class UploadRecordsIntoMultiTable extends Command
         $bulkDataTeachers = [];
         $rowNumber = $from + 1;
         Log::info($tableName);
+        $totalRowsToInsert = count($dataCSV);
+        $totalFieldsToInsert = count($$this->fieldsForThisTable);
         for ($j = $from; $j <= $to; $j++) {
             if ($j == 0) {
                 continue;
@@ -167,6 +169,7 @@ class UploadRecordsIntoMultiTable extends Command
                     Log::info("Inserting records on Multi Tables table: " . $tableName . " rows " . count($bulkData));
                 }
                 if (count($bulkData) >= 3000) {
+                    Log::info("Inserting numbers on Multi Tables table: " . $tableName . " Rows => " . $totalRowsToInsert . " Fields => " . $totalFieldsToInsert . " Total expected in Multitablefields => " . ($totalFieldsToInsert  * $totalRowsToInsert ));
                     Log::info("Inserting records on Multi Tables table: " . $tableName);
                     $insert_data = collect($bulkData);
                     $chunks = $insert_data->chunk(500);
