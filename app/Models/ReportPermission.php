@@ -9,7 +9,7 @@ class ReportPermission extends Model
 {
     use HasFactory;
 
-    protected $table = "report_permissions";
+    protected $table = 'report_permissions';
     protected $fillable = [
         'cycle_id',
         'report_id',
@@ -17,13 +17,28 @@ class ReportPermission extends Model
         'created_by',
     ];
 
-    protected function getReportPermissions($reportId) {
-        return $this->where('report_id',$reportId)->first();
+    protected function getReportPermissions( $reportId) {
+        $reportId = (int)trim($reportId);
+        $cycle = Cycle::getCurrentCycle();
+        \DB::enableQueryLog();
+        //$reportId = 9;
+        $sql = "select * from report_permissions where cycle_id = " . $cycle->id . " and report_id = " . $reportId;
+        $return  = \DB::select($sql);
+        //dd($return[0]);
+        if (empty($return)) {
+            return false;
+        }
+
+        return $return[0];
     }
 
     protected function saveReportPermissions($request) {
         $cycle = Cycle::getCurrentCycle();
-        $reportPermissions = $this->getReportPermissions($request->reportId);
+
+        $reportPermissions = $this->where('cycle_id',$cycle->id)
+                                ->where('report_id',$request->reportId)
+                                ->first();
+
         if (!$reportPermissions) {
             $data = [
                 'cycle_id' => $cycle->id,
@@ -39,18 +54,24 @@ class ReportPermission extends Model
     }
 
     protected function evaluatePermissions($reportId) {
+
         if (\Auth::user()->role_as == 1) { // admins
             return true;
         }
-        $reportPermissions = $this->getReportPermissions($reportId);
+        $cycle = Cycle::getCurrentCycle();
+        $sql = "select * from report_permissions where cycle_id = " . $cycle->id . " and report_id = " . $reportId;
+        $tmp = \DB::select($sql);
+
+        $reportPermissions = ($tmp[0]);
+        //dd($reportPermissions);
         if (!$reportPermissions) {  // no permissions for that report
             return false;
         }
         if ($reportPermissions->permissions == "") {
             return false; // no permissions for that report
         }
-        $reportPermissionsArray = explode(",",$reportPermissions->permissions);
-        if (!isset($reportPermissions[\Auth::user()->role_as])) {
+        $reportPermissionsArray = array_flip(explode(",",$reportPermissions->permissions));
+        if (!isset($reportPermissionsArray[\Auth::user()->role_as])) {
             return false; // no permissions for that report for current user
         }
         return true;
