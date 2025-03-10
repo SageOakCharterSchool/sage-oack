@@ -42,7 +42,7 @@ use App\Http\Controllers\Admin\ResourceController;
     //        fclose($fp);
     //        echo "==========<br>".($sql->sql);$x = print_r($sql->bindings, true);echo "<pre>$x</pre>";
 });
-\DB::connection()->enableQueryLog();
+//\DB::connection()->enableQueryLog();
 Route::get('/', function () {
     return view('welcome');
 });

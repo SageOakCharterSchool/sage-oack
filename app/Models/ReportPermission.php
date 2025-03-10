@@ -20,7 +20,7 @@ class ReportPermission extends Model
     protected function getReportPermissions( $reportId) {
         $reportId = (int)trim($reportId);
         $cycle = Cycle::getCurrentCycle();
-        \DB::enableQueryLog();
+        //\DB::enableQueryLog();
         //$reportId = 9;
         $sql = "select * from report_permissions where cycle_id = " . $cycle->id . " and report_id = " . $reportId;
         $return  = \DB::select($sql);
