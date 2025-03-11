@@ -2,9 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Jobs\AssignTeacherIdToRecordsUploaded;
 use App\Models\BatchReports;
 use App\Models\ConsolidateGeneration;
 use App\Models\ConsolidateMapping;
+use App\Models\Cycle;
 use App\Models\TeacherStudent;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
@@ -51,6 +53,7 @@ class GenerateConsolidated extends Command
         $report->save();
 
         ConsolidateGeneration::markGenerationAsInProcess(3);
+
         ConsolidateMapping::buildConsolidated();
         ConsolidateMapping::updateColumnA();
         TeacherStudent::reassignTeacherIds();
