@@ -223,7 +223,7 @@ class UploadRecordsIntoMultiTable extends Command
         $report->completed_at = date("Y-m-d H:i:s");
         $report->result = "Completed normally";
         $report->save();
-        Log::info("Completed normally => Upload Table: " . $tableName . " " . $report->id);
+        Log::info("Completed normally => Upload Table: " . $tableName . " Report Id: " . $report->id);
     }
 
     /*
