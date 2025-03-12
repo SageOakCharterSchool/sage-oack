@@ -624,5 +624,29 @@ class TeacherStudent extends Model
         Log::info("Reassign teachers completed " . ($time2 - $time1) . "ms");
     }
 
+    protected function assignTeachersToStudents() {
+        $table = MasterTables::getTableId('teacher_students');
+        $id1 = $table->id;
+        $table = MasterTables::getTableId('tutor');
+        $id2 = $table->id;
+        $tablesToSkip = [$id1, $id2];
+
+        $cycle = Cycle::getCurrentCycle();
+        $cycleId = $cycle->id;
+
+        $teacherRows = MultiTableFields::select('teacher_id', 'student_id')
+            ->where('cycle_id', $cycle->id)
+            ->groupBy('teacher_id','student_id')
+            ->get();
+        foreach ($teacherRows as $teacherRow) {
+            MultiTableFields::where('cycle_id', $cycle->id)
+                ->whereNotIn("table_id", $tablesToSkip)
+                ->where("student_id", $teacherRow->student_id)
+                ->where("teacher_id", 0)
+                ->update([
+                    'teacher_id' => $teacherRow->teacher_id
+                ]);
+        }
+    }
 
 }
