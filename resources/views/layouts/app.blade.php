@@ -124,5 +124,6 @@
             console.log('here2');
         }
     </script>
+     @include('layouts.analytics')
 </body>
 </html>

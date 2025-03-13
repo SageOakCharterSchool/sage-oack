@@ -77,6 +77,6 @@
     @stack('myStyles')
     @stack('script')
     @yield('custom_script')
-
+    @include('layouts.analytics')
 </body>
 </html>
