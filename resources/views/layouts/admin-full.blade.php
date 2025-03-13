@@ -63,5 +63,6 @@
     @stack('script')
     @stack('css')
     @yield('custom_script')
+    @include('layouts.analytics')
 </body>
 </html>

@@ -40,15 +40,16 @@ class TestController extends Controller
         //ConsolidateMapping::buildConsolidated();
         //exit;
         $cycle = Cycle::getCurrentCycle();
-        $formulaId = 178;
+        $formulaId = 159;
 
-        $studentId = 1013785648;
+        $studentId = 6081670822;
+
 
         $formulaInfo = Formula::where("id", $formulaId)->first();
 
         $fields = ConsolidateMapping::where("cycle_id", $cycle->id)->orderBy('screen_sort')->get();
         $table = MasterTables::getTableId('student_accounts');
-        //dd($table->id,$cycle->id,$studentId);
+        //dd($table->id,$cycle->id,$studentId,$formulaInfo);
         $studentAccountRecord = MultiTableFields::select('teacher_id', 'student_id')
             ->where("cycle_id", $cycle->id)
             ->where('table_id', $table->id)
@@ -80,6 +81,10 @@ class TestController extends Controller
         dd($result);
     }
     public function testMe(Request $request) {
+        //test formulas
+        $this->testFormulas();
+        exit;
+
         $cycle = Cycle::getCurrentCycle();
         $cycleId = $cycle->id;
         $sectionId = 0;
@@ -144,9 +149,7 @@ class TestController extends Controller
 
         //ConsolidateMapping::buildConsolidated();
         //exit;
-        //test formulas
-        $this->testFormulas();
-        exit;
+
 
         // get consolidated values based on formula
         $cycle = Cycle::getCurrentCycle();
