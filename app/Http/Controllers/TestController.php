@@ -36,7 +36,7 @@ class TestController extends Controller
 
 
     public function testFormulas() {
-       //exit;
+       exit;
         //ConsolidateMapping::buildConsolidated();
         //exit;
         $cycle = Cycle::getCurrentCycle();
