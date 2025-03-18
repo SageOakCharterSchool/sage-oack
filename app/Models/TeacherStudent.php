@@ -621,7 +621,7 @@ class TeacherStudent extends Model
                             ->update([
                                 'teacher_id' => $teacherRow->teacher_id
                             ]);
-            Log::info("Query Updating " . $tempTableModel . " Teacher Id " . date("Y-m-d H:i:s"));
+            Log::info("Query Updating " . $tempTableName . " Teacher Id " . date("Y-m-d H:i:s"));
         }
         $time2 = time();
         Log::info("Reassign teachers completed " . ($time2 - $time1) . "ms");
