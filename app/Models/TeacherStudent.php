@@ -600,13 +600,14 @@ class TeacherStudent extends Model
         //dd($table);
         $tempTableName = "consolidated_cycle_" . $cycleId;
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
-
-        $teacherRows = MultiTableFields::select('teacher_id', 'student_id')
+        Log::info("Query Grouping TeacherStudent start " . date("Y-m-d H:i:s"));
+        $teacherRows = TeacherStudent::select('teacher_id', 'student_id')
             ->where('cycle_id', $cycleId)
-            ->where("table_id", $id1)
             ->groupBy('teacher_id','student_id')
             ->get();
+        Log::info("Query Grouping TeacherStudent completed " . date("Y-m-d H:i:s"));
         foreach ($teacherRows as $teacherRow) {
+            Log::info("Query Updating MultiTableFields Teacher Id " . date("Y-m-d H:i:s"));
             MultiTableFields::where('cycle_id', $cycleId)
                 ->whereNotIn("table_id", $tablesToSkip)
                 ->where("student_id", $teacherRow->student_id)
@@ -614,11 +615,13 @@ class TeacherStudent extends Model
                 ->update([
                     'teacher_id' => $teacherRow->teacher_id
                 ]);
+            Log::info("Query Updating MultiTableFields completed Teacher Id " . date("Y-m-d H:i:s"));
             $tempTableModel->where("student_id", $teacherRow->student_id)
                         ->where("teacher_id", 0)
                             ->update([
                                 'teacher_id' => $teacherRow->teacher_id
                             ]);
+            Log::info("Query Updating " . $tempTableModel . " Teacher Id " . date("Y-m-d H:i:s"));
         }
         $time2 = time();
         Log::info("Reassign teachers completed " . ($time2 - $time1) . "ms");
@@ -634,7 +637,7 @@ class TeacherStudent extends Model
         $cycle = Cycle::getCurrentCycle();
         $cycleId = $cycle->id;
 
-        $teacherRows = MultiTableFields::select('teacher_id', 'student_id')
+        $teacherRows = TeacherStudent::select('teacher_id', 'student_id')
             ->where('cycle_id', $cycle->id)
             ->groupBy('teacher_id','student_id')
             ->get();
