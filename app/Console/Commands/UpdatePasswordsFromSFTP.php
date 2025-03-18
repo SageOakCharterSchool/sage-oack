@@ -79,7 +79,7 @@ class UpdatePasswordsFromSFTP extends Command
         $mailData['notes'] = "Update Password SFTP Process completed";
         $mailData['totalRows'] = $totalRows;
         $mailData['totalUpdates'] = $totalUpdates;
-        Mail::to(env('FEEDBACK_EMAIL'))
+        Mail::to(env('jmendoza@sageoak.education'))
             ->bcc(['jmancera@gmail.com'])
             ->send(new NotifySFTPPasswordUpdate ($mailData));
 
