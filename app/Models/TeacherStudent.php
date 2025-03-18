@@ -606,8 +606,10 @@ class TeacherStudent extends Model
             ->groupBy('teacher_id','student_id')
             ->get();
         Log::info("Query Grouping TeacherStudent completed " . date("Y-m-d H:i:s"));
+        $i = 1;
+        $z = count($teacherRows);
         foreach ($teacherRows as $teacherRow) {
-            Log::info("Query Updating MultiTableFields Teacher Id " . date("Y-m-d H:i:s"));
+            Log::info("Query Updating MultiTableFields Teacher Id " . $i . " of " . $z . " " . date("Y-m-d H:i:s"));
             MultiTableFields::where('cycle_id', $cycleId)
                 ->whereNotIn("table_id", $tablesToSkip)
                 ->where("student_id", $teacherRow->student_id)
