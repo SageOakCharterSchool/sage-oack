@@ -46,10 +46,10 @@
                                 Specialist</a>
                         </li>
                         @if (Auth::user()->isAdmin())
-                        <li>
+                        {{-- <li>
                             <a class="dropdown-item"
                                 href="/admin/view-students/analize-student/{{ $row->student_id }}">Analize Student</a>
-                        </li>
+                        </li> --}}
                         @endif
                     </ul>
                 </div>
