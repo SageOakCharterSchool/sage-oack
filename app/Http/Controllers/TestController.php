@@ -34,7 +34,7 @@ class TestController extends Controller
     public function __construct()
     {
         if (getenv("APP_ENV") != "local") {
-            die("No soup for you...");
+            //die("No soup for you...");
         }
     }
 
@@ -135,7 +135,7 @@ class TestController extends Controller
     public function testMe(Request $request) {
         $random = Str::random(40);
         $imageUrl = file_get_contents("https://picsum.photos/200/300");
-        echo("Image URL " . $imageUrl) . "<br>";
+        //echo("Image URL " . $imageUrl) . "<br>";
         $image = Image::read($imageUrl);
         $imageName = "test_" . $random . ".jpg";
         echo ("Image Name " . $imageName)  . "<br>";;
