@@ -7,6 +7,7 @@ use App\Models\Resource;
 use App\Http\Requests\ResourceRequest;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Laravel\Facades\Image;
+use Illuminate\Support\Facades\Log;
 
 
 /**
@@ -49,8 +50,11 @@ class ResourceController extends Controller
 
         if (!$request->hasFile('thumbnail')) {
             $imageUrl = file_get_contents("https://picsum.photos/200/300");
+            Log::info("Image URL " . $imageUrl);
             $image = Image::read($imageUrl);
+            Log::info("Image  " . $image);
             $imageName = $request->resource . ".jpg";
+            Log::info("Image Name " . $imageName);
         } else {
             $file = $request->file('thumbnail');
             //$filename = $file->getClientOriginalName();
