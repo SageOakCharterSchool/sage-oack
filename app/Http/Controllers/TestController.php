@@ -23,6 +23,10 @@ use App\Models\MultiTableFields;
 use App\Models\StudentAccounts;
 use LaracraftTech\LaravelDynamicModel\DynamicModel;
 use LaracraftTech\LaravelDynamicModel\DynamicModelFactory;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Laravel\Facades\Image;
+use Illuminate\Support\Str;
 
 
 class TestController extends Controller
@@ -30,10 +34,58 @@ class TestController extends Controller
     public function __construct()
     {
         if (getenv("APP_ENV") != "local") {
-            die("No soup for you...");
+            //die("No soup for you...");
         }
     }
 
+    public function testTeacherAssignment() {
+        $cycleId=null;
+        if (!$cycleId) {
+            $cycle = Cycle::getCurrentCycle();
+            $cycleId = $cycle->id;
+        }
+        $time1 = time();
+        Log::info("Reassign teachers start ");
+        set_time_limit(0);
+        ini_set('memory_limit','-1');
+        $table = MasterTables::getTableId('teacher_students');
+        $id1 = $table->id;
+        $table = MasterTables::getTableId('tutor');
+        $id2 = $table->id;
+        $tablesToSkip = [$id1, $id2];
+
+            // if (in_array($this->tableId, $tablesToSkip)) {
+            //     return;
+            // }
+
+            //dd($table);
+        $tempTableName = "consolidated_cycle_" . $cycleId;
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+
+        $teacherRows = MultiTableFields::select('teacher_id', 'student_id')
+            ->where('cycle_id', $cycleId)
+            ->where("table_id", $id1)
+            ->groupBy('teacher_id','student_id')
+            ->get();
+
+        foreach ($teacherRows as $teacherRow) {
+
+                MultiTableFields::where('cycle_id', $cycleId)
+                    ->whereNotIn("table_id", $tablesToSkip)
+                    ->where("student_id", $teacherRow->student_id)
+                    ->where("teacher_id", 0)
+                    ->update([
+                        'teacher_id' => $teacherRow->teacher_id
+                    ]);
+                $tempTableModel->where("student_id", $teacherRow->student_id)
+                            ->where("teacher_id", 0)
+                                ->update([
+                                    'teacher_id' => $teacherRow->teacher_id
+                                ]);
+            }
+            $time2 = time();
+            Log::info("Reassign teachers completed " . ($time2 - $time1) . "ms");
+    }
 
     public function testFormulas() {
        exit;
@@ -81,6 +133,19 @@ class TestController extends Controller
         dd($result);
     }
     public function testMe(Request $request) {
+        $random = Str::random(40);
+        $imageUrl = file_get_contents("https://picsum.photos/200/300");
+        echo("Image URL " . $imageUrl) . "<br>";
+        $image = Image::read($imageUrl);
+        $imageName = "test_" . $random . ".jpg";
+        echo ("Image Name " . $imageName)  . "<br>";;
+        $path = Storage::disk('s3')->put('sip-resources/'. $imageName, $imageUrl);
+        echo("S3 Path1 " . $path)  . "<br>";
+        $path = Storage::disk('s3')->url($path);
+        echo("S3 Path2 " . $path)  . "<br>";
+
+        echo 'sip-resources/'. $imageName;
+        exit;
         //test formulas
         $this->testFormulas();
         exit;
