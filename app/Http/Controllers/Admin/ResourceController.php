@@ -52,7 +52,6 @@ class ResourceController extends Controller
             $imageUrl = file_get_contents("https://picsum.photos/200/300");
             Log::info("Image URL " . $imageUrl);
             $image = Image::read($imageUrl);
-            Log::info("Image  " . $image);
             $imageName = $request->resource . ".jpg";
             Log::info("Image Name " . $imageName);
         } else {
@@ -63,7 +62,9 @@ class ResourceController extends Controller
         }
 
         $path = Storage::disk('s3')->put('sip-resources/'. $imageName, $imageUrl);
+        Log::info("S3 Path1 " . $path);
         $path = Storage::disk('s3')->url($path);
+        Log::info("S3 Path2 " . $path);
 
         $data['resource_thumbnail'] = 'sip-resources/'. $imageName;
         Resource::create($data);
