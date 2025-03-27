@@ -61,7 +61,7 @@ class ResourceController extends Controller
             $imageUrl = file_get_contents($file);
         }
 
-        $path = Storage::disk('s3')->put('sage-sip/sip-resources/'. $imageName, $imageUrl);
+        $path = Storage::disk('s3')->put('sip-resources/'. $imageName, $imageUrl);
         Log::info("S3 Path1 " . $path);
         $path = Storage::disk('s3')->url($path);
         Log::info("S3 Path2 " . $path);
