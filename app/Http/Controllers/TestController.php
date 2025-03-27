@@ -34,7 +34,7 @@ class TestController extends Controller
     public function __construct()
     {
         if (getenv("APP_ENV") != "local") {
-            //die("No soup for you...");
+            die("No soup for you...");
         }
     }
 
