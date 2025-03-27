@@ -139,8 +139,13 @@ class TestController extends Controller
         $image = Image::read($imageUrl);
         $imageName = "test_" . $random . ".jpg";
         echo ("Image Name " . $imageName)  . "<br>";;
-        $path = Storage::disk('s3')->put('sip-resources/'. $imageName, $imageUrl);
-        echo("S3 Path1 " . $path)  . "<br>";
+        try {
+            $path = Storage::disk('s3')->put('sip-resources/'. $imageName, $imageUrl);
+            echo("S3 Path1 " . $path)  . "<br>";
+        } catch (\Exception $e) {
+            Log::error('S3 Upload Error: ' . $e->getMessage());
+        }
+
         $path = Storage::disk('s3')->url($path);
         echo("S3 Path2 " . $path)  . "<br>";
 
