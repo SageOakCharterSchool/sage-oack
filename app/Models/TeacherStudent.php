@@ -609,7 +609,7 @@ class TeacherStudent extends Model
         $i = 0;
         $z = count($teacherRows);
         foreach ($teacherRows as $teacherRow) {
-            if ($i % 100 == 0) {
+            if ($i % 1000 == 0) {
                 Log::info("Query Updating MultiTableFields Teacher Id " . $i . " of " . $z . " " . date("Y-m-d H:i:s"));
             }
             $i++;
@@ -620,13 +620,13 @@ class TeacherStudent extends Model
                 ->update([
                     'teacher_id' => $teacherRow->teacher_id
                 ]);
-            Log::info("Query Updating MultiTableFields completed Teacher Id " . date("Y-m-d H:i:s"));
+            //Log::info("Query Updating MultiTableFields completed Teacher Id " . date("Y-m-d H:i:s"));
             $tempTableModel->where("student_id", $teacherRow->student_id)
                         ->where("teacher_id", 0)
                             ->update([
                                 'teacher_id' => $teacherRow->teacher_id
                             ]);
-            Log::info("Query Updating " . $tempTableName . " Teacher Id " . date("Y-m-d H:i:s"));
+            //Log::info("Query Updating " . $tempTableName . " Teacher Id " . date("Y-m-d H:i:s"));
         }
         $time2 = time();
         Log::info("Reassign teachers completed " . ($time2 - $time1) . "ms");
