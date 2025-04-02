@@ -55,7 +55,7 @@ class MultiTableFields extends Model
         if ($cycle) {
             $tableName = $request->table_name;
             $tableId = (int)$request->table_id;
-            $this->removeRecordsForTableThisCycle($cycle->id, $tableId);
+            //$this->removeRecordsForTableThisCycle($cycle->id, $tableId);
             // if (getenv("DISPATCH_JOBS") == 0) {
             //     $job = new DeleteMultiTableFieldsRecords($cycle->id, $tableId);
             //     $job->handle();
