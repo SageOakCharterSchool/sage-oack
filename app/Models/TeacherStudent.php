@@ -613,13 +613,14 @@ class TeacherStudent extends Model
                 Log::info("Query Updating MultiTableFields Teacher Id " . $i . " of " . $z . " " . date("Y-m-d H:i:s"));
             }
             $i++;
-            MultiTableFields::where('cycle_id', $cycleId)
-                ->whereNotIn("table_id", $tablesToSkip)
-                ->where("student_id", $teacherRow->student_id)
-                ->where("teacher_id", 0)
-                ->update([
-                    'teacher_id' => $teacherRow->teacher_id
-                ]);
+            // MultiTableFields::where('cycle_id', $cycleId)
+            //     ->whereNotIn("table_id", $tablesToSkip)
+            //     ->where("student_id", $teacherRow->student_id)
+            //     ->where("teacher_id", 0)
+            //     ->update([
+            //         'teacher_id' => $teacherRow->teacher_id
+            //     ]);
+
             //Log::info("Query Updating MultiTableFields completed Teacher Id " . date("Y-m-d H:i:s"));
             $tempTableModel->where("student_id", $teacherRow->student_id)
                         ->where("teacher_id", 0)
