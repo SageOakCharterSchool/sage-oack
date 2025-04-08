@@ -398,7 +398,7 @@ class ConsolidateMapping extends Model
                 }
             }
         }
-
+dd($rows);
         return compact('rows', 'consolidatedFields', 'consolidatedBasicFields', 'cycles', 'sections', 'reportsList');
     }
 
