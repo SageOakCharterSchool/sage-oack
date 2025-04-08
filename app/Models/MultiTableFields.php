@@ -46,7 +46,7 @@ class MultiTableFields extends Model
                 ->where("table_id", $tableId)
                 ->limit(1000)
                 ->delete();
-            Log::info("Deleting Multitables chunk of 1000 " . ($loops++ * $result));
+            Log::info("Deleting Multitables Table Id: " . $tableId . " chunk of 1000 " . ($loops++ * $result));
         } while ($result > 0);
     }
 
