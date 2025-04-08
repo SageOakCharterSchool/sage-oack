@@ -40,9 +40,14 @@ class MultiTableFields extends Model
     protected function removeRecordsForTableThisCycle($cycleId, $tableId)
     {
         //dd($cycleId,$tableId);
-        $result = MultiTableFields::where("cycle_id", $cycleId)
-            ->where("table_id", $tableId)
-            ->delete();
+        $loops = 1;
+        do {
+            $result = MultiTableFields::where("cycle_id", $cycleId)
+                ->where("table_id", $tableId)
+                ->limit(1000)
+                ->delete();
+            Log::info("Deleting Multitables chunk of 1000 " . ($loops++ * $result));
+        } while ($result > 0);
     }
 
     protected function loadDataIntoFile($request)
