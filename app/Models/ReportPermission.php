@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 class ReportPermission extends Model
 {
@@ -61,7 +62,7 @@ class ReportPermission extends Model
         $cycle = Cycle::getCurrentCycle();
         $sql = "select * from report_permissions where cycle_id = " . $cycle->id . " and report_id = " . $reportId;
         $tmp = \DB::select($sql);
-
+        Log::info("Report Id " . $reportId . " SQL = $sql  rows " . json_encode($tmp));
         $reportPermissions = ($tmp[0]);
         //dd($reportPermissions);
         if (!$reportPermissions) {  // no permissions for that report
