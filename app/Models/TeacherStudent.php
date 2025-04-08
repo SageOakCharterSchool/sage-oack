@@ -64,7 +64,10 @@ class TeacherStudent extends Model
 
     protected function getIdFromEmail() {
         $email = \Auth::user()->email;
-        $teacherStudent = $this->where("email",$email)->first();
+        $cycle = Cycle::getCurrentCycle();
+        $teacherStudent = $this->where('cycle_id',$cycle->id)
+                            ->where("email",$email)
+                            ->first();
         if ($teacherStudent) {
             return $teacherStudent->teacher_id;
         }
