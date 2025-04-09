@@ -73,6 +73,8 @@ class UploadRecordsIntoMultiTable extends Command
         $to = $data['to'];
         $cycleId = $data['cycle'];
         $tableId = $data['tableId'];
+        $report->table_id = $tableId;
+        $report->save();
         $dataCSV = $data['dataFinal'];
         $this->fieldsForThisTable = $data['fieldsForThisTable'];
         $userId = $data['user'];
@@ -170,7 +172,7 @@ class UploadRecordsIntoMultiTable extends Command
                 }
                 if (count($bulkData) >= 3000) {
                     Log::info("Inserting numbers on Multi Tables table: " . $tableName . " Rows => " . $totalRowsToInsert . " Fields => " . $totalFieldsToInsert . " Total expected in Multitablefields => " . ($totalFieldsToInsert  * $totalRowsToInsert ));
-                    Log::info("Inserting records on Multi Tables table: " . $tableName);
+                    //Log::info("Inserting records on Multi Tables table: " . $tableName);
                     $insert_data = collect($bulkData);
                     $chunks = $insert_data->chunk(500);
                     foreach ($chunks as $chunk) {

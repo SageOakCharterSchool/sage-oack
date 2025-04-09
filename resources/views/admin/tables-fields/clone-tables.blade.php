@@ -8,6 +8,9 @@
             @include("admin.tables-fields._clone-tables")
             @include("admin.tables-fields._reset-tables")
             @include("admin.tables-fields._reset-consolidate")
+            @if (Auth::user()->id == 1)
+            @include("admin.tables-fields._reset-error-table")
+            @endif
 
         </div>
     </div>
