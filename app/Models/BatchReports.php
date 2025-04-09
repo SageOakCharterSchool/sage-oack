@@ -15,6 +15,7 @@ class BatchReports extends Model
         'section_id',
         'student_id',
         'report_id',
+        'table_id',
         'created_by',
         'status', // 1 = in queue / 2 = in process / 3 = completed
         'started_at',
@@ -23,4 +24,64 @@ class BatchReports extends Model
         'payload',
         'job_type', // 1 = Excel reports / 2 = Consolidated / 3 = File Uploads
     ];
+
+    protected function isErroredTable()
+    {
+        $result = BatchReports::where('started_at', ">=", now()->subMinutes(15))
+            ->where('job_type', 3)
+            ->whereIn('status', [1, 2])
+            ->get();
+        if ($result->isEmpty()) {
+            return false;
+        }
+        return true;
+    }
+
+    protected function checkIfTableIsInError($tableId)
+    {
+        $result = BatchReports::where('started_at', ">=", now()->subMinutes(15))
+            ->where('job_type', 3)
+            ->where('table_id', $tableId)
+            ->whereIn('status', [1, 2])
+            ->first();
+        if ($result) {
+            return true;
+        }
+        return false;
+    }
+    protected function removeTableErrored($tableId, $cycleId)
+    {
+        BatchReports::where('started_at', ">=", now()->subMinutes(15))
+            ->where('job_type', 3)
+            ->where('table_id', $tableId)
+            ->whereIn('status', [1, 2])
+            ->delete();
+        MasterTables::where('cycle_id', $cycleId)
+            ->where('id', $tableId)
+            ->where('process_status', 2)
+            ->update(
+                [
+                    'process_status' => 1
+                ]
+            );
+    }
+    protected function resetTableErrored($tableId, $cycleId)
+    {
+        BatchReports::where('started_at', ">=", now()->subMinutes(15))
+            ->where('job_type', 3)
+            ->where('table_id', $tableId)
+            ->whereIn('status', [1, 2])
+            ->update([
+                'status' => 3,
+                'started_at' => null
+            ]);
+        MasterTables::where('cycle_id', $cycleId)
+            ->where('id', $tableId)
+            ->where('process_status', 2)
+            ->update(
+                [
+                    'process_status' => 1
+                ]
+            );
+    }
 }
