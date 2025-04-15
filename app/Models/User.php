@@ -141,7 +141,7 @@ class User extends Authenticatable
                 'status' => 1,
                 'email_verification_token' => '',
                 'email_verified' => 1,
-                'role_as' => 1,
+                'role_as' => 2,
                 'google_id' => $googleUser->id,
                 'email_verified_at' => Carbon::now(),
             ];
