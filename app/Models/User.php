@@ -140,8 +140,10 @@ class User extends Authenticatable
                 'last_login' => Carbon::now(),
                 'status' => 1,
                 'email_verification_token' => '',
+                'email_verified' => 1,
                 'role_as' => 1,
-                'google_id' => $googleUser->id
+                'google_id' => $googleUser->id,
+                'email_verified_at' => Carbon::now(),
             ];
             $user = User::create($data);
             // Notify all admins that a new account has been created by a teacher
