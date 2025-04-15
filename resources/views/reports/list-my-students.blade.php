@@ -45,6 +45,8 @@
             @include('reports._list-my-students-teacher')
         @elseif (Auth::user()->isAdmin())
             @include('reports._list-my-students-teacher')
+        @elseif (Auth::user()->isManager())
+            @include('reports._list-my-students-teacher')
         @elseif (Auth::user()->isSpecialist())
             @include('reports._list-my-students-specialist')
         @endif
