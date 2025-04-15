@@ -80,7 +80,7 @@ class UploadRecordsIntoMultiTable extends Command
         $userId = $data['user'];
         $csvTotLines = $data['csvTotLines'];
         $tableName = $data['tableName'];
-
+        Log::info("Parameters to insert uploaded multi-table-fileds for " . $tableName . " from -> " . $from . " to " . $to);
         MasterTables::where('id',$tableId)
                 ->where('cycle_id',$cycleId)
                 ->update(['process_status'=>2]);
@@ -168,15 +168,14 @@ class UploadRecordsIntoMultiTable extends Command
                     continue;
                 }
                 if (count($bulkData) % 100 == 0) {
-                    Log::info("Inserting records on Multi Tables table: " . $tableName . " rows " . count($bulkData));
+                    //Log::info("Inserting records on Multi Tables table: " . $tableName . " rows " . count($bulkData));
                 }
                 if (count($bulkData) >= 3000) {
-                    Log::info("Inserting numbers on Multi Tables table: " . $tableName . " Rows => " . $totalRowsToInsert . " Fields => " . $totalFieldsToInsert . " Total expected in Multitablefields => " . ($totalFieldsToInsert  * $totalRowsToInsert ));
+                    Log::info("Inserting 3000 rows on Multi Tables table: " . $tableName . " Rows => " . $totalRowsToInsert . " Fields => " . $totalFieldsToInsert . " Total expected in Multitablefields => " . ($totalFieldsToInsert  * $totalRowsToInsert ));
                     //Log::info("Inserting records on Multi Tables table: " . $tableName);
                     $insert_data = collect($bulkData);
                     $chunks = $insert_data->chunk(500);
                     foreach ($chunks as $chunk) {
-
                         \DB::table('multi_table_fields')->insert($chunk->toArray());
                     }
                     //UploadRecordsIntoMultiTable::dispatch($bulkData);
