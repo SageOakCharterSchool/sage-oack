@@ -22,6 +22,7 @@ use App\Http\Controllers\FormulaController;
 use App\Http\Controllers\SpecialistStudentController;
 use App\Http\Controllers\Admin\SectionController;
 use App\Http\Controllers\Admin\ResourceController;
+use Laravel\Socialite\Facades\Socialite;
 
 /*
 |--------------------------------------------------------------------------
@@ -46,7 +47,21 @@ use App\Http\Controllers\Admin\ResourceController;
 Route::get('/', function () {
     return view('welcome');
 });
+Route::get('/google-auth/redirect', function () {
+    return Socialite::driver('google')->redirect();
 
+});
+
+Route::get('/google-auth/callback', function () {
+$userGoogle = Socialite::driver('google')->stateless()->user();
+
+$user = User::checkSSO($userGoogle);
+
+//dd($user,$userGoogle);
+\Auth::login($user);
+return redirect("/admin/dashboard");
+// $user->token
+});
 //Auth::routes(['register' => true]);
 Auth::routes();
 $users = User::all();
