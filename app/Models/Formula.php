@@ -1127,6 +1127,19 @@ class Formula extends Model
         }
         return $siteVariables;
     }
+    protected function buildSiteTables(): array
+    {
+        $cycle = Cycle::getCurrentCycle();
+        $tmpVariables = MasterTables::where('cycle_id',$cycle->id)
+                            ->orderBy('table_alias')
+                            ->get();
+        $siteTables = [];
+        foreach ($tmpVariables as $row) {
+            //$siteVariables[] = "[~" . $row->id . "|" . $row->table_id . "~]{" . $row->field_name . "}";
+            $siteTables[] = "|" . $row->id . "~]{" . $row->table_alias . "}";
+        }
+        return $siteTables;
+    }
 
     protected function buildSiteFormulas(): array
     {
