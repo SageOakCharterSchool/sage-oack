@@ -202,4 +202,36 @@ class SpecialistStudent extends Model
                 ]);
         }
     }
+
+    protected function createSpecialistFromUsers()
+    {
+        $cycle = Cycle::getCurrentCycle();
+        if (!$cycle) {
+            return;
+        }
+        $allSpecialist = User::where('role_as',4)
+                                ->where('status',1)
+                                ->get();
+        foreach ($allSpecialist as $row) {
+            $existAsSpecialist = $this->where("email",$row->email)
+                                    ->where('cycle_id',$cycle->id)
+                                    ->first();
+            if (!$existAsSpecialist) {
+                $names = explode(" ",$row->name);
+                $data = [
+                    'cycle_id' => $cycle->id,
+                    'student_id' => null,
+                    'specialist_id' => $row->id,
+                    'email' => $row->email,
+                    'name' => $row->name,
+                    'first_name' => $names[0] ?? "",
+                    'last_name' => $names[1] ?? "",
+                    'created_by' => \Auth::user()->id,
+                ];
+                $this->create($data);
+            }
+
+        }
+
+    }
 }

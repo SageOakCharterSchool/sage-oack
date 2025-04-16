@@ -361,7 +361,6 @@ class ReportController extends Controller
         if (\Auth::user()->isSpecialist()) {
             $specialistId = SpecialistStudent::getIdFromEmail();
             $mySpecialistStudents = SpecialistStudent::getAllSpecialistStudents($specialistId, $request);
-
         }
         $teachersAvailable = TeacherStudent::select('teacher_id', 'first_name', 'last_name')
             ->where('cycle_id', $cycle->id)

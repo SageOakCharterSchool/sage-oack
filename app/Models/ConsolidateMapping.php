@@ -361,15 +361,26 @@ class ConsolidateMapping extends Model
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $tempTableModel->where("student_id", 0)->delete();
 
-        if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
+        if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3 ) {
             $rows = $tempTableModel::where('cycle_id', $cycle->id)
                 ->where('student_id', '<>', '');
+         } else if (\Auth::user()->role_as == 4 ) {
+            $myRequest = new \Illuminate\Http\Request();
+            $myRequest->setMethod('POST');
+            $mySpecialistStudents = SpecialistStudent::getAllSpecialistStudents(\Auth::user()->id, $myRequest);
+            $myStudentsIds = [];
+            foreach ($mySpecialistStudents as $mySpecialistStudent) {
+                $myStudentsIds[] = $mySpecialistStudent->student_id;
+            }
+            //dd($mySpecialistStudents);
+            $rows = $tempTableModel::where('cycle_id', $cycle->id)
+                        ->whereIn('student_id',$myStudentsIds);
         } else {
             $rows = $tempTableModel::where('cycle_id', $cycle->id)
                 ->where('student_id', '<>', '')
                 ->where('teacher_id', \Auth::user()->getTeacherId());
         }
-        if ($request->has('search')) {
+        if ($request->has('search') && \Auth::user()->role_as != 4) {
             $rows = $rows->where(function ($query) use ($request) {
                 $query->Where('student_id', 'like', '%' . $request->search . '%')
                     ->orWhere('Column_A', 'like', '%' . $request->search . '%')

@@ -40,12 +40,27 @@
 									<th >First Name</th>
 									<th >Last Name</th>
 									<th >Email</th>
+									<th >Student Id</th>
+									<th >Student Name</th>
 
                                         <th></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($specialistStudents as $specialistStudent)
+                                        @if ($specialistStudent->student_id == "")
+                                            @continue;
+                                        @endif
+                                        @php
+                                            if ($specialistStudent->student_id) {
+                                                $studentInfo = \App\Models\StudentAccounts::where('cycle_id',$cycle->id)
+                                                                    ->where('student_id',$specialistStudent->student_id)
+                                                                    ->first();
+
+                                            } else {
+                                                $studentInfo = null;
+                                            }
+                                        @endphp
                                         <tr>
                                             <td>{{ ++$i }}</td>
 
@@ -53,6 +68,13 @@
 										<td >{{ $specialistStudent->first_name }}</td>
 										<td >{{ $specialistStudent->last_name }}</td>
 										<td >{{ $specialistStudent->email }}</td>
+                                        @if ($studentInfo)
+										<td >{{ $studentInfo->student_id ?? "" }}</td>
+										<td >{{ $studentInfo->column_a  . ' ' . $studentInfo->column_b }}</td>
+                                        @else
+                                        <td>&nbsp;</td>
+                                        <td>&nbsp;</td>
+                                        @endif
 
                                             <td>
                                                 <form action="{{ route('specialist-students.destroy', $specialistStudent->id) }}" method="POST">

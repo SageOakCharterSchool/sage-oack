@@ -18,9 +18,11 @@ class SpecialistStudentController extends Controller
      */
     public function index(Request $request): View
     {
-        $specialistStudents = SpecialistStudent::paginate();
+        $cycle = Cycle::getCurrentCycle();
+        SpecialistStudent::createSpecialistFromUsers();
+        $specialistStudents = SpecialistStudent::where("cycle_id",$cycle->id)->paginate();
 
-        return view('specialist-student.index', compact('specialistStudents'))
+        return view('specialist-student.index', compact('specialistStudents','cycle'))
             ->with('i', ($request->input('page', 1) - 1) * $specialistStudents->perPage());
     }
 
