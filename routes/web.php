@@ -22,6 +22,7 @@ use App\Http\Controllers\FormulaController;
 use App\Http\Controllers\SpecialistStudentController;
 use App\Http\Controllers\Admin\SectionController;
 use App\Http\Controllers\Admin\ResourceController;
+use App\Http\Controllers\Auth\LoginController;
 use Laravel\Socialite\Facades\Socialite;
 
 /*
@@ -47,6 +48,9 @@ use Laravel\Socialite\Facades\Socialite;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::post('/login-me-in', [LoginController::class, 'loginMeIn'])->name('login-me-in');
+
 Route::get('/google-auth/redirect', function () {
     return Socialite::driver('google')->redirect();
 
