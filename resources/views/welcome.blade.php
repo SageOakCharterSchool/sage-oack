@@ -93,7 +93,6 @@
                     'password': $("#password").val(),
                     '_token': $("#csrf-token").val(),
                 };
-                console.log(formData);
                 $.ajax({
                     type: 'POST',
                     url: '/login-me-in',
