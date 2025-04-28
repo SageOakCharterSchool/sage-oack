@@ -12,5 +12,15 @@
     Feedback:<br>
     {{ $mailData['feedback']}}
 </p>
+<p>
+    Report Type:<br>
+    @if ($mailData['bug_type'] == 1)
+        Bug
+    @elseif ($mailData['bug_type'] == 2)
+        Feature
+    @else
+        Bug
+    @endif
+</p>
 
 @endcomponent

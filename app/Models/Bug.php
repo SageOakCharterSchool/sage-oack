@@ -18,5 +18,6 @@ class Bug extends Model
         'resolved_on',
         'url',
         'created_by_email',
+        'bug_type'
     ];
 }
