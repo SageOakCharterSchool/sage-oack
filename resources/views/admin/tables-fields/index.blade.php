@@ -16,7 +16,7 @@
                         <a class="btn btn-warning btn-sm float-end" href="{{ url('admin/table-def/create') }}">Add Table</a>
                     </h4>
                 </div>
-                <div class="card-body">
+                <div class="card-body table-responsive">
                     <table class="table table-bordered table-striped">
                         <thead>
                             <tr>
