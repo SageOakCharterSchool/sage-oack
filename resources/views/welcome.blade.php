@@ -61,7 +61,7 @@
         </div>
         <div class="hidden md:block md:w-1/2 bg-sage-100 relative overflow-hidden">
             <div class="absolute inset-0 flex items-center justify-center" style="padding:30px;"><img
-                    src="/assets/images/sage-logo-small.png" alt="Sage Oak Logo" class="max-w-3/4 max-h-3/4 object-contain">
+                    src="/assets/images/sage-landing-logo.png" alt="Sage Oak Logo" class="max-w-3/4 max-h-3/4 object-contain">
             </div>
             <div class="absolute bottom-0 left-0 right-0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"
                     class="w-full">
