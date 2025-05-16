@@ -211,7 +211,7 @@ Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
     Route::get("/view-students", [ReportController::class,'ListStudents']);
     Route::get("/view-report/{reportId}/{id}/{cycle?}", [ReportController::class,'ViewReport']);
     Route::get("/chrome-tracking", [ChrometrackingController::class,'index']);
-    // Route::get("/view-students/analize-student/{student_id}", [ReportController::class,'analizeStudents']);
+    Route::get("/view-students/analize-student/{student_id}", [ReportController::class,'analizeStudents']);
 
 
 });
