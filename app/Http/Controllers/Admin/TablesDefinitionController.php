@@ -138,8 +138,9 @@ class TablesDefinitionController extends Controller
     public function uploadFiles(Request $request) {
 
         //dd($request->all());
+        //dd($request->all(),$request->file());
         $this->validate($request, [
-            'file_to_upload' => 'required|mimes:csv|max:10000',
+            'file_to_upload' => 'required|mimetypes:text/plain,text/csv|max:10000',
             'student_id_cell_name' => 'required|alpha',
             'teacher_id_cell_name' => 'required_if:is_teacher_table,1',
             'teacher_email_cell_name' => 'required_if:is_teacher_table,1',
