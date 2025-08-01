@@ -192,7 +192,7 @@ class Formula extends Model
             //dd($tableId);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp = explode('->', $values[2]);
-            Log::info("Formula " . $formulaInfo->id,$values);
+            //Log::info("Formula " . $formulaInfo->id,$values);
             $column = trim($tmp[1]);
             $side1 = preg_split('/(~)/', $values[1], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $table1Field1 = explode("|", $side1[2]); // field/table

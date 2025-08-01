@@ -230,7 +230,7 @@ class ConsolidateMapping extends Model
                         $consolidatedRow[$studentAccountRecord->student_id] = $data;
                     }
                     $time1 = time();
-                    Log::info('Entering Formula' . $field->formula_id);
+                    //Log::info('Entering Formula' . $field->formula_id);
                     $result = Formula::formulaParsing($field->formula_id, $formulasInfo[$field->formula_id], $studentAccountRecord, $cycle, $data, $consolidatedRow, $field->column_name,$equivalences);
                     //$result = "";
                     $time2 = time();
