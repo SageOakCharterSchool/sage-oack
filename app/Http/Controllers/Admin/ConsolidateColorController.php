@@ -22,12 +22,15 @@ class ConsolidateColorController extends Controller
      */
     public function index(Request $request)
     {
+        $cycle = Cycle::getCurrentCycle();
         $this->columnToFilter = $request->column ?? null;
         if (!$this->columnToFilter) {
-            $masterTableColors = ConsolidateColor::orderBy('column_name')
+            $masterTableColors = ConsolidateColor::where('cycle_id', $cycle->id)
+                        ->orderBy('column_name')
                         ->paginate();
         } else {
-            $masterTableColors = ConsolidateColor::where('column_name',$this->columnToFilter)
+            $masterTableColors = ConsolidateColor::where('cycle_id', $cycle->id)
+                            ->where('column_name',$this->columnToFilter)
                             ->orderBy('column_name')
                             ->paginate();
         }
