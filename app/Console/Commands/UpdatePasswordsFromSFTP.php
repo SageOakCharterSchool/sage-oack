@@ -49,7 +49,7 @@ class UpdatePasswordsFromSFTP extends Command
         $contents = Storage::disk('sftp')->allFiles(env('SFTP_ROOT'));
         $response = new StreamedResponse;
         $appPath = storage_path('app');
-        $totalRows = 1;
+        $totalRows = 0;
         $totalUpdates = 0;
         foreach ($contents as $content) {
             if ($content == 'idm-sensitive-exports/google-students-passwords.csv') {
