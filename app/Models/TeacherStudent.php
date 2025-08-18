@@ -115,6 +115,7 @@ class TeacherStudent extends Model
                         $join->on('teacher_students.cycle_id','=','st_ac.cycle_id');
                     })
                 ->whereNotNull('st_ac.student_id')
+                ->whereNotNull('teacher_students.student_id')
                 ->where('teacher_students.cycle_id',$cycle->id)
                 ->where('st_ac.student_id','like','%'.$request->search.'%')
                     ->orWhere('st_ac.column_a','like','%'.$request->search.'%')
@@ -131,6 +132,7 @@ class TeacherStudent extends Model
                 })
                 ->where('teacher_students.cycle_id',$cycle->id)
                 ->whereNotNull('st_ac.student_id')
+                ->whereNotNull('teacher_students.student_id')
                 ->orderBy('st_ac.column_b')
                 ->paginate(50);
             }
@@ -143,6 +145,7 @@ class TeacherStudent extends Model
                     $join->on('teacher_students.cycle_id','=','st_ac.cycle_id');
                 })
                 ->whereNotNull('st_ac.student_id')
+                ->whereNotNull('teacher_students.student_id')
                 ->where('teacher_students.teacher_id',$teacherId)
                 ->where('teacher_students.cycle_id',$cycle->id)
                         ->where(function($query) use($request)
@@ -160,6 +163,7 @@ class TeacherStudent extends Model
                     $join->on('teacher_students.cycle_id','=','st_ac.cycle_id');
                 })
                 ->whereNotNull('st_ac.student_id')
+                ->whereNotNull('teacher_students.student_id')
                 ->where('teacher_students.teacher_id',$teacherId)
                 ->where('teacher_students.cycle_id',$cycle->id)
                 ->orderBy('st_ac.column_b')
