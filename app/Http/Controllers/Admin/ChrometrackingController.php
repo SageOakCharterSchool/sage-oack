@@ -52,7 +52,8 @@ class ChrometrackingController extends Controller
                             ->where("student_id",$row[2])
                             ->first();
             if ($record) {
-                $record->column_k = $row[0];
+                //$record->column_k = $row[0];
+                $record->column_k = filter_var($row[0], FILTER_SANITIZE_SPECIAL_CHARS, FILTER_FLAG_STRIP_LOW|FILTER_FLAG_STRIP_HIGH);
                 $record->save();
                 $updated++;
             }
