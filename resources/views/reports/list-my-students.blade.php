@@ -39,7 +39,7 @@
                     Student DOB
                 </td>
                 <td>
-                    ChrBook Tracking
+                    CB Tracking
                 </td>
                 <td>
                     @if (Auth::user()->isAdmin())
