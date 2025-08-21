@@ -357,6 +357,7 @@ class ReportController extends Controller
         $cycle =  Cycle::getCurrentCycle();
         $teacherId = TeacherStudent::getIdFromEmail();
         $myStudents = TeacherStudent::getAllTeacherStudents($teacherId, $request);
+        //dd($myStudents);
         $mySpecialistStudents = [];
         if (\Auth::user()->isSpecialist()) {
             $specialistId = SpecialistStudent::getIdFromEmail();
