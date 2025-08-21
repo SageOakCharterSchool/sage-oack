@@ -54,7 +54,7 @@
             <li class="nav-item protectMe"> <a class="nav-link" href="/admin/view-students"> View Students </a></li>
           </ul>
           <ul class="nav flex-column sub-menu">
-            <li class="nav-item protectMe"> <a class="nav-link" href="/admin/upload-tracking-info"> Upload Chrbook Tracking </a></li>
+            <li class="nav-item protectMe"> <a class="nav-link" href="/admin/upload-tracking-info"> Upload CB Tracking </a></li>
           </ul>
           <ul class="nav flex-column sub-menu">
             <li class="nav-item protectMe"> <a class="nav-link" href="/admin/chrome-tracking"> Chromebook Tracking </a></li>
