@@ -5,7 +5,7 @@
         @include("layouts.includes.admin._messages")
         <div class="card" style="min-height: 10rem">
             <div class="card-header">
-                Upload Chrome Trackin Info
+                Upload Chrome Tracking Info
             </div>
             <div class="card-body">
                 <form action="/admin/process-upload-tracking" method="POST" enctype="multipart/form-data">
