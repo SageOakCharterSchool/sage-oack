@@ -103,6 +103,8 @@ class TeacherStudent extends Model
     protected function getAllTeacherStudents($teacherId,$request) {
         //dd($request->all(),$request->search);
         $cycle = Cycle::getCurrentCycle();
+        //\DB::connection()->enableQueryLog();
+        //dd($cycle,$request->all());
         if (!$cycle) {
             return;
         }
@@ -114,16 +116,25 @@ class TeacherStudent extends Model
                         $join->on('teacher_students.student_id','=','st_ac.student_id');
                         $join->on('teacher_students.cycle_id','=','st_ac.cycle_id');
                     })
+                ->where('st_ac.cycle_id',$cycle->id)
+                ->where('teacher_students.cycle_id',$cycle->id)
                 ->whereNotNull('st_ac.student_id')
                 ->where('st_ac.student_id',"!=","")
                 ->where('teacher_students.student_id',"!=","")
                 ->whereNotNull('teacher_students.student_id')
-                ->where('teacher_students.cycle_id',$cycle->id)
-                ->where('st_ac.student_id','like','%'.$request->search.'%')
-                    ->orWhere('st_ac.column_a','like','%'.$request->search.'%')
-                    ->orWhere('st_ac.column_b','like','%'.$request->search.'%')
+                ->where(
+                    function($query) use($request) {
+                        return $query
+                                ->where('st_ac.student_id','like','%'.$request->search.'%')
+                                ->orWhere('st_ac.column_a','like','%'.$request->search.'%')
+                                ->orWhere('st_ac.column_b','like','%'.$request->search.'%')
+                                ->orWhere('st_ac.column_e','like','%'.$request->search.'%')
+                                ->orWhere('st_ac.column_f','like','%'.$request->search.'%')
+                                ->orWhere('st_ac.column_g','like','%'.$request->search.'%');
+                        })
                 ->orderBy('st_ac.column_b')
                 ->paginate(50);
+                //dd(\DB::getQueryLog());
                 //dd($myStudents);
             } else {
 
@@ -132,6 +143,7 @@ class TeacherStudent extends Model
                     $join->on('teacher_students.student_id','=','st_ac.student_id');
                     $join->on('teacher_students.cycle_id','=','st_ac.cycle_id');
                 })
+                ->where('st_ac.cycle_id',$cycle->id)
                 ->where('teacher_students.cycle_id',$cycle->id)
                 ->whereNotNull('st_ac.student_id')
                 ->where('st_ac.student_id',"!=","")
@@ -153,12 +165,16 @@ class TeacherStudent extends Model
                 ->where('teacher_students.student_id',"!=","")
                 ->whereNotNull('teacher_students.student_id')
                 ->where('teacher_students.teacher_id',$teacherId)
+                ->where('st_ac.cycle_id',$cycle->id)
                 ->where('teacher_students.cycle_id',$cycle->id)
                         ->where(function($query) use($request)
                         {
                             $query->where('st_ac.student_id','like','%'.$request->search.'%')
                             ->orWhere('st_ac.column_a','like','%'.$request->search.'%')
-                            ->orWhere('st_ac.column_b','like','%'.$request->search.'%');
+                            ->orWhere('st_ac.column_e','like','%'.$request->search.'%')
+                            ->orWhere('st_ac.column_f','like','%'.$request->search.'%')
+                            ->orWhere('st_ac.column_g','like','%'.$request->search.'%')
+                            ->orWhere('teacher_students.column_b','like','%'.$request->search.'%');
                         })
                         ->orderBy('st_ac.column_b')
                         ->paginate(50);
@@ -173,6 +189,7 @@ class TeacherStudent extends Model
                 ->where('teacher_students.student_id',"!=","")
                 ->whereNotNull('teacher_students.student_id')
                 ->where('teacher_students.teacher_id',$teacherId)
+                ->where('st_ac.cycle_id',$cycle->id)
                 ->where('teacher_students.cycle_id',$cycle->id)
                 ->orderBy('st_ac.column_b')
                 //->toSql();
