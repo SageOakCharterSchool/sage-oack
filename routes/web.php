@@ -62,8 +62,12 @@ $userGoogle = Socialite::driver('google')->stateless()->user();
 $user = User::checkSSO($userGoogle);
 
 //dd($user,$userGoogle);
-\Auth::login($user);
-return redirect("/admin/dashboard");
+if ($user) {
+    \Auth::login($user);
+    return redirect("/admin/dashboard");
+} else {
+    return redirect("/");
+}
 // $user->token
 });
 //Auth::routes(['register' => true]);
