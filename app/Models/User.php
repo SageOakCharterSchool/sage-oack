@@ -128,8 +128,16 @@ class User extends Authenticatable
         return $getTeacherId;
     }
 
-    protected function checkSSO($googleUser) {
-        $user = User::where("email",$googleUser->email)->first();
+    protected function checkSSO($googleUser)
+    {
+        $allowedDomains = [
+            'sageoak.education',
+        ];
+        $domain = substr(strrchr($googleUser->email, "@"), 1);
+        if (!in_array($domain, $allowedDomains)) {
+            return null;
+        }
+        $user = User::where("email", $googleUser->email)->first();
         if ($user) {
             $user->google_id = $googleUser->id;
             $user->save();
@@ -147,7 +155,6 @@ class User extends Authenticatable
             ];
             $user = User::create($data);
             // Notify all admins that a new account has been created by a teacher
-
         }
 
 
