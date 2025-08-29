@@ -4,7 +4,7 @@
     <div class="min-h-screen flex overflow-hidden">
         <div class="w-full md:w-1/2 flex flex-col p-8 md:p-12 lg:p-16 justify-between animate-fade-in bg-sage-600">
             <div class="space-y-6">
-                <h1 class="text-3xl font-semibold text-white">Sage Student Information Portal</h1>
+                <h1 class="text-3xl font-semibold text-white">Student Information Portal</h1>
                 <p class="text-sage-100">Please sign in</p><button onclick="javascript:googleLogin()"
                     class="w-full flex items-center gap-3 bg-white rounded-full p-3 shadow-sm border border-gray-100 hover:shadow-md transition-all">
                     <div class="bg-white rounded-full p-1 flex items-center justify-center"><svg
