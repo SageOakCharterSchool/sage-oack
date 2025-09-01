@@ -231,7 +231,7 @@ class ConsolidateMapping extends Model
                     }
                     $time1 = time();
                     //Log::info('Entering Formula' . $field->formula_id);
-                    $result = Formula::formulaParsing($field->formula_id, $formulasInfo[$field->formula_id], $studentAccountRecord, $cycle, $data, $consolidatedRow, $field->column_name,$equivalences);
+                    $result = Formula::formulaParsing($field->formula_id, $formulasInfo[$field->formula_id], $studentAccountRecord, $cycle, $data, $consolidatedRow, $field->column_name, $equivalences);
                     //$result = "";
                     $time2 = time();
                     //Log::info('Returning Formula on ' . ($time2 - $time1) . " ms");
@@ -361,10 +361,10 @@ class ConsolidateMapping extends Model
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
         $tempTableModel->where("student_id", 0)->delete();
 
-        if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3 ) {
+        if (\Auth::user()->role_as == 1 || \Auth::user()->role_as == 3) {
             $rows = $tempTableModel::where('cycle_id', $cycle->id)
                 ->where('student_id', '<>', '');
-         } else if (\Auth::user()->role_as == 4 ) {
+        } else if (\Auth::user()->role_as == 4) {
             $myRequest = new \Illuminate\Http\Request();
             $myRequest->setMethod('POST');
             $mySpecialistStudents = SpecialistStudent::getAllSpecialistStudents(\Auth::user()->id, $myRequest);
@@ -374,7 +374,7 @@ class ConsolidateMapping extends Model
             }
             //dd($mySpecialistStudents);
             $rows = $tempTableModel::where('cycle_id', $cycle->id)
-                        ->whereIn('student_id',$myStudentsIds);
+                ->whereIn('student_id', $myStudentsIds);
         } else {
             $rows = $tempTableModel::where('cycle_id', $cycle->id)
                 ->where('student_id', '<>', '')
@@ -409,7 +409,7 @@ class ConsolidateMapping extends Model
                 }
             }
         }
-//dd($rows);
+        //dd($rows);
         return compact('rows', 'consolidatedFields', 'consolidatedBasicFields', 'cycles', 'sections', 'reportsList');
     }
 
@@ -469,5 +469,37 @@ class ConsolidateMapping extends Model
         return $csvRows;
     }
 
+    protected function calculateFormulasResult()
+    {
+        echo date("Y-m-d H:i:s");
+        FormulaParsed::truncate();
+        Log::info("Processsing Formula started" );
+        $table = MasterTables::getTableId();
+        if (!$table) {
+            return;
+        }
+        $cycle = Cycle::getCurrentCycle();
+        $equivalences = Consolidate3::columnACADEquivalences();
+        Log::info("Processsing Formula : Get Equivalences ");
+        $formulas = Formula::where("cycle_id", $cycle->id)
+            //->where("id",270)
+            ->get();
+        Log::info("Processsing Formula : Get Formulas ");
+        $students = MultiTableFields::select('student_id')
+            ->where("cycle_id", $cycle->id)
+            ->where('student_id', '>', 0)
+            //->where('student_id', 1004707282)
+            ->orderBy( 'student_id')
+            ->groupBy( 'student_id');
 
+
+        Log::info("Processsing Formula : Get MultiTable Records ");
+        foreach ($formulas as $formulaInfo) {
+            Log::info("Processsing Formula :" . $formulaInfo->id);
+            Formula::parseForumula($formulaInfo,$cycle,$equivalences,$students);
+        }
+        echo "   ============  ";
+        echo date("Y-m-d H:i:s");
+        //dd("completed");
+    }
 }

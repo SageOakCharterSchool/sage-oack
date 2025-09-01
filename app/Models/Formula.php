@@ -180,7 +180,7 @@ class Formula extends Model
 
         $processFormula = 0;
         $validators = ['getCaasppMath01'];
-        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula, $validators);
         if (
             $processFormula == 1
         ) {
@@ -221,7 +221,7 @@ class Formula extends Model
 
         $processFormula = 0;
         $validators = ['getCaasppReading02'];
-        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula, $validators);
 
         if (
             $processFormula == 1
@@ -258,7 +258,7 @@ class Formula extends Model
 
         $processFormula = 0;
         $validators = ['getEquivalences'];
-        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula, $validators);
 
         if (
             $processFormula == 1
@@ -342,11 +342,11 @@ class Formula extends Model
         //dd(strtolower($formulaInfo->formula_name));
         $processFormula = 0;
         //preg_match('/(subtract)(substract)(add)(multiply)(dividedby)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
-        $validators = ['substract','subtract','add','multiply','dividedby'];
-        $processFormula = $this->validatePreg(strtolower($formulaInfo->formula_name),$validators);
+        $validators = ['substract', 'subtract', 'add', 'multiply', 'dividedby'];
+        $processFormula = $this->validatePreg(strtolower($formulaInfo->formula_name), $validators);
         //dd($validators,$formulaInfo,$processFormula);
         if ($processFormula == 0) {
-            $processFormula = $this->validatePreg(strtolower($formulaInfo->formula),$validators);
+            $processFormula = $this->validatePreg(strtolower($formulaInfo->formula), $validators);
         }
         if (
             $processFormula == 1
@@ -375,7 +375,7 @@ class Formula extends Model
         }
         $processFormula = 0;
         $validators = ['concatenate'];
-        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula, $validators);
 
         //preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
         if (
@@ -400,7 +400,7 @@ class Formula extends Model
 
         $processFormula = 0;
         $validators = ['getMultipleValues'];
-        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula, $validators);
 
         if (
             $processFormula == 1
@@ -424,7 +424,7 @@ class Formula extends Model
 
         $validators = ['evaluateStudentAccountColumnK'];
         //dd($validators);
-        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula, $validators);
         //preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
         if (
             $processFormula == 1
@@ -452,7 +452,7 @@ class Formula extends Model
         }
 
         $validators = ['evaluateStudentAccountColumnN'];
-        $processFormula = $this->validatePreg($formulaInfo->formula,$validators);
+        $processFormula = $this->validatePreg($formulaInfo->formula, $validators);
         //preg_match('/(concatenate)/', strtolower($formulaInfo->formula_name), $matches, PREG_OFFSET_CAPTURE);
         if (
             $processFormula == 1
@@ -607,7 +607,7 @@ class Formula extends Model
         //dd($formulaInfo->formula,str_contains($formulaInfo->formula,'{getEquivalences}'));
 
         $validators = ['getEquivalences'];
-        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula, $validators);
 
         if ($return == 1) {
             if (!isset($side1[2])) {
@@ -638,7 +638,7 @@ class Formula extends Model
             return $value;
         }
         $validators = ['getCaasppMath01'];
-        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula, $validators);
         //dd($validators,$formulaInfo->formula,$return);
         if ($return == 1) {
 
@@ -658,7 +658,7 @@ class Formula extends Model
                 ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
                 ->where('column', $column1);
-                //->where(trim($column1), '01');
+            //->where(trim($column1), '01');
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
@@ -676,7 +676,7 @@ class Formula extends Model
         }
 
         $validators = ['getCaasppReading02'];
-        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula, $validators);
 
         if ($return == 1) {
 
@@ -695,7 +695,7 @@ class Formula extends Model
                 ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
                 ->where('column', $column1);
-                //->where(trim($table1Field1[1]), '02');
+            //->where(trim($table1Field1[1]), '02');
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
@@ -710,7 +710,7 @@ class Formula extends Model
         }
 
         $validators = ['evaluateStudentAccountColumnK'];
-        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula, $validators);
         //dd($return);
         if ($return == 1) {
 
@@ -729,7 +729,7 @@ class Formula extends Model
                 ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
                 ->where('column', $column1);
-                //->where(trim($table1Field1[1]), '02');
+            //->where(trim($table1Field1[1]), '02');
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
@@ -745,7 +745,7 @@ class Formula extends Model
 
 
         $validators = ['evaluateStudentAccountColumnN'];
-        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula, $validators);
         //dd($return);
         if ($return == 1) {
 
@@ -764,7 +764,7 @@ class Formula extends Model
                 ->where('student_id', $studId)
                 ->where('table_id', $table1Field1[1])
                 ->where('column', $column1);
-                //->where(trim($table1Field1[1]), '02');
+            //->where(trim($table1Field1[1]), '02');
             if ($rowNumber) {
                 $query->where('row_number', $rowNumber);
             }
@@ -779,7 +779,7 @@ class Formula extends Model
         }
 
         $validators = ['{Consolidated'];
-        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula, $validators);
 
         if ($return == 1) {
 
@@ -872,7 +872,7 @@ class Formula extends Model
         }
 
         $validators = ['{concatenate}'];
-        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula, $validators);
 
         if ($return == 1) {
 
@@ -961,7 +961,7 @@ class Formula extends Model
         }
 
         $validators = ['{getMultipleValues}'];
-        $return = Formula::validatePreg($formulaInfo->formula,$validators);
+        $return = Formula::validatePreg($formulaInfo->formula, $validators);
 
         if ($return == 1) {
 
@@ -1009,7 +1009,6 @@ class Formula extends Model
                     //dd($consolidatedRow[$consolidatedFieldsFlipped[trim($tmp[1])]]);
                 }
                 return null;
-
             }
 
             //dd($values,$side1,$table1Field1,$tmp[1]);
@@ -1131,9 +1130,9 @@ class Formula extends Model
     protected function buildSiteTables(): array
     {
         $cycle = Cycle::getCurrentCycle();
-        $tmpVariables = MasterTables::where('cycle_id',$cycle->id)
-                            ->orderBy('table_alias')
-                            ->get();
+        $tmpVariables = MasterTables::where('cycle_id', $cycle->id)
+            ->orderBy('table_alias')
+            ->get();
         $siteTables = [];
         foreach ($tmpVariables as $row) {
             //$siteVariables[] = "[~" . $row->id . "|" . $row->table_id . "~]{" . $row->field_name . "}";
@@ -1223,17 +1222,590 @@ class Formula extends Model
         return $clonedFormulas;
     }
 
-    protected function validatePreg($formulaString,array $validators) {
+    protected function validatePreg($formulaString, array $validators)
+    {
         //dd($formulaInfo,$validators);
 
         foreach ($validators as $validator) {
             //var_dump('/(' . $validator .')/',$formulaString);
-            preg_match_all('/(' . $validator .')/', ($formulaString), $matches, PREG_SET_ORDER, 0);
+            preg_match_all('/(' . $validator . ')/', ($formulaString), $matches, PREG_SET_ORDER, 0);
             //dd($matches);
             if (!empty($matches)) {
                 return 1;
             }
         }
         return 0;
+    }
+
+
+    protected function parseForumula($formulaInfo, $cycle, $equivalences, $students)
+    {
+        //dd($formulaInfo);
+        if ($formulaInfo->formula == "{self:cycle_id}") {
+            $this->parseCycleId($formulaInfo, $cycle, $equivalences, $students);
+        }
+        if ($formulaInfo->formula == "{self:teacher_id}") {
+            $this->parseTeacherId($formulaInfo, $cycle, $equivalences, $students);
+        }
+        if ($formulaInfo->formula == "{self:student_id}") {
+            $this->parseStudentId($formulaInfo, $cycle, $equivalences, $students);
+        }
+        if ($formulaInfo->formula_name == "Teacher Name") {
+            $formula = $this->parseTeacherName($formulaInfo, $cycle, $equivalences, $students);
+        }
+        if ($formulaInfo->formula_name == "Get Program Name") {
+            $formula = $this->parseProgramName($formulaInfo, $cycle, $equivalences, $students);
+        }
+        $validators = ['getCaasppMath01'];
+        $processFormula = $this->validatePreg($formulaInfo->formula, $validators);
+        if ($processFormula == 1) {
+            $formula = $this->parseCaasppMathReading01($formulaInfo, $cycle, $equivalences, $students);
+        }
+        $validators = ['getCaasppReading02'];
+        $processFormula = $this->validatePreg($formulaInfo->formula, $validators);
+        if ($processFormula == 1) {
+            $formula = $this->parseCaasppMathReading01($formulaInfo, $cycle, $equivalences, $students);
+        }
+        $validators = ['getEquivalences'];
+        $processFormula = $this->validatePreg($formulaInfo->formula, $validators);
+        if ($processFormula == 1) {
+            $formula = $this->parseGetEquivalences($formulaInfo, $cycle, $equivalences, $students);
+        }
+        $validators = [
+            "Get iReady Math BOY Growth Equivalence",
+            "Get iReady Reading BOY Growth Equivalence",
+            "Get easyCBM Fall Growth Equivalence",
+            "Get iReady Math Mid Year Growth Equivalence",
+            "Get iReady Reading Mid Year Growth Equivalence",
+            "Get iReady Math EOY Growth Equivalence",
+            "Get iReady Reading EOY Growth Equivalence",
+        ];
+        $processFormula = $this->validatePreg($formulaInfo->formula, $validators);
+        if ($processFormula == 1) {
+            $formula = $this->parseGrowthEquivalence($formulaInfo, $cycle, $equivalences, $students);
+        }
+        $validators = ['substract', 'subtract', 'add', 'multiply', 'dividedby'];
+        $processFormula = $this->validatePreg(strtolower($formulaInfo->formula_name), $validators);
+        if ($processFormula == 1) {
+            $formula = $this->parseMathOperations($formulaInfo, $cycle, $equivalences, $students);
+        }
+        $validators = ['concatenate'];
+        $processFormula = $this->validatePreg(strtolower($formulaInfo->formula_name), $validators);
+        if ($processFormula == 1) {
+            $formula = $this->parseConcatenate($formulaInfo, $cycle, $equivalences, $students);
+        }
+        $validators = ['getMultipleValues'];
+        $processFormula = $this->validatePreg(strtolower($formulaInfo->formula_name), $validators);
+        if ($processFormula == 1) {
+            $formula = $this->parseMultipleValues($formulaInfo, $cycle, $equivalences, $students);
+        }
+        $validators = ['evaluateStudentAccountColumnK'];
+        $processFormula = $this->validatePreg(strtolower($formulaInfo->formula_name), $validators);
+        if ($processFormula == 1) {
+            $formula = $this->parseEvaluateStudent($formulaInfo, $cycle, $equivalences, $students, "Column_K");
+        }
+        $validators = ['evaluateStudentAccountColumnN'];
+        $processFormula = $this->validatePreg(strtolower($formulaInfo->formula_name), $validators);
+        if ($processFormula == 1) {
+            $formula = $this->parseEvaluateStudent($formulaInfo, $cycle, $equivalences, $students, "Column_N");
+        }
+        $validators = ['check if student exists'];
+        $processFormula = $this->validatePreg(strtolower($formulaInfo->formula_name), $validators);
+        if ($processFormula == 1) {
+            $formula = $this->parseCheckStudentExists($formulaInfo, $cycle, $equivalences, $students, "Column_N");
+        }
+
+
+    }
+    protected function parseCycleId($formulaInfo, $cycle, $equivalences, $studentRows)
+    {
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle) {
+            $data = [];
+            foreach ($students as $studentRow) {
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $cycle->id,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+    protected function parseTeacherId($formulaInfo, $cycle, $equivalences, $studentRows)
+    {
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle) {
+            $data = [];
+            foreach ($students as $studentRow) {
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $studentRow->teacher_id,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+    protected function parseStudentId($formulaInfo, $cycle, $equivalences, $studentRows)
+    {
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle) {
+            $data = [];
+            foreach ($students as $studentRow) {
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $studentRow->student_id,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+
+
+    protected function parseProgramName($formulaInfo, $cycle, $equivalences, $studentRows)
+    {
+
+        $formula = self::replaceChars($formulaInfo->formula);
+        $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+
+        $side1 = preg_split('/(~)/', $values[1], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $table1Field1 = explode("|", $side1[2]); // field/table
+
+        $tmp = explode('->', $values[2]);
+        $column1 = trim($tmp[1] ?? "");
+
+        $tmp0 = preg_split('/{(.*?)}/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        preg_match('/"(.*?)\"/s', $tmp0[0], $matches1);
+
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle, $values, $table1Field1, $column1, $matches1) {
+            $data = [];
+
+            foreach ($students as $studentRow) {
+
+                $value = $this::findValue($table1Field1[1], $column1, $cycle->id, $studentRow->student_id);
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $value,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+
+    protected function parseTeacherName($formulaInfo, $cycle, $equivalences, $studentRows)
+    {
+        $formula = self::replaceChars($formulaInfo->formula);
+        $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+
+        $side1 = preg_split('/(~)/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $side2 = preg_split('/(~)/', $values[3], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $table1Field1 = explode("|", $side1[2]); // field/table
+        $table2Field2 = explode("|", $side2[2]); // field/table
+
+        $tmp = explode('->', $values[1]);
+        $column1 = trim($tmp[1] ?? "");
+        $tmp = explode('->', $values[4]);
+        $column2 = trim($tmp[1] ?? "");
+
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle, $values, $table1Field1, $table2Field2, $column1, $column2) {
+            $data = [];
+
+            foreach ($students as $studentRow) {
+                $firstName = "";
+                $lastName = "";
+                $firstName = $this::findValue($table1Field1[1], $column1, $cycle->id, $studentRow->student_id);
+                $lastName = $this::findValue($table2Field2[1], $column2, $cycle->id, $studentRow->student_id);
+
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $firstName . " " . $lastName,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+
+
+    protected function parseCaasppMathReading01($formulaInfo, $cycle, $equivalences, $studentRows)
+    {
+        $formula = self::replaceChars($formulaInfo->formula);
+        $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $side1 = preg_split('/(~)/', $values[1], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $side2 = preg_split('/(~)/', $values[3], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $table1Field1 = explode("|", $side1[2]); // field/table
+        $table2Field2 = explode("|", $side2[2]); // field/table
+
+        $tmp = explode('->', $values[2]);
+        $column1 = trim($tmp[1] ?? "");
+        $tmp = explode('->', $values[4]);
+        $column2 = trim($tmp[1] ?? "");
+        //dd($formula,$values,$side1,$side2,$table1Field1,$table2Field2,$column1,$column2);
+
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle, $values, $table1Field1, $table2Field2, $column1, $column2) {
+            $data = [];
+            foreach ($students as $studentRow) {
+                $results = MultiTableFields::where("cycle_id", $cycle->id)
+                    ->where('student_id', $studentRow->student_id)
+                    ->where('table_id', $table1Field1[1])
+                    ->where('column', $column1)
+                    ->get();
+                //dd($results);
+                foreach ($results as $multipleRowNumber) {
+                    if ($multipleRowNumber->field_value == "01" || $multipleRowNumber->field_value == "1") {
+                        $value3 = $this::findValue($table2Field2[1], $column2, $cycle->id, $studentRow->student_id);
+                        $data[] = [
+                            'cycle_id' => $cycle->id,
+                            'formula_id' => $formulaInfo->id,
+                            'student_id' => $studentRow->student_id,
+                            'formula_result' => $value3,
+                            'created_by' => \Auth::user()->id ?? 1,
+                            'created_at' => date("Y-m-d H:i:s"),
+                            'updated_at' => date("Y-m-d H:i:s"),
+                        ];
+                        break;
+                    }
+                }
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+
+    protected function parseGetEquivalences($formulaInfo, $cycle, $equivalences, $studentRows)
+    {
+        $formula = self::replaceChars($formulaInfo->formula);
+        $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $side1 = preg_split('/(~)/', $values[1], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $table1Field1 = explode("|", $side1[2]); // field/table
+
+        $tmp = explode('->', $values[2]);
+        $column1 = trim($tmp[1] ?? "");
+
+        //dd($formula, $values, $side1, $table1Field1, $column1, $equivalences);
+
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle, $values, $table1Field1, $column1) {
+            $data = [];
+            foreach ($students as $studentRow) {
+                $value3 = $this::findValue($table1Field1[1], $column1, $cycle->id, $studentRow->student_id);
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $value3,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+
+    protected function parseGrowthEquivalence($formulaInfo, $cycle, $equivalences, $studentRows)
+    {
+        $formula = self::replaceChars($formulaInfo->formula);
+        $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $side1 = preg_split('/(~)/', $values[1], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $table1Field1 = explode("|", $side1[2]); // field/table
+
+        $tmp = explode('->', $values[2]);
+        $column1 = trim($tmp[1] ?? "");
+
+        //dd($formula, $values, $side1, $table1Field1, $column1, $equivalences);
+
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle, $values, $table1Field1, $column1) {
+            $data = [];
+            foreach ($students as $studentRow) {
+                $value3 = $this::findValue($table1Field1[1], $column1, $cycle->id, $studentRow->student_id);
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $value3,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+
+    protected function parseMathOperations($formulaInfo, $cycle, $equivalences, $studentRows)
+    {
+        $formula = self::replaceChars($formulaInfo->formula);
+        $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+
+        $side1 = preg_split('/(~)/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $side2 = preg_split('/(~)/', $values[3], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $table1Field1 = explode("|", $side1[2]); // field/table
+        $table2Field2 = explode("|", $side2[2]); // field/table
+
+        $tmp = explode('->', $values[1]);
+        $column1 = trim($tmp[1] ?? "");
+        $tmp = explode('->', $values[4]);
+        $column2 = trim($tmp[1] ?? "");
+        //dd($formula, $values, $values[2],$side1, $side2, $table1Field1, $table2Field2, $column1, $column2, $equivalences);
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle, $values, $table1Field1, $table2Field2, $column1, $column2) {
+            $data = [];
+            foreach ($students as $studentRow) {
+
+                $value1 = $this::findValue($table1Field1[1], $column1, $cycle->id, $studentRow->student_id);
+                $value2 = $this::findValue($table2Field2[1], $column2, $cycle->id, $studentRow->student_id);
+                if ($value1=="") {
+                    $value1 = 0;
+                }
+                if ($value2=="") {
+                    $value2 = 0;
+                }
+                $value3 = 0;
+                if (trim($values[2]) == "{+}") {
+                    $value3 = $value1 + $value2;
+                } else if (trim($values[2]) == "{-}") {
+                    $value3 = $value1 - $value2;
+                } else if (trim($values[2]) == "{*}") {
+                    $value3 = $value1 * $value2;
+                } else if (trim($values[2]) == "{/}") {
+                    if ($value2 != 0) {
+                        $value3 = $value1 / $value2;
+                    } else {
+                        $value3 =  0;
+                    }
+                } else {
+                    Log::info($formulaInfo->formula_name + ' Studemt id: ' + $studentRow->student_id . " -> No valid operation ");
+                    $value3 = 0;
+                }
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $value3,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+
+    protected function findValue($tableId, $column, $cycleId, $studentId)
+    {
+        $value = 0;
+        $tempTableName = "consolidated_cycle_" . $cycleId;
+        if (!Schema::hasTable($tempTableName)) {
+            session()->flash('error-message', 'No Data for that cycle ');
+            return redirect("/admin/consolidate-view");
+        }
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+
+        if ($tableId == 999) {
+            $result = $tempTableModel::where("cycle_id", $cycleId)
+                ->where('student_id', $studentId)
+                ->first();
+            if ($result) {
+                $value = $result->{$column};
+            }
+        } else {
+            $result = MultiTableFields::where("cycle_id", $cycleId)
+                ->where('student_id', $studentId)
+                ->where('table_id', $tableId)
+                ->where('column', $column)
+                ->first();
+            if ($result) {
+                $value = $result->field_value;
+            }
+        }
+        return $value;
+    }
+
+    protected function findMultipleValue($tableId, $column, $cycleId, $studentId)
+    {
+        $value = 0;
+        $tempTableName = "consolidated_cycle_" . $cycleId;
+        if (!Schema::hasTable($tempTableName)) {
+            session()->flash('error-message', 'No Data for that cycle ');
+            return redirect("/admin/consolidate-view");
+        }
+        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+
+        if ($tableId == 999) {
+            $results = $tempTableModel::where("cycle_id", $cycleId)
+                ->where('student_id', $studentId)
+                ->get();
+            foreach ($results as $result) {
+                $value .= $result->{$column} . " ";
+            }
+        } else {
+            $results = MultiTableFields::where("cycle_id", $cycleId)
+                ->where('student_id', $studentId)
+                ->where('table_id', $tableId)
+                ->where('column', $column)
+                ->get();
+            foreach ($results as $result) {
+                $value .= $result->field_value . " ";
+            }
+        }
+        return $value;
+    }
+
+    protected function parseConcatenate($formulaInfo, $cycle, $equivalences, $studentRows)
+    {
+        //{concatenate}:[~999|286~]{MATH Intervention List-&gt; Column_R -&gt; Notes}{&amp;}[~999|285~]{ELA Intervention List-&gt; Column_R -&gt; Notes}
+        $formula = self::replaceChars($formulaInfo->formula);
+        $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+
+        $side1 = preg_split('/(~)/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $side2 = preg_split('/(~)/', $values[3], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $table1Field1 = explode("|", $side1[2]); // field/table
+        $table2Field2 = explode("|", $side2[2]); // field/table
+
+        $tmp = explode('->', $values[1]);
+        $column1 = trim($tmp[1] ?? "");
+        $tmp = explode('->', $values[4]);
+        $column2 = trim($tmp[1] ?? "");
+        //dd($formula, $values, $values[2],$side1, $side2, $table1Field1, $table2Field2, $column1, $column2, $equivalences);
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle, $values, $table1Field1, $table2Field2, $column1, $column2) {
+            $data = [];
+            foreach ($students as $studentRow) {
+                $value1 = $this::findValue($table1Field1[1], $column1, $cycle->id, $studentRow->student_id);
+                $value2 = $this::findValue($table2Field2[1], $column2, $cycle->id, $studentRow->student_id);
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $value1 . " " . $value3,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+    protected function parseMultipleValues($formulaInfo, $cycle, $equivalences, $studentRows)
+    {
+        //{getMultipleValues}:[~999|302~]{SST Reports-&gt; Column_C -&gt; Type of SST}
+        $formula = self::replaceChars($formulaInfo->formula);
+        $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+
+        $side1 = preg_split('/(~)/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $table1Field1 = explode("|", $side1[2]); // field/table
+
+        $tmp = explode('->', $values[1]);
+        $column1 = trim($tmp[1] ?? "");
+        //dd($formula, $values, $values[2],$side1, $side2, $table1Field1, $table2Field2, $column1, $column2, $equivalences);
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle, $values, $table1Field1, $column1) {
+            $data = [];
+            foreach ($students as $studentRow) {
+                $value1 = $this::findMultipleValue($table1Field1[1], $column1, $cycle->id, $studentRow->student_id);
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $value1 ,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+
+
+    protected function parseEvaluateStudent($formulaInfo, $cycle, $equivalences, $studentRows,$columnEvaluated)
+    {
+        //{evaluateStudentAccountColumnK}:[~999|378~]{Student Accounts-&gt; Column_K -&gt; (Students1) EL Acquisition Status}
+        $formula = self::replaceChars($formulaInfo->formula);
+        $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+
+        $side1 = preg_split('/(~)/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $table1Field1 = explode("|", $side1[2]); // field/table
+
+        $tmp = explode('->', $values[1]);
+        $column1 = trim($tmp[1] ?? "");
+        //dd($formula, $values, $values[2],$side1, $side2, $table1Field1, $table2Field2, $column1, $column2, $equivalences);
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle, $values, $table1Field1, $column1,$columnEvaluated) {
+            $data = [];
+            foreach ($students as $studentRow) {
+                $value1 = $this::findMultipleValue($table1Field1[1], $column1, $cycle->id, $studentRow->student_id);
+                if ($columnEvaluated=="Column_K") {
+                    if (strtolower($value1) == strtolower("English or American Sign Language Only")) {
+                        $value1 = "";
+                    }
+                }
+                if ($columnEvaluated=="Column_N") {
+                    if (strtolower($value1) == strtolower("Sheline-Biernat")) {
+                        $value1 = "";
+                    }
+                }
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $value1 ,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
+    }
+
+    protected function parseCheckStudentExists($formulaInfo, $cycle, $equivalences, $studentRows,$columnEvaluated)
+    {
+        //{checkStudent}:{[~999|395~]{EL Students-&gt; Column_A -&gt; column_a}}
+        $formula = self::replaceChars($formulaInfo->formula);
+        $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+
+        $side1 = preg_split('/(~)/', $values[0], 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $table1Field1 = explode("|", $side1[2]); // field/table
+
+        $tmp = explode('->', $values[1]);
+        $column1 = trim($tmp[1] ?? "");
+        //dd($formula, $values, $values[2],$side1, $side2, $table1Field1, $table2Field2, $column1, $column2, $equivalences);
+        $studentRows->chunk(3000, function ($students) use ($formulaInfo, $cycle, $values, $table1Field1, $column1,$columnEvaluated) {
+            $data = [];
+            foreach ($students as $studentRow) {
+                $value1 = $this::findValue($table1Field1[1], $column1, $cycle->id, $studentRow->student_id);
+                if ($value1) {
+                    $value1 = "Y";
+                } else {
+                    $value1 = "";
+                }
+                $data[] = [
+                    'cycle_id' => $cycle->id,
+                    'formula_id' => $formulaInfo->id,
+                    'student_id' => $studentRow->student_id,
+                    'formula_result' => $value1 ,
+                    'created_by' => \Auth::user()->id ?? 1,
+                    'created_at' => date("Y-m-d H:i:s"),
+                    'updated_at' => date("Y-m-d H:i:s"),
+                ];
+            }
+            FormulaParsed::insert($data);
+        });
     }
 }
