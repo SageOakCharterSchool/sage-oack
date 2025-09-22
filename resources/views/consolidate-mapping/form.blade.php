@@ -17,10 +17,16 @@
         </div>
         <div class="form-group mb-2 mb20">
             <label for="column_name" class="form-label">{{ __('Column Name') }}</label>
-            <input type="text" name="column_name" class="form-control @error('column_name') is-invalid @enderror"
-                value="{{ old('column_name', $consolidateMapping?->column_name) }}" id="column_name"
-                placeholder="Column_A,Column_B">
-            {!! $errors->first('column_name', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
+            @if ($isCreate)
+                <input type="text" name="column_name" class="form-control @error('column_name') is-invalid @enderror"
+                    value="{{ old('column_name', $consolidateMapping?->column_name) }}" id="column_name"
+                    placeholder="Column_A,Column_B">
+                {!! $errors->first('column_name', '<div class="invalid-feedback" role="alert"><strong>:message</strong></div>') !!}
+            @else
+                <input type="text" name="column_name"  readonly class="form-control @error('column_name') is-invalid @enderror"
+                    value="{{ old('column_name', $consolidateMapping?->column_name) }}" id="column_name"
+                    placeholder="Column_A,Column_B">
+            @endif
         </div>
         <div class="form-group mb-2 mb20">
             <label for="column_description" class="form-label">{{ __('Column Description') }}</label>

@@ -95,8 +95,9 @@ class ConsolidateMappingController extends Controller
         $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         $formulasToUse = Formula::getFormulasToSelect($cycle->id);
         $sectionsToUse = Section::getSectionsToSelect();
+        $isCreate = true;
         //dd($fieldsToSelect);
-        return view('consolidate-mapping.create', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse','sectionsToUse'));
+        return view('consolidate-mapping.create', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse','sectionsToUse','isCreate'));
     }
 
     /**
@@ -153,10 +154,11 @@ class ConsolidateMappingController extends Controller
         $fieldsToSelect = \DB::select($sql, [$cycle->id]);
         $formulasToUse = Formula::getFormulasToSelect($cycle->id);
         $sectionsToUse = Section::getSectionsToSelect();
+        $isCreate = false;
         //dd($fieldsToSelect);
         //dd($formulasToUse);
 
-        return view('consolidate-mapping.edit', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse','sectionsToUse'));
+        return view('consolidate-mapping.edit', compact('consolidateMapping', 'fieldsToSelect', 'cycle', 'formulasToUse','sectionsToUse','isCreate'));
     }
 
     /**
