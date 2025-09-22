@@ -56,10 +56,11 @@ class ConsolidateGeneration extends Model
     protected function resetTablesInfo() {
         LogActivity::addToLog('reset consolidated info');
         $cycle =  Cycle::getCurrentCycle();
-
         $tempTableName = "consolidated_cycle_" . $cycle->id;
-        $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
-        $tempTableModel->delete();
+        if (Schema::hasTable($tempTableName)) {
+            $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
+            $tempTableModel->delete();
+        }
         $this->markGenerationAsInProcess(1);
     }
 
