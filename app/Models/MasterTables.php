@@ -119,4 +119,42 @@ class MasterTables extends Model
         }
         return $tablesList;
     }
+
+    protected function calculateTotalRecords()
+    {
+        $cycle = Cycle::getCurrentCycle();
+        // $sql = "select  table_id, total_records  from upload_files_logs where cycle_id = ? group by table_id order by table_id;";
+        // $rows = \DB::select($sql, [$cycle->id]);
+        $rows = UploadFilesLog::select('table_id', 'total_records')
+                    ->where("cycle_id",$cycle->id)
+                    ->orderBy('table_id')
+                    ->groupBy('table_id','total_records')
+                    ->get();
+        $totalRowsUploaded = [];
+
+        foreach ($rows as $row) {
+            $totalRowsUploaded[$row->table_id] = $row->total_records;
+        }
+
+        $totalFields = [];
+
+        $rows = TablesMapping::select('table_id',\DB::raw('count(*) as total_fields'))
+                    ->where("cycle_id",$cycle->id)
+                    ->orderBy('table_id')
+                    ->groupBy('table_id')
+                    ->get();
+
+        foreach ($rows as $row) {
+            $totalFields[$row->table_id] = $row->total_fields;
+        }
+        $totalRows = [];
+        $totalRecods = 0;
+        foreach ($totalFields as $k => $totalField) {
+            if (isset($totalRowsUploaded[$k])) {
+                $totalRecods += ($totalRowsUploaded[$k] * $totalField);
+            }
+        }
+        dd($totalRecods,"Total Tables: " . count($totalRowsUploaded));
+    }
+
 }
