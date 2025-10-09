@@ -48,6 +48,7 @@ class Consolidate3sAttributes extends Model
             $table->string('attribute_4')->nullable();
             $table->string('attribute_5')->nullable();
             $table->timestamps();
+            $table->engine = 'InnoDB ROW_FORMAT=DYNAMIC';
         });
     }
 }

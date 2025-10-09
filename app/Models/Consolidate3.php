@@ -322,6 +322,7 @@ class Consolidate3 extends Model
                 }
             }
             $table->timestamps();
+            $table->engine = 'InnoDB ROW_FORMAT=DYNAMIC';
         });
 
         return [
