@@ -123,6 +123,7 @@ class ConsolidateMapping extends Model
                 }
             }
             $table->timestamps();
+            $table->engine = 'InnoDB ROW_FORMAT=DYNAMIC';
         });
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
     }
