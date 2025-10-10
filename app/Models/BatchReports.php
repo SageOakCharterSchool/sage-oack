@@ -27,7 +27,8 @@ class BatchReports extends Model
 
     protected function isErroredTable()
     {
-        $result = BatchReports::where('started_at', ">=", now()->subMinutes(15))
+        $nowMinus15 = now()->subMinutes(15)->format('Y-m-d H:i:s');
+        $result = BatchReports::where('started_at', ">=", $nowMinus15)
             ->where('job_type', 3)
             ->whereIn('status', [1, 2])
             ->get();
@@ -39,7 +40,8 @@ class BatchReports extends Model
 
     protected function checkIfTableIsInError($tableId)
     {
-        $result = BatchReports::where('started_at', ">=", now()->subMinutes(15))
+        $nowMinus15 = now()->subMinutes(15)->format('Y-m-d H:i:s');
+        $result = BatchReports::where('started_at', ">=", $nowMinus15)
             ->where('job_type', 3)
             ->where('table_id', $tableId)
             ->whereIn('status', [1, 2])
@@ -51,7 +53,8 @@ class BatchReports extends Model
     }
     protected function removeTableErrored($tableId, $cycleId)
     {
-        BatchReports::where('started_at', ">=", now()->subMinutes(15))
+        $nowMinus15 = now()->subMinutes(15)->format('Y-m-d H:i:s');
+        BatchReports::where('started_at', ">=", $nowMinus15)
             ->where('job_type', 3)
             ->where('table_id', $tableId)
             ->whereIn('status', [1, 2])
@@ -67,7 +70,8 @@ class BatchReports extends Model
     }
     protected function resetTableErrored($tableId, $cycleId)
     {
-        BatchReports::where('started_at', ">=", now()->subMinutes(15))
+        $nowMinus15 = now()->subMinutes(15)->format('Y-m-d H:i:s');
+        BatchReports::where('started_at', ">=", $nowMinus15)
             ->where('job_type', 3)
             ->where('table_id', $tableId)
             ->whereIn('status', [1, 2])
