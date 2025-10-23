@@ -25,6 +25,9 @@
 
 
                     <div class="card-body bg-white">
+                        <div>
+
+
                         @include('layouts.includes.admin._messages')
                         <form action="{{ route('specialist-students-process-upload-file') }}" method="POST"
                             enctype="multipart/form-data">
@@ -38,6 +41,8 @@
                             </div>
 
                         </form>
+                        </div>
+                        <div class="clearfix"></div>
                         <div class="table-responsive">
                             <span>Make sure the file has this structure</span><br>
                             <table class="table table-bordered">
