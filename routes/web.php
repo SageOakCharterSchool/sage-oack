@@ -23,6 +23,7 @@ use App\Http\Controllers\SpecialistStudentController;
 use App\Http\Controllers\Admin\SectionController;
 use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Models\SpecialistStudent;
 use Laravel\Socialite\Facades\Socialite;
 
 /*
@@ -93,6 +94,7 @@ Route::prefix('admin')->middleware(['auth','blockIP'])->group(function() {
 });
 Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function() {
 
+    Route::get('test-Formulas', [TestController::class, 'testFormulas'])->middleware('auth','isAdmin');
     Route::get('test-Me', [TestController::class, 'testMe'])->middleware('auth','isAdmin');
     Route::get('dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index']);
 
@@ -177,6 +179,8 @@ Route::prefix('admin')->middleware(['auth','isAdmin','blockIP'])->group(function
 
     // Specialists
     Route::resource('specialist-students', SpecialistStudentController::class);
+    Route::get('specialist_students_upload_file',[SpecialistStudentController::class, 'uploadFile'])->name('specialist-students-upload-file');
+    Route::post('specialist_students_process_upload_file',[SpecialistStudentController::class, 'processUploadFile'])->name('specialist-students-process-upload-file');
     // Sections
     Route::resource('sections', SectionController::class);
     // Equivalences

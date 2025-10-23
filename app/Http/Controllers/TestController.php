@@ -88,6 +88,7 @@ class TestController extends Controller
     }
 
     public function testFormulas() {
+        ConsolidateMapping::calculateFormulasResult();
        exit;
         //ConsolidateMapping::buildConsolidated();
         //exit;
@@ -133,6 +134,7 @@ class TestController extends Controller
         dd($result);
     }
     public function testMe(Request $request) {
+        exit;
         $random = Str::random(40);
         $imageUrl = file_get_contents("https://picsum.photos/200/300");
         //echo("Image URL " . $imageUrl) . "<br>";

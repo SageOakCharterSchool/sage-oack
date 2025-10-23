@@ -137,9 +137,7 @@
                         studInfo +=
                             'Current Specialist Id: ' + response.currentSpecialistAssigned.specialist_id +
                             '<br>' +
-                            'Current Specialist: ' + response.currentSpecialistAssigned.first_name + ' ' +
-                            response
-                            .currentSpecialistAssigned.last_name + '<br>' +
+                            'Current Specialist: ' + response.currentSpecialistAssigned.name + ' ' + '<br>' +
                             "</p>";
                     }
                     $('#assignStudentInfo').html(studInfo);

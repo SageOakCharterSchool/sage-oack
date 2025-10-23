@@ -20,12 +20,15 @@
                                 <a href="{{ route('specialist-students.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
                                   {{ __('Create New') }}
                                 </a>
+                                <a href="{{ route('specialist-students-upload-file') }}" class="btn btn-warning btn-sm float-right"  data-placement="left">
+                                  {{ __('Upload File') }}
+                                </a>
                               </div>
                         </div>
                     </div>
                     @if ($message = Session::get('success'))
                         <div class="alert alert-success m-4">
-                            <p>{{ $message }}</p>
+                            <p>{!! nl2br($message) !!}</p>
                         </div>
                     @endif
 
@@ -37,11 +40,11 @@
                                         <th>No</th>
 
 									<th >Specialist Id</th>
+									<th >Specialist Name</th>
+									<th >Specialist Email</th>
+									<th >Student Id</th>
 									<th >First Name</th>
 									<th >Last Name</th>
-									<th >Email</th>
-									<th >Student Id</th>
-									<th >Student Name</th>
 
                                         <th></th>
                                     </tr>
@@ -62,12 +65,15 @@
                                             }
                                         @endphp
                                         <tr>
-                                            <td>{{ ++$i }}</td>
 
+
+                                        <td>{{ $specialistStudent->id }}</td>
 										<td >{{ $specialistStudent->specialist_id }}</td>
-										<td >{{ $specialistStudent->first_name }}</td>
-										<td >{{ $specialistStudent->last_name }}</td>
+										<td >{{ $specialistStudent->name }}</td>
 										<td >{{ $specialistStudent->email }}</td>
+
+                                        <td >{{ $specialistStudent->first_name }}</td>
+										<td >{{ $specialistStudent->last_name }}</td>
                                         @if ($studentInfo)
 										<td >{{ $studentInfo->student_id ?? "" }}</td>
 										<td >{{ $studentInfo->column_a  . ' ' . $studentInfo->column_b }}</td>
@@ -92,7 +98,7 @@
                         </div>
                     </div>
                 </div>
-                {!! $specialistStudents->withQueryString()->links() !!}
+                {!! $specialistStudents->withQueryString()->links('pagination::simple-bootstrap-5') !!}
             </div>
         </div>
     </div>
