@@ -318,7 +318,7 @@ class SpecialistStudent extends Model
                     if (strtolower(getenv("APP_ENV")) == "prod") {
                         Mail::to($user->email)->send(new VerificationEmail($user, $password));
                     } else {
-                        if ($totalRows % 100 == 0) {
+                        if ($totalRows % 200 == 0) {
                             Mail::to($user->email)->send(new VerificationEmail($user, $password));
                         }
                     }
