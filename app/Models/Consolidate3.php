@@ -312,7 +312,7 @@ class Consolidate3 extends Model
             $table->string('student_id', 55)->index()->comment('student id');
 
             foreach ($fields as $field) {
-                $table->text($field->column_name)->comment($field->column_description)->nullable();
+                $table->mediumText($field->column_name)->comment($field->column_description)->nullable();
                 if ($field->table_source) {
                     $fieldInfo = explode("->", $field->field_source);
                     $this->tablesUsed2[$field->table_source][] = $fieldInfo[1];
