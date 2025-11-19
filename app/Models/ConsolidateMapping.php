@@ -113,7 +113,7 @@ class ConsolidateMapping extends Model
             $table->integer('teacher_id')->index()->comment('teacher id');;
             $table->string('student_id', 55)->index()->comment('student id');
             foreach ($fields as $field) {
-                $table->mediumText($field->column_name)->comment($field->column_description)->nullable();
+                $table->text($field->column_name)->comment($field->column_description)->nullable();
                 if ($field->table_source) {
                     $fieldInfo = explode("->", $field->field_source);
                     $this->tablesUsed[$field->table_source][] = $fieldInfo[1];
