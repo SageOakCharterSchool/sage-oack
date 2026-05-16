@@ -284,7 +284,7 @@ class SpecialistStudent extends Model
                     }
                 }
             }
-            if ($good != 18) {
+            if ($good != 19) {
                 unlink($filePath);
                 return [
                     'status' => false,
@@ -361,6 +361,7 @@ class SpecialistStudent extends Model
             foreach ($missingInStudAccounts as $k => $val) {
                 $message .= " Student " . $k . ' -> ' . $val . "\n";
             }
+            //dd($message);
             return [
                 'status' => true,
                 'message' => $message
