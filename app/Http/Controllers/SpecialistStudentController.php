@@ -20,7 +20,9 @@ class SpecialistStudentController extends Controller
     {
         $cycle = Cycle::getCurrentCycle();
         SpecialistStudent::createSpecialistFromUsers();
-        $specialistStudents = SpecialistStudent::where("cycle_id",$cycle->id)->paginate(15);
+        $specialistStudents = SpecialistStudent::where("cycle_id",$cycle->id)
+                                    ->whereNotNull('student_id')
+                                    ->paginate(15);
         //dd($specialistStudents);
         return view('specialist-student.index', compact('specialistStudents','cycle'))
             ->with('i', ($request->input('page', 1) - 1) * $specialistStudents->perPage());
