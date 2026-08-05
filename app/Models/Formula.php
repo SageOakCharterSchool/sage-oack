@@ -66,7 +66,7 @@ class Formula extends Model
 
     protected function formulaParsing($formulaId, $formulaInfo, $row, $cycle, $currentRow, $consolidatedRow, $field_column_name, $equivalences)
     {
-        Log::info("Formula Parsing: " . $formulaInfo->id);
+        //Log::info("Formula Parsing: " . $formulaInfo->id);
         //var_dump($formulaInfo->id);
         //dd($formulaInfo);
         if ($formulaInfo->formula == "{self:cycle_id}") {
@@ -230,8 +230,9 @@ class Formula extends Model
 
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
-            Log::info("Formula..: " . $formulaInfo->id . " Student Id " . $row->student_id);
+            //Log::info("Formula..: " . $formulaInfo->id . " Student Id " . $row->student_id);
             //$tableId =  MasterTables::getTableId('caaspps')->id;
+            //dd($formula);
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp = explode('->', $values[2]);
             $column = trim($tmp[1]);
