@@ -230,7 +230,7 @@ class Formula extends Model
 
             //{getCaasppMath01}:[~999|18~]{CAASPP-> Column_A -> RecordType}:[~999|18~]{CAASPP-> Column_EV -> AchievementLevels}
             $formula = self::replaceChars($formulaInfo->formula);
-            Log::info("Formula..: " . $formulaInfo->id);
+            Log::info("Formula..: " . $formulaInfo->id . " Student Id " . $row->student_id);
             //$tableId =  MasterTables::getTableId('caaspps')->id;
             $values = preg_split('/({[^}]*})/', $formula, 0, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
             $tmp = explode('->', $values[2]);
