@@ -394,7 +394,11 @@ class ReportController extends Controller
         }
         $tempTableName = "consolidated_cycle_" . $cycle->id;
         $tempTableModel = app(DynamicModelFactory::class)->create(DynamicModel::class, $tempTableName);
-        $consolidatedRow = $tempTableModel->where("student_id", $studentId)->first();
+        $consolidatedRowQuery = $tempTableModel->where("student_id", $studentId);
+        if (!\Auth::user()->isAdmin() && !\Auth::user()->isManager()) {
+            $consolidatedRowQuery->where("teacher_id", \Auth::user()->getTeacherId());
+        }
+        $consolidatedRow = $consolidatedRowQuery->first();
         $report = Report::where('cycle_id', $cycle->id)
                         ->where('id',$reportId)
                         ->first();
