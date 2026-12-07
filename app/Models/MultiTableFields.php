@@ -196,6 +196,7 @@ class MultiTableFields extends Model
         if (!$newCycle) {
             die("No new cycle provided");
         }
+        $oldCycle = (int) $oldCycle;
         $backupTableName = "multi_table_fields_" . $oldCycle;
         if (!Schema::hasTable($backupTableName)) { // make sure table does not exists already
             // creates table structure
