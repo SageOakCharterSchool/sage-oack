@@ -53,14 +53,16 @@ class RegistrationController extends Controller
 
         Mail::to($user->email)->send(new VerificationEmail($user,$password));
 
-        $allAdmins = User::where("role_as",1)->get(); // all admins
-        foreach ($allAdmins as $admin) {
-            if (getenv("APP_ENV") == "PROD" || getenv("APP_ENV") == "TEST") {
+        if (getenv("APP_ENV") == "PROD" || getenv("APP_ENV") == "TEST") {
+            $allAdmins = User::where("role_as",1)->get(); // all admins
+            foreach ($allAdmins as $admin) {
                 //Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user,$password));
-            } else {
-                Mail::to('jmancera@gmail.com')->send(new AdminNofiticationNewRegistrationEmail($user,$password));
             }
-            //Mail::to($admin->email)->send(new AdminNofiticationNewRegistrationEmail($user,$password));
+        } else {
+            $notificationRecipients = config('mail.registration_notification_recipients');
+            if (!empty($notificationRecipients)) {
+                Mail::to($notificationRecipients)->send(new AdminNofiticationNewRegistrationEmail($user,$password));
+            }
         }
 
         session()->flash('message', 'Please check your email to activate your account');

@@ -115,4 +115,20 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Registration Notification Recipients
+    |--------------------------------------------------------------------------
+    |
+    | Comma-separated list of email addresses that should receive a copy of
+    | the new-registration notification email in non-production environments.
+    | Leave REGISTRATION_NOTIFICATION_EMAILS unset to send no notification.
+    |
+    */
+
+    'registration_notification_recipients' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', env('REGISTRATION_NOTIFICATION_EMAILS', ''))
+    ))),
+
 ];
