@@ -43,10 +43,11 @@ class ProcessFilesController extends Controller
         }
         LogActivity::addToLog('Upload Files');
         $size = $request->file('data_file')->getSize();
-        $fileType = $request->file('data_file')->getClientMimeType();
 
-
-        if (!($fileType == 'text/csv' || $fileType == 'application/octet-stream')) {
+        $validator = Validator::make($request->all(), [
+            'data_file' => 'required|file|mimes:csv,txt',
+        ]);
+        if ($validator->fails()) {
             abort(
                 response()->json(['message' => 'Invalid file type'], 405)
             );
@@ -73,7 +74,7 @@ class ProcessFilesController extends Controller
                 FileUploads::markAnyUnusedUpload($tableName);
                 $checkIfCreateorUpdate = FileUploads::checkIfCreateOrReplace($tableName);
                 $file = $request->file('data_file');
-                $fileName = $file->getclientOriginalName();
+                $fileName = basename($file->getclientOriginalName());
                 $folder = 'uploads/data-files/' . Auth::id() . "/". uniqid() . '-' . now()->timestamp;
                 $file->storeAs( $folder , $fileName);
 

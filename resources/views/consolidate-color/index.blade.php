@@ -53,7 +53,13 @@
                                             <td>{{ $masterTableColor->id }}</td>
 
 											<td>{{ $masterTableColor->column_name }}</td>
-											<td>{!! $tmpVariables[$masterTableColor->column_name] ?? "<span style='color:red;background:yellow;'>Missing in consolidate</span>" !!}</td>
+											<td>
+												@if(isset($tmpVariables[$masterTableColor->column_name]))
+													{{ $tmpVariables[$masterTableColor->column_name] }}
+												@else
+													<span style="color:red;background:yellow;">Missing in consolidate</span>
+												@endif
+											</td>
 											<td>{{ $masterTableColor->value }}</td>
                                             <td>
                                                 <div class="text-center" style="height: 40px; width:80px; background-color: {{$masterTableColor->background_color}};color: {{$masterTableColor->color}}">
