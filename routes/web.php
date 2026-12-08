@@ -59,7 +59,7 @@ Route::get('/google-auth/redirect', function () {
 });
 
 Route::get('/google-auth/callback', function () {
-$userGoogle = Socialite::driver('google')->stateless()->user();
+$userGoogle = Socialite::driver('google')->user();
 
 $user = User::checkSSO($userGoogle);
 
