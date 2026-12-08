@@ -38,10 +38,10 @@
                 <td>
                     Student DOB
                 </td>
-                <td>
+<!--                <td>
                     CB Tracking
                 </td>
-                <td>
+-->                <td>
                     @if (Auth::user()->isAdmin())
                         Options
                     @endif

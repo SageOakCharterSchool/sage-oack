@@ -31,7 +31,7 @@ class DatabaseBackup extends Command
     {
         $filename = "backup-" . Carbon::now()->format('Y-m-d') . ".gz";
 
-        $command = "mysqldump --user=" . env('DB_USERNAME2') ." --password=" . env('DB_PASSWORD2') . " --host=" . env('DB_HOST2') . " " . env('DB_DATABASE2') . "  | gzip > " . storage_path() . "/app/backup/" . $filename;
+        $command = "mysqldump --user=" . env('DB_USERNAME') ." --password=" . env('DB_PASSWORD') . " --host=" . env('DB_HOST') . " " . env('DB_DATABASE') . "  | gzip > " . storage_path() . "/app/backup/" . $filename;
 
         $returnVar = NULL;
         $output  = NULL;

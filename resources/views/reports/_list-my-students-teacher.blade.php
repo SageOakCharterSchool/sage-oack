@@ -18,10 +18,10 @@
         <td>
             {{ $row->column_g }}
         </td>
-        <td>
+<!--        <td>
             {{ $row->column_k }}
         </td>
-        <td>
+-->        <td>
             @if (Auth::user()->isAdmin() || Auth::user()->isManager())
                 <div class="btn-group" role="group">
                     <button id="btnGroupDrop1" type="button" class="btn btn-primary dropdown-toggle"
