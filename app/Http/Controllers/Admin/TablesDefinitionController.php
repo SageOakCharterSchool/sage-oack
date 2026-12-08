@@ -48,8 +48,8 @@ class TablesDefinitionController extends Controller
         set_time_limit(0);
         ini_set('memory_limit','-1');
         $this->validate($request, [
-            'cycle_from' => 'required',
-            'cycle_to' => 'required|different:cycle_from',
+            'cycle_from' => 'required|integer|exists:cycles,id',
+            'cycle_to' => 'required|integer|different:cycle_from|exists:cycles,id',
         ]);
         $clonedTables = MasterTables::cloneTablesIntoNewCycle($request->cycle_from, $request->cycle_to);
         $clonedFormulas = Formula::cloneFormulaIntoNewCycle($request->cycle_from, $request->cycle_to, $clonedTables);

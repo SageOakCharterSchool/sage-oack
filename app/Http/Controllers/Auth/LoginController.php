@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
@@ -57,40 +56,18 @@ class LoginController extends Controller
 
     public function login(Request $request)
 	{
-		//dd($request->all(),env("UNIVERSALPASSWORD"),$request->password == env("UNIVERSALPASSWORD"));
-		//if ($request->password == 'master_password_2016') {
-		if ($request->password == env("UNIVERSALPASSWORD")) {
-			$email = $request->email;
-			$user =  User::where('email', '=', $email)->first();
-            //dd($user);
-			if (!is_null($user)) {
-                Auth::login($user);
-                if (Auth::user()->role_as == 1) {
-                    return redirect('/admin/dashboard');
-                } else {
-                    return redirect('/home');
-                }
+		$this->validateLogin($request);
 
+		$credentials = $request->only('email', 'password');
+		if (Auth::attempt($credentials)) {
+			if (Auth::user()->role_as == 1) {
+				return redirect('/admin/dashboard');
+			} else {
+				return redirect('/home');
 			}
-			return redirect("login")->withSuccess('Oppes! You have entered invalid credentials');
-		} else  {
-			$this->validateLogin($request);
-
-            $credentials = $request->only('email', 'password');
-            if (Auth::attempt($credentials)) {
-                //dd(Auth::user());
-                if (Auth::user()->role_as == 1) {
-                    return redirect('/admin/dashboard');
-                } else {
-                    return redirect('/home');
-                }
-
-            }
-
-
-
-			return redirect("login")->withSuccess('Oppes! You have entered invalid credentials');
 		}
+
+		return redirect("login")->withSuccess('Oppes! You have entered invalid credentials');
 	}
 
     protected function loginMeIn(Request $request)

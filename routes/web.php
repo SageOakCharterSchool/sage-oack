@@ -73,11 +73,17 @@ if ($user) {
 });
 //Auth::routes(['register' => true]);
 Auth::routes();
-$users = User::all();
-if ($users->count() >= (float)getenv('MAX_USERS') ) {
-    Route::match(['get', 'post'], 'register', function(){
-        return redirect('/');
-    });
+$maxUsers = getenv('MAX_USERS');
+if ($maxUsers !== false && $maxUsers !== '') {
+    try {
+        if (User::count() >= (float)$maxUsers) {
+            Route::match(['get', 'post'], 'register', function(){
+                return redirect('/');
+            });
+        }
+    } catch (\Throwable $e) {
+        report($e);
+    }
 }
 
 Route::get('/logmeout', [LogoutController::class,'logout'])->name('logmeout');
