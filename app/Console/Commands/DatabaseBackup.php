@@ -33,23 +33,23 @@ class DatabaseBackup extends Command
         $backupPath = storage_path() . "/app/backup/" . $filename;
 
         // Credentials go in a temporary MySQL option file instead of on the
-        // command line: raw concatenation of DB_PASSWORD into the shell
+        // command line: raw concatenation of DB_PASSWORD2 into the shell
         // string breaks (sometimes silently) whenever the password contains
         // shell-special characters, and a CLI password is also briefly
         // visible to anyone who can read the process list (`ps aux`).
         $optionFile = tempnam(sys_get_temp_dir(), 'mysqldump_');
         file_put_contents($optionFile, sprintf(
             "[client]\nuser=%s\npassword=%s\nhost=%s\n",
-            env('DB_USERNAME'),
-            env('DB_PASSWORD'),
-            env('DB_HOST')
+            env('DB_USERNAME2'),
+            env('DB_PASSWORD2'),
+            env('DB_HOST2')
         ));
         chmod($optionFile, 0600);
 
         $command = sprintf(
             'mysqldump --defaults-extra-file=%s %s | gzip > %s',
             escapeshellarg($optionFile),
-            escapeshellarg(env('DB_DATABASE')),
+            escapeshellarg(env('DB_DATABASE2')),
             escapeshellarg($backupPath)
         );
 
