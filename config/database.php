@@ -19,6 +19,28 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Dedicated Backup Credentials
+    |--------------------------------------------------------------------------
+    |
+    | Separate credentials used only by the database:backup console
+    | command (app/Console/Commands/DatabaseBackup.php), kept out of the
+    | main 'connections' array above. Reading these via config() here,
+    | instead of calling env() directly in the command, keeps them
+    | working correctly even when the app's config is cached
+    | (`php artisan config:cache`), since cached config still resolves
+    | env() calls made inside config files, just not ones made elsewhere.
+    |
+    */
+
+    'backup' => [
+        'host' => env('DB_HOST2'),
+        'database' => env('DB_DATABASE2'),
+        'username' => env('DB_USERNAME2'),
+        'password' => env('DB_PASSWORD2'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Database Connections
     |--------------------------------------------------------------------------
     |

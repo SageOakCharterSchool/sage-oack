@@ -32,24 +32,32 @@ class DatabaseBackup extends Command
         $filename = "backup-" . Carbon::now()->format('Y-m-d') . ".gz";
         $backupPath = storage_path() . "/app/backup/" . $filename;
 
+        // Read via config() rather than calling env() directly here: once
+        // the app's config is cached (php artisan config:cache), Laravel
+        // stops loading .env at runtime, and any env() call made outside a
+        // config file silently returns null. config('database.backup.*')
+        // was resolved from env() at cache-build time instead, so it still
+        // works correctly whether or not config is cached.
+        $backupConfig = config('database.backup');
+
         // Credentials go in a temporary MySQL option file instead of on the
-        // command line: raw concatenation of DB_PASSWORD2 into the shell
-        // string breaks (sometimes silently) whenever the password contains
+        // command line: raw concatenation of the password into the shell
+        // string breaks (sometimes silently) whenever it contains
         // shell-special characters, and a CLI password is also briefly
         // visible to anyone who can read the process list (`ps aux`).
         $optionFile = tempnam(sys_get_temp_dir(), 'mysqldump_');
         file_put_contents($optionFile, sprintf(
             "[client]\nuser=%s\npassword=%s\nhost=%s\n",
-            env('DB_USERNAME2'),
-            env('DB_PASSWORD2'),
-            env('DB_HOST2')
+            $backupConfig['username'],
+            $backupConfig['password'],
+            $backupConfig['host']
         ));
         chmod($optionFile, 0600);
 
         $command = sprintf(
             'mysqldump --defaults-extra-file=%s %s | gzip > %s',
             escapeshellarg($optionFile),
-            escapeshellarg(env('DB_DATABASE2')),
+            escapeshellarg($backupConfig['database']),
             escapeshellarg($backupPath)
         );
 
