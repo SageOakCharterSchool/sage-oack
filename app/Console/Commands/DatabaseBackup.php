@@ -30,13 +30,39 @@ class DatabaseBackup extends Command
     public function handle()
     {
         $filename = "backup-" . Carbon::now()->format('Y-m-d') . ".gz";
+        $backupPath = storage_path() . "/app/backup/" . $filename;
 
-        $command = "mysqldump --user=" . env('DB_USERNAME2') ." --password=" . env('DB_PASSWORD2') . " --host=" . env('DB_HOST2') . " " . env('DB_DATABASE2') . "  | gzip > " . storage_path() . "/app/backup/" . $filename;
+        // Credentials go in a temporary MySQL option file instead of on the
+        // command line: raw concatenation of DB_PASSWORD into the shell
+        // string breaks (sometimes silently) whenever the password contains
+        // shell-special characters, and a CLI password is also briefly
+        // visible to anyone who can read the process list (`ps aux`).
+        $optionFile = tempnam(sys_get_temp_dir(), 'mysqldump_');
+        file_put_contents($optionFile, sprintf(
+            "[client]\nuser=%s\npassword=%s\nhost=%s\n",
+            env('DB_USERNAME'),
+            env('DB_PASSWORD'),
+            env('DB_HOST')
+        ));
+        chmod($optionFile, 0600);
+
+        $command = sprintf(
+            'mysqldump --defaults-extra-file=%s %s | gzip > %s',
+            escapeshellarg($optionFile),
+            escapeshellarg(env('DB_DATABASE')),
+            escapeshellarg($backupPath)
+        );
 
         $returnVar = NULL;
-        $output  = NULL;
+        $output = NULL;
         exec($command, $output, $returnVar);
 
-        \Log::warning('Running backup '.  date("Y-m-d H:i:s") . " " . "<pre>".print_r($output, true)."</pre>");
+        @unlink($optionFile);
+
+        \Log::warning(
+            'Running backup ' . date("Y-m-d H:i:s")
+            . " returnVar=" . $returnVar
+            . " <pre>" . print_r($output, true) . "</pre>"
+        );
     }
 }
